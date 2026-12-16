@@ -1,0 +1,4606 @@
+{
+ "generated_by": "ontology/generate.ts",
+ "registry": {
+  "id": "smilequest",
+  "version": "1.0.0",
+  "languages": [
+   "zh",
+   "en"
+  ],
+  "method": "eXtreme Design: competency questions → reused patterns → classes and relations → registry → gates",
+  "cqs": [
+   {
+    "id": "CQ1",
+    "type": "validating",
+    "text": {
+     "zh": "这位患者哪些牙需要处理？诊所怎么记录的？",
+     "en": "Which of this patient's teeth need care, and what did the clinic record?"
+    },
+    "classes": [
+     "Person",
+     "ToothFinding",
+     "Tooth",
+     "Doctor"
+    ],
+    "relations": [
+     "hasFinding",
+     "findingOn",
+     "recordedBy"
+    ],
+    "test": "cq1_findings_needing_care"
+   },
+   {
+    "id": "CQ2",
+    "type": "validating",
+    "text": {
+     "zh": "本周健康力是多少？由哪些输入决定？",
+     "en": "What is this week's health score and which inputs drive it?"
+    },
+    "classes": [
+     "Person",
+     "HabitObservation",
+     "ToothFinding"
+    ],
+    "relations": [
+     "hasObservation",
+     "hasFinding"
+    ],
+    "test": "cq2_score_inputs"
+   },
+   {
+    "id": "CQ3",
+    "type": "validating",
+    "text": {
+     "zh": "每位家人看到哪个主题？谁、何时选的？",
+     "en": "Which theme does each person see, and who chose it when?"
+    },
+    "classes": [
+     "Person",
+     "ThemePreference"
+    ],
+    "relations": [
+     "prefersTheme"
+    ],
+    "test": "cq3_theme_per_person"
+   },
+   {
+    "id": "CQ4",
+    "type": "relationship",
+    "text": {
+     "zh": "谁可以替谁预约、看牙齿记录？",
+     "en": "Who may book for, or view the chart of, whom?"
+    },
+    "classes": [
+     "Person",
+     "CarePermission"
+    ],
+    "relations": [
+     "mayActFor"
+    ],
+    "test": "cq4_permissions"
+   },
+   {
+    "id": "CQ5",
+    "type": "validating",
+    "text": {
+     "zh": "某天某医生在某店还有哪些空位？",
+     "en": "Which slots are free for a service, clinic and doctor on a date?"
+    },
+    "classes": [
+     "Slot",
+     "Appointment",
+     "Doctor",
+     "Clinic",
+     "Service"
+    ],
+    "relations": [
+     "atClinic",
+     "withDoctor",
+     "forService"
+    ],
+    "test": "cq5_free_slots"
+   },
+   {
+    "id": "CQ6",
+    "type": "foundational",
+    "text": {
+     "zh": "“银发长者”是一种人，还是人群分层？",
+     "en": "Is 'senior' a kind of person or a segment a person is placed in?"
+    },
+    "classes": [
+     "Person",
+     "Segment"
+    ],
+    "relations": [
+     "inSegment"
+    ],
+    "scope": "in"
+   },
+   {
+    "id": "CQ7",
+    "type": "metaproperty",
+    "text": {
+     "zh": "分层和主题会变吗？",
+     "en": "Can a person's segment or theme change over time?"
+    },
+    "classes": [
+     "Person",
+     "ThemePreference"
+    ],
+    "relations": [
+     "inSegment",
+     "prefersTheme"
+    ],
+    "scope": "in"
+   },
+   {
+    "id": "CQ8",
+    "type": "validating",
+    "text": {
+     "zh": "今天适用哪些任务？完成了哪些？",
+     "en": "Which quests apply today and which are done?"
+    },
+    "classes": [
+     "QuestTemplate",
+     "QuestCompletion",
+     "Person"
+    ],
+    "relations": [
+     "appliesToSegment",
+     "completes"
+    ],
+    "test": "cq8_quests_today"
+   },
+   {
+    "id": "CQ9",
+    "type": "validating",
+    "text": {
+     "zh": "这个人有哪些模块：周期、矫正、美学方案、义齿、会员？",
+     "en": "Which modules apply: cycle, aligner, aesthetic plan, prosthesis, membership?"
+    },
+    "classes": [
+     "CycleRecord",
+     "AlignerCourse",
+     "CarePlan",
+     "Prosthesis",
+     "Membership"
+    ],
+    "relations": [
+     "tracksCycle",
+     "wears",
+     "follows",
+     "hasProsthesis",
+     "memberOfProgram"
+    ],
+    "test": "cq9_modules"
+   },
+   {
+    "id": "CQ10",
+    "type": "relationship",
+    "text": {
+     "zh": "家人之间谁给谁留了言？",
+     "en": "Who in the family left a message for whom?"
+    },
+    "classes": [
+     "FamilyMessage",
+     "Person"
+    ],
+    "relations": [
+     "sentBy",
+     "sentTo"
+    ],
+    "test": "cq10_messages"
+   },
+   {
+    "id": "CQ11",
+    "type": "validating",
+    "text": {
+     "zh": "今天农历几号、什么节气？对这个人宜什么忌什么？",
+     "en": "What is today's lunar date and solar term, and what is advised or avoided for this person?"
+    },
+    "classes": [
+     "AlmanacDay",
+     "AdviceRule",
+     "Person"
+    ],
+    "relations": [],
+    "test": "cq11_almanac"
+   },
+   {
+    "id": "CQ12",
+    "type": "scoping",
+    "text": {
+     "zh": "医保报销、账单在范围内吗？",
+     "en": "Are insurance claims and billing in scope?"
+    },
+    "classes": [],
+    "relations": [],
+    "scope": "out"
+   },
+   {
+    "id": "CQ13",
+    "type": "scoping",
+    "text": {
+     "zh": "临床诊断编码（ICD）在范围内吗？",
+     "en": "Is clinical diagnosis coding (ICD) in scope?"
+    },
+    "classes": [],
+    "relations": [],
+    "scope": "out"
+   },
+   {
+    "id": "CQ14",
+    "type": "validating",
+    "text": {
+     "zh": "这次预约是谁约的、谁陪同？",
+     "en": "Who booked this visit and who accompanies the patient?"
+    },
+    "classes": [
+     "Appointment",
+     "Person"
+    ],
+    "relations": [
+     "bookedFor",
+     "bookedBy",
+     "accompaniedBy"
+    ],
+    "test": "cq14_booking_people"
+   }
+  ],
+  "classes": [
+   {
+    "id": "Person",
+    "kind": "kind",
+    "names": {
+     "zh": "人",
+     "en": "Person"
+    },
+    "definition": "A human being, for their whole life.",
+    "grain": "person",
+    "module": "core"
+   },
+   {
+    "id": "FamilyAccount",
+    "kind": "kind",
+    "names": {
+     "zh": "家庭账户",
+     "en": "Family account"
+    },
+    "definition": "A shared app account that groups people who care for each other.",
+    "grain": "account",
+    "module": "family",
+    "pattern": "W3C ORG Organization"
+   },
+   {
+    "id": "Clinic",
+    "kind": "kind",
+    "names": {
+     "zh": "门店",
+     "en": "Clinic"
+    },
+    "definition": "A physical dental clinic site.",
+    "grain": "clinic",
+    "module": "scheduling",
+    "pattern": "W3C ORG Site"
+   },
+   {
+    "id": "Doctor",
+    "kind": "role",
+    "names": {
+     "zh": "医生",
+     "en": "Dentist"
+    },
+    "definition": "A person while they practise at a clinic (role via practisesAt).",
+    "grain": "person × clinic × period",
+    "module": "scheduling",
+    "pattern": "Role played over time"
+   },
+   {
+    "id": "Patient",
+    "kind": "role",
+    "names": {
+     "zh": "患者",
+     "en": "Patient"
+    },
+    "definition": "A person while registered with the clinic group (role via memberOf account).",
+    "grain": "person × period",
+    "module": "core",
+    "pattern": "Role played over time"
+   },
+   {
+    "id": "Segment",
+    "kind": "content",
+    "names": {
+     "zh": "人群分层",
+     "en": "Segment"
+    },
+    "definition": "A care-needs classification a person is placed in for a period; drives quests, weights and services, not looks.",
+    "grain": "code",
+    "module": "core"
+   },
+   {
+    "id": "Theme",
+    "kind": "content",
+    "names": {
+     "zh": "主题",
+     "en": "Theme"
+    },
+    "definition": "A presentation of the same data; never changes what is true.",
+    "grain": "code",
+    "module": "core"
+   },
+   {
+    "id": "ThemePreference",
+    "kind": "record",
+    "names": {
+     "zh": "主题偏好",
+     "en": "Theme preference"
+    },
+    "definition": "A person's chosen theme, with who chose it and from when.",
+    "grain": "person × period",
+    "module": "core",
+    "pattern": "Role played over time (qualified relation)"
+   },
+   {
+    "id": "CarePermission",
+    "kind": "record",
+    "names": {
+     "zh": "代办授权",
+     "en": "Care permission"
+    },
+    "definition": "A grant from one person to another to act for them within scopes.",
+    "grain": "grantor × grantee × scope × period",
+    "module": "family",
+    "pattern": "W3C ORG Membership (qualified)"
+   },
+   {
+    "id": "Tooth",
+    "kind": "kind",
+    "names": {
+     "zh": "牙位",
+     "en": "Tooth"
+    },
+    "definition": "A tooth position identified by its FDI two-digit number.",
+    "grain": "fdi",
+    "module": "care"
+   },
+   {
+    "id": "ToothFinding",
+    "kind": "record",
+    "names": {
+     "zh": "牙位记录",
+     "en": "Tooth finding"
+    },
+    "definition": "A state recorded on one tooth at one time, keeping the clinic's source label.",
+    "grain": "person × tooth × time",
+    "module": "care",
+    "pattern": "W3C PROV-O Entity with wasAttributedTo"
+   },
+   {
+    "id": "HabitObservation",
+    "kind": "record",
+    "names": {
+     "zh": "习惯记录",
+     "en": "Habit observation"
+    },
+    "definition": "A count of one habit for one person over the current week.",
+    "grain": "person × habit × week",
+    "module": "engagement"
+   },
+   {
+    "id": "QuestTemplate",
+    "kind": "content",
+    "names": {
+     "zh": "任务",
+     "en": "Quest"
+    },
+    "definition": "A repeatable care action offered to segments.",
+    "grain": "quest",
+    "module": "engagement"
+   },
+   {
+    "id": "QuestCompletion",
+    "kind": "event",
+    "names": {
+     "zh": "任务完成",
+     "en": "Quest completion"
+    },
+    "definition": "A person completing a quest in a period (day or week).",
+    "grain": "person × quest × period",
+    "module": "engagement",
+    "pattern": "Event"
+   },
+   {
+    "id": "BadgeAward",
+    "kind": "event",
+    "names": {
+     "zh": "徽章获得",
+     "en": "Badge award"
+    },
+    "definition": "A badge earned by a person.",
+    "grain": "person × badge",
+    "module": "engagement"
+   },
+   {
+    "id": "Service",
+    "kind": "content",
+    "names": {
+     "zh": "服务",
+     "en": "Service"
+    },
+    "definition": "A bookable clinic service.",
+    "grain": "service",
+    "module": "scheduling"
+   },
+   {
+    "id": "Slot",
+    "kind": "derived",
+    "names": {
+     "zh": "时段",
+     "en": "Slot"
+    },
+    "definition": "A half-hour start time for a doctor at a clinic on a date, derived from rules.",
+    "grain": "doctor × date × time",
+    "module": "scheduling"
+   },
+   {
+    "id": "Appointment",
+    "kind": "event",
+    "names": {
+     "zh": "预约",
+     "en": "Appointment"
+    },
+    "definition": "A planned visit for a patient.",
+    "grain": "appointment",
+    "module": "scheduling",
+    "pattern": "W3C PROV-O Plan + Activity"
+   },
+   {
+    "id": "CarePlan",
+    "kind": "plan",
+    "names": {
+     "zh": "护理方案",
+     "en": "Care plan"
+    },
+    "definition": "A series of treatment steps, e.g. whitening 3 sessions.",
+    "grain": "person × plan",
+    "module": "aesthetics",
+    "pattern": "W3C PROV-O Plan"
+   },
+   {
+    "id": "AlignerCourse",
+    "kind": "plan",
+    "names": {
+     "zh": "隐形矫正疗程",
+     "en": "Aligner course"
+    },
+    "definition": "A clear-aligner course of numbered trays.",
+    "grain": "person × course",
+    "module": "womens_health"
+   },
+   {
+    "id": "CycleRecord",
+    "kind": "record",
+    "names": {
+     "zh": "周期记录",
+     "en": "Cycle record"
+    },
+    "definition": "The person's own record of cycle start and length, kept only with consent.",
+    "grain": "person × cycle",
+    "module": "womens_health"
+   },
+   {
+    "id": "Prosthesis",
+    "kind": "kind",
+    "names": {
+     "zh": "义齿",
+     "en": "Prosthesis"
+    },
+    "definition": "A denture or implant crown a person has.",
+    "grain": "person × prosthesis",
+    "module": "care"
+   },
+   {
+    "id": "Membership",
+    "kind": "record",
+    "names": {
+     "zh": "会员",
+     "en": "Membership"
+    },
+    "definition": "A person's loyalty membership with points.",
+    "grain": "person × program",
+    "module": "aesthetics",
+    "pattern": "W3C ORG Membership"
+   },
+   {
+    "id": "FamilyMessage",
+    "kind": "event",
+    "names": {
+     "zh": "家人留言",
+     "en": "Family message"
+    },
+    "definition": "A voice or text note from one family member to another.",
+    "grain": "message",
+    "module": "family"
+   },
+   {
+    "id": "AlmanacDay",
+    "kind": "derived",
+    "names": {
+     "zh": "黄历日",
+     "en": "Almanac day"
+    },
+    "definition": "Lunar date and solar term of a solar date, computed.",
+    "grain": "date",
+    "module": "almanac"
+   },
+   {
+    "id": "AdviceRule",
+    "kind": "content",
+    "names": {
+     "zh": "宜忌规则",
+     "en": "Advice rule"
+    },
+    "definition": "A 宜 (do) or 忌 (avoid) line and when it applies.",
+    "grain": "rule",
+    "module": "almanac"
+   }
+  ],
+  "relations": [
+   {
+    "id": "memberOf",
+    "names": {
+     "zh": "属于",
+     "en": "member of"
+    },
+    "domain": "Person",
+    "range": "FamilyAccount",
+    "cardinality": "n:1",
+    "inverse": "hasMember",
+    "temporal": true,
+    "definition": "Person belongs to a family account."
+   },
+   {
+    "id": "holderOf",
+    "names": {
+     "zh": "账户持有人",
+     "en": "holder of"
+    },
+    "domain": "Person",
+    "range": "FamilyAccount",
+    "cardinality": "1:1",
+    "inverse": "heldBy",
+    "temporal": true,
+    "definition": "Person who manages the account."
+   },
+   {
+    "id": "kinshipToHolder",
+    "names": {
+     "zh": "与持有人关系",
+     "en": "kinship to holder"
+    },
+    "domain": "Person",
+    "range": "kinship",
+    "cardinality": "n:1",
+    "inverse": "kinshipOf",
+    "temporal": false,
+    "definition": "How the person is related to the account holder."
+   },
+   {
+    "id": "inSegment",
+    "names": {
+     "zh": "所在分层",
+     "en": "in segment"
+    },
+    "domain": "Person",
+    "range": "Segment",
+    "cardinality": "n:1",
+    "inverse": "segmentOf",
+    "temporal": true,
+    "definition": "Care-needs segment for a period."
+   },
+   {
+    "id": "prefersTheme",
+    "names": {
+     "zh": "偏好主题",
+     "en": "prefers theme"
+    },
+    "domain": "Person",
+    "range": "Theme",
+    "cardinality": "n:1",
+    "inverse": "preferredBy",
+    "temporal": true,
+    "definition": "Theme the person sees, qualified by ThemePreference (chosen by, from)."
+   },
+   {
+    "id": "mayActFor",
+    "names": {
+     "zh": "可代办",
+     "en": "may act for"
+    },
+    "domain": "Person",
+    "range": "Person",
+    "cardinality": "n:m",
+    "inverse": "isActedForBy",
+    "temporal": true,
+    "definition": "Qualified by CarePermission scopes."
+   },
+   {
+    "id": "hasFinding",
+    "names": {
+     "zh": "有牙位记录",
+     "en": "has finding"
+    },
+    "domain": "Person",
+    "range": "ToothFinding",
+    "cardinality": "1:n",
+    "inverse": "findingOf",
+    "temporal": false,
+    "definition": "Findings recorded for the person."
+   },
+   {
+    "id": "findingOn",
+    "names": {
+     "zh": "记录于牙位",
+     "en": "finding on"
+    },
+    "domain": "ToothFinding",
+    "range": "Tooth",
+    "cardinality": "n:1",
+    "inverse": "hasFindingOn",
+    "temporal": false,
+    "definition": "Which tooth a finding is about."
+   },
+   {
+    "id": "recordedBy",
+    "names": {
+     "zh": "记录医生",
+     "en": "recorded by"
+    },
+    "domain": "ToothFinding",
+    "range": "Doctor",
+    "cardinality": "n:1",
+    "inverse": "recorded",
+    "temporal": false,
+    "definition": "PROV wasAttributedTo."
+   },
+   {
+    "id": "hasObservation",
+    "names": {
+     "zh": "有习惯记录",
+     "en": "has observation"
+    },
+    "domain": "Person",
+    "range": "HabitObservation",
+    "cardinality": "1:n",
+    "inverse": "observationOf",
+    "temporal": false,
+    "definition": "Weekly habit counts."
+   },
+   {
+    "id": "appliesToSegment",
+    "names": {
+     "zh": "适用分层",
+     "en": "applies to segment"
+    },
+    "domain": "QuestTemplate",
+    "range": "Segment",
+    "cardinality": "n:m",
+    "inverse": "hasQuest",
+    "temporal": false,
+    "definition": "Which segments get the quest."
+   },
+   {
+    "id": "completes",
+    "names": {
+     "zh": "完成",
+     "en": "completes"
+    },
+    "domain": "QuestCompletion",
+    "range": "QuestTemplate",
+    "cardinality": "n:1",
+    "inverse": "completedIn",
+    "temporal": false,
+    "definition": "Completion of a quest."
+   },
+   {
+    "id": "bookedFor",
+    "names": {
+     "zh": "就诊人",
+     "en": "booked for"
+    },
+    "domain": "Appointment",
+    "range": "Person",
+    "cardinality": "n:1",
+    "inverse": "hasAppointment",
+    "temporal": false,
+    "definition": "The patient of the visit."
+   },
+   {
+    "id": "bookedBy",
+    "names": {
+     "zh": "预约人",
+     "en": "booked by"
+    },
+    "domain": "Appointment",
+    "range": "Person",
+    "cardinality": "n:1",
+    "inverse": "booked",
+    "temporal": false,
+    "definition": "Who made the booking (self or permitted family)."
+   },
+   {
+    "id": "accompaniedBy",
+    "names": {
+     "zh": "陪同人",
+     "en": "accompanied by"
+    },
+    "domain": "Appointment",
+    "range": "Person",
+    "cardinality": "n:1",
+    "inverse": "accompanies",
+    "temporal": false,
+    "definition": "Optional companion."
+   },
+   {
+    "id": "atClinic",
+    "names": {
+     "zh": "门店",
+     "en": "at clinic"
+    },
+    "domain": "Appointment",
+    "range": "Clinic",
+    "cardinality": "n:1",
+    "inverse": "hosts",
+    "temporal": false,
+    "definition": "Where."
+   },
+   {
+    "id": "withDoctor",
+    "names": {
+     "zh": "医生",
+     "en": "with doctor"
+    },
+    "domain": "Appointment",
+    "range": "Doctor",
+    "cardinality": "n:1",
+    "inverse": "sees",
+    "temporal": false,
+    "definition": "With whom."
+   },
+   {
+    "id": "forService",
+    "names": {
+     "zh": "服务",
+     "en": "for service"
+    },
+    "domain": "Appointment",
+    "range": "Service",
+    "cardinality": "n:1",
+    "inverse": "bookedAs",
+    "temporal": false,
+    "definition": "What."
+   },
+   {
+    "id": "practisesAt",
+    "names": {
+     "zh": "执业于",
+     "en": "practises at"
+    },
+    "domain": "Person",
+    "range": "Clinic",
+    "cardinality": "n:m",
+    "inverse": "hasDoctor",
+    "temporal": true,
+    "definition": "Doctor role."
+   },
+   {
+    "id": "follows",
+    "names": {
+     "zh": "执行方案",
+     "en": "follows"
+    },
+    "domain": "Person",
+    "range": "CarePlan",
+    "cardinality": "1:n",
+    "inverse": "followedBy",
+    "temporal": true,
+    "definition": "Active care plans."
+   },
+   {
+    "id": "wears",
+    "names": {
+     "zh": "佩戴",
+     "en": "wears"
+    },
+    "domain": "Person",
+    "range": "AlignerCourse",
+    "cardinality": "1:n",
+    "inverse": "wornBy",
+    "temporal": true,
+    "definition": "Aligner course."
+   },
+   {
+    "id": "tracksCycle",
+    "names": {
+     "zh": "记录周期",
+     "en": "tracks cycle"
+    },
+    "domain": "Person",
+    "range": "CycleRecord",
+    "cardinality": "1:n",
+    "inverse": "cycleOf",
+    "temporal": true,
+    "definition": "Only with consent."
+   },
+   {
+    "id": "hasProsthesis",
+    "names": {
+     "zh": "有义齿",
+     "en": "has prosthesis"
+    },
+    "domain": "Person",
+    "range": "Prosthesis",
+    "cardinality": "1:n",
+    "inverse": "prosthesisOf",
+    "temporal": true,
+    "definition": "Dentures and implant crowns."
+   },
+   {
+    "id": "memberOfProgram",
+    "names": {
+     "zh": "会员",
+     "en": "member of program"
+    },
+    "domain": "Person",
+    "range": "Membership",
+    "cardinality": "1:n",
+    "inverse": "membershipOf",
+    "temporal": true,
+    "definition": "Loyalty membership."
+   },
+   {
+    "id": "sentBy",
+    "names": {
+     "zh": "发送人",
+     "en": "sent by"
+    },
+    "domain": "FamilyMessage",
+    "range": "Person",
+    "cardinality": "n:1",
+    "inverse": "sent",
+    "temporal": false,
+    "definition": "Sender."
+   },
+   {
+    "id": "sentTo",
+    "names": {
+     "zh": "接收人",
+     "en": "sent to"
+    },
+    "domain": "FamilyMessage",
+    "range": "Person",
+    "cardinality": "n:1",
+    "inverse": "received",
+    "temporal": false,
+    "definition": "Recipient."
+   }
+  ],
+  "rules": [
+   {
+    "id": "R1",
+    "text": {
+     "zh": "一个人同一时间只有一个生效的主题偏好",
+     "en": "One active theme preference per person at a time"
+    },
+    "enforced_by": "set_theme"
+   },
+   {
+    "id": "R2",
+    "text": {
+     "zh": "替他人预约需对方授权 book 范围；不能给自己授权",
+     "en": "Booking for someone else needs their 'book' permission; nobody grants themselves"
+    },
+    "enforced_by": "can_act_for"
+   },
+   {
+    "id": "R3",
+    "text": {
+     "zh": "同一医生同一时段只能有一个有效预约",
+     "en": "One booked appointment per doctor per slot"
+    },
+    "enforced_by": "book"
+   },
+   {
+    "id": "R4",
+    "text": {
+     "zh": "预约日期不早于今天",
+     "en": "Appointment date is today or later"
+    },
+    "enforced_by": "book"
+   },
+   {
+    "id": "R5",
+    "text": {
+     "zh": "牙位号必须属于此人的牙列（乳牙 51–85，恒牙 11–48）",
+     "en": "Tooth number must belong to the person's dentition"
+    },
+    "enforced_by": "validate_seed"
+   },
+   {
+    "id": "R6",
+    "text": {
+     "zh": "医生必须在该门店执业",
+     "en": "The doctor must practise at the clinic"
+    },
+    "enforced_by": "book"
+   },
+   {
+    "id": "R7",
+    "text": {
+     "zh": "任务只给所在分层适用的人",
+     "en": "Quests only for persons in a segment they apply to"
+    },
+    "enforced_by": "toggle_quest"
+   },
+   {
+    "id": "R8",
+    "text": {
+     "zh": "周期数据只在本人同意后保存和显示",
+     "en": "Cycle data is stored and shown only with the person's consent"
+    },
+    "enforced_by": "view"
+   },
+   {
+    "id": "R9",
+    "text": {
+     "zh": "服务必须适用于就诊人的分层",
+     "en": "The service must apply to the patient's segment"
+    },
+    "enforced_by": "book"
+   }
+  ],
+  "reuse": [
+   {
+    "pattern": "Role played over time",
+    "source": "ODP Content Pattern 'AgentRole' (ontologydesignpatterns.org)",
+    "used_for": "Doctor, Patient, segment and theme as time-bound relations, not subclasses"
+   },
+   {
+    "pattern": "Provenance: Entity wasAttributedTo Agent",
+    "source": "W3C PROV-O",
+    "used_for": "ToothFinding recordedBy Doctor, keeping source label"
+   },
+   {
+    "pattern": "Plan and Activity",
+    "source": "W3C PROV-O (prov:Plan)",
+    "used_for": "CarePlan, AlignerCourse, Appointment"
+   },
+   {
+    "pattern": "Organization, Site, Membership",
+    "source": "W3C ORG",
+    "used_for": "FamilyAccount, Clinic, Membership, CarePermission"
+   },
+   {
+    "pattern": "Event",
+    "source": "ODP Event / SEM",
+    "used_for": "QuestCompletion, BadgeAward, FamilyMessage"
+   }
+  ],
+  "contexts": [
+   {
+    "id": "care",
+    "names": {
+     "zh": "护理",
+     "en": "Care"
+    },
+    "definition": "Clinical chart as recorded by the clinic."
+   },
+   {
+    "id": "engagement",
+    "names": {
+     "zh": "互动",
+     "en": "Engagement"
+    },
+    "definition": "Quests, habits, XP and badges."
+   },
+   {
+    "id": "scheduling",
+    "names": {
+     "zh": "预约",
+     "en": "Scheduling"
+    },
+    "definition": "Services, clinics, doctors, slots, appointments."
+   },
+   {
+    "id": "membership",
+    "names": {
+     "zh": "会员",
+     "en": "Membership"
+    },
+    "definition": "Loyalty program and tiers."
+   },
+   {
+    "id": "presentation",
+    "names": {
+     "zh": "呈现",
+     "en": "Presentation"
+    },
+    "definition": "Themes; never changes facts."
+   }
+  ],
+  "domains": [
+   {
+    "id": "theme",
+    "names": {
+     "zh": "主题",
+     "en": "Theme"
+    },
+    "definition": "Four presentations of one data set.",
+    "authority": "SmileQuest design benchmarks (Finch, Allē/DSD, Clue, 黄历 + MIIT 适老化)",
+    "evidence": "B",
+    "codes": [
+     {
+      "id": "companion",
+      "names": {
+       "zh": "牙宝伙伴",
+       "en": "Companion"
+      },
+      "definition": "A pet grows when teeth are cared for.",
+      "attrs": {
+       "tagline": "养一只牙宝，刷牙就是闯关。适合孩子。",
+       "tabs": [
+        "牙宝",
+        "闯关",
+        "看牙医",
+        "我的"
+       ],
+       "benchmark": "Finch · Sonicare for Kids · Duolingo"
+      }
+     },
+     {
+      "id": "atelier",
+      "names": {
+       "zh": "微笑臻养",
+       "en": "Atelier"
+      },
+      "definition": "A private smile atelier.",
+      "attrs": {
+       "tagline": "私人微笑档案与方案预览。适合轻熟与医美女士。",
+       "tabs": [
+        "档案",
+        "方案",
+        "预约",
+        "我的"
+       ],
+       "benchmark": "Allē · Digital Smile Design · luxury editorial"
+      }
+     },
+     {
+      "id": "bloom",
+      "names": {
+       "zh": "笑容日记",
+       "en": "Bloom"
+      },
+      "definition": "Cycle-aware, social, aligner-ready.",
+      "attrs": {
+       "tagline": "跟着周期护牙，矫正与打卡分享。适合年轻女生。",
+       "tabs": [
+        "今天",
+        "矫正",
+        "预约",
+        "我的"
+       ],
+       "benchmark": "Clue · Invisalign SmileView · 小红书"
+      }
+     },
+     {
+      "id": "almanac",
+      "names": {
+       "zh": "黄历",
+       "en": "Almanac"
+      },
+      "definition": "The almanac seniors already read daily.",
+      "attrs": {
+       "tagline": "像翻黄历一样看牙，字大、能说话。适合长辈。",
+       "tabs": [
+        "今天",
+        "牙齿",
+        "看牙",
+        "我的"
+       ],
+       "benchmark": "黄历 · 挂历 · WeChat voice · MIIT 适老化"
+      }
+     }
+    ]
+   },
+   {
+    "id": "segment",
+    "names": {
+     "zh": "人群分层",
+     "en": "Segment"
+    },
+    "definition": "Care-needs segment; drives quests, weights and services.",
+    "authority": "SmileQuest care model; China dental consumer data (前瞻 2025)",
+    "evidence": "B",
+    "codes": [
+     {
+      "id": "child",
+      "names": {
+       "zh": "儿童",
+       "en": "Child"
+      }
+     },
+     {
+      "id": "aesthetic_woman",
+      "names": {
+       "zh": "中女 · 医美",
+       "en": "Women 35–55, aesthetics"
+      }
+     },
+     {
+      "id": "young_woman",
+      "names": {
+       "zh": "年轻女性",
+       "en": "Women 20–35"
+      }
+     },
+     {
+      "id": "senior",
+      "names": {
+       "zh": "银发长者",
+       "en": "Senior"
+      }
+     }
+    ]
+   },
+   {
+    "id": "dentition",
+    "names": {
+     "zh": "牙列",
+     "en": "Dentition"
+    },
+    "definition": "Which FDI tooth numbers are valid.",
+    "authority": "ISO 3950 (FDI two-digit notation)",
+    "evidence": "A",
+    "codes": [
+     {
+      "id": "primary",
+      "names": {
+       "zh": "乳牙列",
+       "en": "Primary"
+      },
+      "attrs": {
+       "quadrants": [
+        "5",
+        "6",
+        "7",
+        "8"
+       ],
+       "teeth_per_quadrant": 5
+      }
+     },
+     {
+      "id": "permanent",
+      "names": {
+       "zh": "恒牙列",
+       "en": "Permanent"
+      },
+      "attrs": {
+       "quadrants": [
+        "1",
+        "2",
+        "3",
+        "4"
+       ],
+       "teeth_per_quadrant": 8
+      }
+     }
+    ]
+   },
+   {
+    "id": "tooth_state",
+    "names": {
+     "zh": "牙位状态",
+     "en": "Tooth state"
+    },
+    "definition": "Patient-facing state of one tooth. Not a diagnosis.",
+    "authority": "SmileQuest; clinic HIS labels mapped by SSSOM",
+    "evidence": "B",
+    "placeholders": [
+     "无",
+     "/",
+     "-",
+     "未查"
+    ],
+    "codes": [
+     {
+      "id": "healthy",
+      "names": {
+       "zh": "健康",
+       "en": "Healthy"
+      },
+      "order": 0,
+      "attrs": {
+       "marker": "#ffffff"
+      }
+     },
+     {
+      "id": "watch",
+      "names": {
+       "zh": "观察",
+       "en": "Watch"
+      },
+      "order": 1,
+      "attrs": {
+       "marker": "#f0a028"
+      }
+     },
+     {
+      "id": "treat",
+      "names": {
+       "zh": "待治疗",
+       "en": "Needs care"
+      },
+      "order": 2,
+      "attrs": {
+       "marker": "#e23e46"
+      }
+     },
+     {
+      "id": "restored",
+      "names": {
+       "zh": "已修复",
+       "en": "Restored"
+      },
+      "order": 3,
+      "attrs": {
+       "marker": "#4678eb"
+      }
+     },
+     {
+      "id": "missing",
+      "names": {
+       "zh": "缺失",
+       "en": "Missing"
+      },
+      "order": 4,
+      "attrs": {
+       "marker": "#9696a0"
+      }
+     }
+    ]
+   },
+   {
+    "id": "kinship",
+    "names": {
+     "zh": "亲属关系",
+     "en": "Kinship"
+    },
+    "definition": "Relation to the account holder.",
+    "authority": "SmileQuest",
+    "evidence": "B",
+    "codes": [
+     {
+      "id": "self",
+      "names": {
+       "zh": "本人",
+       "en": "Self"
+      }
+     },
+     {
+      "id": "mother",
+      "names": {
+       "zh": "母亲",
+       "en": "Mother"
+      }
+     },
+     {
+      "id": "daughter",
+      "names": {
+       "zh": "女儿",
+       "en": "Daughter"
+      }
+     },
+     {
+      "id": "son",
+      "names": {
+       "zh": "儿子",
+       "en": "Son"
+      }
+     }
+    ]
+   },
+   {
+    "id": "permission_scope",
+    "names": {
+     "zh": "授权范围",
+     "en": "Permission scope"
+    },
+    "definition": "What a grantee may do.",
+    "authority": "SmileQuest",
+    "evidence": "B",
+    "codes": [
+     {
+      "id": "book",
+      "names": {
+       "zh": "代为预约",
+       "en": "Book visits"
+      }
+     },
+     {
+      "id": "view_chart",
+      "names": {
+       "zh": "查看牙齿记录",
+       "en": "View chart"
+      }
+     },
+     {
+      "id": "receive_reminders",
+      "names": {
+       "zh": "接收提醒",
+       "en": "Receive reminders"
+      }
+     }
+    ]
+   },
+   {
+    "id": "habit",
+    "names": {
+     "zh": "习惯",
+     "en": "Habit"
+    },
+    "definition": "Weekly habit counters.",
+    "authority": "SmileQuest; ADA brushing/flossing guidance",
+    "evidence": "B",
+    "codes": [
+     {
+      "id": "brush",
+      "names": {
+       "zh": "刷牙次数",
+       "en": "Brushing sessions"
+      },
+      "attrs": {
+       "unit": "次/周",
+       "max": 14,
+       "better": "more"
+      }
+     },
+     {
+      "id": "floss",
+      "names": {
+       "zh": "牙线天数",
+       "en": "Flossing days"
+      },
+      "attrs": {
+       "unit": "天/周",
+       "max": 7,
+       "better": "more"
+      }
+     },
+     {
+      "id": "water",
+      "names": {
+       "zh": "喝水达标天数",
+       "en": "Water goal days"
+      },
+      "attrs": {
+       "unit": "天/周",
+       "max": 7,
+       "better": "more"
+      }
+     },
+     {
+      "id": "sugar",
+      "names": {
+       "zh": "甜食甜饮",
+       "en": "Sweets"
+      },
+      "attrs": {
+       "unit": "次/周",
+       "max": 40,
+       "better": "less"
+      }
+     },
+     {
+      "id": "stain",
+      "names": {
+       "zh": "咖啡 / 茶 / 红酒",
+       "en": "Coffee, tea, wine"
+      },
+      "attrs": {
+       "unit": "次/周",
+       "max": 40,
+       "better": "less"
+      }
+     },
+     {
+      "id": "late_snack",
+      "names": {
+       "zh": "刷牙后进食",
+       "en": "Food after bedtime brush"
+      },
+      "attrs": {
+       "unit": "次/周",
+       "max": 14,
+       "better": "less"
+      }
+     },
+     {
+      "id": "gum_bleed",
+      "names": {
+       "zh": "刷牙出血",
+       "en": "Gum bleeding"
+      },
+      "attrs": {
+       "unit": "次/周",
+       "max": 14,
+       "better": "less"
+      }
+     },
+     {
+      "id": "sensitivity",
+      "names": {
+       "zh": "冷热敏感",
+       "en": "Sensitivity"
+      },
+      "attrs": {
+       "unit": "次/周",
+       "max": 14,
+       "better": "less"
+      }
+     }
+    ]
+   },
+   {
+    "id": "shade",
+    "names": {
+     "zh": "牙齿色阶",
+     "en": "Tooth shade"
+    },
+    "definition": "Shade tabs ordered from lightest value to darkest.",
+    "authority": "VITA classical shade guide, value-ordered sequence (text not consulted here; order as commonly published)",
+    "evidence": "C",
+    "codes": [
+     {
+      "id": "B1",
+      "names": {
+       "zh": "B1",
+       "en": "B1"
+      },
+      "order": 0,
+      "ext": {
+       "vita_classical": "B1"
+      }
+     },
+     {
+      "id": "A1",
+      "names": {
+       "zh": "A1",
+       "en": "A1"
+      },
+      "order": 1,
+      "ext": {
+       "vita_classical": "A1"
+      }
+     },
+     {
+      "id": "B2",
+      "names": {
+       "zh": "B2",
+       "en": "B2"
+      },
+      "order": 2,
+      "ext": {
+       "vita_classical": "B2"
+      }
+     },
+     {
+      "id": "D2",
+      "names": {
+       "zh": "D2",
+       "en": "D2"
+      },
+      "order": 3,
+      "ext": {
+       "vita_classical": "D2"
+      }
+     },
+     {
+      "id": "A2",
+      "names": {
+       "zh": "A2",
+       "en": "A2"
+      },
+      "order": 4,
+      "ext": {
+       "vita_classical": "A2"
+      }
+     },
+     {
+      "id": "C1",
+      "names": {
+       "zh": "C1",
+       "en": "C1"
+      },
+      "order": 5,
+      "ext": {
+       "vita_classical": "C1"
+      }
+     },
+     {
+      "id": "C2",
+      "names": {
+       "zh": "C2",
+       "en": "C2"
+      },
+      "order": 6,
+      "ext": {
+       "vita_classical": "C2"
+      }
+     },
+     {
+      "id": "D4",
+      "names": {
+       "zh": "D4",
+       "en": "D4"
+      },
+      "order": 7,
+      "ext": {
+       "vita_classical": "D4"
+      }
+     },
+     {
+      "id": "A3",
+      "names": {
+       "zh": "A3",
+       "en": "A3"
+      },
+      "order": 8,
+      "ext": {
+       "vita_classical": "A3"
+      }
+     },
+     {
+      "id": "D3",
+      "names": {
+       "zh": "D3",
+       "en": "D3"
+      },
+      "order": 9,
+      "ext": {
+       "vita_classical": "D3"
+      }
+     },
+     {
+      "id": "B3",
+      "names": {
+       "zh": "B3",
+       "en": "B3"
+      },
+      "order": 10,
+      "ext": {
+       "vita_classical": "B3"
+      }
+     },
+     {
+      "id": "A3_5",
+      "names": {
+       "zh": "A3.5",
+       "en": "A3.5"
+      },
+      "order": 11,
+      "ext": {
+       "vita_classical": "A3.5"
+      }
+     },
+     {
+      "id": "B4",
+      "names": {
+       "zh": "B4",
+       "en": "B4"
+      },
+      "order": 12,
+      "ext": {
+       "vita_classical": "B4"
+      }
+     },
+     {
+      "id": "C3",
+      "names": {
+       "zh": "C3",
+       "en": "C3"
+      },
+      "order": 13,
+      "ext": {
+       "vita_classical": "C3"
+      }
+     },
+     {
+      "id": "A4",
+      "names": {
+       "zh": "A4",
+       "en": "A4"
+      },
+      "order": 14,
+      "ext": {
+       "vita_classical": "A4"
+      }
+     },
+     {
+      "id": "C4",
+      "names": {
+       "zh": "C4",
+       "en": "C4"
+      },
+      "order": 15,
+      "ext": {
+       "vita_classical": "C4"
+      }
+     }
+    ]
+   },
+   {
+    "id": "appointment_status",
+    "names": {
+     "zh": "预约状态",
+     "en": "Appointment status"
+    },
+    "definition": "Lifecycle of an appointment.",
+    "authority": "SmileQuest",
+    "evidence": "A",
+    "codes": [
+     {
+      "id": "booked",
+      "names": {
+       "zh": "已预约",
+       "en": "Booked"
+      }
+     },
+     {
+      "id": "cancelled",
+      "names": {
+       "zh": "已取消",
+       "en": "Cancelled"
+      }
+     },
+     {
+      "id": "completed",
+      "names": {
+       "zh": "已完成",
+       "en": "Completed"
+      }
+     }
+    ]
+   },
+   {
+    "id": "service_category",
+    "names": {
+     "zh": "服务类别",
+     "en": "Service category"
+    },
+    "definition": "Kinds of clinic services.",
+    "authority": "SmileQuest",
+    "evidence": "B",
+    "codes": [
+     {
+      "id": "preventive",
+      "names": {
+       "zh": "预防",
+       "en": "Preventive"
+      }
+     },
+     {
+      "id": "restorative",
+      "names": {
+       "zh": "治疗",
+       "en": "Restorative"
+      }
+     },
+     {
+      "id": "aesthetic",
+      "names": {
+       "zh": "美学",
+       "en": "Aesthetic"
+      }
+     },
+     {
+      "id": "orthodontic",
+      "names": {
+       "zh": "正畸",
+       "en": "Orthodontic"
+      }
+     },
+     {
+      "id": "prosthodontic",
+      "names": {
+       "zh": "修复",
+       "en": "Prosthodontic"
+      }
+     }
+    ]
+   },
+   {
+    "id": "service",
+    "names": {
+     "zh": "服务",
+     "en": "Service"
+    },
+    "definition": "Bookable services. Prices are demo values.",
+    "authority": "SmileQuest demo clinics",
+    "evidence": "C",
+    "codes": [
+     {
+      "id": "checkup",
+      "names": {
+       "zh": "口腔检查 + 洁牙",
+       "en": "Check-up and cleaning"
+      },
+      "attrs": {
+       "category": "preventive",
+       "minutes": 45,
+       "price": 298,
+       "segments": [
+        "child",
+        "aesthetic_woman",
+        "young_woman",
+        "senior"
+       ]
+      }
+     },
+     {
+      "id": "sealant",
+      "names": {
+       "zh": "儿童窝沟封闭",
+       "en": "Fissure sealants"
+      },
+      "attrs": {
+       "category": "preventive",
+       "minutes": 30,
+       "price": 180,
+       "segments": [
+        "child"
+       ]
+      }
+     },
+     {
+      "id": "fluoride",
+      "names": {
+       "zh": "儿童涂氟",
+       "en": "Fluoride varnish"
+      },
+      "attrs": {
+       "category": "preventive",
+       "minutes": 20,
+       "price": 120,
+       "segments": [
+        "child"
+       ]
+      }
+     },
+     {
+      "id": "filling",
+      "names": {
+       "zh": "补牙",
+       "en": "Filling"
+      },
+      "attrs": {
+       "category": "restorative",
+       "minutes": 45,
+       "price": 380,
+       "segments": [
+        "child",
+        "aesthetic_woman",
+        "young_woman",
+        "senior"
+       ]
+      }
+     },
+     {
+      "id": "whitening",
+      "names": {
+       "zh": "专业亮白",
+       "en": "Professional whitening"
+      },
+      "attrs": {
+       "category": "aesthetic",
+       "minutes": 60,
+       "price": 1680,
+       "segments": [
+        "aesthetic_woman",
+        "young_woman"
+       ]
+      }
+     },
+     {
+      "id": "veneer_consult",
+      "names": {
+       "zh": "瓷贴面面诊",
+       "en": "Veneer consultation"
+      },
+      "attrs": {
+       "category": "aesthetic",
+       "minutes": 45,
+       "price": 0,
+       "segments": [
+        "aesthetic_woman"
+       ]
+      }
+     },
+     {
+      "id": "aligner_review",
+      "names": {
+       "zh": "隐形矫正复诊",
+       "en": "Aligner review"
+      },
+      "attrs": {
+       "category": "orthodontic",
+       "minutes": 30,
+       "price": 0,
+       "segments": [
+        "young_woman",
+        "aesthetic_woman"
+       ]
+      }
+     },
+     {
+      "id": "implant",
+      "names": {
+       "zh": "种植牙评估",
+       "en": "Implant assessment"
+      },
+      "attrs": {
+       "category": "prosthodontic",
+       "minutes": 60,
+       "price": 0,
+       "segments": [
+        "senior",
+        "aesthetic_woman"
+       ]
+      }
+     },
+     {
+      "id": "denture_fit",
+      "names": {
+       "zh": "假牙调整",
+       "en": "Denture fit"
+      },
+      "attrs": {
+       "category": "prosthodontic",
+       "minutes": 40,
+       "price": 150,
+       "segments": [
+        "senior"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "module",
+    "names": {
+     "zh": "模块",
+     "en": "Module"
+    },
+    "definition": "Data-driven features; a theme shows a module only when the person has its data.",
+    "authority": "SmileQuest",
+    "evidence": "A",
+    "codes": [
+     {
+      "id": "cycle",
+      "names": {
+       "zh": "周期护龈",
+       "en": "Cycle-aware gum care"
+      }
+     },
+     {
+      "id": "aligner",
+      "names": {
+       "zh": "隐形矫正",
+       "en": "Aligners"
+      }
+     },
+     {
+      "id": "care_plan",
+      "names": {
+       "zh": "护理方案",
+       "en": "Care plan"
+      }
+     },
+     {
+      "id": "prosthesis",
+      "names": {
+       "zh": "义齿护理",
+       "en": "Prosthesis care"
+      }
+     },
+     {
+      "id": "membership",
+      "names": {
+       "zh": "会员",
+       "en": "Membership"
+      }
+     },
+     {
+      "id": "shade",
+      "names": {
+       "zh": "色阶追踪",
+       "en": "Shade tracking"
+      }
+     }
+    ]
+   },
+   {
+    "id": "cycle_phase",
+    "names": {
+     "zh": "周期阶段",
+     "en": "Cycle phase"
+    },
+    "definition": "Phase by cycle day; gum-care note per phase.",
+    "authority": "Cleveland Clinic and ADA guidance on hormones and gums; Saudi Dent J 2023",
+    "evidence": "B",
+    "codes": [
+     {
+      "id": "menstrual",
+      "names": {
+       "zh": "经期",
+       "en": "Menstrual"
+      },
+      "attrs": {
+       "from_day": 1,
+       "gum": {
+        "zh": "牙龈可能更敏感",
+        "en": "Gums may be more sensitive"
+       }
+      }
+     },
+     {
+      "id": "follicular",
+      "names": {
+       "zh": "卵泡期",
+       "en": "Follicular"
+      },
+      "attrs": {
+       "from_day": 6,
+       "gum": {
+        "zh": "状态平稳",
+        "en": "Usually calm"
+       }
+      }
+     },
+     {
+      "id": "ovulatory",
+      "names": {
+       "zh": "排卵期",
+       "en": "Ovulatory"
+      },
+      "attrs": {
+       "from_day": 12,
+       "gum": {
+        "zh": "牙龈可能更易出血",
+        "en": "Gums may bleed more easily"
+       }
+      }
+     },
+     {
+      "id": "luteal",
+      "names": {
+       "zh": "黄体期",
+       "en": "Luteal"
+      },
+      "attrs": {
+       "from_day": 17,
+       "gum": {
+        "zh": "注意牙龈红肿",
+        "en": "Watch for swelling"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "flag",
+    "names": {
+     "zh": "提示",
+     "en": "Flag"
+    },
+    "definition": "Score flags with their bit values, as used by the score engine.",
+    "authority": "SmileQuest score model",
+    "evidence": "A",
+    "codes": [
+     {
+      "id": "brush_low",
+      "names": {
+       "zh": "刷牙不足",
+       "en": "Brushing low"
+      },
+      "attrs": {
+       "bit": 1
+      }
+     },
+     {
+      "id": "floss_low",
+      "names": {
+       "zh": "牙线不足",
+       "en": "Flossing low"
+      },
+      "attrs": {
+       "bit": 2
+      }
+     },
+     {
+      "id": "sugar_high",
+      "names": {
+       "zh": "甜食偏多",
+       "en": "Sweets high"
+      },
+      "attrs": {
+       "bit": 4
+      }
+     },
+     {
+      "id": "stain_high",
+      "names": {
+       "zh": "色素饮品偏多",
+       "en": "Staining drinks high"
+      },
+      "attrs": {
+       "bit": 8
+      }
+     },
+     {
+      "id": "late_snacks",
+      "names": {
+       "zh": "睡前进食",
+       "en": "Late snacks"
+      },
+      "attrs": {
+       "bit": 16
+      }
+     },
+     {
+      "id": "checkup_due",
+      "names": {
+       "zh": "该检查了",
+       "en": "Check-up due"
+      },
+      "attrs": {
+       "bit": 32
+      }
+     },
+     {
+      "id": "treatment_pending",
+      "names": {
+       "zh": "有牙待治疗",
+       "en": "Treatment pending"
+      },
+      "attrs": {
+       "bit": 64
+      }
+     }
+    ]
+   },
+   {
+    "id": "advice",
+    "names": {
+     "zh": "宜忌",
+     "en": "Advice"
+    },
+    "definition": "Almanac 宜 (do) and 忌 (avoid) lines with their triggers; first matches by order win.",
+    "authority": "SmileQuest; ADA home-care guidance",
+    "evidence": "B",
+    "codes": [
+     {
+      "id": "yi_fill",
+      "names": {
+       "zh": "约时间补牙",
+       "en": "Book the filling"
+      },
+      "order": 1,
+      "attrs": {
+       "kind": "yi",
+       "trigger": "flag:treatment_pending"
+      }
+     },
+     {
+      "id": "yi_checkup",
+      "names": {
+       "zh": "预约检查",
+       "en": "Book a check-up"
+      },
+      "order": 2,
+      "attrs": {
+       "kind": "yi",
+       "trigger": "flag:checkup_due"
+      }
+     },
+     {
+      "id": "yi_soft_brush",
+      "names": {
+       "zh": "软毛刷轻刷",
+       "en": "Brush gently, soft bristles"
+      },
+      "order": 3,
+      "attrs": {
+       "kind": "yi",
+       "trigger": "phase:menstrual"
+      }
+     },
+     {
+      "id": "yi_aligner",
+      "names": {
+       "zh": "牙套戴满 22 小时",
+       "en": "Wear aligners 22 hours"
+      },
+      "order": 4,
+      "attrs": {
+       "kind": "yi",
+       "trigger": "module:aligner"
+      }
+     },
+     {
+      "id": "yi_soak",
+      "names": {
+       "zh": "假牙泡净",
+       "en": "Soak dentures clean"
+      },
+      "order": 5,
+      "attrs": {
+       "kind": "yi",
+       "trigger": "module:prosthesis"
+      }
+     },
+     {
+      "id": "yi_floss",
+      "names": {
+       "zh": "每天用牙线",
+       "en": "Floss daily"
+      },
+      "order": 6,
+      "attrs": {
+       "kind": "yi",
+       "trigger": "flag:floss_low"
+      }
+     },
+     {
+      "id": "yi_straw",
+      "names": {
+       "zh": "咖啡用吸管",
+       "en": "Use a straw for coffee"
+      },
+      "order": 7,
+      "attrs": {
+       "kind": "yi",
+       "trigger": "flag:stain_high"
+      }
+     },
+     {
+      "id": "yi_brush",
+      "names": {
+       "zh": "早晚刷牙",
+       "en": "Brush morning and night"
+      },
+      "order": 8,
+      "attrs": {
+       "kind": "yi",
+       "trigger": "always"
+      }
+     },
+     {
+      "id": "yi_rinse",
+      "names": {
+       "zh": "温水漱口",
+       "en": "Rinse with warm water"
+      },
+      "order": 9,
+      "attrs": {
+       "kind": "yi",
+       "trigger": "always"
+      }
+     },
+     {
+      "id": "ji_overnight",
+      "names": {
+       "zh": "戴假牙睡",
+       "en": "Sleeping in dentures"
+      },
+      "order": 1,
+      "attrs": {
+       "kind": "ji",
+       "trigger": "module:prosthesis"
+      }
+     },
+     {
+      "id": "ji_nuts",
+      "names": {
+       "zh": "牙咬核桃",
+       "en": "Cracking nuts with teeth"
+      },
+      "order": 2,
+      "attrs": {
+       "kind": "ji",
+       "trigger": "segment:senior"
+      }
+     },
+     {
+      "id": "ji_ice",
+      "names": {
+       "zh": "冰饮冷食",
+       "en": "Ice-cold drinks"
+      },
+      "order": 3,
+      "attrs": {
+       "kind": "ji",
+       "trigger": "phase:menstrual"
+      }
+     },
+     {
+      "id": "ji_skip_aligner",
+      "names": {
+       "zh": "摘牙套超过 2 小时",
+       "en": "Aligners out over 2 hours"
+      },
+      "order": 4,
+      "attrs": {
+       "kind": "ji",
+       "trigger": "module:aligner"
+      }
+     },
+     {
+      "id": "ji_juice",
+      "names": {
+       "zh": "睡前喝果汁",
+       "en": "Juice at bedtime"
+      },
+      "order": 5,
+      "attrs": {
+       "kind": "ji",
+       "trigger": "segment:child"
+      }
+     },
+     {
+      "id": "ji_late",
+      "names": {
+       "zh": "刷牙后再吃东西",
+       "en": "Eating after the bedtime brush"
+      },
+      "order": 6,
+      "attrs": {
+       "kind": "ji",
+       "trigger": "flag:late_snacks"
+      }
+     },
+     {
+      "id": "ji_sweets",
+      "names": {
+       "zh": "睡前吃甜",
+       "en": "Sweets before bed"
+      },
+      "order": 7,
+      "attrs": {
+       "kind": "ji",
+       "trigger": "always"
+      }
+     },
+     {
+      "id": "ji_hard",
+      "names": {
+       "zh": "用牙开瓶盖",
+       "en": "Opening bottles with teeth"
+      },
+      "order": 8,
+      "attrs": {
+       "kind": "ji",
+       "trigger": "always"
+      }
+     }
+    ]
+   },
+   {
+    "id": "quest",
+    "names": {
+     "zh": "任务",
+     "en": "Quest"
+    },
+    "definition": "Quest templates; habit names which weekly counter a completion adds to.",
+    "authority": "SmileQuest",
+    "evidence": "B",
+    "codes": [
+     {
+      "id": "k_am",
+      "names": {
+       "zh": "早上刷牙 2 分钟",
+       "en": "Morning 2-minute brush"
+      },
+      "attrs": {
+       "segments": [
+        "child"
+       ],
+       "xp": 10,
+       "weekly": false,
+       "icon": "sun",
+       "habit": "brush"
+      }
+     },
+     {
+      "id": "k_pm",
+      "names": {
+       "zh": "睡前刷牙，家长检查",
+       "en": "Bedtime brush, parent checks"
+      },
+      "attrs": {
+       "segments": [
+        "child"
+       ],
+       "xp": 15,
+       "weekly": false,
+       "icon": "moon",
+       "habit": "brush"
+      }
+     },
+     {
+      "id": "k_water",
+      "names": {
+       "zh": "白水代替果汁",
+       "en": "Water instead of juice"
+      },
+      "attrs": {
+       "segments": [
+        "child"
+       ],
+       "xp": 10,
+       "weekly": false,
+       "icon": "drop",
+       "habit": "water"
+      }
+     },
+     {
+      "id": "k_floss",
+      "names": {
+       "zh": "本周家长帮忙用牙线 3 次",
+       "en": "Parent-helped flossing ×3"
+      },
+      "attrs": {
+       "segments": [
+        "child"
+       ],
+       "xp": 30,
+       "weekly": true,
+       "icon": "floss",
+       "habit": "floss"
+      }
+     },
+     {
+      "id": "a_brush",
+      "names": {
+       "zh": "早晚刷牙各 2 分钟",
+       "en": "Brush 2 minutes, twice"
+      },
+      "attrs": {
+       "segments": [
+        "aesthetic_woman",
+        "young_woman"
+       ],
+       "xp": 10,
+       "weekly": false,
+       "icon": "sparkle",
+       "habit": "brush"
+      }
+     },
+     {
+      "id": "a_floss",
+      "names": {
+       "zh": "牙线或冲牙器",
+       "en": "Floss or water flosser"
+      },
+      "attrs": {
+       "segments": [
+        "aesthetic_woman",
+        "young_woman"
+       ],
+       "xp": 15,
+       "weekly": false,
+       "icon": "floss",
+       "habit": "floss"
+      }
+     },
+     {
+      "id": "a_straw",
+      "names": {
+       "zh": "咖啡茶用吸管，喝完清水漱口",
+       "en": "Straw and rinse after coffee"
+      },
+      "attrs": {
+       "segments": [
+        "aesthetic_woman",
+        "young_woman"
+       ],
+       "xp": 10,
+       "weekly": false,
+       "icon": "cup",
+       "habit": ""
+      }
+     },
+     {
+      "id": "a_gum",
+      "names": {
+       "zh": "牙龈自查",
+       "en": "Gum self-check"
+      },
+      "attrs": {
+       "segments": [
+        "aesthetic_woman"
+       ],
+       "xp": 10,
+       "weekly": false,
+       "icon": "heart",
+       "habit": ""
+      }
+     },
+     {
+      "id": "y_wear",
+      "names": {
+       "zh": "牙套戴满 22 小时",
+       "en": "Aligners in 22 hours"
+      },
+      "attrs": {
+       "segments": [
+        "young_woman"
+       ],
+       "xp": 15,
+       "weekly": false,
+       "icon": "shield",
+       "habit": ""
+      }
+     },
+     {
+      "id": "a_shade",
+      "names": {
+       "zh": "本周笑容色阶自拍",
+       "en": "Weekly shade selfie"
+      },
+      "attrs": {
+       "segments": [
+        "aesthetic_woman",
+        "young_woman"
+       ],
+       "xp": 25,
+       "weekly": true,
+       "icon": "camera",
+       "habit": ""
+      }
+     },
+     {
+      "id": "s_brush",
+      "names": {
+       "zh": "早晚刷牙",
+       "en": "Brush twice"
+      },
+      "attrs": {
+       "segments": [
+        "senior"
+       ],
+       "xp": 10,
+       "weekly": false,
+       "icon": "sun",
+       "habit": "brush"
+      }
+     },
+     {
+      "id": "s_denture",
+      "names": {
+       "zh": "清洁假牙",
+       "en": "Clean dentures"
+      },
+      "attrs": {
+       "segments": [
+        "senior"
+       ],
+       "xp": 15,
+       "weekly": false,
+       "icon": "shield",
+       "habit": ""
+      }
+     },
+     {
+      "id": "s_water",
+      "names": {
+       "zh": "喝够 8 杯水",
+       "en": "Eight cups of water"
+      },
+      "attrs": {
+       "segments": [
+        "senior"
+       ],
+       "xp": 10,
+       "weekly": false,
+       "icon": "drop",
+       "habit": "water"
+      }
+     },
+     {
+      "id": "s_family",
+      "names": {
+       "zh": "和家人分享笑容",
+       "en": "Share a smile with family"
+      },
+      "attrs": {
+       "segments": [
+        "senior"
+       ],
+       "xp": 20,
+       "weekly": true,
+       "icon": "family",
+       "habit": ""
+      }
+     }
+    ]
+   },
+   {
+    "id": "badge",
+    "names": {
+     "zh": "徽章",
+     "en": "Badge"
+    },
+    "definition": "Badges and the rule that earns them.",
+    "authority": "SmileQuest",
+    "evidence": "B",
+    "codes": [
+     {
+      "id": "streak7",
+      "names": {
+       "zh": "7 天连胜",
+       "en": "7-day streak"
+      },
+      "attrs": {
+       "rule": "streak>=7",
+       "segments": [
+        "child",
+        "aesthetic_woman",
+        "young_woman",
+        "senior"
+       ]
+      }
+     },
+     {
+      "id": "booked",
+      "names": {
+       "zh": "首次预约",
+       "en": "First booking"
+      },
+      "attrs": {
+       "rule": "appointments>=1",
+       "segments": [
+        "child",
+        "aesthetic_woman",
+        "young_woman",
+        "senior"
+       ]
+      }
+     },
+     {
+      "id": "bugslayer",
+      "names": {
+       "zh": "糖糖怪克星",
+       "en": "Sugar Bug slayer"
+      },
+      "attrs": {
+       "rule": "bugs>=100",
+       "segments": [
+        "child"
+       ]
+      }
+     },
+     {
+      "id": "bright",
+      "names": {
+       "zh": "亮白微笑",
+       "en": "Bright smile"
+      },
+      "attrs": {
+       "rule": "shade_gain>=2",
+       "segments": [
+        "aesthetic_woman",
+        "young_woman"
+       ]
+      }
+     },
+     {
+      "id": "platinum",
+      "names": {
+       "zh": "铂金会员",
+       "en": "Platinum"
+      },
+      "attrs": {
+       "rule": "points>=5000",
+       "segments": [
+        "aesthetic_woman"
+       ]
+      }
+     },
+     {
+      "id": "familystar",
+      "names": {
+       "zh": "家庭之星",
+       "en": "Family star"
+      },
+      "attrs": {
+       "rule": "messages>=2",
+       "segments": [
+        "senior"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "membership_tier",
+    "names": {
+     "zh": "会员等级",
+     "en": "Membership tier"
+    },
+    "definition": "Tiers by points.",
+    "authority": "SmileQuest demo program",
+    "evidence": "C",
+    "codes": [
+     {
+      "id": "classic",
+      "names": {
+       "zh": "经典",
+       "en": "Classic"
+      },
+      "attrs": {
+       "min_points": 0
+      }
+     },
+     {
+      "id": "signature",
+      "names": {
+       "zh": "臻享",
+       "en": "Signature"
+      },
+      "attrs": {
+       "min_points": 2000
+      }
+     },
+     {
+      "id": "platinum",
+      "names": {
+       "zh": "铂金",
+       "en": "Platinum"
+      },
+      "attrs": {
+       "min_points": 5000
+      }
+     }
+    ]
+   },
+   {
+    "id": "pet_stage",
+    "names": {
+     "zh": "牙宝成长",
+     "en": "Pet stage"
+    },
+    "definition": "Companion pet stage by game level.",
+    "authority": "SmileQuest",
+    "evidence": "B",
+    "codes": [
+     {
+      "id": "baby",
+      "names": {
+       "zh": "牙宝宝",
+       "en": "Baby tooth"
+      },
+      "attrs": {
+       "min_level": 1
+      }
+     },
+     {
+      "id": "buddy",
+      "names": {
+       "zh": "牙宝",
+       "en": "Buddy"
+      },
+      "attrs": {
+       "min_level": 3
+      }
+     },
+     {
+      "id": "hero",
+      "names": {
+       "zh": "牙宝勇士",
+       "en": "Hero"
+      },
+      "attrs": {
+       "min_level": 5
+      }
+     },
+     {
+      "id": "king",
+      "names": {
+       "zh": "牙宝王",
+       "en": "King"
+      },
+      "attrs": {
+       "min_level": 7
+      }
+     }
+    ]
+   }
+  ],
+  "concepts": [
+   {
+    "id": "person_name",
+    "object_class": "Person",
+    "property": "display name",
+    "names": {
+     "zh": "姓名",
+     "en": "Name"
+    },
+    "definition": "Name shown in the app.",
+    "grain": "person",
+    "context": "care",
+    "status": "published",
+    "version": "1.0.0",
+    "datatype": "string",
+    "value_status": "demo",
+    "evidence": "A"
+   },
+   {
+    "id": "person_birth_year",
+    "object_class": "Person",
+    "property": "birth year",
+    "names": {
+     "zh": "出生年",
+     "en": "Birth year"
+    },
+    "definition": "Year of birth; age is derived.",
+    "grain": "person",
+    "context": "care",
+    "status": "published",
+    "version": "1.0.0",
+    "datatype": "integer",
+    "value_status": "demo",
+    "evidence": "A"
+   },
+   {
+    "id": "person_segment",
+    "object_class": "Person",
+    "property": "segment",
+    "names": {
+     "zh": "人群分层",
+     "en": "Segment"
+    },
+    "definition": "Current care-needs segment.",
+    "grain": "person × period",
+    "context": "care",
+    "status": "published",
+    "version": "1.0.0",
+    "value_domain": "segment",
+    "value_status": "entered",
+    "evidence": "A"
+   },
+   {
+    "id": "person_theme",
+    "object_class": "Person",
+    "property": "theme preference",
+    "names": {
+     "zh": "主题",
+     "en": "Theme"
+    },
+    "definition": "Current theme preference.",
+    "grain": "person × period",
+    "context": "presentation",
+    "status": "published",
+    "version": "1.0.0",
+    "value_domain": "theme",
+    "value_status": "entered",
+    "evidence": "A"
+   },
+   {
+    "id": "person_dentition",
+    "object_class": "Person",
+    "property": "dentition",
+    "names": {
+     "zh": "牙列",
+     "en": "Dentition"
+    },
+    "definition": "Primary or permanent.",
+    "grain": "person",
+    "context": "care",
+    "status": "published",
+    "version": "1.0.0",
+    "value_domain": "dentition",
+    "value_status": "entered",
+    "evidence": "A"
+   },
+   {
+    "id": "person_kinship",
+    "object_class": "Person",
+    "property": "kinship to holder",
+    "names": {
+     "zh": "与持有人关系",
+     "en": "Kinship"
+    },
+    "definition": "Relation to the account holder.",
+    "grain": "person",
+    "context": "care",
+    "status": "published",
+    "version": "1.0.0",
+    "value_domain": "kinship",
+    "value_status": "entered",
+    "evidence": "A"
+   },
+   {
+    "id": "finding_state",
+    "object_class": "ToothFinding",
+    "property": "state",
+    "names": {
+     "zh": "牙位状态",
+     "en": "Tooth state"
+    },
+    "definition": "Mapped from the clinic label via SSSOM.",
+    "grain": "person × tooth × time",
+    "context": "care",
+    "status": "published",
+    "version": "1.0.0",
+    "value_domain": "tooth_state",
+    "value_status": "derived",
+    "evidence": "B"
+   },
+   {
+    "id": "finding_source_label",
+    "object_class": "ToothFinding",
+    "property": "source label",
+    "names": {
+     "zh": "诊所原文",
+     "en": "Clinic label"
+    },
+    "definition": "Label as written in the clinic system; never edited.",
+    "grain": "person × tooth × time",
+    "context": "care",
+    "status": "published",
+    "version": "1.0.0",
+    "datatype": "string",
+    "value_status": "entered",
+    "evidence": "A"
+   },
+   {
+    "id": "months_since_checkup",
+    "object_class": "Person",
+    "property": "months since check-up",
+    "names": {
+     "zh": "距上次检查月数",
+     "en": "Months since check-up"
+    },
+    "definition": "Whole months since the last completed check-up.",
+    "grain": "person",
+    "context": "care",
+    "status": "published",
+    "version": "1.0.0",
+    "datatype": "integer",
+    "unit": "month",
+    "value_status": "entered",
+    "evidence": "A"
+   },
+   {
+    "id": "habit_count",
+    "object_class": "HabitObservation",
+    "property": "weekly count",
+    "names": {
+     "zh": "本周次数",
+     "en": "Weekly count"
+    },
+    "definition": "Count of one habit this week.",
+    "grain": "person × habit × week",
+    "context": "engagement",
+    "status": "published",
+    "version": "1.0.0",
+    "value_domain": "habit",
+    "datatype": "integer",
+    "value_status": "entered",
+    "evidence": "A"
+   },
+   {
+    "id": "xp",
+    "object_class": "Person",
+    "property": "experience points",
+    "names": {
+     "zh": "经验值",
+     "en": "XP"
+    },
+    "definition": "Sum of quest XP earned.",
+    "grain": "person",
+    "context": "engagement",
+    "status": "published",
+    "version": "1.0.0",
+    "datatype": "integer",
+    "value_status": "derived",
+    "evidence": "A"
+   },
+   {
+    "id": "streak_base",
+    "object_class": "Person",
+    "property": "streak before today",
+    "names": {
+     "zh": "此前连胜",
+     "en": "Streak before today"
+    },
+    "definition": "Consecutive full days before today.",
+    "grain": "person",
+    "context": "engagement",
+    "status": "published",
+    "version": "1.0.0",
+    "datatype": "integer",
+    "unit": "day",
+    "value_status": "entered",
+    "evidence": "A"
+   },
+   {
+    "id": "shade_history",
+    "object_class": "Person",
+    "property": "shade readings",
+    "names": {
+     "zh": "色阶记录",
+     "en": "Shade readings"
+    },
+    "definition": "Weekly shade readings, oldest first.",
+    "grain": "person × week",
+    "context": "care",
+    "status": "published",
+    "version": "1.0.0",
+    "value_domain": "shade",
+    "value_status": "entered",
+    "evidence": "B"
+   },
+   {
+    "id": "cycle_start",
+    "object_class": "CycleRecord",
+    "property": "start date",
+    "names": {
+     "zh": "本次周期开始",
+     "en": "Cycle start"
+    },
+    "definition": "First day of the current cycle, as logged by the person.",
+    "grain": "person × cycle",
+    "context": "care",
+    "status": "published",
+    "version": "1.0.0",
+    "datatype": "date",
+    "value_status": "entered",
+    "evidence": "A"
+   },
+   {
+    "id": "cycle_length",
+    "object_class": "CycleRecord",
+    "property": "length",
+    "names": {
+     "zh": "周期长度",
+     "en": "Cycle length"
+    },
+    "definition": "Usual cycle length in days.",
+    "grain": "person",
+    "context": "care",
+    "status": "published",
+    "version": "1.0.0",
+    "datatype": "integer",
+    "unit": "day",
+    "value_status": "entered",
+    "evidence": "A"
+   },
+   {
+    "id": "aligner_tray",
+    "object_class": "AlignerCourse",
+    "property": "current tray",
+    "names": {
+     "zh": "当前牙套",
+     "en": "Current tray"
+    },
+    "definition": "Number of the tray in use.",
+    "grain": "person × course",
+    "context": "care",
+    "status": "published",
+    "version": "1.0.0",
+    "datatype": "integer",
+    "value_status": "entered",
+    "evidence": "A"
+   },
+   {
+    "id": "aligner_wear_today",
+    "object_class": "AlignerCourse",
+    "property": "wear today",
+    "names": {
+     "zh": "今日佩戴",
+     "en": "Wear today"
+    },
+    "definition": "Hours worn today.",
+    "grain": "person × day",
+    "context": "care",
+    "status": "published",
+    "version": "1.0.0",
+    "datatype": "hours",
+    "unit": "h",
+    "value_status": "entered",
+    "evidence": "B"
+   },
+   {
+    "id": "plan_step",
+    "object_class": "CarePlan",
+    "property": "steps done",
+    "names": {
+     "zh": "已完成次数",
+     "en": "Steps done"
+    },
+    "definition": "Completed sessions of the plan.",
+    "grain": "person × plan",
+    "context": "care",
+    "status": "published",
+    "version": "1.0.0",
+    "datatype": "integer",
+    "value_status": "entered",
+    "evidence": "A"
+   },
+   {
+    "id": "member_points",
+    "object_class": "Membership",
+    "property": "points",
+    "names": {
+     "zh": "积分",
+     "en": "Points"
+    },
+    "definition": "Loyalty points balance.",
+    "grain": "person × program",
+    "context": "membership",
+    "status": "published",
+    "version": "1.0.0",
+    "datatype": "integer",
+    "value_status": "demo",
+    "evidence": "C"
+   },
+   {
+    "id": "appointment_status_c",
+    "object_class": "Appointment",
+    "property": "status",
+    "names": {
+     "zh": "预约状态",
+     "en": "Status"
+    },
+    "definition": "Lifecycle status.",
+    "grain": "appointment",
+    "context": "scheduling",
+    "status": "published",
+    "version": "1.0.0",
+    "value_domain": "appointment_status",
+    "value_status": "entered",
+    "evidence": "A"
+   },
+   {
+    "id": "bugs_beaten",
+    "object_class": "Person",
+    "property": "sugar bugs beaten",
+    "names": {
+     "zh": "打败糖糖怪",
+     "en": "Sugar bugs beaten"
+    },
+    "definition": "Count from the brushing game.",
+    "grain": "person",
+    "context": "engagement",
+    "status": "published",
+    "version": "1.0.0",
+    "datatype": "integer",
+    "value_status": "entered",
+    "evidence": "A"
+   }
+  ],
+  "metrics": [
+   {
+    "id": "health_score",
+    "names": {
+     "zh": "健康力",
+     "en": "Health score"
+    },
+    "definition": "Weighted sum of four sub-scores by segment.",
+    "grain": "person × week",
+    "inputs": [
+     "habit_count",
+     "months_since_checkup",
+     "finding_state",
+     "person_segment"
+    ],
+    "parameters": [
+     "score_weights",
+     "diet_penalties",
+     "missing_penalty",
+     "watch_penalty",
+     "treat_penalty",
+     "checkup_due_months",
+     "care_decay_per_month"
+    ],
+    "formula": "round(Σ w_i · sub_i)",
+    "tier": "gates_passed",
+    "test": "golden_vectors",
+    "value_status": "derived"
+   },
+   {
+    "id": "clean_score",
+    "names": {
+     "zh": "清洁",
+     "en": "Cleaning"
+    },
+    "definition": "Brushing toward 14/week and flossing toward 7/week.",
+    "grain": "person × week",
+    "inputs": [
+     "habit_count"
+    ],
+    "parameters": [],
+    "formula": "min(brush,14)/14·70 + min(floss,7)/7·30",
+    "tier": "gates_passed",
+    "test": "golden_vectors",
+    "value_status": "derived"
+   },
+   {
+    "id": "diet_score",
+    "names": {
+     "zh": "饮食",
+     "en": "Diet"
+    },
+    "definition": "100 minus segment-weighted sweets, staining drinks and late snacks; water days restore.",
+    "grain": "person × week",
+    "inputs": [
+     "habit_count",
+     "person_segment"
+    ],
+    "parameters": [
+     "diet_penalties"
+    ],
+    "formula": "clamp(100 − s·k1 − t·k2 − l·k3 − (7 − water)·k4)",
+    "tier": "gates_passed",
+    "test": "golden_vectors",
+    "value_status": "derived"
+   },
+   {
+    "id": "care_score",
+    "names": {
+     "zh": "定期检查",
+     "en": "Check-ups"
+    },
+    "definition": "100 until due, then decays per month.",
+    "grain": "person",
+    "inputs": [
+     "months_since_checkup"
+    ],
+    "parameters": [
+     "checkup_due_months",
+     "care_decay_per_month"
+    ],
+    "formula": "m ≤ due ? 100 : clamp(100 − (m − due)·decay)",
+    "tier": "gates_passed",
+    "test": "golden_vectors",
+    "value_status": "derived"
+   },
+   {
+    "id": "teeth_score",
+    "names": {
+     "zh": "牙齿状况",
+     "en": "Tooth condition"
+    },
+    "definition": "100 minus penalties for watch, treat and missing (non-wisdom) teeth.",
+    "grain": "person",
+    "inputs": [
+     "finding_state",
+     "person_segment"
+    ],
+    "parameters": [
+     "watch_penalty",
+     "treat_penalty",
+     "missing_penalty"
+    ],
+    "formula": "clamp(100 − watch·4 − treat·12 − missing·k_seg)",
+    "tier": "gates_passed",
+    "test": "golden_vectors",
+    "value_status": "derived"
+   },
+   {
+    "id": "game_level",
+    "names": {
+     "zh": "等级",
+     "en": "Level"
+    },
+    "definition": "Gamification level from XP. Homonym: not membership tier.",
+    "grain": "person",
+    "inputs": [
+     "xp"
+    ],
+    "parameters": [
+     "xp_step"
+    ],
+    "formula": "n where step·(n−1)² ≤ xp < step·n²",
+    "tier": "gates_passed",
+    "test": "levels",
+    "value_status": "derived"
+   },
+   {
+    "id": "membership_level",
+    "names": {
+     "zh": "会员等级",
+     "en": "Membership tier"
+    },
+    "definition": "Tier from points. Homonym of 'level': loyalty, not game.",
+    "grain": "person × program",
+    "inputs": [
+     "member_points"
+    ],
+    "parameters": [],
+    "formula": "highest tier with min_points ≤ points",
+    "tier": "gates_passed",
+    "test": "tiers",
+    "value_status": "derived"
+   },
+   {
+    "id": "streak_days",
+    "names": {
+     "zh": "连胜天数",
+     "en": "Streak"
+    },
+    "definition": "Previous streak plus today if every daily quest is done.",
+    "grain": "person × day",
+    "inputs": [
+     "streak_base"
+    ],
+    "parameters": [],
+    "formula": "base + (all daily done ? 1 : 0)",
+    "tier": "gates_passed",
+    "test": "cq8_quests_today",
+    "value_status": "derived"
+   },
+   {
+    "id": "cycle_day",
+    "names": {
+     "zh": "周期第几天",
+     "en": "Cycle day"
+    },
+    "definition": "Day of the current cycle, 1-based, wrapping by length.",
+    "grain": "person × day",
+    "inputs": [
+     "cycle_start",
+     "cycle_length"
+    ],
+    "parameters": [],
+    "formula": "((today − start) mod length) + 1",
+    "tier": "gates_passed",
+    "test": "cq9_modules",
+    "value_status": "derived"
+   },
+   {
+    "id": "smile_age_estimate",
+    "names": {
+     "zh": "笑容年龄估算",
+     "en": "Smile age estimate"
+    },
+    "definition": "Heuristic from shade and tooth condition. Not validated; shown with a label.",
+    "grain": "person",
+    "inputs": [
+     "shade_history",
+     "person_birth_year",
+     "finding_state"
+    ],
+    "parameters": [
+     "smile_age_years_per_shade_step",
+     "smile_age_reference_shade",
+     "smile_age_max_years_younger"
+    ],
+    "formula": "max(age − cap, age − (ref_order − shade_order)·k − (teeth_score − 80)/10)",
+    "tier": "exploratory",
+    "value_status": "simulated"
+   },
+   {
+    "id": "days_to_visit",
+    "names": {
+     "zh": "距下次就诊",
+     "en": "Days to next visit"
+    },
+    "definition": "Days from today to the next booked appointment.",
+    "grain": "person × day",
+    "inputs": [
+     "appointment_status_c"
+    ],
+    "parameters": [],
+    "formula": "next.date − today",
+    "tier": "gates_passed",
+    "test": "cq14_booking_people",
+    "value_status": "derived"
+   }
+  ],
+  "parameters": [
+   {
+    "id": "score_weights",
+    "names": {
+     "zh": "健康力权重",
+     "en": "Score weights"
+    },
+    "applies_to": "health_score",
+    "scope": "segment",
+    "value": {
+     "child": [
+      0.35,
+      0.3,
+      0.15,
+      0.2
+     ],
+     "aesthetic_woman": [
+      0.25,
+      0.3,
+      0.2,
+      0.25
+     ],
+     "young_woman": [
+      0.3,
+      0.25,
+      0.2,
+      0.25
+     ],
+     "senior": [
+      0.25,
+      0.2,
+      0.25,
+      0.3
+     ]
+    },
+    "source": "SmileQuest care model v1 (clean, diet, care, teeth)",
+    "recalibrate": "Clinic outcome data per segment; each row must sum to 1 (gate)"
+   },
+   {
+    "id": "diet_penalties",
+    "names": {
+     "zh": "饮食扣分",
+     "en": "Diet penalties"
+    },
+    "applies_to": "diet_score",
+    "scope": "segment",
+    "value": {
+     "child": [
+      7,
+      1,
+      6,
+      2
+     ],
+     "aesthetic_woman": [
+      4,
+      3.5,
+      4,
+      2
+     ],
+     "young_woman": [
+      5,
+      3,
+      5,
+      2
+     ],
+     "senior": [
+      5,
+      1.5,
+      4,
+      3
+     ]
+    },
+    "source": "SmileQuest care model v1 (sugar, stain, late, water)",
+    "recalibrate": "Per segment review with hygienists"
+   },
+   {
+    "id": "missing_penalty",
+    "names": {
+     "zh": "缺牙扣分",
+     "en": "Missing tooth penalty"
+    },
+    "applies_to": "teeth_score",
+    "scope": "segment",
+    "value": {
+     "child": 6,
+     "aesthetic_woman": 6,
+     "young_woman": 6,
+     "senior": 3
+    },
+    "source": "SmileQuest care model v1",
+    "recalibrate": "Senior lower: missing teeth expected; prosthesis care matters more"
+   },
+   {
+    "id": "watch_penalty",
+    "names": {
+     "zh": "观察牙扣分",
+     "en": "Watch penalty"
+    },
+    "applies_to": "teeth_score",
+    "scope": "global",
+    "value": 4,
+    "source": "SmileQuest care model v1",
+    "recalibrate": "Clinic review"
+   },
+   {
+    "id": "treat_penalty",
+    "names": {
+     "zh": "待治疗扣分",
+     "en": "Treat penalty"
+    },
+    "applies_to": "teeth_score",
+    "scope": "global",
+    "value": 12,
+    "source": "SmileQuest care model v1",
+    "recalibrate": "Clinic review"
+   },
+   {
+    "id": "checkup_due_months",
+    "names": {
+     "zh": "检查周期",
+     "en": "Check-up interval"
+    },
+    "applies_to": "care_score",
+    "scope": "global",
+    "value": 6,
+    "source": "Common six-month recall interval",
+    "recalibrate": "Dentist may set per patient (backlog)"
+   },
+   {
+    "id": "care_decay_per_month",
+    "names": {
+     "zh": "逾期每月扣分",
+     "en": "Overdue decay per month"
+    },
+    "applies_to": "care_score",
+    "scope": "global",
+    "value": 8,
+    "source": "SmileQuest care model v1",
+    "recalibrate": "Clinic review"
+   },
+   {
+    "id": "xp_step",
+    "names": {
+     "zh": "等级步长",
+     "en": "XP step"
+    },
+    "applies_to": "game_level",
+    "scope": "global",
+    "value": 40,
+    "source": "SmileQuest game design",
+    "recalibrate": "Retention data"
+   },
+   {
+    "id": "flag_thresholds",
+    "names": {
+     "zh": "提示阈值",
+     "en": "Flag thresholds"
+    },
+    "applies_to": "health_score",
+    "scope": "global",
+    "value": {
+     "brush_below": 12,
+     "floss_below": 4,
+     "stain_above": 10,
+     "late_above": 2
+    },
+    "source": "SmileQuest care model v1",
+    "recalibrate": "Clinic review"
+   },
+   {
+    "id": "sugar_high_above",
+    "names": {
+     "zh": "甜食偏多阈值",
+     "en": "Sweets high threshold"
+    },
+    "applies_to": "health_score",
+    "scope": "segment",
+    "value": {
+     "child": 5,
+     "aesthetic_woman": 7,
+     "young_woman": 7,
+     "senior": 7
+    },
+    "source": "SmileQuest care model v1",
+    "recalibrate": "Clinic review"
+   },
+   {
+    "id": "default_theme",
+    "names": {
+     "zh": "默认主题",
+     "en": "Default theme"
+    },
+    "applies_to": "person_theme",
+    "scope": "segment",
+    "value": {
+     "child": "companion",
+     "aesthetic_woman": "atelier",
+     "young_woman": "bloom",
+     "senior": "almanac"
+    },
+    "source": "Benchmark study (Dec 2026 canvas)",
+    "recalibrate": "Any person may override in 我的"
+   },
+   {
+    "id": "aligner_wear_target_h",
+    "names": {
+     "zh": "牙套目标时长",
+     "en": "Aligner wear target"
+    },
+    "applies_to": "aligner_wear_today",
+    "scope": "global",
+    "value": 22,
+    "source": "Common clear-aligner instructions (20–22 h/day)",
+    "recalibrate": "Orthodontist per patient (backlog)"
+   },
+   {
+    "id": "booking_xp",
+    "names": {
+     "zh": "预约奖励",
+     "en": "Booking XP"
+    },
+    "applies_to": "xp",
+    "scope": "global",
+    "value": 20,
+    "source": "SmileQuest game design",
+    "recalibrate": "Retention data"
+   },
+   {
+    "id": "advice_max",
+    "names": {
+     "zh": "宜忌条数",
+     "en": "Advice lines"
+    },
+    "applies_to": "advice",
+    "scope": "global",
+    "value": 3,
+    "source": "黄历 page layout",
+    "recalibrate": "Design"
+   },
+   {
+    "id": "smile_age_years_per_shade_step",
+    "names": {
+     "zh": "每级色阶年数",
+     "en": "Years per shade step"
+    },
+    "applies_to": "smile_age_estimate",
+    "scope": "global",
+    "value": 1.5,
+    "source": "Heuristic, unvalidated",
+    "recalibrate": "Needs a study before any claim"
+   },
+   {
+    "id": "smile_age_reference_shade",
+    "names": {
+     "zh": "参考色阶",
+     "en": "Reference shade order"
+    },
+    "applies_to": "smile_age_estimate",
+    "scope": "global",
+    "value": 8,
+    "source": "Heuristic: A3 as typical adult shade",
+    "recalibrate": "Needs a study"
+   },
+   {
+    "id": "smile_age_max_years_younger",
+    "names": {
+     "zh": "笑容年龄最多年轻",
+     "en": "Smile age cap, years younger"
+    },
+    "applies_to": "smile_age_estimate",
+    "scope": "global",
+    "value": 10,
+    "source": "Guard: an unvalidated heuristic must not make large claims",
+    "recalibrate": "Needs a study"
+   }
+  ],
+  "backlog": [
+   {
+    "id": "insurance_claims",
+    "reason": "CQ12 out of scope"
+   },
+   {
+    "id": "icd_diagnosis",
+    "reason": "CQ13 out of scope; HIS labels map to patient-facing states only"
+   },
+   {
+    "id": "per_patient_recall",
+    "reason": "Dentist-set recall interval; needs clinic workflow"
+   },
+   {
+    "id": "periodontal_charting",
+    "reason": "Pocket depths per site; no CQ needs it yet"
+   }
+  ]
+ },
+ "seed": {
+  "account": {
+   "id": "acc_shen",
+   "name": {
+    "zh": "沈家",
+    "en": "Shen family"
+   },
+   "holder": "p_shen"
+  },
+  "people": [
+   {
+    "id": "p_wang",
+    "name": {
+     "zh": "王秀兰",
+     "en": "Wang Xiulan"
+    },
+    "initial": "王",
+    "birth_year": 1958,
+    "sex": "female",
+    "kinship": "mother",
+    "segment": "senior",
+    "dentition": "permanent",
+    "months_since_checkup": 5,
+    "xp": 180,
+    "streak_base": 9,
+    "bugs": 0,
+    "habits": {
+     "brush": 13,
+     "floss": 3,
+     "water": 5,
+     "sugar": 4,
+     "stain": 6,
+     "late_snack": 0,
+     "gum_bleed": 0,
+     "sensitivity": 1
+    },
+    "shades": []
+   },
+   {
+    "id": "p_shen",
+    "name": {
+     "zh": "沈曼",
+     "en": "Shen Man"
+    },
+    "initial": "曼",
+    "birth_year": 1979,
+    "sex": "female",
+    "kinship": "self",
+    "segment": "aesthetic_woman",
+    "dentition": "permanent",
+    "months_since_checkup": 4,
+    "xp": 520,
+    "streak_base": 12,
+    "bugs": 0,
+    "habits": {
+     "brush": 14,
+     "floss": 5,
+     "water": 6,
+     "sugar": 3,
+     "stain": 12,
+     "late_snack": 1,
+     "gum_bleed": 1,
+     "sensitivity": 2
+    },
+    "shades": [
+     "A3",
+     "A3",
+     "A3_5",
+     "A2",
+     "A2"
+    ]
+   },
+   {
+    "id": "p_lin",
+    "name": {
+     "zh": "林晓",
+     "en": "Lin Xiao"
+    },
+    "initial": "晓",
+    "birth_year": 2002,
+    "sex": "female",
+    "kinship": "daughter",
+    "segment": "young_woman",
+    "dentition": "permanent",
+    "months_since_checkup": 3,
+    "xp": 310,
+    "streak_base": 6,
+    "bugs": 0,
+    "habits": {
+     "brush": 12,
+     "floss": 4,
+     "water": 5,
+     "sugar": 6,
+     "stain": 8,
+     "late_snack": 2,
+     "gum_bleed": 2,
+     "sensitivity": 1
+    },
+    "shades": [
+     "A3",
+     "A2",
+     "A1",
+     "B1"
+    ]
+   },
+   {
+    "id": "p_yu",
+    "name": {
+     "zh": "小宇",
+     "en": "Xiaoyu"
+    },
+    "initial": "宇",
+    "birth_year": 2019,
+    "sex": "male",
+    "kinship": "son",
+    "segment": "child",
+    "dentition": "primary",
+    "months_since_checkup": 7,
+    "xp": 230,
+    "streak_base": 5,
+    "bugs": 64,
+    "habits": {
+     "brush": 11,
+     "floss": 2,
+     "water": 4,
+     "sugar": 7,
+     "stain": 2,
+     "late_snack": 2,
+     "gum_bleed": 0,
+     "sensitivity": 0
+    },
+    "shades": []
+   }
+  ],
+  "theme_preferences": [
+   {
+    "person": "p_wang",
+    "theme": "almanac",
+    "chosen_by": "p_shen",
+    "from_offset_days": -30
+   }
+  ],
+  "permissions": [
+   {
+    "grantor": "p_wang",
+    "grantee": "p_shen",
+    "scopes": [
+     "book",
+     "view_chart",
+     "receive_reminders"
+    ]
+   },
+   {
+    "grantor": "p_yu",
+    "grantee": "p_shen",
+    "scopes": [
+     "book",
+     "view_chart",
+     "receive_reminders"
+    ],
+    "note": "guardian of a minor"
+   },
+   {
+    "grantor": "p_lin",
+    "grantee": "p_shen",
+    "scopes": [
+     "receive_reminders"
+    ]
+   },
+   {
+    "grantor": "p_shen",
+    "grantee": "p_lin",
+    "scopes": [
+     "book"
+    ]
+   }
+  ],
+  "clinics": [
+   {
+    "id": "central",
+    "name": {
+     "zh": "中心店",
+     "en": "Central clinic"
+    },
+    "note": {
+     "zh": "地铁口 200 米 · 地库车位",
+     "en": "200 m from the metro, parking"
+    }
+   },
+   {
+    "id": "east",
+    "name": {
+     "zh": "东区商务店",
+     "en": "East business clinic"
+    },
+    "note": {
+     "zh": "写字楼 3 层 · 晚间到 20:00",
+     "en": "Office tower L3, evenings"
+    }
+   },
+   {
+    "id": "garden",
+    "name": {
+     "zh": "花园社区店",
+     "en": "Garden community clinic"
+    },
+    "note": {
+     "zh": "一楼无台阶 · 可陪诊",
+     "en": "Step-free, companions welcome"
+    }
+   }
+  ],
+  "doctors": [
+   {
+    "id": "d_zhou",
+    "name": {
+     "zh": "周岚",
+     "en": "Zhou Lan"
+    },
+    "field": {
+     "zh": "儿童口腔",
+     "en": "Pediatric dentistry"
+    },
+    "sex": "female",
+    "years": 12,
+    "clinics": [
+     "central",
+     "garden"
+    ]
+   },
+   {
+    "id": "d_xu",
+    "name": {
+     "zh": "许晴",
+     "en": "Xu Qing"
+    },
+    "field": {
+     "zh": "美学修复",
+     "en": "Aesthetic dentistry"
+    },
+    "sex": "female",
+    "years": 10,
+    "clinics": [
+     "central",
+     "east"
+    ]
+   },
+   {
+    "id": "d_gao",
+    "name": {
+     "zh": "高宁",
+     "en": "Gao Ning"
+    },
+    "field": {
+     "zh": "正畸",
+     "en": "Orthodontics"
+    },
+    "sex": "female",
+    "years": 9,
+    "clinics": [
+     "east",
+     "central"
+    ]
+   },
+   {
+    "id": "d_tang",
+    "name": {
+     "zh": "唐伟",
+     "en": "Tang Wei"
+    },
+    "field": {
+     "zh": "种植与修复",
+     "en": "Implants and prosthodontics"
+    },
+    "sex": "male",
+    "years": 18,
+    "clinics": [
+     "garden",
+     "central"
+    ]
+   },
+   {
+    "id": "d_li",
+    "name": {
+     "zh": "李然",
+     "en": "Li Ran"
+    },
+    "field": {
+     "zh": "综合口腔",
+     "en": "General dentistry"
+    },
+    "sex": "female",
+    "years": 8,
+    "clinics": [
+     "central",
+     "east",
+     "garden"
+    ]
+   }
+  ],
+  "doctor_services": {
+   "d_zhou": [
+    "checkup",
+    "sealant",
+    "fluoride",
+    "filling"
+   ],
+   "d_xu": [
+    "checkup",
+    "whitening",
+    "veneer_consult",
+    "filling"
+   ],
+   "d_gao": [
+    "aligner_review",
+    "checkup"
+   ],
+   "d_tang": [
+    "implant",
+    "denture_fit",
+    "filling",
+    "checkup"
+   ],
+   "d_li": [
+    "checkup",
+    "filling",
+    "whitening"
+   ]
+  },
+  "findings": [
+   {
+    "person": "p_yu",
+    "fdi": 74,
+    "source_label": "深龋",
+    "note": {
+     "zh": "左下第一乳磨牙有个小龋洞，糖糖怪住进去了",
+     "en": "A small cavity: a sugar bug moved in."
+    },
+    "recorded_by": "d_zhou",
+    "months_ago": 7,
+    "state": "treat",
+    "mapping": {
+     "source_label": "深龋",
+     "code": "treat",
+     "registry_version": "1.0.0",
+     "predicate": "skos:broadMatch",
+     "confidence": 0.85,
+     "outcome": "auto_accepted"
+    }
+   },
+   {
+    "person": "p_yu",
+    "fdi": 84,
+    "source_label": "窝沟深",
+    "note": {
+     "zh": "窝沟较深，建议做窝沟封闭",
+     "en": "Deep grooves; sealant suggested."
+    },
+    "recorded_by": "d_zhou",
+    "months_ago": 7,
+    "state": "watch",
+    "mapping": {
+     "source_label": "窝沟深",
+     "code": "watch",
+     "registry_version": "1.0.0",
+     "predicate": "skos:broadMatch",
+     "confidence": 0.85,
+     "outcome": "auto_accepted"
+    }
+   },
+   {
+    "person": "p_yu",
+    "fdi": 65,
+    "source_label": "已充填",
+    "note": {
+     "zh": "已经补好",
+     "en": "Filled."
+    },
+    "recorded_by": "d_zhou",
+    "months_ago": 7,
+    "state": "restored",
+    "mapping": {
+     "source_label": "已充填",
+     "code": "restored",
+     "registry_version": "1.0.0",
+     "predicate": "skos:broadMatch",
+     "confidence": 0.85,
+     "outcome": "auto_accepted"
+    }
+   },
+   {
+    "person": "p_shen",
+    "fdi": 26,
+    "source_label": "楔状缺损",
+    "note": {
+     "zh": "牙颈部轻度缺损，冷饮时偶尔酸",
+     "en": "Mild notch at the gumline; occasional sensitivity."
+    },
+    "recorded_by": "d_xu",
+    "months_ago": 4,
+    "state": "watch",
+    "mapping": {
+     "source_label": "楔状缺损",
+     "code": "watch",
+     "registry_version": "1.0.0",
+     "predicate": "skos:broadMatch",
+     "confidence": 0.85,
+     "outcome": "auto_accepted"
+    }
+   },
+   {
+    "person": "p_shen",
+    "fdi": 16,
+    "source_label": "树脂充填",
+    "note": {
+     "zh": "树脂充填",
+     "en": "Composite filling"
+    },
+    "recorded_by": "d_xu",
+    "months_ago": 4,
+    "state": "restored",
+    "mapping": {
+     "source_label": "树脂充填",
+     "code": "restored",
+     "registry_version": "1.0.0",
+     "predicate": "skos:broadMatch",
+     "confidence": 0.85,
+     "outcome": "auto_accepted"
+    }
+   },
+   {
+    "person": "p_shen",
+    "fdi": 36,
+    "source_label": "嵌体修复",
+    "note": {
+     "zh": "嵌体修复",
+     "en": "Inlay"
+    },
+    "recorded_by": "d_xu",
+    "months_ago": 4,
+    "state": "restored",
+    "mapping": {
+     "source_label": "嵌体修复",
+     "code": "restored",
+     "registry_version": "1.0.0",
+     "predicate": "skos:broadMatch",
+     "confidence": 0.85,
+     "outcome": "auto_accepted"
+    }
+   },
+   {
+    "person": "p_shen",
+    "fdi": 41,
+    "source_label": "牙龈退缩",
+    "note": {
+     "zh": "右下前牙轻度退缩，半年复测",
+     "en": "Slight recession; re-measure in six months."
+    },
+    "recorded_by": "d_xu",
+    "months_ago": 4,
+    "state": "watch",
+    "mapping": {
+     "source_label": "牙龈退缩",
+     "code": "watch",
+     "registry_version": "1.0.0",
+     "predicate": "skos:broadMatch",
+     "confidence": 0.85,
+     "outcome": "auto_accepted"
+    }
+   },
+   {
+    "person": "p_lin",
+    "fdi": 47,
+    "source_label": "牙龈炎",
+    "note": {
+     "zh": "牙龈轻度红肿，矫正期间加强牙线",
+     "en": "Mild gingivitis; floss more during aligners."
+    },
+    "recorded_by": "d_gao",
+    "months_ago": 3,
+    "state": "watch",
+    "mapping": {
+     "source_label": "牙龈炎",
+     "code": "watch",
+     "registry_version": "1.0.0",
+     "predicate": "skos:broadMatch",
+     "confidence": 0.85,
+     "outcome": "auto_accepted"
+    }
+   },
+   {
+    "person": "p_lin",
+    "fdi": 36,
+    "source_label": "树脂充填",
+    "note": {
+     "zh": "树脂充填",
+     "en": "Composite filling"
+    },
+    "recorded_by": "d_li",
+    "months_ago": 3,
+    "state": "restored",
+    "mapping": {
+     "source_label": "树脂充填",
+     "code": "restored",
+     "registry_version": "1.0.0",
+     "predicate": "skos:broadMatch",
+     "confidence": 0.85,
+     "outcome": "auto_accepted"
+    }
+   },
+   {
+    "person": "p_wang",
+    "fdi": 16,
+    "source_label": "缺失",
+    "note": {
+     "zh": "已缺失",
+     "en": "Missing"
+    },
+    "recorded_by": "d_tang",
+    "months_ago": 5,
+    "state": "missing",
+    "mapping": {
+     "source_label": "缺失",
+     "code": "missing",
+     "registry_version": "1.0.0",
+     "predicate": "skos:exactMatch",
+     "confidence": 1,
+     "outcome": "auto_accepted"
+    }
+   },
+   {
+    "person": "p_wang",
+    "fdi": 17,
+    "source_label": "缺失",
+    "note": {
+     "zh": "已缺失",
+     "en": "Missing"
+    },
+    "recorded_by": "d_tang",
+    "months_ago": 5,
+    "state": "missing",
+    "mapping": {
+     "source_label": "缺失",
+     "code": "missing",
+     "registry_version": "1.0.0",
+     "predicate": "skos:exactMatch",
+     "confidence": 1,
+     "outcome": "auto_accepted"
+    }
+   },
+   {
+    "person": "p_wang",
+    "fdi": 18,
+    "source_label": "缺失",
+    "note": {
+     "zh": "已缺失",
+     "en": "Missing"
+    },
+    "recorded_by": "d_tang",
+    "months_ago": 5,
+    "state": "missing",
+    "mapping": {
+     "source_label": "缺失",
+     "code": "missing",
+     "registry_version": "1.0.0",
+     "predicate": "skos:exactMatch",
+     "confidence": 1,
+     "outcome": "auto_accepted"
+    }
+   },
+   {
+    "person": "p_wang",
+    "fdi": 26,
+    "source_label": "缺失",
+    "note": {
+     "zh": "已缺失",
+     "en": "Missing"
+    },
+    "recorded_by": "d_tang",
+    "months_ago": 5,
+    "state": "missing",
+    "mapping": {
+     "source_label": "缺失",
+     "code": "missing",
+     "registry_version": "1.0.0",
+     "predicate": "skos:exactMatch",
+     "confidence": 1,
+     "outcome": "auto_accepted"
+    }
+   },
+   {
+    "person": "p_wang",
+    "fdi": 28,
+    "source_label": "缺失",
+    "note": {
+     "zh": "已缺失",
+     "en": "Missing"
+    },
+    "recorded_by": "d_tang",
+    "months_ago": 5,
+    "state": "missing",
+    "mapping": {
+     "source_label": "缺失",
+     "code": "missing",
+     "registry_version": "1.0.0",
+     "predicate": "skos:exactMatch",
+     "confidence": 1,
+     "outcome": "auto_accepted"
+    }
+   },
+   {
+    "person": "p_wang",
+    "fdi": 37,
+    "source_label": "缺失",
+    "note": {
+     "zh": "已缺失",
+     "en": "Missing"
+    },
+    "recorded_by": "d_tang",
+    "months_ago": 5,
+    "state": "missing",
+    "mapping": {
+     "source_label": "缺失",
+     "code": "missing",
+     "registry_version": "1.0.0",
+     "predicate": "skos:exactMatch",
+     "confidence": 1,
+     "outcome": "auto_accepted"
+    }
+   },
+   {
+    "person": "p_wang",
+    "fdi": 38,
+    "source_label": "缺失",
+    "note": {
+     "zh": "已缺失",
+     "en": "Missing"
+    },
+    "recorded_by": "d_tang",
+    "months_ago": 5,
+    "state": "missing",
+    "mapping": {
+     "source_label": "缺失",
+     "code": "missing",
+     "registry_version": "1.0.0",
+     "predicate": "skos:exactMatch",
+     "confidence": 1,
+     "outcome": "auto_accepted"
+    }
+   },
+   {
+    "person": "p_wang",
+    "fdi": 46,
+    "source_label": "缺失",
+    "note": {
+     "zh": "已缺失",
+     "en": "Missing"
+    },
+    "recorded_by": "d_tang",
+    "months_ago": 5,
+    "state": "missing",
+    "mapping": {
+     "source_label": "缺失",
+     "code": "missing",
+     "registry_version": "1.0.0",
+     "predicate": "skos:exactMatch",
+     "confidence": 1,
+     "outcome": "auto_accepted"
+    }
+   },
+   {
+    "person": "p_wang",
+    "fdi": 47,
+    "source_label": "缺失",
+    "note": {
+     "zh": "已缺失",
+     "en": "Missing"
+    },
+    "recorded_by": "d_tang",
+    "months_ago": 5,
+    "state": "missing",
+    "mapping": {
+     "source_label": "缺失",
+     "code": "missing",
+     "registry_version": "1.0.0",
+     "predicate": "skos:exactMatch",
+     "confidence": 1,
+     "outcome": "auto_accepted"
+    }
+   },
+   {
+    "person": "p_wang",
+    "fdi": 48,
+    "source_label": "缺失",
+    "note": {
+     "zh": "已缺失",
+     "en": "Missing"
+    },
+    "recorded_by": "d_tang",
+    "months_ago": 5,
+    "state": "missing",
+    "mapping": {
+     "source_label": "缺失",
+     "code": "missing",
+     "registry_version": "1.0.0",
+     "predicate": "skos:exactMatch",
+     "confidence": 1,
+     "outcome": "auto_accepted"
+    }
+   },
+   {
+    "person": "p_wang",
+    "fdi": 36,
+    "source_label": "种植修复",
+    "note": {
+     "zh": "种植牙",
+     "en": "Implant crown"
+    },
+    "recorded_by": "d_tang",
+    "months_ago": 5,
+    "state": "restored",
+    "mapping": {
+     "source_label": "种植修复",
+     "code": "restored",
+     "registry_version": "1.0.0",
+     "predicate": "skos:broadMatch",
+     "confidence": 0.85,
+     "outcome": "auto_accepted"
+    }
+   },
+   {
+    "person": "p_wang",
+    "fdi": 15,
+    "source_label": "烤瓷冠",
+    "note": {
+     "zh": "烤瓷冠",
+     "en": "Porcelain crown"
+    },
+    "recorded_by": "d_tang",
+    "months_ago": 5,
+    "state": "restored",
+    "mapping": {
+     "source_label": "烤瓷冠",
+     "code": "restored",
+     "registry_version": "1.0.0",
+     "predicate": "skos:broadMatch",
+     "confidence": 0.85,
+     "outcome": "auto_accepted"
+    }
+   },
+   {
+    "person": "p_wang",
+    "fdi": 25,
+    "source_label": "根面龋",
+    "note": {
+     "zh": "牙根面有小洞，越早补越省事",
+     "en": "Root-surface cavity; treat soon."
+    },
+    "recorded_by": "d_tang",
+    "months_ago": 5,
+    "state": "treat",
+    "mapping": {
+     "source_label": "根面龋",
+     "code": "treat",
+     "registry_version": "1.0.0",
+     "predicate": "skos:broadMatch",
+     "confidence": 0.85,
+     "outcome": "auto_accepted"
+    }
+   },
+   {
+    "person": "p_wang",
+    "fdi": 31,
+    "source_label": "牙龈退缩",
+    "note": {
+     "zh": "牙龈退缩，用软毛牙刷",
+     "en": "Gum recession; use a soft brush."
+    },
+    "recorded_by": "d_tang",
+    "months_ago": 5,
+    "state": "watch",
+    "mapping": {
+     "source_label": "牙龈退缩",
+     "code": "watch",
+     "registry_version": "1.0.0",
+     "predicate": "skos:broadMatch",
+     "confidence": 0.85,
+     "outcome": "auto_accepted"
+    }
+   },
+   {
+    "person": "p_wang",
+    "fdi": 41,
+    "source_label": "牙龈退缩",
+    "note": {
+     "zh": "牙龈退缩，用软毛牙刷",
+     "en": "Gum recession; use a soft brush."
+    },
+    "recorded_by": "d_tang",
+    "months_ago": 5,
+    "state": "watch",
+    "mapping": {
+     "source_label": "牙龈退缩",
+     "code": "watch",
+     "registry_version": "1.0.0",
+     "predicate": "skos:broadMatch",
+     "confidence": 0.85,
+     "outcome": "auto_accepted"
+    }
+   }
+  ],
+  "care_plans": [
+   {
+    "id": "plan_whiten",
+    "person": "p_shen",
+    "service": "whitening",
+    "steps_total": 3,
+    "steps_done": 1,
+    "note": {
+     "zh": "A2 → A1，不磨牙",
+     "en": "A2 → A1, no drilling"
+    }
+   }
+  ],
+  "aligners": [
+   {
+    "person": "p_lin",
+    "tray": 12,
+    "total": 30,
+    "change_every_days": 14,
+    "next_change_in_days": 3,
+    "wear_today_h": 18
+   }
+  ],
+  "cycles": [
+   {
+    "person": "p_lin",
+    "consent": true,
+    "start_offset_days": -1,
+    "length": 28
+   }
+  ],
+  "prostheses": [
+   {
+    "person": "p_wang",
+    "label": {
+     "zh": "上颌活动义齿",
+     "en": "Upper removable denture"
+    },
+    "teeth": [
+     16,
+     17,
+     26
+    ]
+   },
+   {
+    "person": "p_wang",
+    "label": {
+     "zh": "种植牙",
+     "en": "Implant crown"
+    },
+    "teeth": [
+     36
+    ]
+   }
+  ],
+  "memberships": [
+   {
+    "person": "p_shen",
+    "points": 3280
+   }
+  ],
+  "messages": [
+   {
+    "id": "m1",
+    "from": "p_shen",
+    "to": "p_wang",
+    "kind": "voice",
+    "seconds": 12,
+    "text": {
+     "zh": "妈，冬至我陪您去看牙，看完回家包饺子。",
+     "en": "Mum, I'll take you to the dentist, then we'll make dumplings."
+    },
+    "minutes_ago": 5
+   },
+   {
+    "id": "m2",
+    "from": "p_yu",
+    "to": "p_wang",
+    "kind": "voice",
+    "seconds": 5,
+    "text": {
+     "zh": "奶奶，我今天刷牙打败 7 只糖糖怪！",
+     "en": "Grandma, I beat 7 sugar bugs today!"
+    },
+    "minutes_ago": 180
+   },
+   {
+    "id": "m3",
+    "from": "p_wang",
+    "to": "p_yu",
+    "kind": "voice",
+    "seconds": 8,
+    "text": {
+     "zh": "宇宝真棒，睡前别吃糖哦。",
+     "en": "Well done, no sweets before bed."
+    },
+    "minutes_ago": 170
+   },
+   {
+    "id": "m4",
+    "from": "p_lin",
+    "to": "p_shen",
+    "kind": "text",
+    "seconds": 0,
+    "text": {
+     "zh": "妈，我第 12 副牙套了，下周去复诊。",
+     "en": "Mum, I'm on tray 12; review next week."
+    },
+    "minutes_ago": 60
+   }
+  ],
+  "appointments": [
+   {
+    "id": "a1",
+    "person": "p_wang",
+    "booked_by": "p_shen",
+    "accompanied_by": "p_shen",
+    "service": "filling",
+    "clinic": "garden",
+    "doctor": "d_tang",
+    "day_offset": 6,
+    "time": "09:30",
+    "status": "booked"
+   },
+   {
+    "id": "a2",
+    "person": "p_shen",
+    "booked_by": "p_shen",
+    "accompanied_by": null,
+    "service": "whitening",
+    "clinic": "central",
+    "doctor": "d_xu",
+    "day_offset": 25,
+    "time": "13:30",
+    "status": "booked"
+   },
+   {
+    "id": "a3",
+    "person": "p_lin",
+    "booked_by": "p_lin",
+    "accompanied_by": null,
+    "service": "aligner_review",
+    "clinic": "east",
+    "doctor": "d_gao",
+    "day_offset": 9,
+    "time": "18:30",
+    "status": "booked"
+   }
+  ]
+ },
+ "mapping": {
+  "coverage": {
+   "rows": 0.892,
+   "distinct": 0.688,
+   "total_rows": 1127,
+   "total_distinct": 32,
+   "by_outcome": {
+    "auto_accepted": {
+     "distinct": 22,
+     "rows": 1005
+    },
+    "review": {
+     "distinct": 3,
+     "rows": 15
+    },
+    "no_term": {
+     "distinct": 1,
+     "rows": 4
+    },
+    "placeholder": {
+     "distinct": 4,
+     "rows": 72
+    },
+    "rejected": {
+     "distinct": 1,
+     "rows": 30
+    },
+    "excluded": {
+     "distinct": 1,
+     "rows": 1
+    }
+   },
+   "auto_accept_floor": 0.7,
+   "note": "Demo HIS sample, not production observations. Row-weighted coverage is not business-weighted."
+  }
+ }
+}
