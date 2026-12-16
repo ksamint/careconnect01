@@ -234,7 +234,7 @@ export class MouthView {
     const html = teeth
       .map((anchor) => {
         const fdi = anchor.name.slice(1);
-        const marker = markersById.get(fdi);
+        const marker = markersById.get(anchor.name);
         const left = 50 + ((anchor.position[0] - midX) / extent) * 100;
         const top = 50 + ((anchor.position[2] - midZ) / extent) * 100;
         const color = marker ? `rgb(${marker.color.join(",")})` : "#ccc";
@@ -247,7 +247,7 @@ export class MouthView {
     chart.addEventListener("click", (event) => {
       const target = event.target;
       const dot = target instanceof Element ? target.closest<HTMLElement>("[data-tooth]") : null;
-      if (dot) opts.onSelect(dot.dataset.tooth ?? "");
+      if (dot) opts.onSelect(`t${dot.dataset.tooth ?? ""}`);
     });
     this.el.append(chart);
   }

@@ -46,3 +46,6 @@
 [data-theme=almanac] .g-val em{font-size:24px}
 [data-theme=atelier] .g-lines{border-radius:4px}
 [data-theme=companion] .g-lines{border:2px solid #1f1b2e}
+
+/* Inherited clash: booking's .who rule recoloured the side panel's selected member. */
+#side .who button[aria-pressed=true]{color:#2b2621}

@@ -29,7 +29,7 @@ const rangeText = (v: VitalView): string =>
       ? `≥ ${fmt(v.low, v.id)}`
       : v.high !== null
         ? `≤ ${fmt(v.high, v.id)}`
-        : "记录趋势";
+        : "";
 
 const statusText: Record<VitalView["status"], string> = { ok: "达标", low: "偏低", high: "偏高", none: "未记录" };
 
@@ -120,11 +120,13 @@ export function vitalsCard(vitals: VitalView[]): string {
       const dia = pair ? vitals.find((x) => x.id === pair) : undefined;
       const value =
         v.latest === null ? "—" : dia && dia.latest !== null ? `${fmt(v.latest, v.id)}/${fmt(dia.latest, dia.id)}` : fmt(v.latest, v.id);
+      const rated = v.low !== null || v.high !== null;
       const status = dia && dia.status !== "ok" && v.status === "ok" ? dia.status : v.status;
+      const label = rated ? statusText[status] : "已记录";
       const name = dia ? "血压" : c.names.zh;
       return `<button class="g-vital ${status}" data-act="vital" data-id="${v.id}"><span class="qi">${icon(String(attr<string>(c, "icon") ?? "star"), 20)}</span>
-        <span><b>${esc(name)}</b><small>目标 ${esc(rangeText(v))}${dia ? ` / ${esc(rangeText(dia))}` : ""} ${esc(v.unit)}</small></span>
-        ${sparkline(v)}<span class="g-val"><em>${value}</em><small>${statusText[status]}</small></span></button>`;
+        <span><b>${esc(name)}</b><small>${rated ? `目标 ${esc(rangeText(v))}${dia ? ` / ${esc(rangeText(dia))}` : ""} ${esc(v.unit)}` : `看趋势 · ${esc(v.unit)}`}</small></span>
+        ${sparkline(v)}<span class="g-val"><em>${value}</em><small>${label}</small></span></button>`;
     })
     .join("");
 }

@@ -1,6 +1,7 @@
 // Wire types of the op contract (POST /api/op). The in-page backend
 // (core/store.ts) and the server must return exactly these shapes.
 import type { Clinic, Doctor, I18n } from "./ontology.ts";
+import type { HealthView } from "./health.ts";
 
 export type OpResult<T> = { ok: true; data: T } | { ok: false; error: string };
 
@@ -14,7 +15,9 @@ export type OpName =
   | "slots"
   | "book"
   | "cancel"
-  | "catalog";
+  | "catalog"
+  | "log_vital"
+  | "toggle_med";
 
 export interface Score {
   clean: number;
@@ -210,6 +213,8 @@ export interface View {
   family: FamilyMemberView[];
   messages: MessageView[];
   can_book_for: string[];
+  /** Care lines, general health and the overall score. */
+  health: HealthView;
 }
 
 export interface Slot {

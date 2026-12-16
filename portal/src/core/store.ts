@@ -7,6 +7,7 @@ import { code, codes, param, registry, seed } from "./ontology.ts";
 import type { Code, Doctor, SeedFinding, SeedPerson } from "./ontology.ts";
 import { civilFromDays, formatDay, isoWeekday, parseDay, weekKey } from "./days.ts";
 import { computeScore, flagIds, roundHalfAway } from "./score.ts";
+import { HealthError, healthView, initHealthState, logVital, toggleMed, type HealthState } from "./health.ts";
 import type {
   AlmanacView,
   AppointmentView,
@@ -65,6 +66,8 @@ export interface StoreState {
   done: string[];
   appts: Appointment[];
   next_id: number;
+  /** General-health care line (vitals, medicine intakes). */
+  health: HealthState;
 }
 
 // ---- helpers --------------------------------------------------------------
@@ -131,7 +134,8 @@ export class Store {
   /** Fresh demo state anchored at `today`, or a previously saved `state`. */
   constructor(today: string, state?: StoreState) {
     if (state) {
-      this.s = state;
+      // States saved before the health layer existed start it fresh.
+      this.s = { ...state, health: state.health ?? initHealthState(parseDay(today) ?? 0) };
       return;
     }
     // An unparsable `today` anchors at day 0, as `null + offset` does in JS.
@@ -164,7 +168,7 @@ export class Store {
       time: a.time,
       status: a.status,
     }));
-    this.s = { people, prefs, done: [], appts, next_id: appts.length + 1 };
+    this.s = { people, prefs, done: [], appts, next_id: appts.length + 1, health: initHealthState(base) };
   }
 
   person(id: string): [SeedPerson, PersonState] {
@@ -536,7 +540,28 @@ export class Store {
       family,
       messages,
       can_book_for: canBookFor,
+      health: healthView(this.s.health, id, segment, n, score.total),
     };
+  }
+
+  /** Records today's reading of a vital (rule H1). */
+  logVital(id: string, vital: string, value: number, today: string): View {
+    const n = dayOrFail(today);
+    this.person(id);
+    logVital(this.s.health, id, vital, value, n);
+    return this.view(id, today);
+  }
+
+  /** Confirms or undoes today's intake of a scheduled medicine (rule H2). */
+  toggleMed(actor: string, id: string, med: string, today: string): View {
+    const n = dayOrFail(today);
+    this.person(id);
+    if (actor && actor !== id) {
+      this.person(actor);
+      if (!this.anyPermission(actor, id)) fail("no_permission");
+    }
+    toggleMed(this.s.health, id, med, n);
+    return this.view(id, today);
   }
 
   /** Marks a quest done for its period, or undoes it; adjusts xp and the linked habit. */
@@ -728,11 +753,17 @@ export class Store {
           return ok(this.cancel(str(args, "actor"), str(args, "id"), today));
         case "catalog":
           return ok(this.catalog());
+        case "log_vital": {
+          const value = args?.value;
+          return ok(this.logVital(str(args, "person"), str(args, "vital"), typeof value === "number" ? value : Number.NaN, today));
+        }
+        case "toggle_med":
+          return ok(this.toggleMed(str(args, "actor"), str(args, "person"), str(args, "med"), today));
         default:
           return err("unknown_op");
       }
     } catch (e) {
-      if (e instanceof OpError) return err(e.message);
+      if (e instanceof OpError || e instanceof HealthError) return err(e.message);
       throw e;
     }
   }

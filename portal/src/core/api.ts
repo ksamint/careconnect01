@@ -7,7 +7,7 @@ import type { StoreState } from "./store.ts";
 import type { Api, OpName, OpResult } from "./types.ts";
 
 /** localStorage key of the saved StoreState; versioned by the registry. */
-export const STORE_KEY = `smilequest.store.${registry.version}`;
+export const STORE_KEY = `careconnect.store.${registry.version}`;
 
 /** Runs ops in the page and persists the state after each call. */
 export class LocalApi implements Api {

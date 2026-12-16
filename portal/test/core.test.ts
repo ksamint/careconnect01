@@ -9,6 +9,7 @@ import { Store, fnv1a } from "../src/core/store.ts";
 import type { StoreState } from "../src/core/store.ts";
 import { errorText, esc, fmtMonthDay, hexToRgb, stateCss, weekdayZh } from "../src/core/format.ts";
 import type { AppointmentView, OpResult, Slot, View } from "../src/core/types.ts";
+import { healthSeed, ontology, registry } from "../src/core/ontology.ts";
 
 const TODAY = "2026-12-16";
 const PEOPLE = ["p_wang", "p_shen", "p_lin", "p_yu"];
@@ -173,15 +174,63 @@ interface Golden {
   final_state: StoreState;
 }
 
-test("replays the op sequence recorded from the original bundle", () => {
+/**
+ * The portal adds a health layer on top of the dental contract. Strip exactly
+ * those additions so the dental behaviour can still be compared with the
+ * original bundle: the `health` field of views and state, the overlay's
+ * clinics / doctors in the catalog, and the merged registry version.
+ */
+const overlayClinics = new Set(healthSeed.clinics.map((c) => c.id));
+const overlayDoctors = new Set(healthSeed.doctors.map((d) => d.id));
+function dentalOnly(value: unknown): unknown {
+  if (Array.isArray(value)) return value.map(dentalOnly);
+  if (value === null || typeof value !== "object") return value;
+  const out: Record<string, unknown> = {};
+  for (const [k, v] of Object.entries(value)) {
+    if (k === "health") continue;
+    if (k === "registry_version" && v === registry.version) out[k] = ontology.registry.version;
+    else if (k === "clinics" && Array.isArray(v)) out[k] = v.filter((c: { id: string }) => !overlayClinics.has(c.id)).map(dentalOnly);
+    else if (k === "doctors" && Array.isArray(v)) out[k] = v.filter((d: { id: string }) => !overlayDoctors.has(d.id)).map(dentalOnly);
+    else if (k === "doctor_services" && v && typeof v === "object")
+      out[k] = Object.fromEntries(Object.entries(v).filter(([id]) => !overlayDoctors.has(id)));
+    else out[k] = dentalOnly(v);
+  }
+  return out;
+}
+
+test("dental behaviour still replays the op sequence recorded from the original bundle", () => {
   const golden = JSON.parse(
     readFileSync(new URL("./fixtures/op-golden.json", import.meta.url), "utf8"),
   ) as Golden;
   assert.ok(golden.steps.length >= 30);
   const store = new Store(golden.today);
   golden.steps.forEach((step, i) => {
-    const got = json(store.dispatch(step.op, step.args));
+    const got = dentalOnly(json(store.dispatch(step.op, step.args)));
     assert.deepStrictEqual(got, step.result, `step #${i} ${step.op} ${JSON.stringify(step.args)}`);
   });
-  assert.deepStrictEqual(json(store.s), golden.final_state);
+  assert.deepStrictEqual(dentalOnly(json(store.s)), golden.final_state);
+});
+
+test("health ops: log_vital and toggle_med through dispatch", () => {
+  const store = new Store(TODAY);
+  const v0 = okData<View>(store, "view", { person: "p_wang" });
+  assert.equal(v0.health.general.meds_taken, 0);
+  const v1 = okData<View>(store, "toggle_med", { actor: "p_shen", person: "p_wang", med: "med_amlo" });
+  assert.equal(v1.health.general.meds_taken, 1);
+  assert.ok(v1.health.general.score > v0.health.general.score);
+  const v2 = okData<View>(store, "log_vital", { person: "p_wang", vital: "bp_sys", value: 128 });
+  assert.equal(v2.health.general.vitals.find((x) => x.id === "bp_sys")?.latest, 128);
+  assert.deepEqual(store.dispatch("log_vital", { today: TODAY, person: "p_wang", vital: "bp_sys", value: "x" }), { ok: false, error: "bad_value" });
+  assert.deepEqual(store.dispatch("toggle_med", { today: TODAY, actor: "p_wang", person: "p_shen", med: "med_vitd" }), { ok: false, error: "no_permission" });
+  assert.deepEqual(store.dispatch("toggle_med", { today: TODAY, person: "p_shen", med: "med_amlo" }), { ok: false, error: "medication_not_for_person" });
+  // general services are bookable with the GP at the health centre
+  const slots = okData<Slot[]>(store, "slots", { service: "gp_checkup", clinic: "health_center", doctor: "d_he", date: "2026-12-18" });
+  const free = slots.find((x) => x.free);
+  assert.ok(free);
+  okData<AppointmentView>(store, "book", { actor: "p_shen", person: "p_wang", service: "chronic_review", clinic: "health_center", doctor: "d_he", date: "2026-12-18", time: free.time });
+  // a state saved before the health layer existed still loads
+  const legacy = JSON.parse(JSON.stringify(store.s)) as Partial<StoreState>;
+  delete legacy.health;
+  const reloaded = new Store(TODAY, legacy as StoreState);
+  assert.equal(okData<View>(reloaded, "view", { person: "p_yu" }).health.general.meds_due, 1);
 });

@@ -265,14 +265,52 @@ export const ontology = ontologyJson as unknown as OntologyFile;
 export const healthOverlay = healthJson as unknown as HealthOverlay;
 export const healthSeed: HealthSeed = healthOverlay.seed;
 
-// Additive merge for now: the overlay's new domains and parameters.
-// (Patches to existing domains and seed records are applied separately.)
-export const registry: Registry = {
-  ...ontology.registry,
-  domains: [...ontology.registry.domains, ...healthOverlay.registry.domains],
-  parameters: [...ontology.registry.parameters, ...healthOverlay.registry.parameters],
+/**
+ * The portal registry: the dental registry with the health overlay merged in
+ * — new domains and parameters appended, codes added to existing domains,
+ * attributes of existing codes patched. Inputs are never mutated.
+ */
+function mergeRegistry(base: Registry, overlay: HealthOverlay["registry"]): Registry {
+  const domains = base.domains.map((d) => ({ ...d, codes: d.codes.map((c) => ({ ...c })) }));
+  for (const p of overlay.domain_patches) {
+    const d = domains.find((x) => x.id === p.domain);
+    if (!d) throw new Error(`patch for unknown domain ${p.domain}`);
+    for (const c of p.add_codes) {
+      if (d.codes.some((x) => x.id === c.id)) throw new Error(`duplicate code ${p.domain}.${c.id}`);
+      d.codes.push(c);
+    }
+  }
+  for (const p of overlay.code_patches) {
+    const c = domains.find((x) => x.id === p.domain)?.codes.find((x) => x.id === p.id);
+    if (!c) throw new Error(`patch for unknown code ${p.domain}.${p.id}`);
+    c.attrs = { ...c.attrs, ...p.attrs };
+  }
+  for (const d of overlay.domains) {
+    if (domains.some((x) => x.id === d.id)) throw new Error(`duplicate domain ${d.id}`);
+    domains.push(d);
+  }
+  return {
+    ...base,
+    id: "careconnect",
+    version: `${base.version}+health.${overlay.version}`,
+    domains,
+    parameters: [...base.parameters, ...overlay.parameters],
+    cqs: [...(base.cqs as unknown[]), ...((overlay.cqs as unknown[] | undefined) ?? [])],
+    classes: [...(base.classes as unknown[]), ...((overlay.classes as unknown[] | undefined) ?? [])],
+    relations: [...(base.relations as unknown[]), ...((overlay.relations as unknown[] | undefined) ?? [])],
+    rules: [...(base.rules as unknown[]), ...((overlay.rules as unknown[] | undefined) ?? [])],
+  };
+}
+
+export const registry: Registry = mergeRegistry(ontology.registry, healthOverlay.registry);
+
+/** Dental seed plus the overlay's clinics, doctors and doctor services. */
+export const seed: Seed = {
+  ...ontology.seed,
+  clinics: [...ontology.seed.clinics, ...healthSeed.clinics],
+  doctors: [...ontology.seed.doctors, ...healthSeed.doctors],
+  doctor_services: { ...ontology.seed.doctor_services, ...healthSeed.doctor_services },
 };
-export const seed: Seed = ontology.seed;
 
 /** All codes of a domain (code list), in registry order. */
 export function codes(domain: string): Code[] {

@@ -42,6 +42,11 @@ const ERROR_TEXT: Record<string, string> = {
   closed: "这个时段不开放",
   quest_not_for_segment: "这个任务不适用",
   unknown_person: "找不到这位家人",
+  vital_out_of_bounds: "这个读数不太可能，请再量一次",
+  bad_value: "请输入数字",
+  unknown_vital: "没有这项指标",
+  unknown_medication: "没有这条用药计划",
+  medication_not_for_person: "这条用药计划不属于这位家人",
 };
 
 /** User-facing text of an op error code. */

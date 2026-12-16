@@ -22,6 +22,16 @@ import {
   themes,
 } from "./themes/index.ts";
 import type { BookingState, DayAvailability, RenderContext } from "./themes/types.ts";
+import {
+  careLineSwitcher,
+  externalSheet,
+  generalCare,
+  healthOverview,
+  siteSheet,
+  vitalSheet,
+  type GeneralContext,
+} from "./general/ui.ts";
+import "./general/general.css";
 
 const TABS = ["home", "care", "book", "me"] as const;
 type Tab = (typeof TABS)[number];
@@ -41,9 +51,13 @@ interface AppState {
   sel: string;
   /** Person whose mouth scene is mounted. */
   scenePerson: string;
+  /** Care line shown in the care tab. */
+  line: string;
+  /** Selected body site on the general-health map. */
+  site: string;
 }
 
-const ACTOR_KEY = "smilequest.actor";
+const ACTOR_KEY = "careconnect.actor";
 const holder = seed.account.holder;
 
 const state: AppState = {
@@ -56,6 +70,8 @@ const state: AppState = {
   split: 55,
   sel: "",
   scenePerson: "",
+  line: "dental",
+  site: "",
 };
 
 const mouth = new MouthView();
@@ -109,6 +125,22 @@ function context(): RenderContext {
     clinicName: (id) => requireCatalog().clinics.find((c) => c.id === id)?.name.zh ?? id,
     personName: (id) => member(id)?.name.zh ?? id,
   };
+}
+
+/** Context for the theme-agnostic general-health sections. */
+function generalContext(): GeneralContext {
+  const v = requireView();
+  return {
+    health: v.health,
+    personName: v.person.name.zh,
+    doctorName: context().doctorName,
+    big: v.person.theme === "almanac",
+  };
+}
+
+/** Care line shown in the care tab, falling back to dental when not enrolled. */
+function currentLine(v: View): string {
+  return v.health.care_lines.some((l) => l.id === state.line && l.enrolled && !l.external) ? state.line : "dental";
 }
 
 // ---- backend ------------------------------------------------------------------
@@ -247,9 +279,13 @@ function render(): void {
   document.documentElement.dataset.theme = themeId;
   const ctx = context();
   let body = "";
-  if (state.tab === "home") body = theme.home(ctx);
-  else if (state.tab === "care")
-    body = `<header class="pg"><h2>${esc(tabNames[1])}</h2></header>${theme.care(ctx, { split: state.split })}`;
+  if (state.tab === "home") body = `${theme.home(ctx)}${healthOverview(generalContext())}`;
+  else if (state.tab === "care") {
+    const line = currentLine(v);
+    body = `<header class="pg"><h2>${esc(tabNames[1])}</h2></header>${careLineSwitcher(v.health, line)}${
+      line === "general" ? generalCare(generalContext(), state.site) : theme.care(ctx, { split: state.split })
+    }`;
+  }
   else if (state.tab === "book")
     body = `<header class="pg"><h2>${esc(tabNames[2])}</h2></header>${theme.bookIntro ? theme.bookIntro(ctx) : defaultBookIntro(ctx)}${bookingFlow(ctx, state.bk, themeId === "almanac" ? "calendar" : "strip")}`;
   else body = `<header class="pg"><h2>${esc(tabNames[3])}</h2></header>${meTab(ctx, requireApi().mode)}`;
@@ -267,9 +303,9 @@ function render(): void {
 function renderSide(): void {
   const side = $maybe("#side");
   if (!side) return;
-  side.innerHTML = `<h2>齿乐园 SmileQuest</h2><p>四个主题，一份本体，一个后端。点家人切换用户；在“我的”里给自己或家人换主题。</p>
+  side.innerHTML = `<h2>CareConnect 健康门户</h2><p>一个家庭账户，四个人群主题，多条护理线（口腔 · 全身健康 · 肿瘤随访 ePRO）共用一份本体和一个后端。点家人切换用户；在“我的”里换主题。</p>
     <div class="who">${requireView().family.map((m) => `<button data-act="actor" data-id="${m.id}" aria-pressed="${m.id === state.actor}"><span class="av">${esc(m.initial)}</span><span><b>${esc(m.name.zh)}</b><small>${codeHtml("segment", m.segment)} · ${codeHtml("theme", m.theme)}</small></span></button>`).join("")}</div>
-    <dl><dt>本体</dt><dd>smilequest ${esc(registry.version)}</dd><dt>后端</dt><dd>${requireApi().mode === "server" ? "Rust · axum · POST /api/op" : "页内后端（与 Rust 契约一致）"}</dd><dt>3D</dt><dd>Sculta → GLB → wxmini_adapt</dd></dl>`;
+    <dl><dt>本体</dt><dd>careconnect ${esc(registry.version)}</dd><dt>护理线</dt><dd>${requireView().health.care_lines.map((l) => esc(codeName("care_line", l.id))).join(" · ")}</dd><dt>后端</dt><dd>${requireApi().mode === "server" ? "Rust · axum · POST /api/op" : "页内后端（与 Rust 契约一致）"}</dd><dt>3D</dt><dd>Sculta → GLB → wxmini_adapt</dd></dl>`;
 }
 
 // ---- brushing game and check-in code ------------------------------------------------
@@ -328,7 +364,8 @@ async function onClick(event: MouseEvent): Promise<void> {
   const target = event.target;
   if (!(target instanceof Element)) return;
   const el = target.closest("[data-act]");
-  if (!(el instanceof HTMLElement) || el.tagName === "SELECT") return;
+  // SVG targets too: body-map sites are <g data-act="site">.
+  if (!(el instanceof HTMLElement || el instanceof SVGElement) || el.tagName === "SELECT") return;
   const act = el.dataset.act;
   const id = el.dataset.id ?? "";
   const ctx = context();
@@ -364,7 +401,7 @@ async function onClick(event: MouseEvent): Promise<void> {
       startGame();
       break;
     case "bug":
-      void bugHandler?.(el);
+      if (el instanceof HTMLElement) void bugHandler?.(el);
       break;
     case "shade": {
       const shade = $<HTMLSelectElement>("#shadeSel").value;
@@ -476,10 +513,59 @@ async function onClick(event: MouseEvent): Promise<void> {
       }
       break;
     }
+    case "line":
+      closeSheet();
+      state.line = id;
+      state.tab = "care";
+      render();
+      $("#screen").scrollTop = 0;
+      break;
+    case "med": {
+      const v = await call<View>("toggle_med", { actor: state.actor, person: state.actor, med: id });
+      if (v) {
+        state.v = v;
+        const med = v.health.general.meds.find((m) => m.id === id);
+        render();
+        if (med) toast(med.taken ? `已服用 · ${esc(med.name.zh)}` : `已撤销 · ${esc(med.name.zh)}`);
+      }
+      break;
+    }
+    case "vital":
+      openSheet(vitalSheet(generalContext(), id));
+      break;
+    case "site":
+      state.site = id;
+      render();
+      openSheet(siteSheet(generalContext(), id));
+      break;
+    case "external": {
+      const line = requireView().health.care_lines.find((l) => l.id === id);
+      openSheet(externalSheet(id, line?.enrolled ?? false));
+      break;
+    }
     case "close":
       closeSheet();
       break;
   }
+}
+
+/** Vital reading form in the sheet: one log_vital per filled field. */
+async function onSubmit(event: SubmitEvent): Promise<void> {
+  const form = event.target;
+  if (!(form instanceof HTMLFormElement) || form.dataset.form !== "vital") return;
+  event.preventDefault();
+  let latest: View | null = null;
+  for (const input of Array.from(form.querySelectorAll<HTMLInputElement>("input[name]"))) {
+    if (input.value.trim() === "") continue;
+    const v = await call<View>("log_vital", { person: state.actor, vital: input.name, value: Number(input.value) });
+    if (!v) return;
+    latest = v;
+  }
+  if (!latest) return;
+  state.v = latest;
+  closeSheet();
+  render();
+  toast("已记录今天的读数");
 }
 
 /** Theme picker for a family member (the only `change` with a data-act). */
@@ -518,6 +604,7 @@ export async function startApp(): Promise<void> {
   document.addEventListener("click", (e) => void onClick(e));
   document.addEventListener("change", (e) => void onChange(e));
   document.addEventListener("input", onInput);
+  document.addEventListener("submit", (e) => void onSubmit(e));
   $("#sheet").addEventListener("click", (e) => {
     if (e.target === $("#sheet")) closeSheet();
   });
