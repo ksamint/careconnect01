@@ -1,0 +1,12 @@
+{
+  "appid": "touristappid",
+  "projectname": "careconnect-miniapp",
+  "compileType": "miniprogram",
+  "miniprogramRoot": "miniprogram/",
+  "srcMiniprogramRoot": "miniprogram/",
+  "setting": {
+    "es6": true,
+    "urlCheck": true,
+    "useCompilerPlugins": ["typescript"]
+  }
+}

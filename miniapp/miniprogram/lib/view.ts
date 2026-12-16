@@ -1,0 +1,263 @@
+// Pure view-models for the pages. No `wx` here, so node:test can run it.
+
+import type {
+  CareLine, FieldDef, HealthLevel, HomeView, ManagedProject, PractitionerView, Reading, RequestView, Role, Theme,
+} from "./types"
+
+export interface ThemeTokens {
+  bg: string
+  card: string
+  ink: string
+  sub: string
+  line: string
+  accent: string
+  onAccent: string
+  soft: string
+  radius: number
+  buttonRadius: number
+  /** Base font size in rpx; the senior theme reads larger. */
+  font: number
+  label: string
+}
+
+// Same palettes as the portal's persona themes (portal/src/styles.css).
+export const THEMES: Record<Theme, ThemeTokens> = {
+  companion: { bg: "#fff8ea", card: "#ffffff", ink: "#1f1b2e", sub: "#6c6479", line: "#ece3cf", accent: "#13865a", onAccent: "#ffffff", soft: "#e4f7ee", radius: 22, buttonRadius: 18, font: 30, label: "童趣" },
+  atelier: { bg: "#f6eee4", card: "#fffaf3", ink: "#2a0f1d", sub: "#7d6470", line: "#e4d6c6", accent: "#5a1e35", onAccent: "#f6eee4", soft: "#efe2d3", radius: 6, buttonRadius: 2, font: 30, label: "雅致" },
+  bloom: { bg: "#faf7f2", card: "#ffffff", ink: "#141414", sub: "#6e6a64", line: "#e9e3d9", accent: "#141414", onAccent: "#faf7f2", soft: "#efeaff", radius: 24, buttonRadius: 99, font: 30, label: "轻盈" },
+  almanac: { bg: "#f3e9d2", card: "#fbf5e6", ink: "#2b1d14", sub: "#6b5747", line: "#dccdb0", accent: "#b3261e", onAccent: "#fff8ec", soft: "#f0dcc7", radius: 10, buttonRadius: 10, font: 36, label: "长辈大字" },
+}
+
+export const THEME_ORDER: Theme[] = ["companion", "atelier", "bloom", "almanac"]
+
+/** Inline style for a page root: WXSS reads these as CSS variables. */
+export function themeStyle(theme: Theme): string {
+  const t = THEMES[theme] ?? THEMES.companion
+  return [
+    `--bg:${t.bg}`, `--card:${t.card}`, `--ink:${t.ink}`, `--sub:${t.sub}`, `--line:${t.line}`,
+    `--accent:${t.accent}`, `--on-accent:${t.onAccent}`, `--soft:${t.soft}`,
+    `--r:${t.radius * 2}rpx`, `--rbtn:${t.buttonRadius * 2}rpx`, `--fs:${t.font}rpx`,
+  ].join(";")
+}
+
+export const CARE_LINE_LABEL: Record<CareLine, string> = { dental: "口腔", general: "全身健康", oncology_epro: "肿瘤随访" }
+export const CARE_LINE_ICON: Record<CareLine, string> = { dental: "🦷", general: "❤️", oncology_epro: "🛡️" }
+
+const ROLE_LABEL: Record<string, string> = {
+  doctor: "医生", hygienist: "口腔卫生士", nurse: "护士", coordinator: "协调员",
+  org_admin: "机构管理员", project_admin: "项目管理员", staff: "医护",
+}
+export const roleLabel = (r: Role | string): string => ROLE_LABEL[r] ?? r
+
+const LEVEL: Record<HealthLevel, { label: string; tone: "good" | "warn" | "muted" }> = {
+  good: { label: "状态良好", tone: "good" },
+  watch: { label: "需要关注", tone: "warn" },
+  unknown: { label: "待记录", tone: "muted" },
+}
+
+const READING_TONE: Record<Reading["status"], { text: string; tone: "good" | "warn" | "muted" }> = {
+  in_range: { text: "达标", tone: "good" },
+  high: { text: "偏高", tone: "warn" },
+  low: { text: "偏低", tone: "warn" },
+  unrated: { text: "已记录", tone: "muted" },
+}
+
+export function formatReading(r: Reading): string {
+  const v = Number.isInteger(r.value) ? String(r.value) : r.value.toFixed(1)
+  return `${v} ${r.unit}`
+}
+
+export function greeting(hour: number): string {
+  if (hour < 5) return "夜深了"
+  if (hour < 11) return "早上好"
+  if (hour < 13) return "中午好"
+  if (hour < 18) return "下午好"
+  return "晚上好"
+}
+
+export interface DoctorItem { id: string; name: string; title: string; specialty: string; role: string; primary: boolean }
+
+export function doctorItems(team: PractitionerView[], primaryId: string | null): DoctorItem[] {
+  return team.map(p => ({
+    id: p.id, name: p.name, title: p.title, specialty: p.specialty, role: roleLabel(p.role), primary: p.id === primaryId,
+  }))
+}
+
+export interface CareCard {
+  recordId: string
+  projectId: string
+  recordNo: string
+  title: string
+  place: string
+  careLine: CareLine
+  careLineLabel: string
+  icon: string
+  doctors: DoctorItem[]
+}
+
+export interface HomeModel {
+  greeting: string
+  name: string
+  needsProfile: boolean
+  level: { label: string; tone: string }
+  headline: string
+  readings: { code: string; name: string; value: string; text: string; tone: string }[]
+  care: CareCard[]
+  pending: { id: string; title: string; place: string; since: string }[]
+  persons: { id: string; name: string; active: boolean }[]
+  isStaff: boolean
+  themeStyle: string
+}
+
+export const RELATION_LABEL: Record<string, string> = { self: "本人", child: "孩子", parent: "父母", spouse: "配偶", other: "其他" }
+
+export function homeModel(home: HomeView, hour: number): HomeModel {
+  const lvl = LEVEL[home.status.level]
+  return {
+    greeting: greeting(hour),
+    name: home.person.name || "你好",
+    needsProfile: !home.profile_complete,
+    level: { label: lvl.label, tone: lvl.tone },
+    headline: home.status.headline,
+    readings: home.status.readings.map(r => ({
+      code: r.code, name: r.name, value: formatReading(r), text: READING_TONE[r.status].text, tone: READING_TONE[r.status].tone,
+    })),
+    care: home.care.map(c => ({
+      recordId: c.record.id,
+      projectId: c.project.id,
+      recordNo: c.record.record_no,
+      title: c.project.name,
+      place: [c.project.org.name, c.project.department?.name].filter(Boolean).join(" · "),
+      careLine: c.project.care_line,
+      careLineLabel: CARE_LINE_LABEL[c.project.care_line],
+      icon: CARE_LINE_ICON[c.project.care_line],
+      doctors: doctorItems(c.care_team, c.record.primary_practitioner_id),
+    })),
+    pending: home.pending.map(r => ({
+      id: r.id, title: r.project.name, place: r.project.org.name, since: r.created_at.slice(0, 10),
+    })),
+    persons: home.persons.map(p => ({
+      id: p.id, name: p.name || RELATION_LABEL[p.relation] || "", active: p.id === home.person.id,
+    })),
+    isStaff: home.is_staff,
+    themeStyle: themeStyle(home.theme),
+  }
+}
+
+export const REQUEST_STATUS_TEXT: Record<RequestView["status"], string> = {
+  pending: "等待机构确认建档", approved: "已建档", rejected: "未通过", withdrawn: "已撤回",
+}
+
+export interface ReviewItem {
+  id: string
+  person: string
+  detail: string
+  project: string
+  inviter: string
+  intake: { label: string; value: string }[]
+  since: string
+}
+
+/** Admin queue entry. Intake values are shown with their template labels. */
+export function reviewItem(r: RequestView, fields: FieldDef[]): ReviewItem {
+  const sex = r.person.sex === "female" ? "女" : r.person.sex === "male" ? "男" : ""
+  return {
+    id: r.id,
+    person: r.person.name,
+    detail: [sex, r.person.birth_date, r.person.phone_masked].filter(Boolean).join(" · "),
+    project: `${r.project.org.name} · ${r.project.name}`,
+    inviter: `${r.channel === "qr" ? "扫码" : "邀请卡"} · ${r.inviter_name}`,
+    intake: fields
+      .filter(f => r.intake[f.key])
+      .map(f => {
+        const raw = r.intake[f.key] ?? ""
+        const opt = f.options?.find(o => o.value === raw)
+        return { label: f.label.zh ?? f.key, value: opt?.label.zh ?? raw }
+      }),
+    since: r.created_at.slice(0, 16).replace("T", " "),
+  }
+}
+
+export function staffProjects(list: ManagedProject[]): { id: string; title: string; place: string; role: string; canQr: boolean; pending: number }[] {
+  return list.map(m => ({
+    id: m.project.id,
+    title: m.project.name,
+    place: [m.project.org.name, m.project.department?.name].filter(Boolean).join(" · "),
+    role: roleLabel(m.my_role),
+    canQr: m.can_invite_qr,
+    pending: m.pending_count,
+  }))
+}
+
+// ---- invitation entry ------------------------------------------------------
+
+const TOKEN = /^[0-9a-f]{20}$/
+
+/**
+ * Token from page options. A shared card opens `pages/invite/invite?t=<token>`;
+ * a QR code from wxacode.getUnlimited arrives as `scene=t%3D<token>`.
+ */
+export function inviteToken(options: Record<string, string | undefined>): string | null {
+  const direct = options.t?.trim()
+  if (direct && TOKEN.test(direct)) return direct
+  if (options.scene) {
+    let scene = options.scene
+    try {
+      scene = decodeURIComponent(scene)
+    } catch {
+      return null
+    }
+    for (const part of scene.split("&")) {
+      const [k, v] = part.split("=")
+      if (k === "t" && v && TOKEN.test(v)) return v
+    }
+  }
+  return null
+}
+
+// ---- client-side form checks (the server re-checks everything) ----------
+
+const PHONE = /^1\d{10}$/
+const DATE = /^\d{4}-\d{2}-\d{2}$/
+
+export function profileError(p: { name: string; sex: string; birth_date: string; phone: string }, today: string): string | null {
+  if (!p.name.trim()) return "请填写姓名"
+  if (p.name.trim().length > 40) return "姓名最多 40 字"
+  if (p.sex !== "female" && p.sex !== "male") return "请选择性别"
+  if (!DATE.test(p.birth_date) || p.birth_date > today || p.birth_date < "1900-01-01") return "请填写有效的出生日期"
+  if (!PHONE.test(p.phone)) return "请填写 11 位手机号"
+  return null
+}
+
+export function intakeError(fields: FieldDef[], values: Record<string, string>): string | null {
+  for (const f of fields) {
+    const v = (values[f.key] ?? "").trim()
+    const label = f.label.zh ?? f.key
+    if (!v) {
+      if (f.required) return `请填写${label}`
+      continue
+    }
+    if (f.kind === "select" && !f.options?.some(o => o.value === v)) return `请选择${label}`
+    if (f.kind === "date" && !DATE.test(v)) return `${label}格式应为 年-月-日`
+    if (f.kind === "phone" && !PHONE.test(v)) return `${label}须为 11 位手机号`
+  }
+  return null
+}
+
+/** Form rows for a WXML picker: option labels plus the selected index. */
+export function fieldRows(fields: FieldDef[], values: Record<string, string>) {
+  return fields.map(f => {
+    const labels = (f.options ?? []).map(o => o.label.zh ?? o.value)
+    const index = (f.options ?? []).findIndex(o => o.value === values[f.key])
+    return {
+      key: f.key,
+      label: f.label.zh ?? f.key,
+      kind: f.kind,
+      required: f.required,
+      labels,
+      index,
+      value: values[f.key] ?? "",
+      display: index >= 0 ? labels[index] : values[f.key] ?? "",
+    }
+  })
+}

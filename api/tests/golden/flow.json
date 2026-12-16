@@ -1,0 +1,2702 @@
+{
+  "calls": [
+    {
+      "body": null,
+      "method": "GET",
+      "name": "health",
+      "path": "/health",
+      "response": {
+        "data": {
+          "api_version": "1.0.0",
+          "auth": {
+            "dev": true,
+            "wechat": false
+          },
+          "ok": true,
+          "schema_version": "1",
+          "templates_version": "0.1.0"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": null,
+      "method": "GET",
+      "name": "templates",
+      "path": "/templates",
+      "response": {
+        "data": {
+          "org_kinds": [
+            {
+              "id": "hospital",
+              "names": {
+                "en": "Hospital",
+                "zh": "医院"
+              }
+            },
+            {
+              "id": "clinic",
+              "names": {
+                "en": "Clinic",
+                "zh": "诊所 / 社区卫生中心"
+              }
+            },
+            {
+              "id": "school",
+              "names": {
+                "en": "School or academy",
+                "zh": "学校 / 学院"
+              }
+            },
+            {
+              "id": "company",
+              "names": {
+                "en": "Company",
+                "zh": "企业"
+              }
+            }
+          ],
+          "profile_fields": [
+            {
+              "key": "name",
+              "kind": "text",
+              "label": {
+                "en": "Name",
+                "zh": "姓名"
+              },
+              "required": true
+            },
+            {
+              "key": "sex",
+              "kind": "select",
+              "label": {
+                "en": "Sex",
+                "zh": "性别"
+              },
+              "options": [
+                {
+                  "label": {
+                    "en": "Female",
+                    "zh": "女"
+                  },
+                  "value": "female"
+                },
+                {
+                  "label": {
+                    "en": "Male",
+                    "zh": "男"
+                  },
+                  "value": "male"
+                }
+              ],
+              "required": true
+            },
+            {
+              "key": "birth_date",
+              "kind": "date",
+              "label": {
+                "en": "Date of birth",
+                "zh": "出生日期"
+              },
+              "required": true
+            },
+            {
+              "key": "phone",
+              "kind": "phone",
+              "label": {
+                "en": "Mobile",
+                "zh": "手机号"
+              },
+              "required": true
+            }
+          ],
+          "templates": [
+            {
+              "care_line": "dental",
+              "code": "dental",
+              "department_hint": {
+                "en": "Stomatology",
+                "zh": "口腔科"
+              },
+              "intake": [
+                {
+                  "key": "chief_concern",
+                  "kind": "select",
+                  "label": {
+                    "en": "Main concern",
+                    "zh": "主要诉求"
+                  },
+                  "options": [
+                    {
+                      "label": {
+                        "en": "Check-up",
+                        "zh": "定期检查"
+                      },
+                      "value": "checkup"
+                    },
+                    {
+                      "label": {
+                        "en": "Pain or sensitivity",
+                        "zh": "牙痛 / 敏感"
+                      },
+                      "value": "pain"
+                    },
+                    {
+                      "label": {
+                        "en": "Orthodontics",
+                        "zh": "正畸咨询"
+                      },
+                      "value": "ortho"
+                    },
+                    {
+                      "label": {
+                        "en": "Children's dental",
+                        "zh": "儿童口腔"
+                      },
+                      "value": "child"
+                    }
+                  ],
+                  "required": true
+                },
+                {
+                  "key": "allergies",
+                  "kind": "text",
+                  "label": {
+                    "en": "Allergies",
+                    "zh": "过敏史"
+                  },
+                  "required": false
+                },
+                {
+                  "key": "guardian_name",
+                  "kind": "text",
+                  "label": {
+                    "en": "Guardian (minors)",
+                    "zh": "监护人（未成年）"
+                  },
+                  "required": false
+                }
+              ],
+              "names": {
+                "en": "Dental care",
+                "zh": "口腔健康管理"
+              },
+              "org_kinds": [
+                "hospital",
+                "clinic",
+                "school"
+              ],
+              "staff_roles": [
+                "doctor",
+                "hygienist",
+                "nurse",
+                "coordinator"
+              ]
+            },
+            {
+              "care_line": "general",
+              "code": "general",
+              "department_hint": {
+                "en": "General practice",
+                "zh": "全科"
+              },
+              "intake": [
+                {
+                  "key": "conditions",
+                  "kind": "select",
+                  "label": {
+                    "en": "Long-term conditions",
+                    "zh": "慢病情况"
+                  },
+                  "options": [
+                    {
+                      "label": {
+                        "en": "None",
+                        "zh": "无"
+                      },
+                      "value": "none"
+                    },
+                    {
+                      "label": {
+                        "en": "Hypertension",
+                        "zh": "高血压"
+                      },
+                      "value": "hypertension"
+                    },
+                    {
+                      "label": {
+                        "en": "Diabetes",
+                        "zh": "糖尿病"
+                      },
+                      "value": "diabetes"
+                    },
+                    {
+                      "label": {
+                        "en": "Several",
+                        "zh": "多种慢病"
+                      },
+                      "value": "multiple"
+                    }
+                  ],
+                  "required": true
+                },
+                {
+                  "key": "allergies",
+                  "kind": "text",
+                  "label": {
+                    "en": "Allergies",
+                    "zh": "过敏史"
+                  },
+                  "required": false
+                }
+              ],
+              "names": {
+                "en": "Family doctor and general health",
+                "zh": "家庭医生 · 全身健康"
+              },
+              "org_kinds": [
+                "hospital",
+                "clinic"
+              ],
+              "staff_roles": [
+                "doctor",
+                "nurse",
+                "coordinator"
+              ]
+            },
+            {
+              "care_line": "oncology_epro",
+              "code": "oncology_epro",
+              "department_hint": {
+                "en": "Oncology",
+                "zh": "肿瘤科"
+              },
+              "intake": [
+                {
+                  "key": "diagnosis",
+                  "kind": "text",
+                  "label": {
+                    "en": "Diagnosis",
+                    "zh": "诊断"
+                  },
+                  "required": true
+                },
+                {
+                  "key": "treatment_start",
+                  "kind": "date",
+                  "label": {
+                    "en": "Treatment start",
+                    "zh": "治疗开始日期"
+                  },
+                  "required": true
+                }
+              ],
+              "names": {
+                "en": "Oncology ePRO follow-up",
+                "zh": "肿瘤随访 ePRO"
+              },
+              "org_kinds": [
+                "hospital"
+              ],
+              "staff_roles": [
+                "doctor",
+                "nurse",
+                "coordinator"
+              ]
+            },
+            {
+              "care_line": "general",
+              "code": "school_health",
+              "department_hint": {
+                "en": "School health office",
+                "zh": "校医室"
+              },
+              "intake": [
+                {
+                  "key": "class_name",
+                  "kind": "text",
+                  "label": {
+                    "en": "Class",
+                    "zh": "班级"
+                  },
+                  "required": true
+                },
+                {
+                  "key": "guardian_name",
+                  "kind": "text",
+                  "label": {
+                    "en": "Guardian",
+                    "zh": "监护人"
+                  },
+                  "required": true
+                },
+                {
+                  "key": "guardian_phone",
+                  "kind": "phone",
+                  "label": {
+                    "en": "Guardian mobile",
+                    "zh": "监护人手机"
+                  },
+                  "required": true
+                }
+              ],
+              "names": {
+                "en": "Student health record",
+                "zh": "学生健康档案"
+              },
+              "org_kinds": [
+                "school"
+              ],
+              "staff_roles": [
+                "doctor",
+                "nurse",
+                "coordinator"
+              ]
+            },
+            {
+              "care_line": "general",
+              "code": "workplace_health",
+              "department_hint": {
+                "en": "Occupational health",
+                "zh": "职业健康室"
+              },
+              "intake": [
+                {
+                  "key": "employee_no",
+                  "kind": "text",
+                  "label": {
+                    "en": "Employee number",
+                    "zh": "工号"
+                  },
+                  "required": true
+                },
+                {
+                  "key": "work_unit",
+                  "kind": "text",
+                  "label": {
+                    "en": "Team",
+                    "zh": "所在部门"
+                  },
+                  "required": false
+                }
+              ],
+              "names": {
+                "en": "Workplace health",
+                "zh": "员工健康管理"
+              },
+              "org_kinds": [
+                "company"
+              ],
+              "staff_roles": [
+                "doctor",
+                "nurse",
+                "coordinator"
+              ]
+            }
+          ],
+          "version": "0.1.0"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "code": "doctor_lin"
+      },
+      "method": "POST",
+      "name": "login doctor_lin",
+      "path": "/auth/dev",
+      "response": {
+        "data": {
+          "expires_at": "2026-12-31T09:00:18Z",
+          "me": {
+            "account": {
+              "display_name": "林知远",
+              "id": "acc_doctor_lin",
+              "theme": "companion"
+            },
+            "missing_fields": [
+              "sex",
+              "birth_date",
+              "phone"
+            ],
+            "persons": [
+              {
+                "birth_date": "",
+                "id": "per_doctor_lin",
+                "name": "林知远",
+                "phone": "",
+                "relation": "self",
+                "sex": ""
+              }
+            ],
+            "profile_complete": false,
+            "roles": [
+              {
+                "org_id": "org_renhe",
+                "org_name": "仁和医院",
+                "project_name": "口腔健康管理",
+                "role": "staff",
+                "scope_id": "prj_rh_dental",
+                "scope_kind": "project"
+              }
+            ],
+            "self_person": {
+              "birth_date": "",
+              "id": "per_doctor_lin",
+              "name": "林知远",
+              "phone": "",
+              "relation": "self",
+              "sex": ""
+            }
+          },
+          "token": "000000000002f1e7b9b1000000000002f1e7b9b2"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": null,
+      "method": "GET",
+      "name": "staff projects (doctor)",
+      "path": "/staff/projects",
+      "response": {
+        "data": [
+          {
+            "can_approve": false,
+            "can_invite_qr": false,
+            "care_team": [
+              {
+                "department": "口腔科",
+                "id": "pr_lin",
+                "name": "林知远",
+                "role": "doctor",
+                "specialty": "儿童口腔、牙周",
+                "title": "主治医师"
+              },
+              {
+                "department": "口腔科",
+                "id": "pr_wu",
+                "name": "吴清",
+                "role": "hygienist",
+                "specialty": "洁治与刷牙指导",
+                "title": "口腔卫生士"
+              }
+            ],
+            "my_role": "staff",
+            "pending_count": 0,
+            "project": {
+              "care_line": "dental",
+              "department": {
+                "id": "dep_rh_kq",
+                "name": "口腔科"
+              },
+              "id": "prj_rh_dental",
+              "name": "口腔健康管理",
+              "org": {
+                "city": "上海",
+                "id": "org_renhe",
+                "kind": "hospital",
+                "name": "仁和医院"
+              },
+              "status": "active",
+              "template_code": "dental",
+              "template_name": "口腔健康管理"
+            }
+          }
+        ]
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "channel": "qr"
+      },
+      "method": "POST",
+      "name": "doctor cannot make a QR poster",
+      "path": "/projects/prj_rh_dental/invitations",
+      "response": {
+        "error": {
+          "code": "forbidden",
+          "message": "项目二维码由机构或项目管理员生成"
+        }
+      },
+      "status": 403
+    },
+    {
+      "body": {
+        "channel": "card"
+      },
+      "method": "POST",
+      "name": "doctor cannot invite to another project",
+      "path": "/projects/prj_rh_gp/invitations",
+      "response": {
+        "error": {
+          "code": "forbidden",
+          "message": "只有本项目的医护或管理员可以邀请"
+        }
+      },
+      "status": 403
+    },
+    {
+      "body": {
+        "channel": "card",
+        "invitee_name": "王女士"
+      },
+      "method": "POST",
+      "name": "doctor shares a card",
+      "path": "/projects/prj_rh_dental/invitations",
+      "response": {
+        "data": {
+          "channel": "card",
+          "expires_at": "2026-12-08T09:00:23Z",
+          "id": "inv_0004",
+          "max_uses": 1,
+          "share": {
+            "path": "/pages/invite/invite?t=000000000002f1e7b9b3",
+            "scene": "t=000000000002f1e7b9b3",
+            "subtitle": "仁和医院 · 口腔科",
+            "title": "王女士，林知远主治医师邀请您加入「口腔健康管理」"
+          },
+          "token": "000000000002f1e7b9b3"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": null,
+      "method": "GET",
+      "name": "preview (anonymous)",
+      "path": "/invite/000000000002f1e7b9b3",
+      "response": {
+        "data": {
+          "channel": "card",
+          "intake": [
+            {
+              "key": "chief_concern",
+              "kind": "select",
+              "label": {
+                "en": "Main concern",
+                "zh": "主要诉求"
+              },
+              "options": [
+                {
+                  "label": {
+                    "en": "Check-up",
+                    "zh": "定期检查"
+                  },
+                  "value": "checkup"
+                },
+                {
+                  "label": {
+                    "en": "Pain or sensitivity",
+                    "zh": "牙痛 / 敏感"
+                  },
+                  "value": "pain"
+                },
+                {
+                  "label": {
+                    "en": "Orthodontics",
+                    "zh": "正畸咨询"
+                  },
+                  "value": "ortho"
+                },
+                {
+                  "label": {
+                    "en": "Children's dental",
+                    "zh": "儿童口腔"
+                  },
+                  "value": "child"
+                }
+              ],
+              "required": true
+            },
+            {
+              "key": "allergies",
+              "kind": "text",
+              "label": {
+                "en": "Allergies",
+                "zh": "过敏史"
+              },
+              "required": false
+            },
+            {
+              "key": "guardian_name",
+              "kind": "text",
+              "label": {
+                "en": "Guardian (minors)",
+                "zh": "监护人（未成年）"
+              },
+              "required": false
+            }
+          ],
+          "invitee_name": "王女士",
+          "inviter_name": "林知远主治医师",
+          "mine": null,
+          "practitioner": {
+            "department": "口腔科",
+            "id": "pr_lin",
+            "name": "林知远",
+            "role": "doctor",
+            "specialty": "儿童口腔、牙周",
+            "title": "主治医师"
+          },
+          "profile_fields": [
+            {
+              "key": "name",
+              "kind": "text",
+              "label": {
+                "en": "Name",
+                "zh": "姓名"
+              },
+              "required": true
+            },
+            {
+              "key": "sex",
+              "kind": "select",
+              "label": {
+                "en": "Sex",
+                "zh": "性别"
+              },
+              "options": [
+                {
+                  "label": {
+                    "en": "Female",
+                    "zh": "女"
+                  },
+                  "value": "female"
+                },
+                {
+                  "label": {
+                    "en": "Male",
+                    "zh": "男"
+                  },
+                  "value": "male"
+                }
+              ],
+              "required": true
+            },
+            {
+              "key": "birth_date",
+              "kind": "date",
+              "label": {
+                "en": "Date of birth",
+                "zh": "出生日期"
+              },
+              "required": true
+            },
+            {
+              "key": "phone",
+              "kind": "phone",
+              "label": {
+                "en": "Mobile",
+                "zh": "手机号"
+              },
+              "required": true
+            }
+          ],
+          "project": {
+            "care_line": "dental",
+            "department": {
+              "id": "dep_rh_kq",
+              "name": "口腔科"
+            },
+            "id": "prj_rh_dental",
+            "name": "口腔健康管理",
+            "org": {
+              "city": "上海",
+              "id": "org_renhe",
+              "kind": "hospital",
+              "name": "仁和医院"
+            },
+            "status": "active",
+            "template_code": "dental",
+            "template_name": "口腔健康管理"
+          },
+          "reason": null,
+          "valid": true
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "code": "wang"
+      },
+      "method": "POST",
+      "name": "login wang",
+      "path": "/auth/dev",
+      "response": {
+        "data": {
+          "expires_at": "2026-12-31T09:00:28Z",
+          "me": {
+            "account": {
+              "display_name": "",
+              "id": "acc_0005",
+              "theme": "companion"
+            },
+            "missing_fields": [
+              "name",
+              "sex",
+              "birth_date",
+              "phone"
+            ],
+            "persons": [
+              {
+                "birth_date": "",
+                "id": "per_0006",
+                "name": "",
+                "phone": "",
+                "relation": "self",
+                "sex": ""
+              }
+            ],
+            "profile_complete": false,
+            "roles": [],
+            "self_person": {
+              "birth_date": "",
+              "id": "per_0006",
+              "name": "",
+              "phone": "",
+              "relation": "self",
+              "sex": ""
+            }
+          },
+          "token": "000000000002f1e7b9b7000000000002f1e7b9b8"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": null,
+      "method": "GET",
+      "name": "me (new account)",
+      "path": "/me",
+      "response": {
+        "data": {
+          "account": {
+            "display_name": "",
+            "id": "acc_0005",
+            "theme": "companion"
+          },
+          "missing_fields": [
+            "name",
+            "sex",
+            "birth_date",
+            "phone"
+          ],
+          "persons": [
+            {
+              "birth_date": "",
+              "id": "per_0006",
+              "name": "",
+              "phone": "",
+              "relation": "self",
+              "sex": ""
+            }
+          ],
+          "profile_complete": false,
+          "roles": [],
+          "self_person": {
+            "birth_date": "",
+            "id": "per_0006",
+            "name": "",
+            "phone": "",
+            "relation": "self",
+            "sex": ""
+          }
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": null,
+      "method": "GET",
+      "name": "home before 建档",
+      "path": "/home",
+      "response": {
+        "data": {
+          "care": [],
+          "is_staff": false,
+          "pending": [],
+          "person": {
+            "birth_date": "",
+            "id": "per_0006",
+            "name": "",
+            "phone": "",
+            "relation": "self",
+            "sex": ""
+          },
+          "persons": [
+            {
+              "birth_date": "",
+              "id": "per_0006",
+              "name": "",
+              "phone_masked": "",
+              "relation": "self",
+              "sex": ""
+            }
+          ],
+          "profile_complete": false,
+          "status": {
+            "headline": "还没有健康记录，先记一次血压或体重吧",
+            "level": "unknown",
+            "readings": []
+          },
+          "theme": "companion"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "intake": {
+          "chief_concern": "checkup"
+        }
+      },
+      "method": "POST",
+      "name": "accept needs a profile",
+      "path": "/invite/000000000002f1e7b9b3/accept",
+      "response": {
+        "error": {
+          "code": "profile_incomplete",
+          "message": "请先完善个人资料：name, sex, birth_date, phone"
+        }
+      },
+      "status": 400
+    },
+    {
+      "body": {
+        "birth_date": "1978-05-02",
+        "name": "王丽",
+        "phone": "12345",
+        "sex": "female"
+      },
+      "method": "PUT",
+      "name": "bad phone",
+      "path": "/me/profile",
+      "response": {
+        "error": {
+          "code": "bad_phone",
+          "message": "请填写 11 位手机号"
+        }
+      },
+      "status": 400
+    },
+    {
+      "body": {
+        "birth_date": "1978-05-02",
+        "name": "王丽",
+        "phone": "13812345678",
+        "sex": "female"
+      },
+      "method": "PUT",
+      "name": "complete profile",
+      "path": "/me/profile",
+      "response": {
+        "data": {
+          "account": {
+            "display_name": "王丽",
+            "id": "acc_0005",
+            "theme": "companion"
+          },
+          "missing_fields": [],
+          "persons": [
+            {
+              "birth_date": "1978-05-02",
+              "id": "per_0006",
+              "name": "王丽",
+              "phone": "13812345678",
+              "relation": "self",
+              "sex": "female"
+            }
+          ],
+          "profile_complete": true,
+          "roles": [],
+          "self_person": {
+            "birth_date": "1978-05-02",
+            "id": "per_0006",
+            "name": "王丽",
+            "phone": "13812345678",
+            "relation": "self",
+            "sex": "female"
+          }
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "intake": {}
+      },
+      "method": "POST",
+      "name": "intake required",
+      "path": "/invite/000000000002f1e7b9b3/accept",
+      "response": {
+        "error": {
+          "code": "intake_required",
+          "message": "请填写主要诉求"
+        }
+      },
+      "status": 400
+    },
+    {
+      "body": {
+        "intake": {
+          "chief_concern": "nope"
+        }
+      },
+      "method": "POST",
+      "name": "intake option",
+      "path": "/invite/000000000002f1e7b9b3/accept",
+      "response": {
+        "error": {
+          "code": "bad_intake",
+          "message": "主要诉求填写有误"
+        }
+      },
+      "status": 400
+    },
+    {
+      "body": {
+        "intake": {
+          "allergies": "青霉素",
+          "chief_concern": "pain"
+        }
+      },
+      "method": "POST",
+      "name": "accept invitation",
+      "path": "/invite/000000000002f1e7b9b3/accept",
+      "response": {
+        "data": {
+          "channel": "card",
+          "created_at": "2026-12-01T09:00:44Z",
+          "decided_at": null,
+          "id": "req_0009",
+          "intake": {
+            "allergies": "青霉素",
+            "chief_concern": "pain"
+          },
+          "inviter_name": "林知远主治医师",
+          "note": "",
+          "person": {
+            "birth_date": "1978-05-02",
+            "id": "per_0006",
+            "name": "王丽",
+            "phone_masked": "138****5678",
+            "relation": "self",
+            "sex": "female"
+          },
+          "project": {
+            "care_line": "dental",
+            "department": {
+              "id": "dep_rh_kq",
+              "name": "口腔科"
+            },
+            "id": "prj_rh_dental",
+            "name": "口腔健康管理",
+            "org": {
+              "city": "上海",
+              "id": "org_renhe",
+              "kind": "hospital",
+              "name": "仁和医院"
+            },
+            "status": "active",
+            "template_code": "dental",
+            "template_name": "口腔健康管理"
+          },
+          "record": null,
+          "status": "pending"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "code": "li"
+      },
+      "method": "POST",
+      "name": "login li",
+      "path": "/auth/dev",
+      "response": {
+        "data": {
+          "expires_at": "2026-12-31T09:00:48Z",
+          "me": {
+            "account": {
+              "display_name": "",
+              "id": "acc_0010",
+              "theme": "companion"
+            },
+            "missing_fields": [
+              "name",
+              "sex",
+              "birth_date",
+              "phone"
+            ],
+            "persons": [
+              {
+                "birth_date": "",
+                "id": "per_0011",
+                "name": "",
+                "phone": "",
+                "relation": "self",
+                "sex": ""
+              }
+            ],
+            "profile_complete": false,
+            "roles": [],
+            "self_person": {
+              "birth_date": "",
+              "id": "per_0011",
+              "name": "",
+              "phone": "",
+              "relation": "self",
+              "sex": ""
+            }
+          },
+          "token": "000000000002f1e7b9bc000000000002f1e7b9bd"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "intake": {
+          "chief_concern": "checkup"
+        }
+      },
+      "method": "POST",
+      "name": "used card",
+      "path": "/invite/000000000002f1e7b9b3/accept",
+      "response": {
+        "error": {
+          "code": "invitation_invalid",
+          "message": "邀请已被使用"
+        }
+      },
+      "status": 410
+    },
+    {
+      "body": null,
+      "method": "GET",
+      "name": "home while pending",
+      "path": "/home",
+      "response": {
+        "data": {
+          "care": [],
+          "is_staff": false,
+          "pending": [
+            {
+              "channel": "card",
+              "created_at": "2026-12-01T09:00:44Z",
+              "decided_at": null,
+              "id": "req_0009",
+              "intake": {
+                "allergies": "青霉素",
+                "chief_concern": "pain"
+              },
+              "inviter_name": "林知远主治医师",
+              "note": "",
+              "person": {
+                "birth_date": "1978-05-02",
+                "id": "per_0006",
+                "name": "王丽",
+                "phone_masked": "138****5678",
+                "relation": "self",
+                "sex": "female"
+              },
+              "project": {
+                "care_line": "dental",
+                "department": {
+                  "id": "dep_rh_kq",
+                  "name": "口腔科"
+                },
+                "id": "prj_rh_dental",
+                "name": "口腔健康管理",
+                "org": {
+                  "city": "上海",
+                  "id": "org_renhe",
+                  "kind": "hospital",
+                  "name": "仁和医院"
+                },
+                "status": "active",
+                "template_code": "dental",
+                "template_name": "口腔健康管理"
+              },
+              "record": null,
+              "status": "pending"
+            }
+          ],
+          "person": {
+            "birth_date": "1978-05-02",
+            "id": "per_0006",
+            "name": "王丽",
+            "phone": "13812345678",
+            "relation": "self",
+            "sex": "female"
+          },
+          "persons": [
+            {
+              "birth_date": "1978-05-02",
+              "id": "per_0006",
+              "name": "王丽",
+              "phone_masked": "138****5678",
+              "relation": "self",
+              "sex": "female"
+            }
+          ],
+          "profile_complete": true,
+          "status": {
+            "headline": "还没有健康记录，先记一次血压或体重吧",
+            "level": "unknown",
+            "readings": []
+          },
+          "theme": "companion"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": null,
+      "method": "GET",
+      "name": "doctor sees no queue",
+      "path": "/staff/requests",
+      "response": {
+        "data": []
+      },
+      "status": 200
+    },
+    {
+      "body": null,
+      "method": "POST",
+      "name": "doctor cannot approve",
+      "path": "/requests/req_0009/approve",
+      "response": {
+        "error": {
+          "code": "forbidden",
+          "message": "只有机构或项目管理员可以确认建档"
+        }
+      },
+      "status": 403
+    },
+    {
+      "body": {
+        "code": "pa_dental"
+      },
+      "method": "POST",
+      "name": "login pa_dental",
+      "path": "/auth/dev",
+      "response": {
+        "data": {
+          "expires_at": "2026-12-31T09:00:54Z",
+          "me": {
+            "account": {
+              "display_name": "口腔科项目管理员",
+              "id": "acc_pa_dental",
+              "theme": "companion"
+            },
+            "missing_fields": [
+              "sex",
+              "birth_date",
+              "phone"
+            ],
+            "persons": [
+              {
+                "birth_date": "",
+                "id": "per_pa_dental",
+                "name": "口腔科项目管理员",
+                "phone": "",
+                "relation": "self",
+                "sex": ""
+              }
+            ],
+            "profile_complete": false,
+            "roles": [
+              {
+                "org_id": "org_renhe",
+                "org_name": "仁和医院",
+                "project_name": "口腔健康管理",
+                "role": "project_admin",
+                "scope_id": "prj_rh_dental",
+                "scope_kind": "project"
+              }
+            ],
+            "self_person": {
+              "birth_date": "",
+              "id": "per_pa_dental",
+              "name": "口腔科项目管理员",
+              "phone": "",
+              "relation": "self",
+              "sex": ""
+            }
+          },
+          "token": "000000000002f1e7b9be000000000002f1e7b9bf"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": null,
+      "method": "GET",
+      "name": "admin queue",
+      "path": "/staff/requests?status=pending",
+      "response": {
+        "data": [
+          {
+            "channel": "card",
+            "created_at": "2026-12-01T09:00:44Z",
+            "decided_at": null,
+            "id": "req_0009",
+            "intake": {
+              "allergies": "青霉素",
+              "chief_concern": "pain"
+            },
+            "inviter_name": "林知远主治医师",
+            "note": "",
+            "person": {
+              "birth_date": "1978-05-02",
+              "id": "per_0006",
+              "name": "王丽",
+              "phone_masked": "138****5678",
+              "relation": "self",
+              "sex": "female"
+            },
+            "project": {
+              "care_line": "dental",
+              "department": {
+                "id": "dep_rh_kq",
+                "name": "口腔科"
+              },
+              "id": "prj_rh_dental",
+              "name": "口腔健康管理",
+              "org": {
+                "city": "上海",
+                "id": "org_renhe",
+                "kind": "hospital",
+                "name": "仁和医院"
+              },
+              "status": "active",
+              "template_code": "dental",
+              "template_name": "口腔健康管理"
+            },
+            "record": null,
+            "status": "pending"
+          }
+        ]
+      },
+      "status": 200
+    },
+    {
+      "body": null,
+      "method": "POST",
+      "name": "approve → 建档",
+      "path": "/requests/req_0009/approve",
+      "response": {
+        "data": {
+          "channel": "card",
+          "created_at": "2026-12-01T09:00:44Z",
+          "decided_at": "2026-12-01T09:00:57Z",
+          "id": "req_0009",
+          "intake": {
+            "allergies": "青霉素",
+            "chief_concern": "pain"
+          },
+          "inviter_name": "林知远主治医师",
+          "note": "",
+          "person": {
+            "birth_date": "1978-05-02",
+            "id": "per_0006",
+            "name": "王丽",
+            "phone_masked": "138****5678",
+            "relation": "self",
+            "sex": "female"
+          },
+          "project": {
+            "care_line": "dental",
+            "department": {
+              "id": "dep_rh_kq",
+              "name": "口腔科"
+            },
+            "id": "prj_rh_dental",
+            "name": "口腔健康管理",
+            "org": {
+              "city": "上海",
+              "id": "org_renhe",
+              "kind": "hospital",
+              "name": "仁和医院"
+            },
+            "status": "active",
+            "template_code": "dental",
+            "template_name": "口腔健康管理"
+          },
+          "record": {
+            "created_at": "2026-12-01T09:00:57Z",
+            "id": "rec_0016",
+            "person_id": "per_0006",
+            "primary_practitioner_id": "pr_lin",
+            "project_id": "prj_rh_dental",
+            "record_no": "RH-KQ-2026-0001",
+            "status": "active"
+          },
+          "status": "approved"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": null,
+      "method": "POST",
+      "name": "approve twice",
+      "path": "/requests/req_0009/approve",
+      "response": {
+        "error": {
+          "code": "not_pending",
+          "message": "该申请已处理"
+        }
+      },
+      "status": 409
+    },
+    {
+      "body": {
+        "code": "bp_sys",
+        "value": 120
+      },
+      "method": "POST",
+      "name": "vital bounds",
+      "path": "/persons/per_0000/observations",
+      "response": {
+        "error": {
+          "code": "not_found",
+          "message": "家庭成员不存在"
+        }
+      },
+      "status": 404
+    },
+    {
+      "body": {
+        "code": "bp_sys",
+        "value": 400
+      },
+      "method": "POST",
+      "name": "vital out of bounds",
+      "path": "/persons/per_0006/observations",
+      "response": {
+        "error": {
+          "code": "vital_out_of_bounds",
+          "message": "收缩压须在 60–260 mmHg 之间"
+        }
+      },
+      "status": 400
+    },
+    {
+      "body": {
+        "code": "bp_sys",
+        "value": 146
+      },
+      "method": "POST",
+      "name": "log bp_sys",
+      "path": "/persons/per_0006/observations",
+      "response": {
+        "data": {
+          "at": "2026-12-01T09:01:03Z",
+          "code": "bp_sys",
+          "name": "收缩压",
+          "status": "high",
+          "unit": "mmHg",
+          "value": 146.0
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "code": "weight",
+        "value": 58.26
+      },
+      "method": "POST",
+      "name": "log weight",
+      "path": "/persons/per_0006/observations",
+      "response": {
+        "data": {
+          "at": "2026-12-01T09:01:05Z",
+          "code": "weight",
+          "name": "体重",
+          "status": "unrated",
+          "unit": "kg",
+          "value": 58.3
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "theme": "atelier"
+      },
+      "method": "PUT",
+      "name": "set theme",
+      "path": "/me/theme",
+      "response": {
+        "data": {
+          "display_name": "王丽",
+          "id": "acc_0005",
+          "theme": "atelier"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": null,
+      "method": "GET",
+      "name": "home after 建档",
+      "path": "/home",
+      "response": {
+        "data": {
+          "care": [
+            {
+              "care_team": [
+                {
+                  "department": "口腔科",
+                  "id": "pr_lin",
+                  "name": "林知远",
+                  "role": "doctor",
+                  "specialty": "儿童口腔、牙周",
+                  "title": "主治医师"
+                },
+                {
+                  "department": "口腔科",
+                  "id": "pr_wu",
+                  "name": "吴清",
+                  "role": "hygienist",
+                  "specialty": "洁治与刷牙指导",
+                  "title": "口腔卫生士"
+                }
+              ],
+              "project": {
+                "care_line": "dental",
+                "department": {
+                  "id": "dep_rh_kq",
+                  "name": "口腔科"
+                },
+                "id": "prj_rh_dental",
+                "name": "口腔健康管理",
+                "org": {
+                  "city": "上海",
+                  "id": "org_renhe",
+                  "kind": "hospital",
+                  "name": "仁和医院"
+                },
+                "status": "active",
+                "template_code": "dental",
+                "template_name": "口腔健康管理"
+              },
+              "record": {
+                "created_at": "2026-12-01T09:00:57Z",
+                "id": "rec_0016",
+                "person_id": "per_0006",
+                "primary_practitioner_id": "pr_lin",
+                "project_id": "prj_rh_dental",
+                "record_no": "RH-KQ-2026-0001",
+                "status": "active"
+              }
+            }
+          ],
+          "is_staff": false,
+          "pending": [],
+          "person": {
+            "birth_date": "1978-05-02",
+            "id": "per_0006",
+            "name": "王丽",
+            "phone": "13812345678",
+            "relation": "self",
+            "sex": "female"
+          },
+          "persons": [
+            {
+              "birth_date": "1978-05-02",
+              "id": "per_0006",
+              "name": "王丽",
+              "phone_masked": "138****5678",
+              "relation": "self",
+              "sex": "female"
+            }
+          ],
+          "profile_complete": true,
+          "status": {
+            "headline": "1 项需要关注：收缩压偏高",
+            "level": "watch",
+            "readings": [
+              {
+                "at": "2026-12-01T09:01:03Z",
+                "code": "bp_sys",
+                "name": "收缩压",
+                "status": "high",
+                "unit": "mmHg",
+                "value": 146.0
+              },
+              {
+                "at": "2026-12-01T09:01:05Z",
+                "code": "weight",
+                "name": "体重",
+                "status": "unrated",
+                "unit": "kg",
+                "value": 58.3
+              }
+            ]
+          },
+          "theme": "atelier"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "intake": {
+          "chief_concern": "pain"
+        }
+      },
+      "method": "POST",
+      "name": "already enrolled",
+      "path": "/invite/000000000002f1e7b9b3/accept",
+      "response": {
+        "error": {
+          "code": "invitation_invalid",
+          "message": "邀请已被使用"
+        }
+      },
+      "status": 410
+    },
+    {
+      "body": {
+        "code": "admin_renhe"
+      },
+      "method": "POST",
+      "name": "login admin_renhe",
+      "path": "/auth/dev",
+      "response": {
+        "data": {
+          "expires_at": "2026-12-31T09:01:10Z",
+          "me": {
+            "account": {
+              "display_name": "仁和医院管理员",
+              "id": "acc_admin_renhe",
+              "theme": "companion"
+            },
+            "missing_fields": [
+              "sex",
+              "birth_date",
+              "phone"
+            ],
+            "persons": [
+              {
+                "birth_date": "",
+                "id": "per_admin_renhe",
+                "name": "仁和医院管理员",
+                "phone": "",
+                "relation": "self",
+                "sex": ""
+              }
+            ],
+            "profile_complete": false,
+            "roles": [
+              {
+                "org_id": "org_renhe",
+                "org_name": "仁和医院",
+                "project_name": null,
+                "role": "org_admin",
+                "scope_id": "org_renhe",
+                "scope_kind": "org"
+              }
+            ],
+            "self_person": {
+              "birth_date": "",
+              "id": "per_admin_renhe",
+              "name": "仁和医院管理员",
+              "phone": "",
+              "relation": "self",
+              "sex": ""
+            }
+          },
+          "token": "000000000002f1e7b9c3000000000002f1e7b9c4"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": null,
+      "method": "GET",
+      "name": "org admin projects",
+      "path": "/staff/projects",
+      "response": {
+        "data": [
+          {
+            "can_approve": true,
+            "can_invite_qr": true,
+            "care_team": [
+              {
+                "department": "口腔科",
+                "id": "pr_lin",
+                "name": "林知远",
+                "role": "doctor",
+                "specialty": "儿童口腔、牙周",
+                "title": "主治医师"
+              },
+              {
+                "department": "口腔科",
+                "id": "pr_wu",
+                "name": "吴清",
+                "role": "hygienist",
+                "specialty": "洁治与刷牙指导",
+                "title": "口腔卫生士"
+              }
+            ],
+            "my_role": "org_admin",
+            "pending_count": 0,
+            "project": {
+              "care_line": "dental",
+              "department": {
+                "id": "dep_rh_kq",
+                "name": "口腔科"
+              },
+              "id": "prj_rh_dental",
+              "name": "口腔健康管理",
+              "org": {
+                "city": "上海",
+                "id": "org_renhe",
+                "kind": "hospital",
+                "name": "仁和医院"
+              },
+              "status": "active",
+              "template_code": "dental",
+              "template_name": "口腔健康管理"
+            }
+          },
+          {
+            "can_approve": true,
+            "can_invite_qr": true,
+            "care_team": [
+              {
+                "department": "肿瘤科",
+                "id": "pr_zhou",
+                "name": "周岚",
+                "role": "doctor",
+                "specialty": "肿瘤内科",
+                "title": "主任医师"
+              },
+              {
+                "department": "肿瘤科",
+                "id": "pr_xu",
+                "name": "许宁",
+                "role": "nurse",
+                "specialty": "化疗随访",
+                "title": "主管护师"
+              }
+            ],
+            "my_role": "org_admin",
+            "pending_count": 0,
+            "project": {
+              "care_line": "oncology_epro",
+              "department": {
+                "id": "dep_rh_zl",
+                "name": "肿瘤科"
+              },
+              "id": "prj_rh_epro",
+              "name": "化疗随访 C-194",
+              "org": {
+                "city": "上海",
+                "id": "org_renhe",
+                "kind": "hospital",
+                "name": "仁和医院"
+              },
+              "status": "active",
+              "template_code": "oncology_epro",
+              "template_name": "肿瘤随访 ePRO"
+            }
+          },
+          {
+            "can_approve": true,
+            "can_invite_qr": true,
+            "care_team": [
+              {
+                "department": "全科医学科",
+                "id": "pr_he",
+                "name": "何蔚",
+                "role": "doctor",
+                "specialty": "全科医学、高血压",
+                "title": "副主任医师"
+              }
+            ],
+            "my_role": "org_admin",
+            "pending_count": 0,
+            "project": {
+              "care_line": "general",
+              "department": {
+                "id": "dep_rh_qk",
+                "name": "全科医学科"
+              },
+              "id": "prj_rh_gp",
+              "name": "家庭医生签约",
+              "org": {
+                "city": "上海",
+                "id": "org_renhe",
+                "kind": "hospital",
+                "name": "仁和医院"
+              },
+              "status": "active",
+              "template_code": "general",
+              "template_name": "家庭医生 · 全身健康"
+            }
+          }
+        ]
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "channel": "qr"
+      },
+      "method": "POST",
+      "name": "org admin QR poster",
+      "path": "/projects/prj_rh_gp/invitations",
+      "response": {
+        "data": {
+          "channel": "qr",
+          "expires_at": "2027-03-01T09:01:13Z",
+          "id": "inv_0022",
+          "max_uses": null,
+          "share": {
+            "path": "/pages/invite/invite?t=000000000002f1e7b9c5",
+            "scene": "t=000000000002f1e7b9c5",
+            "subtitle": "仁和医院 · 全科医学科",
+            "title": "仁和医院邀请您加入「家庭医生签约」"
+          },
+          "token": "000000000002f1e7b9c5"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "birth_date": "2017-09-01",
+        "name": "王小雨",
+        "relation": "child",
+        "sex": "female"
+      },
+      "method": "POST",
+      "name": "add family member",
+      "path": "/me/persons",
+      "response": {
+        "data": {
+          "birth_date": "2017-09-01",
+          "id": "per_0023",
+          "name": "王小雨",
+          "phone": "",
+          "relation": "child",
+          "sex": "female"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": null,
+      "method": "GET",
+      "name": "preview QR (signed in)",
+      "path": "/invite/000000000002f1e7b9c5",
+      "response": {
+        "data": {
+          "channel": "qr",
+          "intake": [
+            {
+              "key": "conditions",
+              "kind": "select",
+              "label": {
+                "en": "Long-term conditions",
+                "zh": "慢病情况"
+              },
+              "options": [
+                {
+                  "label": {
+                    "en": "None",
+                    "zh": "无"
+                  },
+                  "value": "none"
+                },
+                {
+                  "label": {
+                    "en": "Hypertension",
+                    "zh": "高血压"
+                  },
+                  "value": "hypertension"
+                },
+                {
+                  "label": {
+                    "en": "Diabetes",
+                    "zh": "糖尿病"
+                  },
+                  "value": "diabetes"
+                },
+                {
+                  "label": {
+                    "en": "Several",
+                    "zh": "多种慢病"
+                  },
+                  "value": "multiple"
+                }
+              ],
+              "required": true
+            },
+            {
+              "key": "allergies",
+              "kind": "text",
+              "label": {
+                "en": "Allergies",
+                "zh": "过敏史"
+              },
+              "required": false
+            }
+          ],
+          "invitee_name": "",
+          "inviter_name": "仁和医院管理员",
+          "mine": [
+            {
+              "person_id": "per_0006",
+              "person_name": "王丽",
+              "record": null,
+              "request": null
+            },
+            {
+              "person_id": "per_0023",
+              "person_name": "王小雨",
+              "record": null,
+              "request": null
+            }
+          ],
+          "practitioner": null,
+          "profile_fields": [
+            {
+              "key": "name",
+              "kind": "text",
+              "label": {
+                "en": "Name",
+                "zh": "姓名"
+              },
+              "required": true
+            },
+            {
+              "key": "sex",
+              "kind": "select",
+              "label": {
+                "en": "Sex",
+                "zh": "性别"
+              },
+              "options": [
+                {
+                  "label": {
+                    "en": "Female",
+                    "zh": "女"
+                  },
+                  "value": "female"
+                },
+                {
+                  "label": {
+                    "en": "Male",
+                    "zh": "男"
+                  },
+                  "value": "male"
+                }
+              ],
+              "required": true
+            },
+            {
+              "key": "birth_date",
+              "kind": "date",
+              "label": {
+                "en": "Date of birth",
+                "zh": "出生日期"
+              },
+              "required": true
+            },
+            {
+              "key": "phone",
+              "kind": "phone",
+              "label": {
+                "en": "Mobile",
+                "zh": "手机号"
+              },
+              "required": true
+            }
+          ],
+          "project": {
+            "care_line": "general",
+            "department": {
+              "id": "dep_rh_qk",
+              "name": "全科医学科"
+            },
+            "id": "prj_rh_gp",
+            "name": "家庭医生签约",
+            "org": {
+              "city": "上海",
+              "id": "org_renhe",
+              "kind": "hospital",
+              "name": "仁和医院"
+            },
+            "status": "active",
+            "template_code": "general",
+            "template_name": "家庭医生 · 全身健康"
+          },
+          "reason": null,
+          "valid": true
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "intake": {
+          "conditions": "none"
+        },
+        "person_id": "per_0023"
+      },
+      "method": "POST",
+      "name": "child joins via QR",
+      "path": "/invite/000000000002f1e7b9c5/accept",
+      "response": {
+        "data": {
+          "channel": "qr",
+          "created_at": "2026-12-01T09:01:23Z",
+          "decided_at": null,
+          "id": "req_0024",
+          "intake": {
+            "conditions": "none"
+          },
+          "inviter_name": "仁和医院管理员",
+          "note": "",
+          "person": {
+            "birth_date": "2017-09-01",
+            "id": "per_0023",
+            "name": "王小雨",
+            "phone_masked": "",
+            "relation": "child",
+            "sex": "female"
+          },
+          "project": {
+            "care_line": "general",
+            "department": {
+              "id": "dep_rh_qk",
+              "name": "全科医学科"
+            },
+            "id": "prj_rh_gp",
+            "name": "家庭医生签约",
+            "org": {
+              "city": "上海",
+              "id": "org_renhe",
+              "kind": "hospital",
+              "name": "仁和医院"
+            },
+            "status": "active",
+            "template_code": "general",
+            "template_name": "家庭医生 · 全身健康"
+          },
+          "record": null,
+          "status": "pending"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "reason": " "
+      },
+      "method": "POST",
+      "name": "reject needs reason",
+      "path": "/requests/req_0024/reject",
+      "response": {
+        "error": {
+          "code": "bad_reason",
+          "message": "请填写不通过原因（最多 200 字）"
+        }
+      },
+      "status": 400
+    },
+    {
+      "body": {
+        "reason": "请到全科门诊现场核验"
+      },
+      "method": "POST",
+      "name": "reject",
+      "path": "/requests/req_0024/reject",
+      "response": {
+        "data": {
+          "channel": "qr",
+          "created_at": "2026-12-01T09:01:23Z",
+          "decided_at": "2026-12-01T09:01:27Z",
+          "id": "req_0024",
+          "intake": {
+            "conditions": "none"
+          },
+          "inviter_name": "仁和医院管理员",
+          "note": "请到全科门诊现场核验",
+          "person": {
+            "birth_date": "2017-09-01",
+            "id": "per_0023",
+            "name": "王小雨",
+            "phone_masked": "",
+            "relation": "child",
+            "sex": "female"
+          },
+          "project": {
+            "care_line": "general",
+            "department": {
+              "id": "dep_rh_qk",
+              "name": "全科医学科"
+            },
+            "id": "prj_rh_gp",
+            "name": "家庭医生签约",
+            "org": {
+              "city": "上海",
+              "id": "org_renhe",
+              "kind": "hospital",
+              "name": "仁和医院"
+            },
+            "status": "active",
+            "template_code": "general",
+            "template_name": "家庭医生 · 全身健康"
+          },
+          "record": null,
+          "status": "rejected"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "intake": {
+          "conditions": "none"
+        },
+        "person_id": "per_0023"
+      },
+      "method": "POST",
+      "name": "re-apply via QR",
+      "path": "/invite/000000000002f1e7b9c5/accept",
+      "response": {
+        "data": {
+          "channel": "qr",
+          "created_at": "2026-12-01T09:01:31Z",
+          "decided_at": null,
+          "id": "req_0025",
+          "intake": {
+            "conditions": "none"
+          },
+          "inviter_name": "仁和医院管理员",
+          "note": "",
+          "person": {
+            "birth_date": "2017-09-01",
+            "id": "per_0023",
+            "name": "王小雨",
+            "phone_masked": "",
+            "relation": "child",
+            "sex": "female"
+          },
+          "project": {
+            "care_line": "general",
+            "department": {
+              "id": "dep_rh_qk",
+              "name": "全科医学科"
+            },
+            "id": "prj_rh_gp",
+            "name": "家庭医生签约",
+            "org": {
+              "city": "上海",
+              "id": "org_renhe",
+              "kind": "hospital",
+              "name": "仁和医院"
+            },
+            "status": "active",
+            "template_code": "general",
+            "template_name": "家庭医生 · 全身健康"
+          },
+          "record": null,
+          "status": "pending"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "code": "admin_mingde"
+      },
+      "method": "POST",
+      "name": "login admin_mingde",
+      "path": "/auth/dev",
+      "response": {
+        "data": {
+          "expires_at": "2026-12-31T09:01:33Z",
+          "me": {
+            "account": {
+              "display_name": "明德学校管理员",
+              "id": "acc_admin_mingde",
+              "theme": "companion"
+            },
+            "missing_fields": [
+              "sex",
+              "birth_date",
+              "phone"
+            ],
+            "persons": [
+              {
+                "birth_date": "",
+                "id": "per_admin_mingde",
+                "name": "明德学校管理员",
+                "phone": "",
+                "relation": "self",
+                "sex": ""
+              }
+            ],
+            "profile_complete": false,
+            "roles": [
+              {
+                "org_id": "org_mingde",
+                "org_name": "明德实验学校",
+                "project_name": null,
+                "role": "org_admin",
+                "scope_id": "org_mingde",
+                "scope_kind": "org"
+              }
+            ],
+            "self_person": {
+              "birth_date": "",
+              "id": "per_admin_mingde",
+              "name": "明德学校管理员",
+              "phone": "",
+              "relation": "self",
+              "sex": ""
+            }
+          },
+          "token": "000000000002f1e7b9ca000000000002f1e7b9cb"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": null,
+      "method": "POST",
+      "name": "school admin cannot approve hospital",
+      "path": "/requests/req_0025/approve",
+      "response": {
+        "error": {
+          "code": "forbidden",
+          "message": "只有机构或项目管理员可以确认建档"
+        }
+      },
+      "status": 403
+    },
+    {
+      "body": {
+        "practitioner_id": "pr_lin"
+      },
+      "method": "POST",
+      "name": "bad practitioner",
+      "path": "/requests/req_0025/approve",
+      "response": {
+        "error": {
+          "code": "bad_practitioner",
+          "message": "该医生不在本项目服务团队"
+        }
+      },
+      "status": 400
+    },
+    {
+      "body": {
+        "practitioner_id": "pr_he"
+      },
+      "method": "POST",
+      "name": "approve with doctor",
+      "path": "/requests/req_0025/approve",
+      "response": {
+        "data": {
+          "channel": "qr",
+          "created_at": "2026-12-01T09:01:31Z",
+          "decided_at": "2026-12-01T09:01:37Z",
+          "id": "req_0025",
+          "intake": {
+            "conditions": "none"
+          },
+          "inviter_name": "仁和医院管理员",
+          "note": "",
+          "person": {
+            "birth_date": "2017-09-01",
+            "id": "per_0023",
+            "name": "王小雨",
+            "phone_masked": "",
+            "relation": "child",
+            "sex": "female"
+          },
+          "project": {
+            "care_line": "general",
+            "department": {
+              "id": "dep_rh_qk",
+              "name": "全科医学科"
+            },
+            "id": "prj_rh_gp",
+            "name": "家庭医生签约",
+            "org": {
+              "city": "上海",
+              "id": "org_renhe",
+              "kind": "hospital",
+              "name": "仁和医院"
+            },
+            "status": "active",
+            "template_code": "general",
+            "template_name": "家庭医生 · 全身健康"
+          },
+          "record": {
+            "created_at": "2026-12-01T09:01:37Z",
+            "id": "rec_0028",
+            "person_id": "per_0023",
+            "primary_practitioner_id": "pr_he",
+            "project_id": "prj_rh_gp",
+            "record_no": "RH-QK-2026-0001",
+            "status": "active"
+          },
+          "status": "approved"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": null,
+      "method": "GET",
+      "name": "child home",
+      "path": "/home?person_id=per_0023",
+      "response": {
+        "data": {
+          "care": [
+            {
+              "care_team": [
+                {
+                  "department": "全科医学科",
+                  "id": "pr_he",
+                  "name": "何蔚",
+                  "role": "doctor",
+                  "specialty": "全科医学、高血压",
+                  "title": "副主任医师"
+                }
+              ],
+              "project": {
+                "care_line": "general",
+                "department": {
+                  "id": "dep_rh_qk",
+                  "name": "全科医学科"
+                },
+                "id": "prj_rh_gp",
+                "name": "家庭医生签约",
+                "org": {
+                  "city": "上海",
+                  "id": "org_renhe",
+                  "kind": "hospital",
+                  "name": "仁和医院"
+                },
+                "status": "active",
+                "template_code": "general",
+                "template_name": "家庭医生 · 全身健康"
+              },
+              "record": {
+                "created_at": "2026-12-01T09:01:37Z",
+                "id": "rec_0028",
+                "person_id": "per_0023",
+                "primary_practitioner_id": "pr_he",
+                "project_id": "prj_rh_gp",
+                "record_no": "RH-QK-2026-0001",
+                "status": "active"
+              }
+            }
+          ],
+          "is_staff": false,
+          "pending": [],
+          "person": {
+            "birth_date": "2017-09-01",
+            "id": "per_0023",
+            "name": "王小雨",
+            "phone": "",
+            "relation": "child",
+            "sex": "female"
+          },
+          "persons": [
+            {
+              "birth_date": "1978-05-02",
+              "id": "per_0006",
+              "name": "王丽",
+              "phone_masked": "138****5678",
+              "relation": "self",
+              "sex": "female"
+            },
+            {
+              "birth_date": "2017-09-01",
+              "id": "per_0023",
+              "name": "王小雨",
+              "phone_masked": "",
+              "relation": "child",
+              "sex": "female"
+            }
+          ],
+          "profile_complete": true,
+          "status": {
+            "headline": "还没有健康记录，先记一次血压或体重吧",
+            "level": "unknown",
+            "readings": []
+          },
+          "theme": "atelier"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": null,
+      "method": "GET",
+      "name": "my requests",
+      "path": "/me/requests",
+      "response": {
+        "data": [
+          {
+            "channel": "qr",
+            "created_at": "2026-12-01T09:01:31Z",
+            "decided_at": "2026-12-01T09:01:37Z",
+            "id": "req_0025",
+            "intake": {
+              "conditions": "none"
+            },
+            "inviter_name": "仁和医院管理员",
+            "note": "",
+            "person": {
+              "birth_date": "2017-09-01",
+              "id": "per_0023",
+              "name": "王小雨",
+              "phone_masked": "",
+              "relation": "child",
+              "sex": "female"
+            },
+            "project": {
+              "care_line": "general",
+              "department": {
+                "id": "dep_rh_qk",
+                "name": "全科医学科"
+              },
+              "id": "prj_rh_gp",
+              "name": "家庭医生签约",
+              "org": {
+                "city": "上海",
+                "id": "org_renhe",
+                "kind": "hospital",
+                "name": "仁和医院"
+              },
+              "status": "active",
+              "template_code": "general",
+              "template_name": "家庭医生 · 全身健康"
+            },
+            "record": {
+              "created_at": "2026-12-01T09:01:37Z",
+              "id": "rec_0028",
+              "person_id": "per_0023",
+              "primary_practitioner_id": "pr_he",
+              "project_id": "prj_rh_gp",
+              "record_no": "RH-QK-2026-0001",
+              "status": "active"
+            },
+            "status": "approved"
+          },
+          {
+            "channel": "qr",
+            "created_at": "2026-12-01T09:01:23Z",
+            "decided_at": "2026-12-01T09:01:27Z",
+            "id": "req_0024",
+            "intake": {
+              "conditions": "none"
+            },
+            "inviter_name": "仁和医院管理员",
+            "note": "请到全科门诊现场核验",
+            "person": {
+              "birth_date": "2017-09-01",
+              "id": "per_0023",
+              "name": "王小雨",
+              "phone_masked": "",
+              "relation": "child",
+              "sex": "female"
+            },
+            "project": {
+              "care_line": "general",
+              "department": {
+                "id": "dep_rh_qk",
+                "name": "全科医学科"
+              },
+              "id": "prj_rh_gp",
+              "name": "家庭医生签约",
+              "org": {
+                "city": "上海",
+                "id": "org_renhe",
+                "kind": "hospital",
+                "name": "仁和医院"
+              },
+              "status": "active",
+              "template_code": "general",
+              "template_name": "家庭医生 · 全身健康"
+            },
+            "record": null,
+            "status": "rejected"
+          },
+          {
+            "channel": "card",
+            "created_at": "2026-12-01T09:00:44Z",
+            "decided_at": "2026-12-01T09:00:57Z",
+            "id": "req_0009",
+            "intake": {
+              "allergies": "青霉素",
+              "chief_concern": "pain"
+            },
+            "inviter_name": "林知远主治医师",
+            "note": "",
+            "person": {
+              "birth_date": "1978-05-02",
+              "id": "per_0006",
+              "name": "王丽",
+              "phone_masked": "138****5678",
+              "relation": "self",
+              "sex": "female"
+            },
+            "project": {
+              "care_line": "dental",
+              "department": {
+                "id": "dep_rh_kq",
+                "name": "口腔科"
+              },
+              "id": "prj_rh_dental",
+              "name": "口腔健康管理",
+              "org": {
+                "city": "上海",
+                "id": "org_renhe",
+                "kind": "hospital",
+                "name": "仁和医院"
+              },
+              "status": "active",
+              "template_code": "dental",
+              "template_name": "口腔健康管理"
+            },
+            "record": {
+              "created_at": "2026-12-01T09:00:57Z",
+              "id": "rec_0016",
+              "person_id": "per_0006",
+              "primary_practitioner_id": "pr_lin",
+              "project_id": "prj_rh_dental",
+              "record_no": "RH-KQ-2026-0001",
+              "status": "active"
+            },
+            "status": "approved"
+          }
+        ]
+      },
+      "status": 200
+    },
+    {
+      "body": null,
+      "method": "GET",
+      "name": "directory",
+      "path": "/orgs/org_renhe/directory",
+      "response": {
+        "data": {
+          "departments": [
+            {
+              "id": "dep_rh_kq",
+              "name": "口腔科"
+            },
+            {
+              "id": "dep_rh_qk",
+              "name": "全科医学科"
+            },
+            {
+              "id": "dep_rh_zl",
+              "name": "肿瘤科"
+            }
+          ],
+          "org": {
+            "city": "上海",
+            "id": "org_renhe",
+            "kind": "hospital",
+            "name": "仁和医院"
+          },
+          "projects": [
+            {
+              "care_team": [
+                {
+                  "department": "口腔科",
+                  "id": "pr_lin",
+                  "name": "林知远",
+                  "role": "doctor",
+                  "specialty": "儿童口腔、牙周",
+                  "title": "主治医师"
+                },
+                {
+                  "department": "口腔科",
+                  "id": "pr_wu",
+                  "name": "吴清",
+                  "role": "hygienist",
+                  "specialty": "洁治与刷牙指导",
+                  "title": "口腔卫生士"
+                }
+              ],
+              "project": {
+                "care_line": "dental",
+                "department": {
+                  "id": "dep_rh_kq",
+                  "name": "口腔科"
+                },
+                "id": "prj_rh_dental",
+                "name": "口腔健康管理",
+                "org": {
+                  "city": "上海",
+                  "id": "org_renhe",
+                  "kind": "hospital",
+                  "name": "仁和医院"
+                },
+                "status": "active",
+                "template_code": "dental",
+                "template_name": "口腔健康管理"
+              }
+            },
+            {
+              "care_team": [
+                {
+                  "department": "肿瘤科",
+                  "id": "pr_zhou",
+                  "name": "周岚",
+                  "role": "doctor",
+                  "specialty": "肿瘤内科",
+                  "title": "主任医师"
+                },
+                {
+                  "department": "肿瘤科",
+                  "id": "pr_xu",
+                  "name": "许宁",
+                  "role": "nurse",
+                  "specialty": "化疗随访",
+                  "title": "主管护师"
+                }
+              ],
+              "project": {
+                "care_line": "oncology_epro",
+                "department": {
+                  "id": "dep_rh_zl",
+                  "name": "肿瘤科"
+                },
+                "id": "prj_rh_epro",
+                "name": "化疗随访 C-194",
+                "org": {
+                  "city": "上海",
+                  "id": "org_renhe",
+                  "kind": "hospital",
+                  "name": "仁和医院"
+                },
+                "status": "active",
+                "template_code": "oncology_epro",
+                "template_name": "肿瘤随访 ePRO"
+              }
+            },
+            {
+              "care_team": [
+                {
+                  "department": "全科医学科",
+                  "id": "pr_he",
+                  "name": "何蔚",
+                  "role": "doctor",
+                  "specialty": "全科医学、高血压",
+                  "title": "副主任医师"
+                }
+              ],
+              "project": {
+                "care_line": "general",
+                "department": {
+                  "id": "dep_rh_qk",
+                  "name": "全科医学科"
+                },
+                "id": "prj_rh_gp",
+                "name": "家庭医生签约",
+                "org": {
+                  "city": "上海",
+                  "id": "org_renhe",
+                  "kind": "hospital",
+                  "name": "仁和医院"
+                },
+                "status": "active",
+                "template_code": "general",
+                "template_name": "家庭医生 · 全身健康"
+              }
+            }
+          ]
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": null,
+      "method": "GET",
+      "name": "no token",
+      "path": "/home",
+      "response": {
+        "error": {
+          "code": "unauthorized",
+          "message": "请先登录"
+        }
+      },
+      "status": 401
+    },
+    {
+      "body": null,
+      "method": "GET",
+      "name": "bad token",
+      "path": "/home",
+      "response": {
+        "error": {
+          "code": "unauthorized",
+          "message": "请先登录"
+        }
+      },
+      "status": 401
+    },
+    {
+      "body": null,
+      "method": "GET",
+      "name": "other person's home",
+      "path": "/home?person_id=per_0023",
+      "response": {
+        "error": {
+          "code": "not_found",
+          "message": "家庭成员不存在"
+        }
+      },
+      "status": 404
+    },
+    {
+      "body": null,
+      "method": "POST",
+      "name": "logout",
+      "path": "/auth/logout",
+      "response": {
+        "data": {
+          "ok": true
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": null,
+      "method": "GET",
+      "name": "after logout",
+      "path": "/me",
+      "response": {
+        "error": {
+          "code": "unauthorized",
+          "message": "请先登录"
+        }
+      },
+      "status": 401
+    }
+  ],
+  "generated_by": "api/tests/flow.rs"
+}

@@ -6,11 +6,23 @@ Oncology clinical trial ePRO platform (Study C-194) — WeChat-ready H5 built on
 
 | Path | Description |
 |------|-------------|
-| `h5/` | React + Vite H5 application |
+| `api/` | Rust API: orgs, departments, project templates, invitations (QR / card), 建档, self-first home — see [docs/architecture.md](docs/architecture.md) |
+| `miniapp/` | WeChat mini-program, native WXML + strict TypeScript |
+| `ontology/templates.json` | Project templates (dental, general, oncology ePRO, school, workplace) shared by Rust and TS |
+| `portal/` | CareConnect health portal (TypeScript), persona themes and care lines |
+| `h5/` | React + Vite H5 application (oncology ePRO, study C-194) |
 | `ecare-DESIGN.md` | Design system tokens |
 | `docker/` | Nginx config for production |
 | `Dockerfile` | Nginx image serving pre-built H5 (`linux/amd64`) |
 | `docker-compose.yml` | Single-service deployment |
+
+## Checks (local only; no CI runners)
+
+```bash
+(cd api && cargo fmt --check && cargo clippy --all-targets -- -D warnings && cargo test)
+(cd miniapp && npm ci && npm run check)
+(cd portal && npm ci && npm run check)
+```
 
 ## Quick start (development)
 

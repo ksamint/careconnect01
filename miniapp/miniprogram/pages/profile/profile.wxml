@@ -1,0 +1,47 @@
+<view class="page" style="{{style}}">
+  <view class="h2">本人资料</view>
+  <view class="card">
+    <view class="field"><view class="label">姓名</view><input value="{{profile.name}}" data-key="name" bindinput="onProfile" placeholder="请输入姓名" /></view>
+    <view class="field"><view class="label">性别</view>
+      <picker range="{{sexLabels}}" data-key="sex" bindchange="onProfile"><view class="picker">{{profile.sex === 'female' ? '女' : profile.sex === 'male' ? '男' : '请选择'}}</view></picker>
+    </view>
+    <view class="field"><view class="label">出生日期</view>
+      <picker mode="date" value="{{profile.birth_date}}" data-key="birth_date" bindchange="onProfile"><view class="picker">{{profile.birth_date || '请选择'}}</view></picker>
+    </view>
+    <view class="field"><view class="label">手机号</view><input type="number" maxlength="11" value="{{profile.phone}}" data-key="phone" bindinput="onProfile" placeholder="11 位手机号" /></view>
+    <button class="btn" style="margin-top:24rpx" bindtap="saveProfile">保存</button>
+  </view>
+
+  <view class="h2">家庭成员 <text class="more" bindtap="toggleAdd">{{adding ? '收起' : '添加 ›'}}</text></view>
+  <view class="card">
+    <view wx:for="{{family}}" wx:key="id" class="row sp field"><view>{{item.name}}</view><view class="sub">{{item.relation}}</view></view>
+    <view wx:if="{{!family.length && !adding}}" class="empty">可以为孩子或父母一起建档</view>
+    <block wx:if="{{adding}}">
+      <view class="field"><view class="label">关系</view>
+        <picker range="{{relationLabels}}" data-key="relation" bindchange="onDraft"><view class="picker">{{draft.relation === 'child' ? '孩子' : draft.relation === 'parent' ? '父母' : draft.relation === 'spouse' ? '配偶' : '其他'}}</view></picker>
+      </view>
+      <view class="field"><view class="label">姓名</view><input value="{{draft.name}}" data-key="name" bindinput="onDraft" /></view>
+      <view class="field"><view class="label">性别</view>
+        <picker range="{{sexLabels}}" data-key="sex" bindchange="onDraft"><view class="picker">{{draft.sex === 'female' ? '女' : draft.sex === 'male' ? '男' : '请选择'}}</view></picker>
+      </view>
+      <view class="field"><view class="label">出生日期</view>
+        <picker mode="date" value="{{draft.birth_date}}" data-key="birth_date" bindchange="onDraft"><view class="picker">{{draft.birth_date || '请选择'}}</view></picker>
+      </view>
+      <button class="btn" style="margin-top:24rpx" bindtap="addPerson">添加</button>
+    </block>
+  </view>
+
+  <view class="h2">主题</view>
+  <view class="row wrap">
+    <view wx:for="{{themes}}" wx:key="id" class="chip {{theme === item.id ? 'tone-good' : ''}}" data-id="{{item.id}}" bindtap="pickTheme">
+      <text style="color:{{item.color}}">●</text> {{item.label}}
+    </view>
+  </view>
+
+  <block wx:if="{{roles.length}}">
+    <view class="h2">我的职务</view>
+    <view class="card"><view wx:for="{{roles}}" wx:key="label" class="sub">{{item.label}}</view></view>
+  </block>
+
+  <button class="btn ghost" style="margin-top:40rpx" bindtap="signOut">退出登录</button>
+</view>

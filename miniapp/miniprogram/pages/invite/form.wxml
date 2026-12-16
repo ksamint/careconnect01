@@ -1,0 +1,12 @@
+<template name="fields">
+  <view wx:for="{{rows}}" wx:key="key" class="field">
+    <view class="label">{{item.label}}<text wx:if="{{item.required}}" class="req">*</text></view>
+    <picker wx:if="{{item.kind === 'select'}}" range="{{item.labels}}" value="{{item.index}}" data-group="{{group}}" data-key="{{item.key}}" bindchange="onPick">
+      <view class="picker">{{item.display || '请选择'}}</view>
+    </picker>
+    <picker wx:elif="{{item.kind === 'date'}}" mode="date" value="{{item.value}}" data-group="{{group}}" data-key="{{item.key}}" bindchange="onPick">
+      <view class="picker">{{item.value || '请选择日期'}}</view>
+    </picker>
+    <input wx:else type="{{item.kind === 'phone' ? 'number' : 'text'}}" maxlength="{{item.kind === 'phone' ? 11 : 100}}" value="{{item.value}}" placeholder="请输入" data-group="{{group}}" data-key="{{item.key}}" bindinput="onInput" />
+  </view>
+</template>

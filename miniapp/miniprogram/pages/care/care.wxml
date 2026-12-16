@@ -1,0 +1,22 @@
+<view class="page" style="{{style}}">
+  <view wx:if="{{missing}}" class="empty">没有找到这份档案</view>
+  <block wx:elif="{{card}}">
+    <view class="card">
+      <view class="sub">{{card.place}}</view>
+      <view class="h1">{{card.icon}} {{card.title}}</view>
+      <view class="row"><view class="chip">{{card.careLineLabel}}</view><view class="sub">档案号 {{card.recordNo}}</view></view>
+    </view>
+    <view class="h2">服务医生</view>
+    <view class="card">
+      <view wx:for="{{card.doctors}}" wx:key="id" class="doc" style="{{index === 0 ? 'border-top:0' : ''}}">
+        <view class="avatar">{{item.name[0]}}</view>
+        <view class="grow">
+          <view>{{item.name}} <text class="sub">{{item.title}}</text></view>
+          <view class="sub">{{item.role}} · {{item.specialty}}</view>
+        </view>
+        <view wx:if="{{item.primary}}" class="chip tone-good">责任医生</view>
+      </view>
+      <view wx:if="{{!card.doctors.length}}" class="empty">机构尚未指派医生</view>
+    </view>
+  </block>
+</view>
