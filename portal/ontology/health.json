@@ -1,0 +1,192 @@
+{
+  "generated_by": "hand-authored overlay; merged over smilequest.json by src/core/ontology.ts",
+  "registry": {
+    "id": "careconnect_health",
+    "version": "0.1.0",
+    "extends": "smilequest@1.0.0",
+    "method": "Same eXtreme Design method as the dental registry: one care line per specialty, shared Person / Family / Scheduling core",
+    "cqs": [
+      { "id": "HQ1", "type": "validating", "text": { "zh": "这位家人加入了哪些护理线？每条线现在怎样？", "en": "Which care lines is this person enrolled in, and how is each doing?" }, "classes": ["Person", "CareLine", "Enrollment"], "relations": ["enrolledIn"], "test": "hq1_care_lines" },
+      { "id": "HQ2", "type": "validating", "text": { "zh": "最近一次血压、血糖等指标是否在目标范围内？", "en": "Are the latest vitals within the target range for this person?" }, "classes": ["Person", "VitalObservation", "Vital"], "relations": ["hasObservation"], "test": "hq2_vitals_in_range" },
+      { "id": "HQ3", "type": "validating", "text": { "zh": "今天的药按时吃了吗？", "en": "Were today's medicines taken?" }, "classes": ["Person", "MedicationSchedule", "MedicationIntake"], "relations": ["takes"], "test": "hq3_meds_today" },
+      { "id": "HQ4", "type": "validating", "text": { "zh": "身体哪些部位需要关注？谁记录的？", "en": "Which body sites need attention, and who recorded them?" }, "classes": ["Person", "BodyFinding", "BodySite", "Doctor"], "relations": ["hasFinding", "findingOn", "recordedBy"], "test": "hq4_body_findings" }
+    ],
+    "classes": [
+      { "id": "CareLine", "kind": "kind", "names": { "zh": "护理线", "en": "Care line" }, "definition": "A specialty programme the portal hosts (dental, general health, oncology follow-up…). Each line brings its own map, findings and services.", "grain": "care_line", "module": "portal" },
+      { "id": "Enrollment", "kind": "relator", "names": { "zh": "加入护理线", "en": "Enrollment" }, "definition": "A person taking part in a care line from a date.", "grain": "person × care_line", "module": "portal" },
+      { "id": "BodySite", "kind": "kind", "names": { "zh": "身体部位", "en": "Body site" }, "definition": "A patient-facing body region on the general-health map (coarse, not anatomical coding).", "grain": "body_site", "module": "general" },
+      { "id": "BodyFinding", "kind": "relator", "names": { "zh": "身体记录", "en": "Body finding" }, "definition": "A clinic-recorded state of a body site, mapped from the source label to a patient-facing state.", "grain": "person × body_site", "module": "general" },
+      { "id": "Vital", "kind": "kind", "names": { "zh": "体征指标", "en": "Vital sign" }, "definition": "A measurable sign with a unit and a target range.", "grain": "vital", "module": "general" },
+      { "id": "VitalObservation", "kind": "event", "names": { "zh": "指标记录", "en": "Vital observation" }, "definition": "One reading of a vital on a day.", "grain": "person × vital × day", "module": "general" },
+      { "id": "MedicationSchedule", "kind": "relator", "names": { "zh": "用药计划", "en": "Medication schedule" }, "definition": "A medicine a person takes at a time of day, as prescribed.", "grain": "person × medicine × slot", "module": "general" },
+      { "id": "MedicationIntake", "kind": "event", "names": { "zh": "服药打卡", "en": "Medication intake" }, "definition": "The person (or a carer) confirming one scheduled intake on a day.", "grain": "person × medicine × day", "module": "general" }
+    ],
+    "relations": [
+      { "id": "enrolledIn", "names": { "zh": "加入", "en": "enrolled in" }, "domain": "Person", "range": "CareLine", "cardinality": "n:m", "temporal": true, "definition": "Person takes part in a care line." },
+      { "id": "takes", "names": { "zh": "服用", "en": "takes" }, "domain": "Person", "range": "MedicationSchedule", "cardinality": "1:n", "temporal": true, "definition": "Person follows a medication schedule." }
+    ],
+    "rules": [
+      { "id": "H1", "text": { "zh": "指标读数必须在该指标的合理录入范围内", "en": "A vital reading must be inside the vital's plausible entry range" }, "enforced_by": "log_vital" },
+      { "id": "H2", "text": { "zh": "服药打卡只能记在已有的用药计划上，按天计", "en": "An intake is recorded against an existing schedule, once per day" }, "enforced_by": "toggle_med" },
+      { "id": "H3", "text": { "zh": "外部护理线（如肿瘤随访 ePRO）只链接，不在门户内保存其数据", "en": "External care lines (e.g. oncology ePRO) are linked, their data is not stored in the portal" }, "enforced_by": "care_line.external" }
+    ],
+    "domains": [
+      {
+        "id": "care_line",
+        "names": { "zh": "护理线", "en": "Care line" },
+        "definition": "Specialties hosted by the portal.",
+        "authority": "CareConnect portal",
+        "evidence": "B",
+        "codes": [
+          { "id": "dental", "names": { "zh": "口腔", "en": "Dental" }, "order": 0, "attrs": { "icon": "tooth", "map": "mouth3d", "tagline": { "zh": "牙位地图、刷牙闯关、口腔预约", "en": "Tooth chart, brushing quests, dental visits" } } },
+          { "id": "general", "names": { "zh": "全身健康", "en": "General health" }, "order": 1, "attrs": { "icon": "heart", "map": "body2d", "tagline": { "zh": "血压血糖、用药提醒、全科与慢病复诊", "en": "Vitals, medicines, GP and chronic-care visits" } } },
+          { "id": "oncology_epro", "names": { "zh": "肿瘤随访 ePRO", "en": "Oncology ePRO" }, "order": 2, "attrs": { "icon": "shield", "external": true, "href": "/login", "tagline": { "zh": "化疗周期症状自评（研究 C-194），由院方邀请加入", "en": "Chemotherapy symptom self-reports (study C-194), by clinic invitation" } } }
+        ]
+      },
+      {
+        "id": "body_site",
+        "names": { "zh": "身体部位", "en": "Body site" },
+        "definition": "Coarse patient-facing regions; x/y are percent positions on the front silhouette (viewBox 200×400).",
+        "authority": "CareConnect portal",
+        "evidence": "C",
+        "codes": [
+          { "id": "head", "names": { "zh": "头面部", "en": "Head and face" }, "order": 0, "attrs": { "x": 100, "y": 38 } },
+          { "id": "throat", "names": { "zh": "颈部 · 甲状腺", "en": "Neck and thyroid" }, "order": 1, "attrs": { "x": 100, "y": 78 } },
+          { "id": "lungs", "names": { "zh": "肺部", "en": "Lungs" }, "order": 2, "attrs": { "x": 80, "y": 118 } },
+          { "id": "heart", "names": { "zh": "心血管", "en": "Heart and vessels" }, "order": 3, "attrs": { "x": 114, "y": 124 } },
+          { "id": "abdomen", "names": { "zh": "腹部 · 消化", "en": "Abdomen" }, "order": 4, "attrs": { "x": 100, "y": 172 } },
+          { "id": "lower_back", "names": { "zh": "腰背", "en": "Lower back" }, "order": 5, "attrs": { "x": 128, "y": 200 } },
+          { "id": "skin", "names": { "zh": "皮肤", "en": "Skin" }, "order": 6, "attrs": { "x": 46, "y": 176 } },
+          { "id": "knee_l", "names": { "zh": "左膝", "en": "Left knee" }, "order": 7, "attrs": { "x": 116, "y": 300 } },
+          { "id": "knee_r", "names": { "zh": "右膝", "en": "Right knee" }, "order": 8, "attrs": { "x": 84, "y": 300 } }
+        ]
+      },
+      {
+        "id": "finding_state",
+        "names": { "zh": "身体记录状态", "en": "Body finding state" },
+        "definition": "Patient-facing state of a body site (same colour language as tooth_state).",
+        "authority": "CareConnect portal",
+        "evidence": "B",
+        "codes": [
+          { "id": "normal", "names": { "zh": "正常", "en": "Normal" }, "order": 0, "attrs": { "marker": "#ffffff", "penalty": 0 } },
+          { "id": "watch", "names": { "zh": "观察", "en": "Watch" }, "order": 1, "attrs": { "marker": "#f0a028", "penalty": 10 } },
+          { "id": "treat", "names": { "zh": "需处理", "en": "Needs care" }, "order": 2, "attrs": { "marker": "#e23e46", "penalty": 25 } },
+          { "id": "managed", "names": { "zh": "控制中", "en": "Managed" }, "order": 3, "attrs": { "marker": "#4678eb", "penalty": 5 } }
+        ]
+      },
+      {
+        "id": "vital",
+        "names": { "zh": "体征指标", "en": "Vital sign" },
+        "definition": "Home-measurable signs with a default adult target range [low, high]; null means open-ended.",
+        "authority": "Demo ranges for a patient portal, not clinical thresholds",
+        "evidence": "C",
+        "codes": [
+          { "id": "bp_sys", "names": { "zh": "收缩压", "en": "Systolic BP" }, "order": 0, "attrs": { "unit": "mmHg", "low": 90, "high": 139, "min": 60, "max": 260, "step": 1, "decimals": 0, "icon": "heart", "pair": "bp_dia" } },
+          { "id": "bp_dia", "names": { "zh": "舒张压", "en": "Diastolic BP" }, "order": 1, "attrs": { "unit": "mmHg", "low": 60, "high": 89, "min": 30, "max": 160, "step": 1, "decimals": 0, "icon": "heart" } },
+          { "id": "heart_rate", "names": { "zh": "心率", "en": "Heart rate" }, "order": 2, "attrs": { "unit": "次/分", "low": 60, "high": 100, "min": 30, "max": 220, "step": 1, "decimals": 0, "icon": "wave" } },
+          { "id": "glucose", "names": { "zh": "空腹血糖", "en": "Fasting glucose" }, "order": 3, "attrs": { "unit": "mmol/L", "low": 3.9, "high": 6.1, "min": 1, "max": 30, "step": 0.1, "decimals": 1, "icon": "drop" } },
+          { "id": "sleep", "names": { "zh": "睡眠", "en": "Sleep" }, "order": 4, "attrs": { "unit": "小时", "low": 7, "high": 9, "min": 0, "max": 16, "step": 0.5, "decimals": 1, "icon": "moon" } },
+          { "id": "steps", "names": { "zh": "步数", "en": "Steps" }, "order": 5, "attrs": { "unit": "步", "low": 6000, "high": null, "min": 0, "max": 60000, "step": 500, "decimals": 0, "icon": "sun" } },
+          { "id": "weight", "names": { "zh": "体重", "en": "Weight" }, "order": 6, "attrs": { "unit": "kg", "low": null, "high": null, "min": 10, "max": 250, "step": 0.1, "decimals": 1, "icon": "user" } }
+        ]
+      },
+      {
+        "id": "med_slot",
+        "names": { "zh": "服药时段", "en": "Medication slot" },
+        "definition": "Time of day a dose is due.",
+        "authority": "CareConnect portal",
+        "evidence": "B",
+        "codes": [
+          { "id": "morning", "names": { "zh": "早", "en": "Morning" }, "order": 0, "attrs": { "icon": "sun" } },
+          { "id": "noon", "names": { "zh": "中", "en": "Noon" }, "order": 1, "attrs": { "icon": "bowl" } },
+          { "id": "evening", "names": { "zh": "晚", "en": "Evening" }, "order": 2, "attrs": { "icon": "moon" } }
+        ]
+      }
+    ],
+    "domain_patches": [
+      {
+        "domain": "service_category",
+        "add_codes": [
+          { "id": "general_care", "names": { "zh": "全科", "en": "General practice" } },
+          { "id": "chronic_care", "names": { "zh": "慢病", "en": "Chronic care" } }
+        ]
+      },
+      {
+        "domain": "service",
+        "add_codes": [
+          { "id": "gp_checkup", "names": { "zh": "年度健康体检", "en": "Annual health check" }, "attrs": { "category": "general_care", "care_line": "general", "minutes": 60, "price": 399, "segments": ["child", "aesthetic_woman", "young_woman", "senior"] } },
+          { "id": "chronic_review", "names": { "zh": "高血压 / 糖尿病复诊", "en": "Hypertension / diabetes review" }, "attrs": { "category": "chronic_care", "care_line": "general", "minutes": 20, "price": 50, "segments": ["aesthetic_woman", "senior"] } },
+          { "id": "vaccination", "names": { "zh": "疫苗接种", "en": "Vaccination" }, "attrs": { "category": "general_care", "care_line": "general", "minutes": 15, "price": 0, "segments": ["child", "aesthetic_woman", "young_woman", "senior"] } },
+          { "id": "child_health", "names": { "zh": "儿童保健体检", "en": "Child health check" }, "attrs": { "category": "general_care", "care_line": "general", "minutes": 30, "price": 120, "segments": ["child"] } }
+        ]
+      }
+    ],
+    "code_patches": [
+      { "domain": "theme", "id": "companion", "attrs": { "tabs": ["伙伴", "闯关", "看医生", "我的"], "tagline": "养一只牙宝伙伴，刷牙、喝水、早睡都是闯关。适合孩子。" } },
+      { "domain": "theme", "id": "atelier", "attrs": { "tagline": "私人健康与微笑档案，方案先预览。适合轻熟与医美女士。" } },
+      { "domain": "theme", "id": "bloom", "attrs": { "tagline": "跟着周期照顾自己，打卡分享。适合年轻女生。" } },
+      { "domain": "theme", "id": "almanac", "attrs": { "tabs": ["今天", "健康", "看病", "我的"], "tagline": "像翻黄历一样看健康，字大、能说话。适合长辈。" } }
+    ],
+    "parameters": [
+      { "id": "general_score_weights", "names": { "zh": "全身健康分权重", "en": "General score weights" }, "applies_to": "general_score", "scope": "global", "value": { "vitals": 0.5, "meds": 0.25, "findings": 0.25 }, "source": "CareConnect portal v0.1 (demo)", "recalibrate": "Clinic outcome data; must sum to 1 (gate)" },
+      { "id": "vital_out_of_range_score", "names": { "zh": "超出范围指标得分", "en": "Out-of-range vital score" }, "applies_to": "general_score", "scope": "global", "value": 40, "source": "CareConnect portal v0.1 (demo)", "recalibrate": "Per vital and segment once outcome data exists" },
+      { "id": "vital_range_overrides", "names": { "zh": "分人群目标范围", "en": "Target range by segment" }, "applies_to": "vital", "scope": "segment", "value": { "child": { "sleep": [9, 12], "heart_rate": [70, 120], "steps": [8000, null] } }, "source": "Demo values", "recalibrate": "Paediatric reference ranges" },
+      { "id": "overall_weights", "names": { "zh": "总健康力权重", "en": "Overall score weights" }, "applies_to": "overall_score", "scope": "global", "value": { "dental": 0.5, "general": 0.5 }, "source": "CareConnect portal v0.1 (demo)", "recalibrate": "Per care-line mix; must sum to 1 (gate)" }
+    ]
+  },
+  "seed": {
+    "clinics": [
+      { "id": "health_center", "name": { "zh": "社区健康中心", "en": "Community health centre" }, "note": { "zh": "全科 · 慢病 · 疫苗 · 周末开放", "en": "GP, chronic care, vaccines, open weekends" } }
+    ],
+    "doctors": [
+      { "id": "d_he", "name": { "zh": "何蔚", "en": "He Wei" }, "field": { "zh": "全科医学", "en": "General practice" }, "sex": "female", "years": 15, "clinics": ["health_center", "garden"] },
+      { "id": "d_song", "name": { "zh": "宋悦", "en": "Song Yue" }, "field": { "zh": "儿科 · 儿保", "en": "Paediatrics" }, "sex": "female", "years": 9, "clinics": ["health_center"] }
+    ],
+    "doctor_services": {
+      "d_he": ["gp_checkup", "chronic_review", "vaccination"],
+      "d_song": ["child_health", "vaccination"]
+    },
+    "enrollments": [
+      { "person": "p_wang", "line": "dental", "since_offset_days": -400 },
+      { "person": "p_wang", "line": "general", "since_offset_days": -200 },
+      { "person": "p_shen", "line": "dental", "since_offset_days": -600 },
+      { "person": "p_shen", "line": "general", "since_offset_days": -90 },
+      { "person": "p_lin", "line": "dental", "since_offset_days": -300 },
+      { "person": "p_lin", "line": "general", "since_offset_days": -30 },
+      { "person": "p_yu", "line": "dental", "since_offset_days": -500 },
+      { "person": "p_yu", "line": "general", "since_offset_days": -500 }
+    ],
+    "body_findings": [
+      { "person": "p_wang", "site": "heart", "state": "managed", "source_label": "原发性高血压 1 级", "note": { "zh": "血压用药控制中，每月复诊一次", "en": "Blood pressure controlled with medicine; monthly review" }, "recorded_by": "d_he", "months_ago": 1 },
+      { "person": "p_wang", "site": "knee_r", "state": "watch", "source_label": "右膝骨关节炎", "note": { "zh": "上下楼梯会疼，少爬楼，多做股四头肌锻炼", "en": "Hurts on stairs; fewer stairs, more thigh exercises" }, "recorded_by": "d_he", "months_ago": 3 },
+      { "person": "p_shen", "site": "throat", "state": "watch", "source_label": "甲状腺结节 TI-RADS 3", "note": { "zh": "良性可能大，半年后复查 B 超", "en": "Probably benign; ultrasound again in six months" }, "recorded_by": "d_he", "months_ago": 4 },
+      { "person": "p_shen", "site": "lower_back", "state": "watch", "source_label": "腰肌劳损", "note": { "zh": "久坐后酸痛，每小时起来活动一下", "en": "Aches after sitting; get up every hour" }, "recorded_by": "d_he", "months_ago": 2 },
+      { "person": "p_lin", "site": "skin", "state": "managed", "source_label": "轻度痤疮", "note": { "zh": "外用药控制中，作息规律更有帮助", "en": "Topical treatment; regular sleep helps" }, "recorded_by": "d_he", "months_ago": 1 },
+      { "person": "p_yu", "site": "head", "state": "watch", "source_label": "过敏性鼻炎", "note": { "zh": "换季容易打喷嚏，出门戴口罩", "en": "Sneezes when seasons change; wear a mask outside" }, "recorded_by": "d_song", "months_ago": 2 }
+    ],
+    "vitals": [
+      { "person": "p_wang", "vital": "bp_sys", "values": [148, 142, 151, 139, 136, 144, 141] },
+      { "person": "p_wang", "vital": "bp_dia", "values": [92, 88, 94, 86, 84, 90, 87] },
+      { "person": "p_wang", "vital": "heart_rate", "values": [76, 72, 78, 74, 71, 75, 73] },
+      { "person": "p_wang", "vital": "glucose", "values": [6.4, 6.0, 6.6, 5.9, 6.1, 6.3, 6.2] },
+      { "person": "p_wang", "vital": "steps", "values": [4200, 5100, 3900, 6100, 5600, 4800, 5300] },
+      { "person": "p_shen", "vital": "bp_sys", "values": [118, 122, 116, 120, 119, 121, 117] },
+      { "person": "p_shen", "vital": "bp_dia", "values": [76, 79, 74, 77, 75, 78, 76] },
+      { "person": "p_shen", "vital": "sleep", "values": [6.0, 6.5, 5.5, 7.0, 6.0, 7.5, 6.5] },
+      { "person": "p_shen", "vital": "steps", "values": [7200, 8100, 6900, 9400, 5200, 11000, 8600] },
+      { "person": "p_shen", "vital": "weight", "values": [56.2, 56.0, 56.1, 55.9, 55.8, 55.9, 55.7] },
+      { "person": "p_lin", "vital": "sleep", "values": [6.5, 7.0, 5.5, 8.0, 7.5, 6.0, 7.0] },
+      { "person": "p_lin", "vital": "steps", "values": [9800, 12000, 7600, 10400, 8800, 13200, 9900] },
+      { "person": "p_lin", "vital": "heart_rate", "values": [68, 70, 66, 72, 69, 71, 67] },
+      { "person": "p_yu", "vital": "sleep", "values": [9.5, 10.0, 9.0, 8.5, 9.5, 10.0, 9.5] },
+      { "person": "p_yu", "vital": "steps", "values": [8800, 10200, 9600, 7400, 11000, 9200, 10100] },
+      { "person": "p_yu", "vital": "weight", "values": [22.8, 22.8, 22.9, 22.9, 23.0, 23.0, 23.0] }
+    ],
+    "medications": [
+      { "id": "med_amlo", "person": "p_wang", "name": { "zh": "氨氯地平片", "en": "Amlodipine" }, "dose": { "zh": "5 mg · 1 片", "en": "5 mg, 1 tablet" }, "slot": "morning", "taken_streak": 12 },
+      { "id": "med_ator", "person": "p_wang", "name": { "zh": "阿托伐他汀钙片", "en": "Atorvastatin" }, "dose": { "zh": "20 mg · 1 片", "en": "20 mg, 1 tablet" }, "slot": "evening", "taken_streak": 12 },
+      { "id": "med_vitd", "person": "p_shen", "name": { "zh": "维生素 D3", "en": "Vitamin D3" }, "dose": { "zh": "1 粒", "en": "1 capsule" }, "slot": "morning", "taken_streak": 4 },
+      { "id": "med_lora", "person": "p_yu", "name": { "zh": "氯雷他定糖浆", "en": "Loratadine syrup" }, "dose": { "zh": "5 ml", "en": "5 ml" }, "slot": "evening", "taken_streak": 6 }
+    ]
+  }
+}

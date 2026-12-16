@@ -1,0 +1,24 @@
+{
+  "name": "careconnect-portal",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "node --experimental-strip-types --test test/*.test.ts",
+    "build": "tsc --noEmit -p tsconfig.json && vite build",
+    "build:artifact": "tsc --noEmit -p tsconfig.json && vite build --mode artifact",
+    "check": "npm run typecheck && npm test && npm run build && npm run build:artifact"
+  },
+  "dependencies": {
+    "fflate": "^0.8.4",
+    "tyme4ts": "^1.5.6"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "typescript": "~6.0.2",
+    "vite": "^8.4.4",
+    "vite-plugin-singlefile": "^2.3.4"
+  }
+}
