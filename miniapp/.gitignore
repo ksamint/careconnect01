@@ -1,3 +1,4 @@
 node_modules/
 project.private.config.json
 miniprogram/config.local.ts
+dist-preview/
