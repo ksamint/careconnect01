@@ -1,0 +1,363 @@
+//! HTTP surface: `/api/v1/*`, JSON in, `{ "data": … }` or `{ "error": … }` out.
+
+use crate::core::{Core, sha256};
+use crate::error::{ApiError, ApiResult};
+use crate::model::*;
+use axum::extract::{Path, Query, State};
+use axum::http::HeaderMap;
+use axum::routing::{delete, get, post, put};
+use axum::{Json, Router};
+use serde::{Deserialize, Serialize};
+use serde_json::{Value, json};
+use std::sync::{Arc, Mutex, MutexGuard};
+
+pub const API_VERSION: &str = "1.0.0";
+
+#[derive(Clone)]
+pub struct WechatCreds {
+    pub app_id: String,
+    /// Provisioned through the secret manager into the process environment; never in the repo.
+    pub app_secret: String,
+}
+
+#[derive(Clone, Default)]
+pub struct AuthConfig {
+    /// Accept `POST /auth/dev {code}` sign-ins. Development and tests only.
+    pub dev_login: bool,
+    pub wechat: Option<WechatCreds>,
+}
+
+#[derive(Clone)]
+pub struct AppState {
+    core: Arc<Mutex<Core>>,
+    auth: AuthConfig,
+    http: reqwest::Client,
+}
+
+impl AppState {
+    pub fn new(core: Core, auth: AuthConfig) -> Self {
+        Self {
+            core: Arc::new(Mutex::new(core)),
+            auth,
+            http: reqwest::Client::new(),
+        }
+    }
+    fn core(&self) -> MutexGuard<'_, Core> {
+        self.core.lock().unwrap_or_else(|e| e.into_inner())
+    }
+}
+
+#[derive(Serialize)]
+pub struct Data<T: Serialize> {
+    data: T,
+}
+
+type Reply<T> = ApiResult<Json<Data<T>>>;
+
+fn ok<T: Serialize>(data: T) -> Reply<T> {
+    Ok(Json(Data { data }))
+}
+
+fn bearer(headers: &HeaderMap) -> Option<String> {
+    headers
+        .get("authorization")
+        .and_then(|v| v.to_str().ok())
+        .and_then(|v| v.strip_prefix("Bearer "))
+        .map(|t| t.trim().to_string())
+        .filter(|t| !t.is_empty())
+}
+
+fn account(core: &Core, headers: &HeaderMap) -> ApiResult<String> {
+    let token = bearer(headers).ok_or_else(ApiError::unauthorized)?;
+    core.account_for_token(&token)
+}
+
+pub fn router(state: AppState) -> Router {
+    let api = Router::new()
+        .route("/health", get(health))
+        .route("/templates", get(templates))
+        .route("/auth/wechat", post(login_wechat))
+        .route("/auth/dev", post(login_dev))
+        .route("/auth/logout", post(logout))
+        .route("/me", get(me))
+        .route("/me/profile", put(update_profile))
+        .route("/me/theme", put(set_theme))
+        .route("/me/persons", post(add_person))
+        .route("/me/requests", get(my_requests))
+        .route("/home", get(home))
+        .route("/persons/{id}/observations", post(add_observation))
+        .route("/orgs/{id}/directory", get(directory))
+        .route("/staff/projects", get(managed_projects))
+        .route("/projects/{id}/invitations", post(create_invitation))
+        .route("/invitations/{id}", delete(revoke_invitation))
+        .route("/invite/{token}", get(preview))
+        .route("/invite/{token}/accept", post(accept))
+        .route("/staff/requests", get(admin_requests))
+        .route("/requests/{id}/approve", post(approve))
+        .route("/requests/{id}/reject", post(reject))
+        .route("/requests/{id}/withdraw", post(withdraw));
+    Router::new().nest("/api/v1", api).with_state(state)
+}
+
+async fn health(State(s): State<AppState>) -> Reply<Value> {
+    let schema: String = s.core().conn.query_row(
+        "SELECT value FROM meta WHERE key = 'schema_version'",
+        [],
+        |r| r.get(0),
+    )?;
+    ok(json!({
+        "ok": true,
+        "api_version": API_VERSION,
+        "schema_version": schema,
+        "templates_version": crate::catalog::templates().version,
+        "auth": { "wechat": s.auth.wechat.is_some(), "dev": s.auth.dev_login },
+    }))
+}
+
+async fn templates() -> Reply<&'static crate::catalog::Templates> {
+    ok(crate::catalog::templates())
+}
+
+#[derive(Deserialize)]
+struct Code2Session {
+    openid: Option<String>,
+    errcode: Option<i64>,
+}
+
+async fn login_wechat(State(s): State<AppState>, Json(b): Json<LoginBody>) -> Reply<Session> {
+    let creds = s
+        .auth
+        .wechat
+        .clone()
+        .ok_or_else(|| ApiError::new(503, "wechat_unconfigured", "微信登录尚未配置"))?;
+    if b.code.trim().is_empty() || b.code.len() > 128 {
+        return Err(ApiError::bad("bad_code", "微信未返回登录凭证"));
+    }
+    let res = s
+        .http
+        .get("https://api.weixin.qq.com/sns/jscode2session")
+        .query(&[
+            ("appid", creds.app_id.as_str()),
+            ("secret", creds.app_secret.as_str()),
+            ("js_code", b.code.trim()),
+            ("grant_type", "authorization_code"),
+        ])
+        .send()
+        .await
+        .map_err(|_| ApiError::new(502, "wechat_unreachable", "微信服务暂不可用，请重试"))?
+        .json::<Code2Session>()
+        .await
+        .map_err(|_| ApiError::new(502, "wechat_bad_reply", "微信服务暂不可用，请重试"))?;
+    let openid = match (res.openid, res.errcode) {
+        (Some(o), None | Some(0)) if !o.is_empty() => o,
+        _ => {
+            return Err(ApiError::new(
+                401,
+                "wechat_rejected",
+                "微信登录失败，请重试",
+            ));
+        }
+    };
+    // The openid is pseudonymous but still personal: store only its hash.
+    let key = sha256(&format!("wechat:{}:{openid}", creds.app_id));
+    ok(s.core().login(&key, "")?)
+}
+
+async fn login_dev(State(s): State<AppState>, Json(b): Json<LoginBody>) -> Reply<Session> {
+    if !s.auth.dev_login {
+        return Err(ApiError::not_found("接口"));
+    }
+    let code = b.code.trim();
+    if code.is_empty()
+        || code.len() > 40
+        || !code.bytes().all(|c| c.is_ascii_alphanumeric() || c == b'_')
+    {
+        return Err(ApiError::bad(
+            "bad_code",
+            "开发登录名只能包含字母、数字和下划线",
+        ));
+    }
+    ok(s.core().login(&format!("dev:{code}"), "")?)
+}
+
+async fn logout(State(s): State<AppState>, headers: HeaderMap) -> Reply<Value> {
+    if let Some(t) = bearer(&headers) {
+        s.core().logout(&t)?;
+    }
+    ok(json!({ "ok": true }))
+}
+
+async fn me(State(s): State<AppState>, headers: HeaderMap) -> Reply<MeView> {
+    let core = s.core();
+    let a = account(&core, &headers)?;
+    ok(core.me(&a)?)
+}
+
+async fn update_profile(
+    State(s): State<AppState>,
+    headers: HeaderMap,
+    Json(b): Json<ProfileBody>,
+) -> Reply<MeView> {
+    let core = s.core();
+    let a = account(&core, &headers)?;
+    ok(core.update_profile(&a, &b)?)
+}
+
+async fn set_theme(
+    State(s): State<AppState>,
+    headers: HeaderMap,
+    Json(b): Json<ThemeBody>,
+) -> Reply<AccountView> {
+    let core = s.core();
+    let a = account(&core, &headers)?;
+    ok(core.set_theme(&a, &b.theme)?)
+}
+
+async fn add_person(
+    State(s): State<AppState>,
+    headers: HeaderMap,
+    Json(b): Json<PersonBody>,
+) -> Reply<PersonView> {
+    let core = s.core();
+    let a = account(&core, &headers)?;
+    ok(core.add_person(&a, &b)?)
+}
+
+async fn my_requests(State(s): State<AppState>, headers: HeaderMap) -> Reply<Vec<RequestView>> {
+    let core = s.core();
+    let a = account(&core, &headers)?;
+    ok(core.my_requests(&a)?)
+}
+
+#[derive(Deserialize)]
+struct HomeQuery {
+    person_id: Option<String>,
+}
+
+async fn home(
+    State(s): State<AppState>,
+    headers: HeaderMap,
+    Query(q): Query<HomeQuery>,
+) -> Reply<HomeView> {
+    let core = s.core();
+    let a = account(&core, &headers)?;
+    ok(core.home(&a, q.person_id.as_deref())?)
+}
+
+async fn add_observation(
+    State(s): State<AppState>,
+    headers: HeaderMap,
+    Path(id): Path<String>,
+    Json(b): Json<ObservationBody>,
+) -> Reply<Reading> {
+    let core = s.core();
+    let a = account(&core, &headers)?;
+    ok(core.add_observation(&a, &id, &b)?)
+}
+
+async fn directory(State(s): State<AppState>, Path(id): Path<String>) -> Reply<DirectoryView> {
+    ok(s.core().directory(&id)?)
+}
+
+async fn managed_projects(
+    State(s): State<AppState>,
+    headers: HeaderMap,
+) -> Reply<Vec<ManagedProject>> {
+    let core = s.core();
+    let a = account(&core, &headers)?;
+    ok(core.managed_projects(&a)?)
+}
+
+async fn create_invitation(
+    State(s): State<AppState>,
+    headers: HeaderMap,
+    Path(id): Path<String>,
+    Json(b): Json<InviteBody>,
+) -> Reply<InvitationCreated> {
+    let core = s.core();
+    let a = account(&core, &headers)?;
+    ok(core.create_invitation(&a, &id, &b)?)
+}
+
+async fn revoke_invitation(
+    State(s): State<AppState>,
+    headers: HeaderMap,
+    Path(id): Path<String>,
+) -> Reply<Value> {
+    let core = s.core();
+    let a = account(&core, &headers)?;
+    core.revoke_invitation(&a, &id)?;
+    ok(json!({ "ok": true }))
+}
+
+async fn preview(
+    State(s): State<AppState>,
+    headers: HeaderMap,
+    Path(token): Path<String>,
+) -> Reply<InvitationPreview> {
+    let core = s.core();
+    // Signed-in callers also see their own status in the project; anonymous callers get the card.
+    let viewer = match bearer(&headers) {
+        Some(_) => Some(account(&core, &headers)?),
+        None => None,
+    };
+    ok(core.preview(&token, viewer.as_deref())?)
+}
+
+async fn accept(
+    State(s): State<AppState>,
+    headers: HeaderMap,
+    Path(token): Path<String>,
+    Json(b): Json<AcceptBody>,
+) -> Reply<RequestView> {
+    let core = s.core();
+    let a = account(&core, &headers)?;
+    ok(core.accept(&a, &token, &b)?)
+}
+
+#[derive(Deserialize)]
+struct StatusQuery {
+    status: Option<String>,
+}
+
+async fn admin_requests(
+    State(s): State<AppState>,
+    headers: HeaderMap,
+    Query(q): Query<StatusQuery>,
+) -> Reply<Vec<RequestView>> {
+    let core = s.core();
+    let a = account(&core, &headers)?;
+    ok(core.admin_requests(&a, q.status.as_deref().unwrap_or("pending"))?)
+}
+
+async fn approve(
+    State(s): State<AppState>,
+    headers: HeaderMap,
+    Path(id): Path<String>,
+    body: Option<Json<ApproveBody>>,
+) -> Reply<RequestView> {
+    let core = s.core();
+    let a = account(&core, &headers)?;
+    ok(core.approve(&a, &id, &body.map(|Json(b)| b).unwrap_or_default())?)
+}
+
+async fn reject(
+    State(s): State<AppState>,
+    headers: HeaderMap,
+    Path(id): Path<String>,
+    Json(b): Json<RejectBody>,
+) -> Reply<RequestView> {
+    let core = s.core();
+    let a = account(&core, &headers)?;
+    ok(core.reject(&a, &id, &b.reason)?)
+}
+
+async fn withdraw(
+    State(s): State<AppState>,
+    headers: HeaderMap,
+    Path(id): Path<String>,
+) -> Reply<RequestView> {
+    let core = s.core();
+    let a = account(&core, &headers)?;
+    ok(core.withdraw(&a, &id)?)
+}

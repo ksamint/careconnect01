@@ -1,0 +1,94 @@
+{
+  "id": "careconnect.templates",
+  "version": "0.1.0",
+  "note": "Project templates. An org enables templates that fit its kind; a project is one template run by one department (科室) of one org. Shared by the Rust API (api/) and the TS clients (miniapp/, portal/).",
+  "org_kinds": [
+    { "id": "hospital", "names": { "zh": "医院", "en": "Hospital" } },
+    { "id": "clinic", "names": { "zh": "诊所 / 社区卫生中心", "en": "Clinic" } },
+    { "id": "school", "names": { "zh": "学校 / 学院", "en": "School or academy" } },
+    { "id": "company", "names": { "zh": "企业", "en": "Company" } }
+  ],
+  "profile_fields": [
+    { "key": "name", "label": { "zh": "姓名", "en": "Name" }, "kind": "text", "required": true },
+    { "key": "sex", "label": { "zh": "性别", "en": "Sex" }, "kind": "select", "required": true, "options": [
+      { "value": "female", "label": { "zh": "女", "en": "Female" } },
+      { "value": "male", "label": { "zh": "男", "en": "Male" } }
+    ] },
+    { "key": "birth_date", "label": { "zh": "出生日期", "en": "Date of birth" }, "kind": "date", "required": true },
+    { "key": "phone", "label": { "zh": "手机号", "en": "Mobile" }, "kind": "phone", "required": true }
+  ],
+  "templates": [
+    {
+      "code": "dental",
+      "names": { "zh": "口腔健康管理", "en": "Dental care" },
+      "care_line": "dental",
+      "org_kinds": ["hospital", "clinic", "school"],
+      "department_hint": { "zh": "口腔科", "en": "Stomatology" },
+      "staff_roles": ["doctor", "hygienist", "nurse", "coordinator"],
+      "intake": [
+        { "key": "chief_concern", "label": { "zh": "主要诉求", "en": "Main concern" }, "kind": "select", "required": true, "options": [
+          { "value": "checkup", "label": { "zh": "定期检查", "en": "Check-up" } },
+          { "value": "pain", "label": { "zh": "牙痛 / 敏感", "en": "Pain or sensitivity" } },
+          { "value": "ortho", "label": { "zh": "正畸咨询", "en": "Orthodontics" } },
+          { "value": "child", "label": { "zh": "儿童口腔", "en": "Children's dental" } }
+        ] },
+        { "key": "allergies", "label": { "zh": "过敏史", "en": "Allergies" }, "kind": "text", "required": false },
+        { "key": "guardian_name", "label": { "zh": "监护人（未成年）", "en": "Guardian (minors)" }, "kind": "text", "required": false }
+      ]
+    },
+    {
+      "code": "general",
+      "names": { "zh": "家庭医生 · 全身健康", "en": "Family doctor and general health" },
+      "care_line": "general",
+      "org_kinds": ["hospital", "clinic"],
+      "department_hint": { "zh": "全科", "en": "General practice" },
+      "staff_roles": ["doctor", "nurse", "coordinator"],
+      "intake": [
+        { "key": "conditions", "label": { "zh": "慢病情况", "en": "Long-term conditions" }, "kind": "select", "required": true, "options": [
+          { "value": "none", "label": { "zh": "无", "en": "None" } },
+          { "value": "hypertension", "label": { "zh": "高血压", "en": "Hypertension" } },
+          { "value": "diabetes", "label": { "zh": "糖尿病", "en": "Diabetes" } },
+          { "value": "multiple", "label": { "zh": "多种慢病", "en": "Several" } }
+        ] },
+        { "key": "allergies", "label": { "zh": "过敏史", "en": "Allergies" }, "kind": "text", "required": false }
+      ]
+    },
+    {
+      "code": "oncology_epro",
+      "names": { "zh": "肿瘤随访 ePRO", "en": "Oncology ePRO follow-up" },
+      "care_line": "oncology_epro",
+      "org_kinds": ["hospital"],
+      "department_hint": { "zh": "肿瘤科", "en": "Oncology" },
+      "staff_roles": ["doctor", "nurse", "coordinator"],
+      "intake": [
+        { "key": "diagnosis", "label": { "zh": "诊断", "en": "Diagnosis" }, "kind": "text", "required": true },
+        { "key": "treatment_start", "label": { "zh": "治疗开始日期", "en": "Treatment start" }, "kind": "date", "required": true }
+      ]
+    },
+    {
+      "code": "school_health",
+      "names": { "zh": "学生健康档案", "en": "Student health record" },
+      "care_line": "general",
+      "org_kinds": ["school"],
+      "department_hint": { "zh": "校医室", "en": "School health office" },
+      "staff_roles": ["doctor", "nurse", "coordinator"],
+      "intake": [
+        { "key": "class_name", "label": { "zh": "班级", "en": "Class" }, "kind": "text", "required": true },
+        { "key": "guardian_name", "label": { "zh": "监护人", "en": "Guardian" }, "kind": "text", "required": true },
+        { "key": "guardian_phone", "label": { "zh": "监护人手机", "en": "Guardian mobile" }, "kind": "phone", "required": true }
+      ]
+    },
+    {
+      "code": "workplace_health",
+      "names": { "zh": "员工健康管理", "en": "Workplace health" },
+      "care_line": "general",
+      "org_kinds": ["company"],
+      "department_hint": { "zh": "职业健康室", "en": "Occupational health" },
+      "staff_roles": ["doctor", "nurse", "coordinator"],
+      "intake": [
+        { "key": "employee_no", "label": { "zh": "工号", "en": "Employee number" }, "kind": "text", "required": true },
+        { "key": "work_unit", "label": { "zh": "所在部门", "en": "Team" }, "kind": "text", "required": false }
+      ]
+    }
+  ]
+}
