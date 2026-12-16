@@ -3,7 +3,9 @@
     "target": "ES2020",
     "module": "ESNext",
     "moduleResolution": "bundler",
-    "lib": ["ES2020"],
+    "lib": [
+      "ES2020"
+    ],
     "strict": true,
     "noUnusedLocals": true,
     "noUnusedParameters": true,
@@ -15,7 +17,15 @@
     "verbatimModuleSyntax": true,
     "noEmit": true,
     "skipLibCheck": true,
-    "types": ["miniprogram-api-typings", "node"]
+    "types": [
+      "miniprogram-api-typings",
+      "node"
+    ]
   },
-  "include": ["miniprogram/**/*.ts", "test/**/*.ts", "scripts/**/*.ts"]
+  "include": [
+    "miniprogram/**/*.ts",
+    "test/**/*.ts",
+    "scripts/**/*.ts",
+    "preview/**/*.ts"
+  ]
 }

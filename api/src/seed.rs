@@ -141,7 +141,7 @@ const PRACTITIONERS: &[PractitionerSeed] = &[
         "org_renhe",
         "dep_rh_kq",
         "吴清",
-        "口腔卫生士",
+        "主管技师",
         "洁治与刷牙指导",
         None,
     ),
