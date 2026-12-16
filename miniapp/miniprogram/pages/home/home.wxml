@@ -1,0 +1,66 @@
+<view class="page" style="{{style}}">
+  <view wx:if="{{loading}}" class="empty">正在打开…</view>
+  <view wx:elif="{{error}}" class="card">
+    <view>{{error}}</view>
+    <button class="btn small" bindtap="load">重试</button>
+  </view>
+  <block wx:elif="{{model}}">
+    <view class="row sp">
+      <view>
+        <view class="sub">{{model.greeting}}</view>
+        <view class="h1">{{model.name}}</view>
+      </view>
+      <view class="avatar" bindtap="openProfile">我</view>
+    </view>
+
+    <view wx:if="{{model.persons.length > 1}}" class="row wrap" style="margin:12rpx 0">
+      <view wx:for="{{model.persons}}" wx:key="id" class="chip {{item.active ? 'tone-good' : ''}}" data-id="{{item.id}}" bindtap="pickPerson">{{item.name}}</view>
+    </view>
+
+    <view wx:if="{{model.needsProfile}}" class="banner" bindtap="openProfile">完善个人资料后，才能接受医院或机构的建档邀请 ›</view>
+
+    <!-- 1. Self-focused health status -->
+    <view class="card">
+      <view class="row sp">
+        <view class="h2" style="margin:0">健康状态</view>
+        <view class="chip tone-{{model.level.tone}}">{{model.level.label}}</view>
+      </view>
+      <view style="margin:12rpx 0 8rpx">{{model.headline}}</view>
+      <view class="row wrap">
+        <view wx:for="{{model.readings}}" wx:key="code" class="chip tone-{{item.tone}}">{{item.name}} {{item.value}} · {{item.text}}</view>
+      </view>
+      <button class="btn small" style="margin-top:20rpx" bindtap="logVital">记一笔</button>
+    </view>
+
+    <!-- 2. Care: each project the person is recorded in, with its service doctors -->
+    <view class="h2">我的医护团队 <text class="more" bindtap="scanInvite">扫码加入 ›</text></view>
+    <view wx:if="{{!model.care.length && !model.pending.length}}" class="card empty">
+      还没有建档。请扫描医院或机构的二维码，或打开医护分享给你的邀请卡。
+    </view>
+    <view wx:for="{{model.care}}" wx:key="recordId" class="card" data-id="{{item.recordId}}" bindtap="openCare">
+      <view class="row sp">
+        <view class="grow">
+          <view style="font-weight:700">{{item.icon}} {{item.title}}</view>
+          <view class="sub">{{item.place}}</view>
+        </view>
+        <view class="chip">{{item.careLineLabel}}</view>
+      </view>
+      <view wx:for="{{item.doctors}}" wx:for-item="d" wx:key="id" class="doc">
+        <view class="avatar">{{d.name[0]}}</view>
+        <view class="grow">
+          <view>{{d.name}} <text class="sub">{{d.title}} · {{d.role}}</text></view>
+          <view class="sub">{{d.specialty}}</view>
+        </view>
+        <view wx:if="{{d.primary}}" class="chip tone-good">责任医生</view>
+      </view>
+      <view class="sub" style="margin-top:8rpx">档案号 {{item.recordNo}}</view>
+    </view>
+
+    <view wx:for="{{model.pending}}" wx:key="id" class="card">
+      <view style="font-weight:700">{{item.title}}</view>
+      <view class="sub">{{item.place}} · {{item.since}} 提交 · 等待机构确认建档</view>
+    </view>
+
+    <button wx:if="{{model.isStaff}}" class="btn ghost" style="margin-top:24rpx" bindtap="openStaff">医护工作台：邀请与审核</button>
+  </block>
+</view>

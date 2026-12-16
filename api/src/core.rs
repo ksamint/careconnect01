@@ -769,6 +769,21 @@ impl Core {
         })
     }
 
+    /// `scene` for a printable QR poster; only staff of the project, only while the invitation is valid.
+    pub fn qr_scene(&self, account: &str, token: &str) -> ApiResult<String> {
+        let inv = self.invitation_by_token(token)?;
+        let project = self.project_view(&inv.project_id)?;
+        if self.project_role(account, &project.id)?.is_none() {
+            return Err(ApiError::forbidden(
+                "只有本项目的医护或管理员可以生成二维码",
+            ));
+        }
+        if let Some(problem) = self.invitation_problem(&inv, &project) {
+            return Err(ApiError::gone("invitation_invalid", problem));
+        }
+        Ok(format!("t={}", token.trim()))
+    }
+
     pub fn preview(&self, token: &str, viewer: Option<&str>) -> ApiResult<InvitationPreview> {
         let inv = self.invitation_by_token(token)?;
         let project = self.project_view(&inv.project_id)?;

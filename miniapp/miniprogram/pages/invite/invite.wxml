@@ -1,0 +1,61 @@
+<import src="form.wxml" />
+<view class="page" style="{{style}}">
+  <view wx:if="{{loading}}" class="empty">正在打开邀请…</view>
+  <view wx:elif="{{error}}" class="card">
+    <view>{{error}}</view>
+    <button class="btn small" style="margin-top:20rpx" bindtap="goHome">回到首页</button>
+  </view>
+  <block wx:elif="{{preview}}">
+    <view class="card">
+      <view class="sub">{{preview.project.org.name}}<text wx:if="{{preview.project.department}}"> · {{preview.project.department.name}}</text></view>
+      <view class="h1">{{preview.project.name}}</view>
+      <view class="sub">{{preview.inviter_name}} 邀请{{preview.invitee_name ? preview.invitee_name : '您'}}建立健康档案</view>
+      <view wx:if="{{preview.practitioner}}" class="doc" style="margin-top:16rpx">
+        <view class="avatar">{{preview.practitioner.name[0]}}</view>
+        <view class="grow">
+          <view>{{preview.practitioner.name}} <text class="sub">{{preview.practitioner.title}} · {{doctorRole}}</text></view>
+          <view class="sub">{{preview.practitioner.specialty}}</view>
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{!preview.valid}}" class="card">
+      <view>{{preview.reason}}</view>
+      <button class="btn small" style="margin-top:20rpx" bindtap="goHome">回到首页</button>
+    </view>
+
+    <block wx:elif="{{status}}">
+      <view class="card">
+        <view class="h2" style="margin:0 0 8rpx">{{statusText}}</view>
+        <view wx:if="{{recordNo}}" class="sub">档案号 {{recordNo}}</view>
+        <view wx:else class="sub">机构或项目管理员确认后即完成建档，首页会显示你的医护团队。</view>
+        <button class="btn" style="margin-top:24rpx" bindtap="goHome">查看我的健康</button>
+      </view>
+    </block>
+
+    <block wx:else>
+      <view class="card">
+        <view class="field">
+          <view class="label">为谁建档</view>
+          <picker range="{{persons}}" range-key="name" value="{{personIndex}}" bindchange="pickPerson">
+            <view class="picker">{{persons[personIndex].name}}</view>
+          </picker>
+        </view>
+        <view class="sub" style="margin-top:12rpx" bindtap="addFamily">为家人建档？先添加家庭成员 ›</view>
+      </view>
+
+      <view wx:if="{{needProfile}}" class="card">
+        <view class="h2" style="margin:0">个人资料</view>
+        <template is="fields" data="{{rows: profileRows, group: 'profile'}}" />
+      </view>
+
+      <view wx:if="{{intakeRows.length}}" class="card">
+        <view class="h2" style="margin:0">{{preview.project.template_name}} · 建档信息</view>
+        <template is="fields" data="{{rows: intakeRows, group: 'intake'}}" />
+      </view>
+
+      <view class="sub" style="margin:8rpx 8rpx 20rpx">提交即表示同意 {{preview.project.org.name}} 为你建立健康档案；资料仅用于本项目的诊疗与随访。</view>
+      <button class="btn" disabled="{{submitting}}" bindtap="submit">提交建档申请</button>
+    </block>
+  </block>
+</view>

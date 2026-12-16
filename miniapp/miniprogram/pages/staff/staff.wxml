@@ -1,0 +1,37 @@
+<view class="page" style="{{style}}">
+  <view wx:if="{{canApprove}}" class="card row sp" bindtap="openReview">
+    <view>建档审核</view>
+    <view class="chip {{pendingTotal ? 'tone-warn' : ''}}">{{pendingTotal}} 待确认 ›</view>
+  </view>
+
+  <view wx:if="{{projects.length}}" class="card">
+    <view class="field">
+      <view class="label">项目</view>
+      <picker range="{{projects}}" range-key="title" value="{{projectIndex}}" bindchange="pickProject">
+        <view class="picker">{{projects[projectIndex].title}}</view>
+      </picker>
+      <view class="sub">{{projects[projectIndex].place}} · 我的身份：{{projects[projectIndex].role}}</view>
+    </view>
+
+    <view class="h2">邀请卡（一人一卡，7 天有效）</view>
+    <view class="field"><view class="label">受邀人称呼（可选）</view><input value="{{inviteeName}}" bindinput="onName" placeholder="如：王女士" maxlength="40" /></view>
+    <button wx:if="{{!card}}" class="btn" style="margin-top:20rpx" disabled="{{busy}}" bindtap="makeCard">生成邀请卡</button>
+    <view wx:else class="banner">
+      <view style="font-weight:700">{{card.share.title}}</view>
+      <view class="sub">{{card.share.subtitle}} · 有效至 {{card.expires_at}}</view>
+      <button class="btn" style="margin-top:20rpx" open-type="share">发送给患者</button>
+      <button class="btn ghost small" style="margin-top:16rpx" bindtap="revokeCard">撤回这张卡</button>
+    </view>
+
+    <block wx:if="{{projects[projectIndex].canQr}}">
+      <view class="h2">项目二维码（海报，90 天有效，可多人扫码）</view>
+      <button wx:if="{{!qr}}" class="btn ghost" disabled="{{busy}}" bindtap="makeQr">生成二维码参数</button>
+      <view wx:else class="banner">
+        <view class="sub">小程序码参数 scene：{{qr.share.scene}}</view>
+        <view class="sub">页面：pages/invite/invite · 有效至 {{qr.expires_at}}</view>
+        <button class="btn small" style="margin-top:16rpx" bindtap="showQrImage">生成小程序码（可保存打印）</button>
+        <button class="btn ghost small" style="margin-top:16rpx" bindtap="copyQrScene">复制参数</button>
+      </view>
+    </block>
+  </view>
+</view>

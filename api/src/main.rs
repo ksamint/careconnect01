@@ -16,7 +16,8 @@ environment:
   BIND                listen address (default 127.0.0.1)
   AUTH_DEV=1          enable POST /api/v1/auth/dev (never in production)
   WECHAT_APP_ID       mini-program AppID
-  WECHAT_APP_SECRET   mini-program secret, injected by the secret manager";
+  WECHAT_APP_SECRET   mini-program secret, injected by the secret manager
+  WECHAT_ENV_VERSION  build that QR codes open: release (default), trial or develop";
 
 fn data_path() -> PathBuf {
     let dir = PathBuf::from(std::env::var("DATA_DIR").unwrap_or_else(|_| "data".into()));
@@ -48,7 +49,12 @@ async fn main() -> ExitCode {
                 std::env::var("WECHAT_APP_SECRET"),
             ) {
                 (Ok(app_id), Ok(app_secret)) if !app_id.is_empty() && !app_secret.is_empty() => {
-                    Some(WechatCreds { app_id, app_secret })
+                    Some(WechatCreds {
+                        app_id,
+                        app_secret,
+                        env_version: std::env::var("WECHAT_ENV_VERSION")
+                            .unwrap_or_else(|_| "release".into()),
+                    })
                 }
                 _ => None,
             };

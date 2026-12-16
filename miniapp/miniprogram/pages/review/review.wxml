@@ -1,0 +1,17 @@
+<view class="page" style="{{style}}">
+  <view wx:if="{{loaded && !items.length}}" class="empty">没有待确认的建档申请</view>
+  <view wx:for="{{items}}" wx:key="id" class="card">
+    <view class="row sp">
+      <view style="font-weight:700">{{item.person}}</view>
+      <view class="sub">{{item.since}}</view>
+    </view>
+    <view class="sub">{{item.detail}}</view>
+    <view class="sub">{{item.project}}</view>
+    <view class="sub">{{item.inviter}}</view>
+    <view wx:for="{{item.intake}}" wx:for-item="f" wx:key="label" class="row sp field"><view class="sub">{{f.label}}</view><view>{{f.value}}</view></view>
+    <view class="row" style="margin-top:20rpx">
+      <button class="btn small" data-id="{{item.id}}" bindtap="approve">确认建档</button>
+      <button class="btn ghost small" data-id="{{item.id}}" bindtap="reject">不通过</button>
+    </view>
+  </view>
+</view>

@@ -5,17 +5,21 @@ use crate::error::{ApiError, ApiResult};
 use crate::model::*;
 use axum::extract::{Path, Query, State};
 use axum::http::HeaderMap;
+use axum::response::{IntoResponse, Response};
 use axum::routing::{delete, get, post, put};
 use axum::{Json, Router};
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 use std::sync::{Arc, Mutex, MutexGuard};
+use std::time::{Duration, Instant};
 
 pub const API_VERSION: &str = "1.0.0";
 
 #[derive(Clone)]
 pub struct WechatCreds {
     pub app_id: String,
+    /// Which mini-program build a QR code opens: release, trial or develop.
+    pub env_version: String,
     /// Provisioned through the secret manager into the process environment; never in the repo.
     pub app_secret: String,
 }
@@ -32,6 +36,7 @@ pub struct AppState {
     core: Arc<Mutex<Core>>,
     auth: AuthConfig,
     http: reqwest::Client,
+    wx_token: Arc<Mutex<Option<(String, Instant)>>>,
 }
 
 impl AppState {
@@ -40,6 +45,7 @@ impl AppState {
             core: Arc::new(Mutex::new(core)),
             auth,
             http: reqwest::Client::new(),
+            wx_token: Arc::new(Mutex::new(None)),
         }
     }
     fn core(&self) -> MutexGuard<'_, Core> {
@@ -92,6 +98,7 @@ pub fn router(state: AppState) -> Router {
         .route("/invitations/{id}", delete(revoke_invitation))
         .route("/invite/{token}", get(preview))
         .route("/invite/{token}/accept", post(accept))
+        .route("/invite/{token}/qrcode", post(qrcode))
         .route("/staff/requests", get(admin_requests))
         .route("/requests/{id}/approve", post(approve))
         .route("/requests/{id}/reject", post(reject))
@@ -360,4 +367,94 @@ async fn withdraw(
     let core = s.core();
     let a = account(&core, &headers)?;
     ok(core.withdraw(&a, &id)?)
+}
+
+#[derive(Deserialize)]
+struct AccessToken {
+    access_token: Option<String>,
+    expires_in: Option<u64>,
+}
+
+/// Server-side WeChat access token, cached until five minutes before it expires.
+async fn wechat_access_token(s: &AppState, creds: &WechatCreds) -> ApiResult<String> {
+    if let Some((t, until)) = s.wx_token.lock().unwrap_or_else(|e| e.into_inner()).clone()
+        && Instant::now() < until
+    {
+        return Ok(t);
+    }
+    let unavailable = || ApiError::new(502, "wechat_unreachable", "微信服务暂不可用，请重试");
+    let res = s
+        .http
+        .get("https://api.weixin.qq.com/cgi-bin/token")
+        .query(&[
+            ("grant_type", "client_credential"),
+            ("appid", creds.app_id.as_str()),
+            ("secret", creds.app_secret.as_str()),
+        ])
+        .send()
+        .await
+        .map_err(|_| unavailable())?
+        .json::<AccessToken>()
+        .await
+        .map_err(|_| unavailable())?;
+    let token = res.access_token.ok_or_else(unavailable)?;
+    let ttl = res.expires_in.unwrap_or(7200).saturating_sub(300);
+    *s.wx_token.lock().unwrap_or_else(|e| e.into_inner()) =
+        Some((token.clone(), Instant::now() + Duration::from_secs(ttl)));
+    Ok(token)
+}
+
+/// Mini-program code image for a QR poster (wxacode.getUnlimited); opens pages/invite/invite.
+async fn qrcode(
+    State(s): State<AppState>,
+    headers: HeaderMap,
+    Path(token): Path<String>,
+) -> ApiResult<Response> {
+    let scene = {
+        let core = s.core();
+        let a = account(&core, &headers)?;
+        core.qr_scene(&a, &token)?
+    };
+    let creds = s
+        .auth
+        .wechat
+        .clone()
+        .ok_or_else(|| ApiError::new(503, "wechat_unconfigured", "微信小程序码尚未配置"))?;
+    let access = wechat_access_token(&s, &creds).await?;
+    let res = s
+        .http
+        .post("https://api.weixin.qq.com/wxa/getwxacodeunlimit")
+        .query(&[("access_token", access.as_str())])
+        .json(&json!({ "scene": scene, "page": "pages/invite/invite", "check_path": false, "env_version": creds.env_version, "width": 600 }))
+        .send()
+        .await
+        .map_err(|_| ApiError::new(502, "wechat_unreachable", "微信服务暂不可用，请重试"))?;
+    let kind = res
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("")
+        .to_string();
+    let bytes = res
+        .bytes()
+        .await
+        .map_err(|_| ApiError::new(502, "wechat_unreachable", "微信服务暂不可用，请重试"))?;
+    if !kind.starts_with("image/") {
+        // WeChat answers errors as JSON; drop the cached token in case it was revoked.
+        *s.wx_token.lock().unwrap_or_else(|e| e.into_inner()) = None;
+        tracing::warn!(body = %String::from_utf8_lossy(&bytes[..bytes.len().min(200)]), "wxacode failed");
+        return Err(ApiError::new(
+            502,
+            "wechat_qrcode_failed",
+            "小程序码生成失败，请稍后重试",
+        ));
+    }
+    Ok((
+        [
+            ("content-type", kind),
+            ("cache-control", "private, max-age=3600".into()),
+        ],
+        bytes,
+    )
+        .into_response())
 }

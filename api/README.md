@@ -1,0 +1,64 @@
+# careconnect-api (Rust)
+
+The HTTP API behind the CareConnect mini-program. It covers:
+
+- **Organisations:** hospital, clinic, school and company.
+- **Structure:** departments (科室), and projects built from templates, each with a care team.
+- **Invitations:** a QR poster, or a card a colleague shares in WeChat.
+- **Patient records (建档):** an admin's approval turns a request into a record.
+- **Home:** each person's view, starting from their own health status.
+
+The design is in [`../docs/architecture.md`](../docs/architecture.md).
+
+## Run
+
+```bash
+cargo build --release
+DATA_DIR=./data ./target/release/careconnect-api seed-demo        # invented demo directory
+DATA_DIR=./data AUTH_DEV=1 ./target/release/careconnect-api serve  # http://127.0.0.1:8790/api/v1/health
+```
+
+The server binds to `127.0.0.1:8790` by default. Set `BIND` and `PORT` to change that.
+
+WeChat sign-in and mini-program codes need these environment variables:
+
+- `WECHAT_APP_ID`
+- `WECHAT_APP_SECRET`, injected by the secret manager and never written to a file in this repository
+- optionally `WECHAT_ENV_VERSION`
+
+`AUTH_DEV=1` enables the development sign-in `POST /api/v1/auth/dev {"code":"doctor_lin"}`. Never set it in production.
+
+Operations:
+
+```bash
+careconnect-api grant <account_id> org org_renhe org_admin   # give someone admin rights
+careconnect-api backup /path/to/backup.db                    # consistent online copy
+```
+
+## Endpoints (`/api/v1`, JSON, `{data}` or `{error:{code,message}}`)
+
+| Method | Path | Who | What |
+|---|---|---|---|
+| GET | `/health`, `/templates` | anyone | Versions; template catalog |
+| POST | `/auth/wechat` `{code}` | anyone | `wx.login` code → session |
+| GET/PUT | `/me`, `/me/profile`, `/me/theme` | signed in | Own profile, theme |
+| POST | `/me/persons` | signed in | Add a family member |
+| GET | `/home?person_id=` | signed in | Self-first status, care teams, pending |
+| POST | `/persons/{id}/observations` | owner | Log a vital |
+| GET | `/orgs/{id}/directory` | anyone | Departments, projects, doctors |
+| GET | `/staff/projects` | staff/admin | Projects I serve, my role |
+| POST | `/projects/{id}/invitations` | staff (card), admin (qr) | New invitation + share card |
+| DELETE | `/invitations/{id}` | creator/admin | Revoke |
+| GET | `/invite/{token}` | anyone (more when signed in) | Invitation preview |
+| POST | `/invite/{token}/accept` | signed in | Request 建档 |
+| POST | `/invite/{token}/qrcode` | project staff/admin | Mini-program code image |
+| GET | `/me/requests`, `/staff/requests?status=` | signed in / admin | Requests |
+| POST | `/requests/{id}/approve` · `reject` · `withdraw` | admin / admin / requester | Decide |
+
+## Check
+
+```bash
+cargo fmt --check && cargo clippy --all-targets -- -D warnings && cargo test
+```
+
+`tests/flow.rs` runs the whole onboarding over HTTP with a fixed clock. It writes `tests/golden/flow.json`, which the mini-program's contract test replays. After an intended API change, run `UPDATE_GOLDEN=1 cargo test` and review the diff.
