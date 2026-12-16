@@ -105,6 +105,11 @@ Page({
     }
   },
 
+  openCohort() {
+    const p = this.data.projects[this.data.projectIndex]
+    if (p) wx.navigateTo({ url: `/pages/cohort/cohort?project=${p.id}` })
+  },
+
   openReview() {
     wx.navigateTo({ url: "/pages/review/review" })
   },

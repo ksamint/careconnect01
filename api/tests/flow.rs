@@ -3,113 +3,14 @@
 //! that file against their type guards, so both sides share one contract.
 //! Set UPDATE_GOLDEN=1 to rewrite it after an intended change.
 
-use axum::Router;
-use axum::body::Body;
-use axum::http::{Request, StatusCode};
+mod common;
+
+use axum::http::StatusCode;
 use careconnect_api::core::Core;
-use careconnect_api::http::{AppState, AuthConfig, router};
 use careconnect_api::{db, seed};
-use http_body_util::BodyExt;
-use serde_json::{Value, json};
+use common::{Client, golden};
+use serde_json::json;
 use time::macros::datetime;
-use tower::ServiceExt;
-
-struct Client {
-    app: Router,
-    log: Vec<Value>,
-}
-
-impl Client {
-    fn new() -> Self {
-        let core = Core::deterministic(db::open_memory().unwrap(), datetime!(2026-12-01 09:00 UTC));
-        seed::seed_demo(&core).unwrap();
-        let app = router(AppState::new(
-            core,
-            AuthConfig {
-                dev_login: true,
-                wechat: None,
-            },
-        ));
-        Self {
-            app,
-            log: Vec::new(),
-        }
-    }
-
-    async fn call(
-        &mut self,
-        name: &str,
-        method: &str,
-        path: &str,
-        token: Option<&str>,
-        body: Option<Value>,
-    ) -> (u16, Value) {
-        let mut req = Request::builder()
-            .method(method)
-            .uri(format!("/api/v1{path}"));
-        if let Some(t) = token {
-            req = req.header("authorization", format!("Bearer {t}"));
-        }
-        let req = match &body {
-            Some(b) => req
-                .header("content-type", "application/json")
-                .body(Body::from(b.to_string()))
-                .unwrap(),
-            None => req.body(Body::empty()).unwrap(),
-        };
-        let res = self.app.clone().oneshot(req).await.unwrap();
-        let status = res.status().as_u16();
-        let bytes = res.into_body().collect().await.unwrap().to_bytes();
-        let value: Value = serde_json::from_slice(&bytes).unwrap_or(Value::Null);
-        self.log.push(json!({ "name": name, "method": method, "path": path, "body": body, "status": status, "response": value }));
-        (status, value)
-    }
-
-    async fn ok(
-        &mut self,
-        name: &str,
-        method: &str,
-        path: &str,
-        token: Option<&str>,
-        body: Option<Value>,
-    ) -> Value {
-        let (status, v) = self.call(name, method, path, token, body).await;
-        assert_eq!(status, 200, "{name}: {v}");
-        v["data"].clone()
-    }
-
-    #[allow(clippy::too_many_arguments)]
-    async fn err(
-        &mut self,
-        name: &str,
-        method: &str,
-        path: &str,
-        token: Option<&str>,
-        body: Option<Value>,
-        want: u16,
-        code: &str,
-    ) {
-        let (status, v) = self.call(name, method, path, token, body).await;
-        assert_eq!(
-            (status, v["error"]["code"].as_str().unwrap_or("")),
-            (want, code),
-            "{name}: {v}"
-        );
-    }
-
-    async fn login(&mut self, code: &str) -> String {
-        let d = self
-            .ok(
-                &format!("login {code}"),
-                "POST",
-                "/auth/dev",
-                None,
-                Some(json!({ "code": code })),
-            )
-            .await;
-        d["token"].as_str().unwrap().to_string()
-    }
-}
 
 #[tokio::test]
 async fn onboarding_flow() {
@@ -552,23 +453,7 @@ async fn onboarding_flow() {
     )
     .await;
 
-    let golden = serde_json::to_string_pretty(
-        &json!({ "generated_by": "api/tests/flow.rs", "calls": c.log }),
-    )
-    .unwrap()
-        + "\n";
-    let path = concat!(env!("CARGO_MANIFEST_DIR"), "/tests/golden/flow.json");
-    if std::env::var("UPDATE_GOLDEN").as_deref() == Ok("1") || !std::path::Path::new(path).exists()
-    {
-        std::fs::create_dir_all(concat!(env!("CARGO_MANIFEST_DIR"), "/tests/golden")).unwrap();
-        std::fs::write(path, golden).unwrap();
-    } else {
-        let want = std::fs::read_to_string(path).unwrap();
-        assert!(
-            want == golden,
-            "golden mismatch: run UPDATE_GOLDEN=1 cargo test and review the diff"
-        );
-    }
+    golden(&c, "flow.json", "api/tests/flow.rs");
 }
 
 #[tokio::test]

@@ -13,6 +13,7 @@ page { background: #f6f2ea; }
 .chip { display: inline-block; padding: 6rpx 18rpx; border-radius: 999rpx; font-size: calc(var(--fs) * 0.8); background: var(--soft); color: var(--ink); }
 .tone-good { background: #e3f4e8; color: #1d6b3a; }
 .tone-warn { background: #fde7d9; color: #9a3412; }
+.tone-bad { background: #f9dede; color: #9b1c1c; }
 .tone-muted { background: var(--soft); color: var(--sub); }
 .btn { background: var(--accent); color: var(--on-accent); border-radius: var(--rbtn); font-size: var(--fs); font-weight: 700; padding: 20rpx 32rpx; text-align: center; border: 0; line-height: 1.4; }
 .btn::after { border: 0; }

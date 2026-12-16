@@ -1,5 +1,5 @@
 // Replays every response the Rust API produced in its end-to-end test
-// (api/tests/golden/flow.json) through the TS response shapes.
+// tests (api/tests/golden/flow.json and epro.json) through the TS response shapes.
 
 import { test } from "node:test"
 import assert from "node:assert/strict"
@@ -8,7 +8,9 @@ import { SHAPES, check } from "../miniprogram/lib/guards.ts"
 import type { ShapeName } from "../miniprogram/lib/guards.ts"
 
 interface Call { name: string; method: string; path: string; status: number; response: { data?: unknown; error?: unknown } }
-const golden = JSON.parse(readFileSync(new URL("../../api/tests/golden/flow.json", import.meta.url), "utf8")) as { calls: Call[] }
+const load = (f: string) => JSON.parse(readFileSync(new URL(`../../api/tests/golden/${f}`, import.meta.url), "utf8")) as { calls: Call[] }
+const golden = load("flow.json")
+const eproGolden = load("epro.json")
 
 const ROUTES: [string, RegExp, ShapeName][] = [
   ["GET", /^\/health$/, "health"],
@@ -30,6 +32,26 @@ const ROUTES: [string, RegExp, ShapeName][] = [
   ["POST", /^\/invite\/[^/]+\/accept$/, "request"],
   ["GET", /^\/staff\/requests(\?.*)?$/, "requests"],
   ["POST", /^\/requests\/[^/]+\/(approve|reject|withdraw)$/, "request"],
+  ["GET", /^\/epro\/instrument$/, "instrument"],
+  ["PUT", /^\/epro\/me\/pin$/, "ok"],
+  ["GET", /^\/epro\/records\/[^/]+\/diary$/, "diary"],
+  ["POST", /^\/epro\/records\/[^/]+\/submissions$/, "submit"],
+  ["GET", /^\/epro\/records\/[^/]+$/, "detail"],
+  ["PUT", /^\/epro\/records\/[^/]+\/crf$/, "detail"],
+  ["POST", /^\/epro\/records\/[^/]+\/contacts$/, "contact"],
+  ["POST", /^\/epro\/records\/[^/]+\/missed$/, "missed"],
+  ["POST", /^\/epro\/records\/[^/]+\/(hide|restore)$/, "hidden"],
+  ["POST", /^\/epro\/submissions\/[^/]+\/revise$/, "revise"],
+  ["POST", /^\/epro\/submissions\/[^/]+\/verify$/, "verify"],
+  ["POST", /^\/epro\/submissions\/[^/]+\/actions$/, "action"],
+  ["GET", /^\/epro\/drafts\/[^/]+$/, "draft"],
+  ["PUT", /^\/epro\/drafts\/[^/]+$/, "draft"],
+  ["DELETE", /^\/epro\/drafts\/[^/]+$/, "ok"],
+  ["GET", /^\/epro\/projects\/[^/]+\/cohort$/, "cohort"],
+  ["GET", /^\/epro\/projects\/[^/]+\/export$/, "export"],
+  ["GET", /^\/epro\/projects\/[^/]+\/config$/, "config"],
+  ["PUT", /^\/epro\/projects\/[^/]+\/config$/, "config"],
+  ["POST", /^\/epro\/projects\/[^/]+\/(checklist|real-enrollment)$/, "config"],
 ]
 
 test("golden file covers the onboarding flow", () => {
@@ -40,7 +62,7 @@ test("golden file covers the onboarding flow", () => {
 
 test("every response matches the TS contract", () => {
   const seen = new Set<ShapeName>()
-  for (const call of golden.calls) {
+  for (const call of [...golden.calls, ...eproGolden.calls]) {
     if (call.status !== 200) {
       check(call.response, SHAPES.error, `${call.name} (error)`)
       continue
@@ -50,7 +72,7 @@ test("every response matches the TS contract", () => {
     check(call.response.data, SHAPES[route[2]], call.name)
     seen.add(route[2])
   }
-  for (const shape of ["session", "home", "preview", "request", "invitation", "managed", "directory"] as ShapeName[]) assert.ok(seen.has(shape), shape)
+  for (const shape of ["session", "home", "preview", "request", "invitation", "managed", "directory", "instrument", "diary", "submit", "draft", "cohort", "detail", "contact", "missed", "action", "revise", "verify", "config", "export", "hidden"] as ShapeName[]) assert.ok(seen.has(shape), shape)
 })
 
 test("unknown fields are reported", () => {

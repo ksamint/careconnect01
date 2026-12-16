@@ -1,0 +1,46 @@
+<view class="page" style="{{style}}">
+  <view wx:if="{{loading}}" class="empty">正在打开…</view>
+  <view wx:elif="{{error}}" class="card"><view>{{error}}</view><button class="btn small" bindtap="load">重试</button></view>
+  <block wx:elif="{{head}}">
+    <view class="h1">{{head.name}}</view>
+    <view class="sub">{{head.code}} · 档案号 {{head.recordNo}} · {{head.status}}</view>
+    <view wx:if="{{head.demo}}" class="chip tone-warn" style="margin-top:8rpx">演示受试者</view>
+    <view class="sub" style="margin-top:8rpx">{{head.consent}}</view>
+    <view class="sub">{{head.completeness}}</view>
+
+    <block wx:if="{{alerts.length}}">
+      <view class="h2">待处理预警</view>
+      <view wx:for="{{alerts}}" wx:key="id" class="card">
+        <view class="row sp"><view style="font-weight:700">{{item.title}}</view><view class="chip tone-{{item.tone}}">{{item.alert}}</view></view>
+        <view class="sub">{{item.top}}</view>
+        <button class="btn small" style="margin-top:12rpx" data-id="{{item.id}}" bindtap="handle">记录处理</button>
+      </view>
+    </block>
+
+    <view class="h2">化疗周期 <text wx:if="{{!withdrawn}}" class="more" bindtap="addCycle">安排下一周期 ›</text></view>
+    <view wx:if="{{!cycles.length}}" class="card empty">还没有安排化疗周期。安排后，患者会在 T0/T1/T2 收到填写提醒。</view>
+    <view wx:for="{{cycles}}" wx:for-item="c" wx:key="no" class="card">
+      <view class="row sp"><view style="font-weight:700">第 {{c.no}} 周期 · 输注 {{c.date}}</view><view class="sub">{{c.rdi}}</view></view>
+      <view wx:for="{{c.visits}}" wx:for-item="v" wx:key="key" class="visit">
+        <view class="row sp">
+          <view class="grow"><text style="font-weight:700">{{v.label}}</text> <text class="sub">{{v.when}}</text></view>
+          <view class="chip tone-{{v.tone}}">{{v.status}}</view>
+        </view>
+        <view wx:if="{{v.sub}}" class="sub">{{v.sub}}</view>
+        <view wx:if="{{v.alert}}" class="chip tone-{{v.alertTone}}">{{v.alert}}</view>
+        <view wx:if="{{!v.subId && !withdrawn}}" class="row" style="margin-top:8rpx">
+          <button wx:if="{{v.canEnter}}" class="btn small" data-key="{{v.key}}" bindtap="enter">代录纸质/电话</button>
+          <button class="btn ghost small" data-key="{{v.key}}" bindtap="visitMenu">联系 / 缺失</button>
+        </view>
+      </view>
+    </view>
+
+    <block wx:if="{{log.length}}">
+      <view class="h2">随访记录</view>
+      <view class="card"><view wx:for="{{log}}" wx:key="key" class="visit"><view>{{item.text}}</view><view class="sub">{{item.sub}}</view></view></view>
+    </block>
+
+    <button wx:if="{{!withdrawn}}" class="btn ghost small" style="margin-top:24rpx" bindtap="withdraw">退出研究</button>
+    <view class="sub" style="margin-top:16rpx">修订答案、双人核对和研究配置需要签名密码，小程序里暂未开放，目前只能通过 API 完成。</view>
+  </block>
+</view>

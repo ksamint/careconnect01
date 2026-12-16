@@ -13,7 +13,7 @@
             "wechat": false
           },
           "ok": true,
-          "schema_version": "1",
+          "schema_version": "2",
           "templates_version": "0.1.0"
         }
       },
@@ -289,6 +289,15 @@
                     "zh": "治疗开始日期"
                   },
                   "required": true
+                },
+                {
+                  "key": "consent",
+                  "kind": "bool",
+                  "label": {
+                    "en": "I have read and agree to the study consent form",
+                    "zh": "我已阅读并同意本研究知情同意书"
+                  },
+                  "required": true
                 }
               ],
               "names": {
@@ -408,7 +417,7 @@
       "path": "/auth/dev",
       "response": {
         "data": {
-          "expires_at": "2026-12-31T09:00:18Z",
+          "expires_at": "2026-12-31T09:00:25Z",
           "me": {
             "account": {
               "display_name": "林知远",
@@ -464,6 +473,7 @@
         "data": [
           {
             "can_approve": false,
+            "can_invite": true,
             "can_invite_qr": false,
             "care_team": [
               {
@@ -549,7 +559,7 @@
       "response": {
         "data": {
           "channel": "card",
-          "expires_at": "2026-12-08T09:00:23Z",
+          "expires_at": "2026-12-08T09:00:30Z",
           "id": "inv_0004",
           "max_uses": 1,
           "share": {
@@ -728,7 +738,7 @@
       "path": "/auth/dev",
       "response": {
         "data": {
-          "expires_at": "2026-12-31T09:00:28Z",
+          "expires_at": "2026-12-31T09:00:35Z",
           "me": {
             "account": {
               "display_name": "",
@@ -970,7 +980,7 @@
       "response": {
         "data": {
           "channel": "card",
-          "created_at": "2026-12-01T09:00:44Z",
+          "created_at": "2026-12-01T09:00:51Z",
           "decided_at": null,
           "id": "req_0009",
           "intake": {
@@ -1020,7 +1030,7 @@
       "path": "/auth/dev",
       "response": {
         "data": {
-          "expires_at": "2026-12-31T09:00:48Z",
+          "expires_at": "2026-12-31T09:00:55Z",
           "me": {
             "account": {
               "display_name": "",
@@ -1088,7 +1098,7 @@
           "pending": [
             {
               "channel": "card",
-              "created_at": "2026-12-01T09:00:44Z",
+              "created_at": "2026-12-01T09:00:51Z",
               "decided_at": null,
               "id": "req_0009",
               "intake": {
@@ -1188,7 +1198,7 @@
       "path": "/auth/dev",
       "response": {
         "data": {
-          "expires_at": "2026-12-31T09:00:54Z",
+          "expires_at": "2026-12-31T09:01:01Z",
           "me": {
             "account": {
               "display_name": "口腔科项目管理员",
@@ -1244,7 +1254,7 @@
         "data": [
           {
             "channel": "card",
-            "created_at": "2026-12-01T09:00:44Z",
+            "created_at": "2026-12-01T09:00:51Z",
             "decided_at": null,
             "id": "req_0009",
             "intake": {
@@ -1294,8 +1304,8 @@
       "response": {
         "data": {
           "channel": "card",
-          "created_at": "2026-12-01T09:00:44Z",
-          "decided_at": "2026-12-01T09:00:57Z",
+          "created_at": "2026-12-01T09:00:51Z",
+          "decided_at": "2026-12-01T09:01:04Z",
           "id": "req_0009",
           "intake": {
             "allergies": "青霉素",
@@ -1330,7 +1340,7 @@
             "template_name": "口腔健康管理"
           },
           "record": {
-            "created_at": "2026-12-01T09:00:57Z",
+            "created_at": "2026-12-01T09:01:04Z",
             "id": "rec_0016",
             "person_id": "per_0006",
             "primary_practitioner_id": "pr_lin",
@@ -1398,7 +1408,7 @@
       "path": "/persons/per_0006/observations",
       "response": {
         "data": {
-          "at": "2026-12-01T09:01:03Z",
+          "at": "2026-12-01T09:01:10Z",
           "code": "bp_sys",
           "name": "收缩压",
           "status": "high",
@@ -1418,7 +1428,7 @@
       "path": "/persons/per_0006/observations",
       "response": {
         "data": {
-          "at": "2026-12-01T09:01:05Z",
+          "at": "2026-12-01T09:01:12Z",
           "code": "weight",
           "name": "体重",
           "status": "unrated",
@@ -1453,6 +1463,7 @@
         "data": {
           "care": [
             {
+              "action": null,
               "care_team": [
                 {
                   "department": "口腔科",
@@ -1490,7 +1501,7 @@
                 "template_name": "口腔健康管理"
               },
               "record": {
-                "created_at": "2026-12-01T09:00:57Z",
+                "created_at": "2026-12-01T09:01:04Z",
                 "id": "rec_0016",
                 "person_id": "per_0006",
                 "primary_practitioner_id": "pr_lin",
@@ -1526,7 +1537,7 @@
             "level": "watch",
             "readings": [
               {
-                "at": "2026-12-01T09:01:03Z",
+                "at": "2026-12-01T09:01:10Z",
                 "code": "bp_sys",
                 "name": "收缩压",
                 "status": "high",
@@ -1534,7 +1545,7 @@
                 "value": 146.0
               },
               {
-                "at": "2026-12-01T09:01:05Z",
+                "at": "2026-12-01T09:01:12Z",
                 "code": "weight",
                 "name": "体重",
                 "status": "unrated",
@@ -1574,7 +1585,7 @@
       "path": "/auth/dev",
       "response": {
         "data": {
-          "expires_at": "2026-12-31T09:01:10Z",
+          "expires_at": "2026-12-31T09:01:17Z",
           "me": {
             "account": {
               "display_name": "仁和医院管理员",
@@ -1630,6 +1641,7 @@
         "data": [
           {
             "can_approve": true,
+            "can_invite": true,
             "can_invite_qr": true,
             "care_team": [
               {
@@ -1672,6 +1684,7 @@
           },
           {
             "can_approve": true,
+            "can_invite": true,
             "can_invite_qr": true,
             "care_team": [
               {
@@ -1714,6 +1727,7 @@
           },
           {
             "can_approve": true,
+            "can_invite": true,
             "can_invite_qr": true,
             "care_team": [
               {
@@ -1760,7 +1774,7 @@
       "response": {
         "data": {
           "channel": "qr",
-          "expires_at": "2027-03-01T09:01:13Z",
+          "expires_at": "2027-03-01T09:01:20Z",
           "id": "inv_0022",
           "max_uses": null,
           "share": {
@@ -1962,7 +1976,7 @@
       "response": {
         "data": {
           "channel": "qr",
-          "created_at": "2026-12-01T09:01:23Z",
+          "created_at": "2026-12-01T09:01:30Z",
           "decided_at": null,
           "id": "req_0024",
           "intake": {
@@ -2027,8 +2041,8 @@
       "response": {
         "data": {
           "channel": "qr",
-          "created_at": "2026-12-01T09:01:23Z",
-          "decided_at": "2026-12-01T09:01:27Z",
+          "created_at": "2026-12-01T09:01:30Z",
+          "decided_at": "2026-12-01T09:01:34Z",
           "id": "req_0024",
           "intake": {
             "conditions": "none"
@@ -2080,7 +2094,7 @@
       "response": {
         "data": {
           "channel": "qr",
-          "created_at": "2026-12-01T09:01:31Z",
+          "created_at": "2026-12-01T09:01:38Z",
           "decided_at": null,
           "id": "req_0025",
           "intake": {
@@ -2129,7 +2143,7 @@
       "path": "/auth/dev",
       "response": {
         "data": {
-          "expires_at": "2026-12-31T09:01:33Z",
+          "expires_at": "2026-12-31T09:01:40Z",
           "me": {
             "account": {
               "display_name": "明德学校管理员",
@@ -2214,8 +2228,8 @@
       "response": {
         "data": {
           "channel": "qr",
-          "created_at": "2026-12-01T09:01:31Z",
-          "decided_at": "2026-12-01T09:01:37Z",
+          "created_at": "2026-12-01T09:01:38Z",
+          "decided_at": "2026-12-01T09:01:44Z",
           "id": "req_0025",
           "intake": {
             "conditions": "none"
@@ -2249,7 +2263,7 @@
             "template_name": "家庭医生 · 全身健康"
           },
           "record": {
-            "created_at": "2026-12-01T09:01:37Z",
+            "created_at": "2026-12-01T09:01:44Z",
             "id": "rec_0028",
             "person_id": "per_0023",
             "primary_practitioner_id": "pr_he",
@@ -2271,6 +2285,7 @@
         "data": {
           "care": [
             {
+              "action": null,
               "care_team": [
                 {
                   "department": "全科医学科",
@@ -2300,7 +2315,7 @@
                 "template_name": "家庭医生 · 全身健康"
               },
               "record": {
-                "created_at": "2026-12-01T09:01:37Z",
+                "created_at": "2026-12-01T09:01:44Z",
                 "id": "rec_0028",
                 "person_id": "per_0023",
                 "primary_practitioner_id": "pr_he",
@@ -2358,8 +2373,8 @@
         "data": [
           {
             "channel": "qr",
-            "created_at": "2026-12-01T09:01:31Z",
-            "decided_at": "2026-12-01T09:01:37Z",
+            "created_at": "2026-12-01T09:01:38Z",
+            "decided_at": "2026-12-01T09:01:44Z",
             "id": "req_0025",
             "intake": {
               "conditions": "none"
@@ -2393,7 +2408,7 @@
               "template_name": "家庭医生 · 全身健康"
             },
             "record": {
-              "created_at": "2026-12-01T09:01:37Z",
+              "created_at": "2026-12-01T09:01:44Z",
               "id": "rec_0028",
               "person_id": "per_0023",
               "primary_practitioner_id": "pr_he",
@@ -2405,8 +2420,8 @@
           },
           {
             "channel": "qr",
-            "created_at": "2026-12-01T09:01:23Z",
-            "decided_at": "2026-12-01T09:01:27Z",
+            "created_at": "2026-12-01T09:01:30Z",
+            "decided_at": "2026-12-01T09:01:34Z",
             "id": "req_0024",
             "intake": {
               "conditions": "none"
@@ -2444,8 +2459,8 @@
           },
           {
             "channel": "card",
-            "created_at": "2026-12-01T09:00:44Z",
-            "decided_at": "2026-12-01T09:00:57Z",
+            "created_at": "2026-12-01T09:00:51Z",
+            "decided_at": "2026-12-01T09:01:04Z",
             "id": "req_0009",
             "intake": {
               "allergies": "青霉素",
@@ -2480,7 +2495,7 @@
               "template_name": "口腔健康管理"
             },
             "record": {
-              "created_at": "2026-12-01T09:00:57Z",
+              "created_at": "2026-12-01T09:01:04Z",
               "id": "rec_0016",
               "person_id": "per_0006",
               "primary_practitioner_id": "pr_lin",

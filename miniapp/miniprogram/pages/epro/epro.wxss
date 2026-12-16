@@ -1,0 +1,5 @@
+.runner { min-height: 90vh; padding: 24rpx; border-radius: var(--r); transition: background 0.3s; }
+.scale { display: flex; flex-wrap: wrap; gap: 14rpx; margin: 32rpx 0 12rpx; }
+.score { width: 112rpx; height: 112rpx; line-height: 112rpx; text-align: center; border-radius: var(--rbtn); background: var(--card); border: 2rpx solid var(--line); font-size: calc(var(--fs) * 1.2); font-weight: 700; }
+.score.on { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.review { padding: 18rpx 0; border-bottom: 1rpx solid var(--line); }

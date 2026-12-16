@@ -1,5 +1,6 @@
 // Pure view-models for the pages. No `wx` here, so node:test can run it.
 
+import type { CareAction } from "./epro"
 import type {
   CareLine, FieldDef, HealthLevel, HomeView, ManagedProject, PractitionerView, Reading, RequestView, Role, Theme,
 } from "./types"
@@ -45,7 +46,7 @@ export const CARE_LINE_ICON: Record<CareLine, string> = { dental: "🦷", genera
 
 const ROLE_LABEL: Record<string, string> = {
   doctor: "医生", hygienist: "口腔卫生士", nurse: "护士", coordinator: "协调员",
-  org_admin: "机构管理员", project_admin: "项目管理员", staff: "医护",
+  org_admin: "机构管理员", project_admin: "项目管理员", staff: "医护", researcher: "研究人员（只读）",
 }
 export const roleLabel = (r: Role | string): string => ROLE_LABEL[r] ?? r
 
@@ -91,6 +92,8 @@ export interface CareCard {
   place: string
   careLine: CareLine
   careLineLabel: string
+  /** Next step in this project, e.g. today's symptom check (oncology ePRO). */
+  action: { label: string; path: string; tone: string; open: boolean } | null
   icon: string
   doctors: DoctorItem[]
 }
@@ -132,6 +135,9 @@ export function homeModel(home: HomeView, hour: number): HomeModel {
       careLineLabel: CARE_LINE_LABEL[c.project.care_line],
       icon: CARE_LINE_ICON[c.project.care_line],
       doctors: doctorItems(c.care_team, c.record.primary_practitioner_id),
+      action: c.action
+        ? { label: c.action.label, path: c.action.path, tone: ACTION_TONE[c.action.status], open: c.action.status !== "waiting" }
+        : null,
     })),
     pending: home.pending.map(r => ({
       id: r.id, title: r.project.name, place: r.project.org.name, since: r.created_at.slice(0, 10),
@@ -178,13 +184,18 @@ export function reviewItem(r: RequestView, fields: FieldDef[]): ReviewItem {
   }
 }
 
-export function staffProjects(list: ManagedProject[]): { id: string; title: string; place: string; role: string; canQr: boolean; pending: number }[] {
+// Kept here (not imported from epro.ts) so node:test can load view.ts without a bundler.
+const ACTION_TONE: Record<CareAction["status"], string> = { due: "warn", overdue: "bad", upcoming: "muted", done: "good", missed: "muted", waiting: "muted" }
+
+export function staffProjects(list: ManagedProject[]): { id: string; title: string; place: string; role: string; canInvite: boolean; canQr: boolean; isEpro: boolean; pending: number }[] {
   return list.map(m => ({
     id: m.project.id,
     title: m.project.name,
     place: [m.project.org.name, m.project.department?.name].filter(Boolean).join(" · "),
     role: roleLabel(m.my_role),
+    canInvite: m.can_invite,
     canQr: m.can_invite_qr,
+    isEpro: m.project.template_code === "oncology_epro",
     pending: m.pending_count,
   }))
 }
@@ -234,12 +245,13 @@ export function intakeError(fields: FieldDef[], values: Record<string, string>):
     const v = (values[f.key] ?? "").trim()
     const label = f.label.zh ?? f.key
     if (!v) {
-      if (f.required) return `请填写${label}`
+      if (f.required) return f.kind === "bool" ? `请勾选「${label}」` : `请填写${label}`
       continue
     }
     if (f.kind === "select" && !f.options?.some(o => o.value === v)) return `请选择${label}`
     if (f.kind === "date" && !DATE.test(v)) return `${label}格式应为 年-月-日`
     if (f.kind === "phone" && !PHONE.test(v)) return `${label}须为 11 位手机号`
+    if (f.kind === "bool" && f.required && v !== "true") return `请勾选「${label}」`
   }
   return null
 }

@@ -62,7 +62,8 @@
       "staff_roles": ["doctor", "nurse", "coordinator"],
       "intake": [
         { "key": "diagnosis", "label": { "zh": "诊断", "en": "Diagnosis" }, "kind": "text", "required": true },
-        { "key": "treatment_start", "label": { "zh": "治疗开始日期", "en": "Treatment start" }, "kind": "date", "required": true }
+        { "key": "treatment_start", "label": { "zh": "治疗开始日期", "en": "Treatment start" }, "kind": "date", "required": true },
+        { "key": "consent", "label": { "zh": "我已阅读并同意本研究知情同意书", "en": "I have read and agree to the study consent form" }, "kind": "bool", "required": true }
       ]
     },
     {

@@ -530,7 +530,7 @@ impl Core {
                 "SELECT m.role FROM memberships m JOIN projects p ON p.id = ?2
                   WHERE m.account_id = ?1
                     AND ((m.scope_kind = 'org' AND m.scope_id = p.org_id) OR (m.scope_kind = 'project' AND m.scope_id = p.id))
-                  ORDER BY CASE m.role WHEN 'org_admin' THEN 0 WHEN 'project_admin' THEN 1 ELSE 2 END LIMIT 1",
+                  ORDER BY CASE m.role WHEN 'org_admin' THEN 0 WHEN 'project_admin' THEN 1 WHEN 'staff' THEN 2 ELSE 3 END LIMIT 1",
                 params![account, project_id],
                 |r| r.get(0),
             )
@@ -555,6 +555,7 @@ impl Core {
             .map(|id| {
                 let role = self.project_role(account, id)?;
                 let admin = Self::is_admin(&role);
+                let can_invite = !matches!(role.as_deref(), None | Some("researcher"));
                 let pending: i64 = self.conn.query_row(
                     "SELECT COUNT(*) FROM enrollment_requests WHERE project_id = ?1 AND status = 'pending'",
                     [id],
@@ -564,6 +565,7 @@ impl Core {
                     project: self.project_view(id)?,
                     my_role: role.unwrap_or_default(),
                     can_approve: admin,
+                    can_invite,
                     can_invite_qr: admin,
                     pending_count: if admin { pending } else { 0 },
                     care_team: self.care_team(id)?,
@@ -618,7 +620,7 @@ impl Core {
     ) -> ApiResult<InvitationCreated> {
         let project = self.project_view(project_id)?;
         let role = self.project_role(account, project_id)?;
-        if role.is_none() {
+        if matches!(role.as_deref(), None | Some("researcher")) {
             return Err(ApiError::forbidden("只有本项目的医护或管理员可以邀请"));
         }
         if project.status != "active" {
@@ -878,7 +880,8 @@ impl Core {
                 "select" => f.options.iter().any(|o| o.value == v),
                 "date" => parse_date(v).is_some(),
                 "phone" => valid_phone(v),
-                "bool" => v == "true" || v == "false",
+                // A required yes/no (such as consent) must be yes.
+                "bool" => v == "true" || (!f.required && v == "false"),
                 _ => v.chars().count() <= 200,
             };
             if !ok {
@@ -1166,6 +1169,14 @@ impl Core {
             &record_id,
             &record_no,
         )?;
+        let (template, consent_at): (String, String) = self.conn.query_row(
+            "SELECT p.template_code, r.created_at FROM enrollment_requests r JOIN projects p ON p.id = r.project_id WHERE r.id = ?1",
+            [request_id],
+            |r| Ok((r.get(0)?, r.get(1)?)),
+        )?;
+        if template == crate::epro::TEMPLATE {
+            self.epro_enroll(account, &project_id, &record_id, &consent_at)?;
+        }
         tx.commit()?;
         self.request_view(request_id)
     }
@@ -1326,8 +1337,15 @@ impl Core {
                 if let Some(primary) = &record.primary_practitioner_id {
                     care_team.sort_by_key(|p| &p.id != primary);
                 }
+                let project = self.project_view(&record.project_id)?;
+                let action = if project.template_code == crate::epro::TEMPLATE {
+                    self.epro_action(&record.id)?
+                } else {
+                    None
+                };
                 Ok(CareEntry {
-                    project: self.project_view(&record.project_id)?,
+                    action,
+                    project,
                     care_team,
                     record,
                 })

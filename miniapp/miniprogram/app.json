@@ -5,7 +5,10 @@
     "pages/care/care",
     "pages/profile/profile",
     "pages/staff/staff",
-    "pages/review/review"
+    "pages/review/review",
+    "pages/epro/epro",
+    "pages/cohort/cohort",
+    "pages/participant/participant"
   ],
   "window": {
     "navigationBarTitleText": "CareConnect 健康",

@@ -1,0 +1,288 @@
+{
+  "id": "mdasi_c_structure",
+  "version": "label-placeholder-v1",
+  "note": "Day-chemotherapy symptom-cluster study (C-194). 19 items, 0-10 over the past 24 hours: 13 symptom severity (s1-s13) and 6 interference (i1-i6), the MDASI-C structure. Labels are short working labels, NOT the licensed MDASI-C wording: replace them once the licence is in hand and bump the instrument version in the study config. Ported from h5/src/study/instrument.ts and logic.ts (branch admin-hide-patients).",
+  "timezone_offset_hours": 8,
+  "scale": {
+    "min": 0,
+    "max": 10
+  },
+  "items": [
+    {
+      "id": "s1",
+      "order": 1,
+      "domain": "symptom",
+      "label": {
+        "zh": "疼痛",
+        "en": "Pain"
+      }
+    },
+    {
+      "id": "s2",
+      "order": 2,
+      "domain": "symptom",
+      "label": {
+        "zh": "疲劳（乏力）",
+        "en": "Fatigue"
+      }
+    },
+    {
+      "id": "s3",
+      "order": 3,
+      "domain": "symptom",
+      "label": {
+        "zh": "恶心",
+        "en": "Nausea"
+      }
+    },
+    {
+      "id": "s4",
+      "order": 4,
+      "domain": "symptom",
+      "label": {
+        "zh": "睡眠不安",
+        "en": "Disturbed sleep"
+      }
+    },
+    {
+      "id": "s5",
+      "order": 5,
+      "domain": "symptom",
+      "label": {
+        "zh": "苦恼（心烦）",
+        "en": "Distress"
+      }
+    },
+    {
+      "id": "s6",
+      "order": 6,
+      "domain": "symptom",
+      "label": {
+        "zh": "气短",
+        "en": "Shortness of breath"
+      }
+    },
+    {
+      "id": "s7",
+      "order": 7,
+      "domain": "symptom",
+      "label": {
+        "zh": "健忘",
+        "en": "Difficulty remembering"
+      }
+    },
+    {
+      "id": "s8",
+      "order": 8,
+      "domain": "symptom",
+      "label": {
+        "zh": "胃口差",
+        "en": "Lack of appetite"
+      }
+    },
+    {
+      "id": "s9",
+      "order": 9,
+      "domain": "symptom",
+      "label": {
+        "zh": "瞌睡（昏昏欲睡）",
+        "en": "Drowsiness"
+      }
+    },
+    {
+      "id": "s10",
+      "order": 10,
+      "domain": "symptom",
+      "label": {
+        "zh": "口干",
+        "en": "Dry mouth"
+      }
+    },
+    {
+      "id": "s11",
+      "order": 11,
+      "domain": "symptom",
+      "label": {
+        "zh": "悲伤感",
+        "en": "Sadness"
+      }
+    },
+    {
+      "id": "s12",
+      "order": 12,
+      "domain": "symptom",
+      "label": {
+        "zh": "呕吐",
+        "en": "Vomiting"
+      }
+    },
+    {
+      "id": "s13",
+      "order": 13,
+      "domain": "symptom",
+      "label": {
+        "zh": "麻木感",
+        "en": "Numbness or tingling"
+      }
+    },
+    {
+      "id": "i1",
+      "order": 14,
+      "domain": "interference",
+      "label": {
+        "zh": "一般活动",
+        "en": "General activity"
+      }
+    },
+    {
+      "id": "i2",
+      "order": 15,
+      "domain": "interference",
+      "label": {
+        "zh": "情绪",
+        "en": "Mood"
+      }
+    },
+    {
+      "id": "i3",
+      "order": 16,
+      "domain": "interference",
+      "label": {
+        "zh": "工作（包括家务）",
+        "en": "Work (incl. housework)"
+      }
+    },
+    {
+      "id": "i4",
+      "order": 17,
+      "domain": "interference",
+      "label": {
+        "zh": "与他人的关系",
+        "en": "Relations with others"
+      }
+    },
+    {
+      "id": "i5",
+      "order": 18,
+      "domain": "interference",
+      "label": {
+        "zh": "走路",
+        "en": "Walking"
+      }
+    },
+    {
+      "id": "i6",
+      "order": 19,
+      "domain": "interference",
+      "label": {
+        "zh": "生活乐趣",
+        "en": "Enjoyment of life"
+      }
+    }
+  ],
+  "prompts": {
+    "symptom": {
+      "zh": "过去 24 小时内，您「{label}」最严重时的程度",
+      "en": "Your {label} at its worst in the past 24 hours"
+    },
+    "interference": {
+      "zh": "过去 24 小时内，症状对您「{label}」的影响程度",
+      "en": "How much symptoms interfered with your {label} in the past 24 hours"
+    }
+  },
+  "anchors": {
+    "symptom": {
+      "zh": [
+        "0 = 无",
+        "10 = 能想象的最严重"
+      ],
+      "en": [
+        "0 = Not present",
+        "10 = As bad as you can imagine"
+      ]
+    },
+    "interference": {
+      "zh": [
+        "0 = 无影响",
+        "10 = 完全影响"
+      ],
+      "en": [
+        "0 = Did not interfere",
+        "10 = Interfered completely"
+      ]
+    }
+  },
+  "visits": [
+    {
+      "label": "T0",
+      "target_day": -1,
+      "window_from": -1,
+      "window_to": 0
+    },
+    {
+      "label": "T1",
+      "target_day": 3,
+      "window_from": 2,
+      "window_to": 4
+    },
+    {
+      "label": "T2",
+      "target_day": 8,
+      "window_from": 7,
+      "window_to": 9
+    }
+  ],
+  "alert_rule": {
+    "version": "alert-rule-v1 (any symptom ≥7 high; ≥4 medium)",
+    "high": 7,
+    "medium": 4,
+    "domain": "symptom"
+  },
+  "max_contacts_before_missing": 3,
+  "checklist": [
+    "license",
+    "itemText",
+    "ethics",
+    "protocolV11",
+    "consentForm",
+    "alertSop",
+    "notDiagnostic",
+    "linkSecurity",
+    "serverSecurity",
+    "withdrawalRule",
+    "piSignoff"
+  ],
+  "crf": {
+    "demographics": [
+      "sex",
+      "age",
+      "ethnicity",
+      "marital",
+      "education",
+      "occupation",
+      "income",
+      "payment"
+    ],
+    "clinical": [
+      "tumorType",
+      "pathology",
+      "stage",
+      "comorbidity",
+      "comorbidityDetail",
+      "regimen",
+      "priorChemoCount",
+      "ecog",
+      "antiemeticProphylaxis",
+      "gcsfProphylaxis"
+    ],
+    "outcome": [
+      "unplannedVisit",
+      "unplannedVisitDate",
+      "unplannedVisitType",
+      "unplannedVisitReason",
+      "plannedDose",
+      "actualDose",
+      "nextCycleDelayDays"
+    ]
+  }
+}

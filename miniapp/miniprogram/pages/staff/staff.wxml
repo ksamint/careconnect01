@@ -13,6 +13,9 @@
       <view class="sub">{{projects[projectIndex].place}} · 我的身份：{{projects[projectIndex].role}}</view>
     </view>
 
+    <button wx:if="{{projects[projectIndex].isEpro}}" class="btn ghost" style="margin-top:20rpx" bindtap="openCohort">症状随访名单 ›</button>
+
+    <block wx:if="{{projects[projectIndex].canInvite}}">
     <view class="h2">邀请卡（一人一卡，7 天有效）</view>
     <view class="field"><view class="label">受邀人称呼（可选）</view><input value="{{inviteeName}}" bindinput="onName" placeholder="如：王女士" maxlength="40" /></view>
     <button wx:if="{{!card}}" class="btn" style="margin-top:20rpx" disabled="{{busy}}" bindtap="makeCard">生成邀请卡</button>
@@ -22,6 +25,8 @@
       <button class="btn" style="margin-top:20rpx" open-type="share">发送给患者</button>
       <button class="btn ghost small" style="margin-top:16rpx" bindtap="revokeCard">撤回这张卡</button>
     </view>
+
+    </block>
 
     <block wx:if="{{projects[projectIndex].canQr}}">
       <view class="h2">项目二维码（海报，90 天有效，可多人扫码）</view>

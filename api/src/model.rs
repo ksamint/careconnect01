@@ -200,6 +200,8 @@ pub struct HealthStatus {
 #[derive(Debug, Clone, Serialize)]
 pub struct CareEntry {
     pub record: RecordView,
+    /// What to do next in this project, e.g. the symptom check due today (oncology ePRO).
+    pub action: Option<crate::epro::CareAction>,
     pub project: ProjectView,
     pub care_team: Vec<PractitionerView>,
 }
@@ -221,6 +223,8 @@ pub struct ManagedProject {
     pub project: ProjectView,
     pub my_role: String,
     pub can_approve: bool,
+    /// Researchers read de-identified data only and never invite.
+    pub can_invite: bool,
     pub can_invite_qr: bool,
     pub pending_count: i64,
     pub care_team: Vec<PractitionerView>,

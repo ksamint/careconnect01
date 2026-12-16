@@ -1,6 +1,6 @@
 // Static review page: the mini-program's screens rendered in a browser from the
-// real API responses in api/tests/golden/flow.json, through the same view-models
-// the pages use (miniprogram/lib/view.ts). Writes dist-preview/index.html.
+// real API responses in api/tests/golden/flow.json and epro.json, through the same
+// view-models the pages use (miniprogram/lib/view.ts and lib/epro.ts). Writes dist-preview/index.html.
 // The HTML approximates the WXML; the WeChat developer tools remain the reference.
 
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs"
@@ -8,6 +8,10 @@ import {
   THEMES, THEME_ORDER, fieldRows, homeModel, reviewItem, staffProjects, themeStyle,
 } from "../miniprogram/lib/view.ts"
 import type { HomeModel } from "../miniprogram/lib/view.ts"
+import {
+  ALERT_TEXT, VISIT_STATUS_TEXT, answer, cohortItems, diaryModel, emptyResponses, itemScreen, reviewRows,
+} from "../miniprogram/lib/epro.ts"
+import type { Cohort, Diary, Instrument, ParticipantDetail, RunnerState, SubmitResult } from "../miniprogram/lib/epro.ts"
 import type {
   HomeView, InvitationCreated, InvitationPreview, ManagedProject, RequestView, Templates, Theme,
 } from "../miniprogram/lib/types.ts"
@@ -17,6 +21,12 @@ const calls = (JSON.parse(read("../../api/tests/golden/flow.json")) as { calls: 
 const data = <T>(name: string): T => {
   const c = calls.find(x => x.name === name)
   if (!c) throw new Error(`golden call missing: ${name}`)
+  return c.response.data as T
+}
+const eproCalls = (JSON.parse(read("../../api/tests/golden/epro.json")) as { calls: { name: string; response: { data: unknown } }[] }).calls
+const eproData = <T>(name: string): T => {
+  const c = eproCalls.find(x => x.name === name)
+  if (!c) throw new Error(`epro golden call missing: ${name}`)
   return c.response.data as T
 }
 const templates = JSON.parse(read("../../ontology/templates.json")) as Templates
@@ -44,7 +54,8 @@ ${m.needsProfile ? `<div class="banner">完善个人资料后，才能接受医�
 <div class="h2 row sp">我的医护团队 <small>扫码加入 ›</small></div>
 ${!m.care.length && !m.pending.length ? `<div class="card empty">还没有建档。请扫描医院或机构的二维码，或打开医护分享给你的邀请卡。</div>` : ""}
 ${m.care.map(c => `<div class="card"><div class="row sp"><span class="grow"><b>${esc(c.title)}</b><small class="d">${esc(c.place)}</small></span>${chip(c.careLineLabel)}</div>
-${c.doctors.map(doc).join("")}<small class="d">档案号 ${esc(c.recordNo)}</small></div>`).join("")}
+${c.doctors.map(doc).join("")}<small class="d">档案号 ${esc(c.recordNo)}</small>
+${c.action ? `<div class="banner tone-${c.action.tone}">${esc(c.action.label)}${c.action.open ? " ›" : ""}</div>` : ""}</div>`).join("")}
 ${m.pending.map(p => `<div class="card"><b>${esc(p.title)}</b><small class="d">${esc(p.place)} · ${esc(p.since)} 提交 · 等待机构确认建档</small></div>`).join("")}
 ${m.isStaff ? `<span class="btn ghost">医护工作台：邀请与审核</span>` : ""}`
 }
@@ -97,6 +108,54 @@ const before = phone("我的健康", "companion", homeBody(homeModel(data<HomeVi
 const child = phone("我的健康", "companion", homeBody(homeModel({ ...data<HomeView>("child home"), theme: "companion" }, 18)),
   "<b>Family.</b> A child enrolled through the GP project's QR poster; the switcher changes whose health opens first.")
 
+// ---- oncology ePRO (症状记录) ------------------------------------------------
+
+const ins = eproData<Instrument>("instrument")
+const eproHome = phone("我的健康", "almanac", homeBody(homeModel(eproData<HomeView>("home with T1 due"), 18)),
+  "<b>Home.</b> The oncology care card carries today's task, straight from <code>/home</code>. Senior theme.")
+const dm = diaryModel(eproData<Diary>("diary with T1 due"), ins)
+const diaryShot = phone("症状记录", "almanac", `
+<div class="h1">${esc(dm.title)}</div><small class="d">研究编号 ${esc(dm.code)}</small>
+<div class="banner tone-warn">${esc(dm.notice)}</div>
+${dm.pending ? `<div class="card"><div class="row sp"><b class="h2">今天要做</b>${chip(dm.pending.status, dm.pending.tone)}</div>
+<b>${esc(dm.pending.title)}</b><small class="d">回想过去 24 小时，19 个问题，每题 0–10 分，约 3 分钟。${esc(dm.pending.until)}</small><span class="btn">开始填写</span></div>` : ""}
+<div class="h2">记录</div>${dm.history.map(h => `<div class="card"><div class="row sp"><b>${esc(h.title)}</b>${chip(h.status, h.tone)}</div><small class="d">${esc(h.detail)}</small></div>`).join("")}`,
+  "<b>1 · Diary.</b> T1 of cycle 1 is due today; T0 is overdue (it stays fillable, and staff can enter it from paper). DEMO: real enrolment is not open yet.")
+let run: RunnerState = { index: 0, responses: emptyResponses(ins), startedAt: "" }
+run = answer(run, ins, 6)
+run = { ...run, index: 0 }
+const scr = itemScreen(ins, run)!
+const runnerShot = phone("症状记录", "almanac", `<div class="runner" style="background:${scr.background}">
+<div class="row sp"><small>第 1 周期 · T1</small><small>${esc(scr.position)}</small></div>${chip(scr.domainText)}
+<div class="h1">${esc(scr.label)}</div><p>${esc(scr.prompt)}</p>
+<div class="scale">${scr.buttons.map(b => `<span class="score${b.selected ? " on" : ""}">${b.value}</span>`).join("")}</div>
+<div class="row sp"><small>${esc(scr.anchors[0])}</small><small>${esc(scr.anchors[1])}</small></div>
+<div class="row sp"><span class="btn ghost sm">上一题</span><span class="btn ghost sm">跳过此题</span></div><small class="d">答案会自动保存，中途退出下次可以接着填。</small></div>`,
+  "<b>2 · One item per screen.</b> Large 0–10 buttons; the background warms gently with the score. Skipping leaves the item unanswered, which is not the same as 0.")
+for (let i = 0; i < 19; i++) run = answer(run, ins, i === 0 ? 8 : i === 2 ? 4 : i === 14 ? null : 0)
+const rv = reviewRows(ins, run.responses)
+const reviewShot = phone("症状记录", "almanac", `<div class="h1">请核对</div><small class="d">${rv.filter(r => r.missing).length} 题未作答，点一下可以补答</small>
+<div class="card">${rv.slice(0, 9).map(r => `<div class="field row sp"><span>${esc(r.label)}</span><span${r.missing ? ' class="req"' : ""}>${esc(r.text)} ›</span></div>`).join("")}<small class="d">… 共 19 项</small></div><span class="btn">提交</span>`,
+  "<b>3 · Review.</b> Unanswered items are marked and can be answered before submitting.")
+const res = eproData<SubmitResult>("patient submits T1")
+const doneShot = phone("症状记录", "almanac", `<div class="card"><div class="h1">已提交，谢谢</div><small class="d">已答 ${res.submission.answered}/19 项</small>
+${chip(ALERT_TEXT[res.submission.alert].text, ALERT_TEXT[res.submission.alert].tone)}<div class="banner tone-bad">${esc(res.safety)}</div></div><span class="btn">完成</span>`,
+  "<b>4 · Done.</b> Pain at 8 triggers a high alert (rule v1: any symptom ≥7). The patient gets a safety message, and the nurse's list shows the alert.")
+const cohort = eproData<Cohort>("cohort (nurse)")
+const cohortShot = phone("随访名单", "companion", `<div class="h1">${esc(cohort.project_name)}</div><small class="d">我的身份：医护</small>
+<div class="banner tone-warn">正式入组尚未开放：现在确认建档的患者均为演示受试者（DEMO 编号），数据不用于分析。</div>
+${cohortItems(cohort, ins).map(it => `<div class="card"><b>${esc(it.who)}</b><small class="d">${esc(it.code)}${it.status ? " · 待填 " + esc(it.status) : ""}</small>
+<div class="row wrap">${it.badges.map(b => chip(b.text, b.tone)).join("")}</div><small class="d">${esc(it.line)}</small></div>`).join("")}`,
+  "<b>5 · Nurse's list.</b> Open alerts first, then overdue visits. A researcher sees the same list with study codes only.")
+const det = eproData<ParticipantDetail>("participant detail")
+const detailShot = phone("受试者详情", "companion", `<div class="h1">${esc(det.diary.person_name)}（${esc(det.alias)}）</div>
+<small class="d">${esc(det.diary.code)} · 档案号 ${esc(det.diary.record_no)} · 随访中</small><small class="d">CRF 完整度：人口学 ${det.completeness.demographics}% · 临床 ${det.completeness.clinical}%</small>
+<div class="h2 row sp">化疗周期 <small>安排下一周期 ›</small></div>
+${det.diary.cycles.map(c => `<div class="card"><div class="row sp"><b>第 ${c.cycle_no} 周期 · 输注 ${esc(c.infusion_date)}</b><small>${det.cycles.find(x => x.cycle_no === c.cycle_no)?.rdi != null ? "RDI " + det.cycles.find(x => x.cycle_no === c.cycle_no)!.rdi : ""}</small></div>
+${c.visits.map(v => `<div class="field"><div class="row sp"><span><b>${v.label}</b> <small>${esc(v.window_from.slice(5))}～${esc(v.window_to.slice(5))}</small></span>${chip(VISIT_STATUS_TEXT[v.status].text, VISIT_STATUS_TEXT[v.status].tone)}</div>
+${v.submission ? `<small class="d">${v.submission.mode === "electronic" ? "本人小程序" : "纸质代录"}${v.submission.revised ? " · 已修订" : ""}${v.submission.verified ? " · 已核对" : ""}</small>` : ""}</div>`).join("")}</div>`).join("")}`,
+  "<b>6 · Participant.</b> Visits by cycle with how each was entered, revised or verified; staff can schedule cycles, enter paper forms, log contacts, mark visits missed and record alert actions.")
+
 // ---- page -----------------------------------------------------------------
 
 const diagram = `<figure class="fig"><svg viewBox="0 0 1060 330" role="img" aria-label="Org enables templates; a department runs a project from a template with a care team; invitations lead to requests that an admin approves into patient records.">
@@ -106,7 +165,7 @@ const diagram = `<figure class="fig"><svg viewBox="0 0 1060 330" role="img" aria
 const rows = (r: string[][]) => r.map(c => `<tr>${c.map(x => `<td>${x}</td>`).join("")}</tr>`).join("")
 
 const html = `<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CareConnect onboarding review</title>
+<title>CareConnect onboarding and 症状记录 review</title>
 <meta name="claude:search" content="Review page for CareConnect's generic onboarding: organisations, departments, project templates, QR and chat-card invitations, admin confirmation and patient record creation. Shows WeChat mini-program screens rendered from real API responses in four persona themes, the data model diagram, permissions and the Rust and TypeScript component plan.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -135,6 +194,10 @@ code{font-size:13px;overflow-wrap:anywhere}
 .phone small{font-size:.8em;color:var(--sub)}.phone .d{display:block}
 .phone p{margin:6px 0}
 .phone .chip{display:inline-block;padding:2px 9px;border-radius:99px;font-size:.78em;background:var(--soft);color:var(--ink);margin:2px 0}
+.phone .tone-bad{background:#f9dede;color:#9b1c1c}.phone .req{color:#b3261e}
+.phone .runner{margin:-10px -12px;padding:14px 12px;min-height:600px}.phone .scale{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 6px}
+.phone .score{width:48px;height:48px;display:grid;place-items:center;border-radius:12px;background:var(--card);border:1px solid var(--line);font-weight:800;font-size:1.1em}
+.phone .score.on{background:var(--accent);color:var(--on-accent)}
 .phone .tone-good{background:#e3f4e8;color:#1d6b3a}.phone .tone-warn{background:#fde7d9;color:#9a3412}.phone .tone-muted{color:var(--sub)}
 .phone .btn{display:block;text-align:center;background:var(--accent);color:var(--on-accent);border-radius:calc(var(--rbtn) / 2);padding:9px 14px;font-weight:700;margin-top:10px}
 .phone .btn.sm{display:inline-block;padding:5px 12px;font-size:.85em;margin-right:6px}.phone .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
@@ -154,7 +217,7 @@ ul{padding-left:20px}li{margin:4px 0}
 </style></head><body><main>
 <h1>From invitation to 建档: CareConnect onboarding</h1>
 <p class="lead">Any org (hospital, clinic, school or company) runs projects from templates in its departments, each with a care team. A colleague shares a card in WeChat, or an admin prints a QR poster. The invited person fills in their profile and the template's intake, and an org or project admin confirms. The patient record is then created. From then on the mini-program opens on that person's own health status, followed by the doctors of every project they belong to.</p>
-<div class="key"><div><b class="y">Merged</b>PR #4 to <code>main</code>, checked locally on tree <code>01ead527</code></div><div><b>Rust</b>API, storage and CLI in <code>api/</code></div><div><b>TypeScript</b>mini-program, 6 pages, no JS</div><div><b>5</b>templates: dental, general, oncology ePRO, school, workplace</div></div>
+<div class="key"><div><b class="y">Rewritten</b>肿瘤症状记录: JS study server → Rust, H5 page → mini-program</div><div><b>Rust</b>API, storage and CLI in <code>api/</code></div><div><b>TypeScript</b>mini-program, 9 pages, no JS</div><div><b>5</b>templates: dental, general, oncology ePRO, school, workplace</div></div>
 
 <h2>The flow, screen by screen</h2>
 <p class="note">Every screen below is rendered from real responses of the Rust API (its end-to-end test), through the mini-program's own view-model code. The layout approximates WXML; the WeChat developer tools are the reference. Names and organisations are invented demo data.</p>
@@ -165,17 +228,25 @@ ul{padding-left:20px}li{margin:4px 0}
 <p class="lead">The same response in each theme: own health status first (one reading above target), then the dental care team with the responsible doctor marked. The senior theme uses larger type.</p>
 <div class="strip">${homeShots.join("")}${child}</div>
 
+<h2>The old 肿瘤每日记录 page, rewritten</h2>
+<p class="lead">The old page is the patient symptom self-report in the H5 app, at route <code>/patient/assessment</code> (<code>h5/src/pages/patient/Assessment.tsx</code>). On <code>main</code> it is a mock; the working study version sits on the unmerged <code>admin-hide-patients</code> branch (<code>SurveyRunner.tsx</code> plus a JavaScript server). It is not literally daily: patients fill 19 items about the past 24 hours at T0, T1 and T2 of each chemotherapy cycle. It is now a mini-program page backed by the Rust API, and an oncology project's approval enrols the patient automatically.</p>
+<div class="strip">${[eproHome, diaryShot, runnerShot, reviewShot, doneShot, cohortShot, detailShot].join("")}</div>
+
 <h2>Model</h2>
 ${diagram}
 
 <h2>Who may do what</h2>
 <div class="scroll"><table class="stack">${rows([
-  ["Action", "Org admin", "Project admin", "Staff (doctor, nurse)", "Patient"],
-  ["Share an invitation card", "✓", "✓", "✓ (own projects)", ""],
-  ["Create a QR poster", "✓", "✓", "image of an existing one", ""],
-  ["Confirm or reject 建档", "✓ whole org", "✓ own project", "", ""],
-  ["Accept an invitation, withdraw own request", "✓", "✓", "✓", "✓"],
-  ["Read or write a person", "owner account only", "", "", ""],
+  ["Action", "Org admin", "Project admin", "Staff (doctor, nurse)", "Researcher", "Patient"],
+  ["Share an invitation card", "✓", "✓", "✓ (own projects)", "", ""],
+  ["Create a QR poster", "✓", "✓", "image of an existing one", "", ""],
+  ["Confirm or reject 建档", "✓ whole org", "✓ own project", "", "", ""],
+  ["Accept an invitation, withdraw own request", "✓", "✓", "✓", "✓", "✓"],
+  ["Fill the symptom diary", "", "", "paper / phone entry", "", "✓ own record (or a family member's)"],
+  ["Cohort list, export", "✓", "✓", "✓", "codes only, no names", ""],
+  ["Revise answers (reason + signature PIN)", "✓", "✓", "✓", "", ""],
+  ["Hide a participant, open real enrolment", "✓ (PIN)", "✓ (PIN)", "", "", ""],
+  ["Read or write a person", "owner account only", "", "", "", ""],
 ])}</table></div>
 
 <h2>Components and languages</h2>
@@ -186,7 +257,8 @@ ${diagram}
   ["Template catalog", "<code>ontology/templates.json</code>", "JSON, shared", "merged"],
   ["Health portal", "<code>portal/</code>", "TypeScript", "unchanged; next: read /api/v1/home"],
   ["Oncology ePRO H5", "<code>h5/</code>", "TypeScript (React)", "becomes the oncology_epro client"],
-  ["ePRO study server (other branch)", "<code>server/*.mjs</code>", "JavaScript → Rust", "to port into api/ as a template module"],
+  ["Oncology ePRO (症状记录)", "<code>api/src/epro.rs</code>, <code>miniapp/…/epro</code>", "Rust + TypeScript", "this PR: port of <code>server/*.mjs</code> and the H5 page"],
+  ["Instrument (19 items, visits, alert rule)", "<code>ontology/instruments/mdasi_c.json</code>", "JSON, shared", "placeholder labels until the MDASI-C licence"],
 ])}</table></div>
 
 <h2>Review of the earlier code</h2>
@@ -200,7 +272,9 @@ ${diagram}
 <h2>Not done yet</h2>
 <ul>
 <li><b>WeChat.</b> Sign-in and the QR image need the real AppID and secret (from the secret manager) and a registered HTTPS domain. They are not tested against WeChat.</li>
-<li><b>Port and portal.</b> The ePRO study server has not been ported to Rust, and the portal does not read the API yet.</li>
+<li><b>ePRO screens still missing.</b> Revise, double-entry verify, the study configuration and checklist, and setting the signature PIN work in the API but have no mini-program screens yet. Reminders (subscribe messages) are not sent.</li>
+<li><b>Licensed wording.</b> Item labels are placeholders, not the licensed MDASI-C text, so real enrolment stays blocked until the licence is in place.</li>
+<li><b>Portal.</b> The portal does not read the API yet.</li>
 <li><b>Deploy.</b> Nothing is deployed, and there is no container for <code>api/</code>.</li>
 </ul>
 </main>
