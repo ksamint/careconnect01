@@ -1,12 +1,14 @@
 // Wire types of the Rust API (`api/src/model.rs`). `test/contract.test.ts`
 // replays `api/tests/golden/flow.json` through `guards.ts` to keep them in step.
 
+import type { CareAction } from "./epro"
+
 export type I18n = Record<string, string>
 export type OrgKind = "hospital" | "clinic" | "school" | "company"
 export type Theme = "companion" | "atelier" | "bloom" | "almanac"
 export type CareLine = "dental" | "general" | "oncology_epro"
 export type Relation = "self" | "child" | "parent" | "spouse" | "other"
-export type Role = "org_admin" | "project_admin" | "staff"
+export type Role = "org_admin" | "project_admin" | "staff" | "researcher"
 export type RequestStatus = "pending" | "approved" | "rejected" | "withdrawn"
 export type Channel = "qr" | "card"
 export type ReadingStatus = "in_range" | "low" | "high" | "unrated"
@@ -122,7 +124,7 @@ export interface InvitationPreview {
 
 export interface Reading { code: string; name: string; unit: string; value: number; at: string; status: ReadingStatus }
 export interface HealthStatus { level: HealthLevel; headline: string; readings: Reading[] }
-export interface CareEntry { record: RecordView; project: ProjectView; care_team: PractitionerView[] }
+export interface CareEntry { record: RecordView; action: CareAction | null; project: ProjectView; care_team: PractitionerView[] }
 
 export interface HomeView {
   person: PersonView
@@ -139,6 +141,7 @@ export interface ManagedProject {
   project: ProjectView
   my_role: Role
   can_approve: boolean
+  can_invite: boolean
   can_invite_qr: boolean
   pending_count: number
   care_team: PractitionerView[]

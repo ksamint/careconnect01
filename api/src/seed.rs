@@ -170,7 +170,7 @@ const PRACTITIONERS: &[PractitionerSeed] = &[
         "许宁",
         "主管护师",
         "化疗随访",
-        None,
+        Some("dev:nurse_xu"),
     ),
     (
         "pr_song",
@@ -254,6 +254,14 @@ const STAFF: &[(&str, &str, &str, &str, &str)] = &[
         "project",
         "prj_md_health",
         "staff",
+    ),
+    ("dev:nurse_xu", "许宁", "project", "prj_rh_epro", "staff"),
+    (
+        "dev:research_c194",
+        "C-194 研究统计员",
+        "project",
+        "prj_rh_epro",
+        "researcher",
     ),
     (
         "dev:admin_mingde",

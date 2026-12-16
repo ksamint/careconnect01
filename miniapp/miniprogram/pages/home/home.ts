@@ -86,6 +86,11 @@ Page({
     wx.navigateTo({ url: `/pages/care/care?record=${id}&person=${this.data.personId}` })
   },
 
+  openAction(e: WechatMiniprogram.BaseEvent) {
+    const { path, open } = e.currentTarget.dataset as { path?: string; open?: boolean }
+    if (path && open) wx.navigateTo({ url: path })
+  },
+
   openProfile() {
     wx.navigateTo({ url: "/pages/profile/profile" })
   },

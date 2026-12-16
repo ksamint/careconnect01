@@ -7,6 +7,10 @@
     <picker wx:elif="{{item.kind === 'date'}}" mode="date" value="{{item.value}}" data-group="{{group}}" data-key="{{item.key}}" bindchange="onPick">
       <view class="picker">{{item.value || '请选择日期'}}</view>
     </picker>
+    <view wx:elif="{{item.kind === 'bool'}}" class="row">
+      <switch checked="{{item.value === 'true'}}" data-group="{{group}}" data-key="{{item.key}}" bindchange="onSwitch" />
+      <text class="sub" style="margin-left:12rpx">{{item.value === 'true' ? '已同意' : '未同意'}}</text>
+    </view>
     <input wx:else type="{{item.kind === 'phone' ? 'number' : 'text'}}" maxlength="{{item.kind === 'phone' ? 11 : 100}}" value="{{item.value}}" placeholder="请输入" data-group="{{group}}" data-key="{{item.key}}" bindinput="onInput" />
   </view>
 </template>

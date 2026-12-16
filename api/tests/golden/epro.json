@@ -1,0 +1,6072 @@
+{
+  "calls": [
+    {
+      "body": null,
+      "method": "GET",
+      "name": "instrument",
+      "path": "/epro/instrument",
+      "response": {
+        "data": {
+          "alert_rule": {
+            "domain": "symptom",
+            "high": 7,
+            "medium": 4,
+            "version": "alert-rule-v1 (any symptom ≥7 high; ≥4 medium)"
+          },
+          "anchors": {
+            "interference": {
+              "en": [
+                "0 = Did not interfere",
+                "10 = Interfered completely"
+              ],
+              "zh": [
+                "0 = 无影响",
+                "10 = 完全影响"
+              ]
+            },
+            "symptom": {
+              "en": [
+                "0 = Not present",
+                "10 = As bad as you can imagine"
+              ],
+              "zh": [
+                "0 = 无",
+                "10 = 能想象的最严重"
+              ]
+            }
+          },
+          "checklist": [
+            "license",
+            "itemText",
+            "ethics",
+            "protocolV11",
+            "consentForm",
+            "alertSop",
+            "notDiagnostic",
+            "linkSecurity",
+            "serverSecurity",
+            "withdrawalRule",
+            "piSignoff"
+          ],
+          "crf": {
+            "clinical": [
+              "tumorType",
+              "pathology",
+              "stage",
+              "comorbidity",
+              "comorbidityDetail",
+              "regimen",
+              "priorChemoCount",
+              "ecog",
+              "antiemeticProphylaxis",
+              "gcsfProphylaxis"
+            ],
+            "demographics": [
+              "sex",
+              "age",
+              "ethnicity",
+              "marital",
+              "education",
+              "occupation",
+              "income",
+              "payment"
+            ],
+            "outcome": [
+              "unplannedVisit",
+              "unplannedVisitDate",
+              "unplannedVisitType",
+              "unplannedVisitReason",
+              "plannedDose",
+              "actualDose",
+              "nextCycleDelayDays"
+            ]
+          },
+          "id": "mdasi_c_structure",
+          "items": [
+            {
+              "domain": "symptom",
+              "id": "s1",
+              "label": {
+                "en": "Pain",
+                "zh": "疼痛"
+              },
+              "order": 1
+            },
+            {
+              "domain": "symptom",
+              "id": "s2",
+              "label": {
+                "en": "Fatigue",
+                "zh": "疲劳（乏力）"
+              },
+              "order": 2
+            },
+            {
+              "domain": "symptom",
+              "id": "s3",
+              "label": {
+                "en": "Nausea",
+                "zh": "恶心"
+              },
+              "order": 3
+            },
+            {
+              "domain": "symptom",
+              "id": "s4",
+              "label": {
+                "en": "Disturbed sleep",
+                "zh": "睡眠不安"
+              },
+              "order": 4
+            },
+            {
+              "domain": "symptom",
+              "id": "s5",
+              "label": {
+                "en": "Distress",
+                "zh": "苦恼（心烦）"
+              },
+              "order": 5
+            },
+            {
+              "domain": "symptom",
+              "id": "s6",
+              "label": {
+                "en": "Shortness of breath",
+                "zh": "气短"
+              },
+              "order": 6
+            },
+            {
+              "domain": "symptom",
+              "id": "s7",
+              "label": {
+                "en": "Difficulty remembering",
+                "zh": "健忘"
+              },
+              "order": 7
+            },
+            {
+              "domain": "symptom",
+              "id": "s8",
+              "label": {
+                "en": "Lack of appetite",
+                "zh": "胃口差"
+              },
+              "order": 8
+            },
+            {
+              "domain": "symptom",
+              "id": "s9",
+              "label": {
+                "en": "Drowsiness",
+                "zh": "瞌睡（昏昏欲睡）"
+              },
+              "order": 9
+            },
+            {
+              "domain": "symptom",
+              "id": "s10",
+              "label": {
+                "en": "Dry mouth",
+                "zh": "口干"
+              },
+              "order": 10
+            },
+            {
+              "domain": "symptom",
+              "id": "s11",
+              "label": {
+                "en": "Sadness",
+                "zh": "悲伤感"
+              },
+              "order": 11
+            },
+            {
+              "domain": "symptom",
+              "id": "s12",
+              "label": {
+                "en": "Vomiting",
+                "zh": "呕吐"
+              },
+              "order": 12
+            },
+            {
+              "domain": "symptom",
+              "id": "s13",
+              "label": {
+                "en": "Numbness or tingling",
+                "zh": "麻木感"
+              },
+              "order": 13
+            },
+            {
+              "domain": "interference",
+              "id": "i1",
+              "label": {
+                "en": "General activity",
+                "zh": "一般活动"
+              },
+              "order": 14
+            },
+            {
+              "domain": "interference",
+              "id": "i2",
+              "label": {
+                "en": "Mood",
+                "zh": "情绪"
+              },
+              "order": 15
+            },
+            {
+              "domain": "interference",
+              "id": "i3",
+              "label": {
+                "en": "Work (incl. housework)",
+                "zh": "工作（包括家务）"
+              },
+              "order": 16
+            },
+            {
+              "domain": "interference",
+              "id": "i4",
+              "label": {
+                "en": "Relations with others",
+                "zh": "与他人的关系"
+              },
+              "order": 17
+            },
+            {
+              "domain": "interference",
+              "id": "i5",
+              "label": {
+                "en": "Walking",
+                "zh": "走路"
+              },
+              "order": 18
+            },
+            {
+              "domain": "interference",
+              "id": "i6",
+              "label": {
+                "en": "Enjoyment of life",
+                "zh": "生活乐趣"
+              },
+              "order": 19
+            }
+          ],
+          "max_contacts_before_missing": 3,
+          "note": "Day-chemotherapy symptom-cluster study (C-194). 19 items, 0-10 over the past 24 hours: 13 symptom severity (s1-s13) and 6 interference (i1-i6), the MDASI-C structure. Labels are short working labels, NOT the licensed MDASI-C wording: replace them once the licence is in hand and bump the instrument version in the study config. Ported from h5/src/study/instrument.ts and logic.ts (branch admin-hide-patients).",
+          "prompts": {
+            "interference": {
+              "en": "How much symptoms interfered with your {label} in the past 24 hours",
+              "zh": "过去 24 小时内，症状对您「{label}」的影响程度"
+            },
+            "symptom": {
+              "en": "Your {label} at its worst in the past 24 hours",
+              "zh": "过去 24 小时内，您「{label}」最严重时的程度"
+            }
+          },
+          "scale": {
+            "max": 10,
+            "min": 0
+          },
+          "timezone_offset_hours": 8,
+          "version": "label-placeholder-v1",
+          "visits": [
+            {
+              "label": "T0",
+              "target_day": -1,
+              "window_from": -1,
+              "window_to": 0
+            },
+            {
+              "label": "T1",
+              "target_day": 3,
+              "window_from": 2,
+              "window_to": 4
+            },
+            {
+              "label": "T2",
+              "target_day": 8,
+              "window_from": 7,
+              "window_to": 9
+            }
+          ]
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "code": "nurse_xu"
+      },
+      "method": "POST",
+      "name": "login nurse_xu",
+      "path": "/auth/dev",
+      "response": {
+        "data": {
+          "expires_at": "2026-12-31T09:00:25Z",
+          "me": {
+            "account": {
+              "display_name": "许宁",
+              "id": "acc_nurse_xu",
+              "theme": "companion"
+            },
+            "missing_fields": [
+              "sex",
+              "birth_date",
+              "phone"
+            ],
+            "persons": [
+              {
+                "birth_date": "",
+                "id": "per_nurse_xu",
+                "name": "许宁",
+                "phone": "",
+                "relation": "self",
+                "sex": ""
+              }
+            ],
+            "profile_complete": false,
+            "roles": [
+              {
+                "org_id": "org_renhe",
+                "org_name": "仁和医院",
+                "project_name": "化疗随访 C-194",
+                "role": "staff",
+                "scope_id": "prj_rh_epro",
+                "scope_kind": "project"
+              }
+            ],
+            "self_person": {
+              "birth_date": "",
+              "id": "per_nurse_xu",
+              "name": "许宁",
+              "phone": "",
+              "relation": "self",
+              "sex": ""
+            }
+          },
+          "token": "000000000002f1e7b9b1000000000002f1e7b9b2"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "code": "admin_renhe"
+      },
+      "method": "POST",
+      "name": "login admin_renhe",
+      "path": "/auth/dev",
+      "response": {
+        "data": {
+          "expires_at": "2026-12-31T09:00:26Z",
+          "me": {
+            "account": {
+              "display_name": "仁和医院管理员",
+              "id": "acc_admin_renhe",
+              "theme": "companion"
+            },
+            "missing_fields": [
+              "sex",
+              "birth_date",
+              "phone"
+            ],
+            "persons": [
+              {
+                "birth_date": "",
+                "id": "per_admin_renhe",
+                "name": "仁和医院管理员",
+                "phone": "",
+                "relation": "self",
+                "sex": ""
+              }
+            ],
+            "profile_complete": false,
+            "roles": [
+              {
+                "org_id": "org_renhe",
+                "org_name": "仁和医院",
+                "project_name": null,
+                "role": "org_admin",
+                "scope_id": "org_renhe",
+                "scope_kind": "org"
+              }
+            ],
+            "self_person": {
+              "birth_date": "",
+              "id": "per_admin_renhe",
+              "name": "仁和医院管理员",
+              "phone": "",
+              "relation": "self",
+              "sex": ""
+            }
+          },
+          "token": "000000000002f1e7b9b3000000000002f1e7b9b4"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "code": "research_c194"
+      },
+      "method": "POST",
+      "name": "login research_c194",
+      "path": "/auth/dev",
+      "response": {
+        "data": {
+          "expires_at": "2026-12-31T09:00:27Z",
+          "me": {
+            "account": {
+              "display_name": "C-194 研究统计员",
+              "id": "acc_research_c194",
+              "theme": "companion"
+            },
+            "missing_fields": [
+              "sex",
+              "birth_date",
+              "phone"
+            ],
+            "persons": [
+              {
+                "birth_date": "",
+                "id": "per_research_c194",
+                "name": "C-194 研究统计员",
+                "phone": "",
+                "relation": "self",
+                "sex": ""
+              }
+            ],
+            "profile_complete": false,
+            "roles": [
+              {
+                "org_id": "org_renhe",
+                "org_name": "仁和医院",
+                "project_name": "化疗随访 C-194",
+                "role": "researcher",
+                "scope_id": "prj_rh_epro",
+                "scope_kind": "project"
+              }
+            ],
+            "self_person": {
+              "birth_date": "",
+              "id": "per_research_c194",
+              "name": "C-194 研究统计员",
+              "phone": "",
+              "relation": "self",
+              "sex": ""
+            }
+          },
+          "token": "000000000002f1e7b9b5000000000002f1e7b9b6"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": null,
+      "method": "GET",
+      "name": "staff projects (nurse)",
+      "path": "/staff/projects",
+      "response": {
+        "data": [
+          {
+            "can_approve": false,
+            "can_invite": true,
+            "can_invite_qr": false,
+            "care_team": [
+              {
+                "department": "肿瘤科",
+                "id": "pr_zhou",
+                "name": "周岚",
+                "role": "doctor",
+                "specialty": "肿瘤内科",
+                "title": "主任医师"
+              },
+              {
+                "department": "肿瘤科",
+                "id": "pr_xu",
+                "name": "许宁",
+                "role": "nurse",
+                "specialty": "化疗随访",
+                "title": "主管护师"
+              }
+            ],
+            "my_role": "staff",
+            "pending_count": 0,
+            "project": {
+              "care_line": "oncology_epro",
+              "department": {
+                "id": "dep_rh_zl",
+                "name": "肿瘤科"
+              },
+              "id": "prj_rh_epro",
+              "name": "化疗随访 C-194",
+              "org": {
+                "city": "上海",
+                "id": "org_renhe",
+                "kind": "hospital",
+                "name": "仁和医院"
+              },
+              "status": "active",
+              "template_code": "oncology_epro",
+              "template_name": "肿瘤随访 ePRO"
+            }
+          }
+        ]
+      },
+      "status": 200
+    },
+    {
+      "body": null,
+      "method": "GET",
+      "name": "staff projects (researcher)",
+      "path": "/staff/projects",
+      "response": {
+        "data": [
+          {
+            "can_approve": false,
+            "can_invite": false,
+            "can_invite_qr": false,
+            "care_team": [
+              {
+                "department": "肿瘤科",
+                "id": "pr_zhou",
+                "name": "周岚",
+                "role": "doctor",
+                "specialty": "肿瘤内科",
+                "title": "主任医师"
+              },
+              {
+                "department": "肿瘤科",
+                "id": "pr_xu",
+                "name": "许宁",
+                "role": "nurse",
+                "specialty": "化疗随访",
+                "title": "主管护师"
+              }
+            ],
+            "my_role": "researcher",
+            "pending_count": 0,
+            "project": {
+              "care_line": "oncology_epro",
+              "department": {
+                "id": "dep_rh_zl",
+                "name": "肿瘤科"
+              },
+              "id": "prj_rh_epro",
+              "name": "化疗随访 C-194",
+              "org": {
+                "city": "上海",
+                "id": "org_renhe",
+                "kind": "hospital",
+                "name": "仁和医院"
+              },
+              "status": "active",
+              "template_code": "oncology_epro",
+              "template_name": "肿瘤随访 ePRO"
+            }
+          }
+        ]
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "channel": "card"
+      },
+      "method": "POST",
+      "name": "researcher cannot invite",
+      "path": "/projects/prj_rh_epro/invitations",
+      "response": {
+        "error": {
+          "code": "forbidden",
+          "message": "只有本项目的医护或管理员可以邀请"
+        }
+      },
+      "status": 403
+    },
+    {
+      "body": {
+        "channel": "card",
+        "invitee_name": "陈梅"
+      },
+      "method": "POST",
+      "name": "card for 陈梅",
+      "path": "/projects/prj_rh_epro/invitations",
+      "response": {
+        "data": {
+          "channel": "card",
+          "expires_at": "2026-12-08T09:00:32Z",
+          "id": "inv_0008",
+          "max_uses": 1,
+          "share": {
+            "path": "/pages/invite/invite?t=000000000002f1e7b9b7",
+            "scene": "t=000000000002f1e7b9b7",
+            "subtitle": "仁和医院 · 肿瘤科",
+            "title": "陈梅，许宁主管护师邀请您加入「化疗随访 C-194」"
+          },
+          "token": "000000000002f1e7b9b7"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "code": "patient_chen"
+      },
+      "method": "POST",
+      "name": "login patient_chen",
+      "path": "/auth/dev",
+      "response": {
+        "data": {
+          "expires_at": "2026-12-31T09:00:36Z",
+          "me": {
+            "account": {
+              "display_name": "",
+              "id": "acc_0009",
+              "theme": "companion"
+            },
+            "missing_fields": [
+              "name",
+              "sex",
+              "birth_date",
+              "phone"
+            ],
+            "persons": [
+              {
+                "birth_date": "",
+                "id": "per_0010",
+                "name": "",
+                "phone": "",
+                "relation": "self",
+                "sex": ""
+              }
+            ],
+            "profile_complete": false,
+            "roles": [],
+            "self_person": {
+              "birth_date": "",
+              "id": "per_0010",
+              "name": "",
+              "phone": "",
+              "relation": "self",
+              "sex": ""
+            }
+          },
+          "token": "000000000002f1e7b9bb000000000002f1e7b9bc"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "birth_date": "1968-03-09",
+        "name": "陈梅",
+        "phone": "13900001111",
+        "sex": "female"
+      },
+      "method": "PUT",
+      "name": "profile 陈梅",
+      "path": "/me/profile",
+      "response": {
+        "data": {
+          "account": {
+            "display_name": "陈梅",
+            "id": "acc_0009",
+            "theme": "companion"
+          },
+          "missing_fields": [],
+          "persons": [
+            {
+              "birth_date": "1968-03-09",
+              "id": "per_0010",
+              "name": "陈梅",
+              "phone": "13900001111",
+              "relation": "self",
+              "sex": "female"
+            }
+          ],
+          "profile_complete": true,
+          "roles": [],
+          "self_person": {
+            "birth_date": "1968-03-09",
+            "id": "per_0010",
+            "name": "陈梅",
+            "phone": "13900001111",
+            "relation": "self",
+            "sex": "female"
+          }
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "intake": {
+          "diagnosis": "乳腺癌",
+          "treatment_start": "2026-11-28"
+        }
+      },
+      "method": "POST",
+      "name": "consent missing",
+      "path": "/invite/000000000002f1e7b9b7/accept",
+      "response": {
+        "error": {
+          "code": "intake_required",
+          "message": "请填写我已阅读并同意本研究知情同意书"
+        }
+      },
+      "status": 400
+    },
+    {
+      "body": {
+        "intake": {
+          "consent": "false",
+          "diagnosis": "乳腺癌",
+          "treatment_start": "2026-11-28"
+        }
+      },
+      "method": "POST",
+      "name": "consent refused",
+      "path": "/invite/000000000002f1e7b9b7/accept",
+      "response": {
+        "error": {
+          "code": "bad_intake",
+          "message": "我已阅读并同意本研究知情同意书填写有误"
+        }
+      },
+      "status": 400
+    },
+    {
+      "body": {
+        "intake": {
+          "consent": "true",
+          "diagnosis": "乳腺癌",
+          "treatment_start": "2026-11-28"
+        }
+      },
+      "method": "POST",
+      "name": "accept with consent",
+      "path": "/invite/000000000002f1e7b9b7/accept",
+      "response": {
+        "data": {
+          "channel": "card",
+          "created_at": "2026-12-01T09:00:46Z",
+          "decided_at": null,
+          "id": "req_0013",
+          "intake": {
+            "consent": "true",
+            "diagnosis": "乳腺癌",
+            "treatment_start": "2026-11-28"
+          },
+          "inviter_name": "许宁主管护师",
+          "note": "",
+          "person": {
+            "birth_date": "1968-03-09",
+            "id": "per_0010",
+            "name": "陈梅",
+            "phone_masked": "139****1111",
+            "relation": "self",
+            "sex": "female"
+          },
+          "project": {
+            "care_line": "oncology_epro",
+            "department": {
+              "id": "dep_rh_zl",
+              "name": "肿瘤科"
+            },
+            "id": "prj_rh_epro",
+            "name": "化疗随访 C-194",
+            "org": {
+              "city": "上海",
+              "id": "org_renhe",
+              "kind": "hospital",
+              "name": "仁和医院"
+            },
+            "status": "active",
+            "template_code": "oncology_epro",
+            "template_name": "肿瘤随访 ePRO"
+          },
+          "record": null,
+          "status": "pending"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": {},
+      "method": "POST",
+      "name": "approve 陈梅",
+      "path": "/requests/req_0013/approve",
+      "response": {
+        "data": {
+          "channel": "card",
+          "created_at": "2026-12-01T09:00:46Z",
+          "decided_at": "2026-12-01T09:00:49Z",
+          "id": "req_0013",
+          "intake": {
+            "consent": "true",
+            "diagnosis": "乳腺癌",
+            "treatment_start": "2026-11-28"
+          },
+          "inviter_name": "许宁主管护师",
+          "note": "",
+          "person": {
+            "birth_date": "1968-03-09",
+            "id": "per_0010",
+            "name": "陈梅",
+            "phone_masked": "139****1111",
+            "relation": "self",
+            "sex": "female"
+          },
+          "project": {
+            "care_line": "oncology_epro",
+            "department": {
+              "id": "dep_rh_zl",
+              "name": "肿瘤科"
+            },
+            "id": "prj_rh_epro",
+            "name": "化疗随访 C-194",
+            "org": {
+              "city": "上海",
+              "id": "org_renhe",
+              "kind": "hospital",
+              "name": "仁和医院"
+            },
+            "status": "active",
+            "template_code": "oncology_epro",
+            "template_name": "肿瘤随访 ePRO"
+          },
+          "record": {
+            "created_at": "2026-12-01T09:00:49Z",
+            "id": "rec_0014",
+            "person_id": "per_0010",
+            "primary_practitioner_id": "pr_xu",
+            "project_id": "prj_rh_epro",
+            "record_no": "RH-ZL-2026-0001",
+            "status": "active"
+          },
+          "status": "approved"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": null,
+      "method": "GET",
+      "name": "home before cycles",
+      "path": "/home",
+      "response": {
+        "data": {
+          "care": [
+            {
+              "action": {
+                "kind": "epro",
+                "label": "等待医护安排化疗周期",
+                "path": "/pages/epro/epro?record=rec_0014",
+                "status": "waiting"
+              },
+              "care_team": [
+                {
+                  "department": "肿瘤科",
+                  "id": "pr_xu",
+                  "name": "许宁",
+                  "role": "nurse",
+                  "specialty": "化疗随访",
+                  "title": "主管护师"
+                },
+                {
+                  "department": "肿瘤科",
+                  "id": "pr_zhou",
+                  "name": "周岚",
+                  "role": "doctor",
+                  "specialty": "肿瘤内科",
+                  "title": "主任医师"
+                }
+              ],
+              "project": {
+                "care_line": "oncology_epro",
+                "department": {
+                  "id": "dep_rh_zl",
+                  "name": "肿瘤科"
+                },
+                "id": "prj_rh_epro",
+                "name": "化疗随访 C-194",
+                "org": {
+                  "city": "上海",
+                  "id": "org_renhe",
+                  "kind": "hospital",
+                  "name": "仁和医院"
+                },
+                "status": "active",
+                "template_code": "oncology_epro",
+                "template_name": "肿瘤随访 ePRO"
+              },
+              "record": {
+                "created_at": "2026-12-01T09:00:49Z",
+                "id": "rec_0014",
+                "person_id": "per_0010",
+                "primary_practitioner_id": "pr_xu",
+                "project_id": "prj_rh_epro",
+                "record_no": "RH-ZL-2026-0001",
+                "status": "active"
+              }
+            }
+          ],
+          "is_staff": false,
+          "pending": [],
+          "person": {
+            "birth_date": "1968-03-09",
+            "id": "per_0010",
+            "name": "陈梅",
+            "phone": "13900001111",
+            "relation": "self",
+            "sex": "female"
+          },
+          "persons": [
+            {
+              "birth_date": "1968-03-09",
+              "id": "per_0010",
+              "name": "陈梅",
+              "phone_masked": "139****1111",
+              "relation": "self",
+              "sex": "female"
+            }
+          ],
+          "profile_complete": true,
+          "status": {
+            "headline": "还没有健康记录，先记一次血压或体重吧",
+            "level": "unknown",
+            "readings": []
+          },
+          "theme": "companion"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": null,
+      "method": "GET",
+      "name": "diary before cycles",
+      "path": "/epro/records/rec_0014/diary",
+      "response": {
+        "data": {
+          "can_submit": true,
+          "code": "DEMO-001",
+          "cycles": [],
+          "instrument_version": "label-placeholder-v1",
+          "next": null,
+          "notice": "演示模式：本研究尚未开放正式入组，您的记录编号为 DEMO-001，数据不用于研究分析。本记录用于研究随访，不作诊断。身体不适请及时联系医生。",
+          "pending": null,
+          "person_name": "陈梅",
+          "project_id": "prj_rh_epro",
+          "project_name": "化疗随访 C-194",
+          "record_id": "rec_0014",
+          "record_no": "RH-ZL-2026-0001",
+          "status": "active",
+          "synthetic": true,
+          "today": "2026-12-01"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "cycles": [
+          {
+            "cycle_no": 1,
+            "infusion_date": "28/11/2026"
+          }
+        ]
+      },
+      "method": "PUT",
+      "name": "bad cycle date",
+      "path": "/epro/records/rec_0014/crf",
+      "response": {
+        "error": {
+          "code": "invalid_cycles",
+          "message": "化疗周期或输注日期不正确"
+        }
+      },
+      "status": 400
+    },
+    {
+      "body": {
+        "demographics": {
+          "shoe": "38"
+        }
+      },
+      "method": "PUT",
+      "name": "unknown CRF key",
+      "path": "/epro/records/rec_0014/crf",
+      "response": {
+        "error": {
+          "code": "invalid_crf",
+          "message": "未知字段：shoe"
+        }
+      },
+      "status": 400
+    },
+    {
+      "body": {
+        "alias": "陈阿姨",
+        "clinical": {
+          "regimen": "AC-T",
+          "tumorType": "乳腺癌"
+        },
+        "cycles": [
+          {
+            "cycle_no": 1,
+            "infusion_date": "2026-11-28",
+            "outcome": {
+              "actualDose": "90",
+              "plannedDose": "100"
+            }
+          }
+        ],
+        "demographics": {
+          "age": 58,
+          "education": "高中",
+          "sex": "female"
+        }
+      },
+      "method": "PUT",
+      "name": "schedule cycle 1",
+      "path": "/epro/records/rec_0014/crf",
+      "response": {
+        "data": {
+          "alias": "陈阿姨",
+          "clinical": {
+            "antiemeticProphylaxis": "",
+            "comorbidity": "",
+            "comorbidityDetail": "",
+            "ecog": "",
+            "gcsfProphylaxis": "",
+            "pathology": "",
+            "priorChemoCount": "",
+            "regimen": "AC-T",
+            "stage": "",
+            "tumorType": "乳腺癌"
+          },
+          "completeness": {
+            "clinical": 22,
+            "demographics": 38
+          },
+          "consent_at": "2026-12-01T09:00:46Z",
+          "consent_version": "",
+          "contacts": [],
+          "cycles": [
+            {
+              "cycle_no": 1,
+              "infusion_date": "2026-11-28",
+              "outcome": {
+                "actualDose": "90",
+                "nextCycleDelayDays": "",
+                "plannedDose": "100",
+                "unplannedVisit": "",
+                "unplannedVisitDate": "",
+                "unplannedVisitReason": "",
+                "unplannedVisitType": ""
+              },
+              "rdi": 0.9
+            }
+          ],
+          "demographics": {
+            "age": "58",
+            "education": "高中",
+            "ethnicity": "",
+            "income": "",
+            "marital": "",
+            "occupation": "",
+            "payment": "",
+            "sex": "female"
+          },
+          "diary": {
+            "can_submit": true,
+            "code": "DEMO-001",
+            "cycles": [
+              {
+                "cycle_no": 1,
+                "infusion_date": "2026-11-28",
+                "visits": [
+                  {
+                    "contacts": 0,
+                    "label": "T0",
+                    "scheduled": "2026-11-27",
+                    "status": "overdue",
+                    "submission": null,
+                    "window_from": "2026-11-27",
+                    "window_to": "2026-11-28"
+                  },
+                  {
+                    "contacts": 0,
+                    "label": "T1",
+                    "scheduled": "2026-12-01",
+                    "status": "due",
+                    "submission": null,
+                    "window_from": "2026-11-30",
+                    "window_to": "2026-12-02"
+                  },
+                  {
+                    "contacts": 0,
+                    "label": "T2",
+                    "scheduled": "2026-12-06",
+                    "status": "upcoming",
+                    "submission": null,
+                    "window_from": "2026-12-05",
+                    "window_to": "2026-12-07"
+                  }
+                ]
+              }
+            ],
+            "instrument_version": "label-placeholder-v1",
+            "next": {
+              "cycle_no": 1,
+              "draft_key": "rec_0014:1:T2",
+              "scheduled": "2026-12-06",
+              "status": "upcoming",
+              "visit_label": "T2",
+              "window_to": "2026-12-07"
+            },
+            "notice": "演示模式：本研究尚未开放正式入组，您的记录编号为 DEMO-001，数据不用于研究分析。本记录用于研究随访，不作诊断。身体不适请及时联系医生。",
+            "pending": {
+              "cycle_no": 1,
+              "draft_key": "rec_0014:1:T1",
+              "scheduled": "2026-12-01",
+              "status": "due",
+              "visit_label": "T1",
+              "window_to": "2026-12-02"
+            },
+            "person_name": "陈梅",
+            "project_id": "prj_rh_epro",
+            "project_name": "化疗随访 C-194",
+            "record_id": "rec_0014",
+            "record_no": "RH-ZL-2026-0001",
+            "status": "active",
+            "synthetic": true,
+            "today": "2026-12-01"
+          },
+          "missed": [],
+          "my_role": "staff",
+          "submissions": [],
+          "sus_score": "",
+          "withdraw_reason": "",
+          "withdrawn_at": null
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": null,
+      "method": "GET",
+      "name": "home with T1 due",
+      "path": "/home",
+      "response": {
+        "data": {
+          "care": [
+            {
+              "action": {
+                "kind": "epro",
+                "label": "完成第 1 周期 T1 症状评估",
+                "path": "/pages/epro/epro?record=rec_0014",
+                "status": "due"
+              },
+              "care_team": [
+                {
+                  "department": "肿瘤科",
+                  "id": "pr_xu",
+                  "name": "许宁",
+                  "role": "nurse",
+                  "specialty": "化疗随访",
+                  "title": "主管护师"
+                },
+                {
+                  "department": "肿瘤科",
+                  "id": "pr_zhou",
+                  "name": "周岚",
+                  "role": "doctor",
+                  "specialty": "肿瘤内科",
+                  "title": "主任医师"
+                }
+              ],
+              "project": {
+                "care_line": "oncology_epro",
+                "department": {
+                  "id": "dep_rh_zl",
+                  "name": "肿瘤科"
+                },
+                "id": "prj_rh_epro",
+                "name": "化疗随访 C-194",
+                "org": {
+                  "city": "上海",
+                  "id": "org_renhe",
+                  "kind": "hospital",
+                  "name": "仁和医院"
+                },
+                "status": "active",
+                "template_code": "oncology_epro",
+                "template_name": "肿瘤随访 ePRO"
+              },
+              "record": {
+                "created_at": "2026-12-01T09:00:49Z",
+                "id": "rec_0014",
+                "person_id": "per_0010",
+                "primary_practitioner_id": "pr_xu",
+                "project_id": "prj_rh_epro",
+                "record_no": "RH-ZL-2026-0001",
+                "status": "active"
+              }
+            }
+          ],
+          "is_staff": false,
+          "pending": [],
+          "person": {
+            "birth_date": "1968-03-09",
+            "id": "per_0010",
+            "name": "陈梅",
+            "phone": "13900001111",
+            "relation": "self",
+            "sex": "female"
+          },
+          "persons": [
+            {
+              "birth_date": "1968-03-09",
+              "id": "per_0010",
+              "name": "陈梅",
+              "phone_masked": "139****1111",
+              "relation": "self",
+              "sex": "female"
+            }
+          ],
+          "profile_complete": true,
+          "status": {
+            "headline": "还没有健康记录，先记一次血压或体重吧",
+            "level": "unknown",
+            "readings": []
+          },
+          "theme": "companion"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": null,
+      "method": "GET",
+      "name": "diary with T1 due",
+      "path": "/epro/records/rec_0014/diary",
+      "response": {
+        "data": {
+          "can_submit": true,
+          "code": "DEMO-001",
+          "cycles": [
+            {
+              "cycle_no": 1,
+              "infusion_date": "2026-11-28",
+              "visits": [
+                {
+                  "contacts": 0,
+                  "label": "T0",
+                  "scheduled": "2026-11-27",
+                  "status": "overdue",
+                  "submission": null,
+                  "window_from": "2026-11-27",
+                  "window_to": "2026-11-28"
+                },
+                {
+                  "contacts": 0,
+                  "label": "T1",
+                  "scheduled": "2026-12-01",
+                  "status": "due",
+                  "submission": null,
+                  "window_from": "2026-11-30",
+                  "window_to": "2026-12-02"
+                },
+                {
+                  "contacts": 0,
+                  "label": "T2",
+                  "scheduled": "2026-12-06",
+                  "status": "upcoming",
+                  "submission": null,
+                  "window_from": "2026-12-05",
+                  "window_to": "2026-12-07"
+                }
+              ]
+            }
+          ],
+          "instrument_version": "label-placeholder-v1",
+          "next": {
+            "cycle_no": 1,
+            "draft_key": "rec_0014:1:T2",
+            "scheduled": "2026-12-06",
+            "status": "upcoming",
+            "visit_label": "T2",
+            "window_to": "2026-12-07"
+          },
+          "notice": "演示模式：本研究尚未开放正式入组，您的记录编号为 DEMO-001，数据不用于研究分析。本记录用于研究随访，不作诊断。身体不适请及时联系医生。",
+          "pending": {
+            "cycle_no": 1,
+            "draft_key": "rec_0014:1:T1",
+            "scheduled": "2026-12-01",
+            "status": "due",
+            "visit_label": "T1",
+            "window_to": "2026-12-02"
+          },
+          "person_name": "陈梅",
+          "project_id": "prj_rh_epro",
+          "project_name": "化疗随访 C-194",
+          "record_id": "rec_0014",
+          "record_no": "RH-ZL-2026-0001",
+          "status": "active",
+          "synthetic": true,
+          "today": "2026-12-01"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "index": 3,
+        "responses": {
+          "s1": 8
+        }
+      },
+      "method": "PUT",
+      "name": "save draft",
+      "path": "/epro/drafts/rec_0014:1:T1",
+      "response": {
+        "data": {
+          "data": {
+            "index": 3,
+            "responses": {
+              "s1": 8
+            }
+          },
+          "key": "rec_0014:1:T1",
+          "updated_at": "2026-12-01T09:01:07Z"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": null,
+      "method": "GET",
+      "name": "load draft",
+      "path": "/epro/drafts/rec_0014:1:T1",
+      "response": {
+        "data": {
+          "data": {
+            "index": 3,
+            "responses": {
+              "s1": 8
+            }
+          },
+          "key": "rec_0014:1:T1",
+          "updated_at": "2026-12-01T09:01:07Z"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": null,
+      "method": "GET",
+      "name": "other account sees no draft",
+      "path": "/epro/drafts/rec_0014:1:T1",
+      "response": {
+        "data": null
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "client_id": "c0",
+        "completed_at": "2026-12-01T08:59:00Z",
+        "cycle_no": 1,
+        "duration_sec": 212.4,
+        "responses": {
+          "s1": 11
+        },
+        "visit_label": "T1"
+      },
+      "method": "POST",
+      "name": "out-of-range answer",
+      "path": "/epro/records/rec_0014/submissions",
+      "response": {
+        "error": {
+          "code": "invalid_responses",
+          "message": "答案格式不正确"
+        }
+      },
+      "status": 400
+    },
+    {
+      "body": {
+        "client_id": "c0",
+        "completed_at": "2026-12-01T10:30:00Z",
+        "cycle_no": 1,
+        "duration_sec": 212.4,
+        "responses": {
+          "i1": 1,
+          "i2": 1,
+          "i3": 1,
+          "i4": 1,
+          "i5": 1,
+          "i6": 1,
+          "s1": 1,
+          "s10": 1,
+          "s11": 1,
+          "s12": 1,
+          "s13": 1,
+          "s2": 1,
+          "s3": 1,
+          "s4": 1,
+          "s5": 1,
+          "s6": 1,
+          "s7": 1,
+          "s8": 1,
+          "s9": 1
+        },
+        "visit_label": "T1"
+      },
+      "method": "POST",
+      "name": "completed in the future",
+      "path": "/epro/records/rec_0014/submissions",
+      "response": {
+        "error": {
+          "code": "invalid_completed_at",
+          "message": "完成时间不正确"
+        }
+      },
+      "status": 400
+    },
+    {
+      "body": {
+        "completed_at": "2026-12-01T08:00:00Z",
+        "cycle_no": 2,
+        "responses": {
+          "i1": 1,
+          "i2": 1,
+          "i3": 1,
+          "i4": 1,
+          "i5": 1,
+          "i6": 1,
+          "s1": 1,
+          "s10": 1,
+          "s11": 1,
+          "s12": 1,
+          "s13": 1,
+          "s2": 1,
+          "s3": 1,
+          "s4": 1,
+          "s5": 1,
+          "s6": 1,
+          "s7": 1,
+          "s8": 1,
+          "s9": 1
+        },
+        "visit_label": "T1"
+      },
+      "method": "POST",
+      "name": "unknown cycle",
+      "path": "/epro/records/rec_0014/submissions",
+      "response": {
+        "error": {
+          "code": "invalid_cycle",
+          "message": "化疗周期不存在"
+        }
+      },
+      "status": 400
+    },
+    {
+      "body": {
+        "client_id": "phone-1",
+        "completed_at": "2026-12-01T08:55:00+08:00",
+        "cycle_no": 1,
+        "duration_sec": 212.4,
+        "responses": {
+          "i1": 0,
+          "i2": null,
+          "i3": 0,
+          "i4": 0,
+          "i5": 0,
+          "i6": 0,
+          "s1": 8,
+          "s10": 0,
+          "s11": 0,
+          "s12": 0,
+          "s13": 0,
+          "s2": 0,
+          "s3": 4,
+          "s4": 0,
+          "s5": 0,
+          "s6": 0,
+          "s7": 0,
+          "s8": 0,
+          "s9": 0
+        },
+        "visit_label": "T1"
+      },
+      "method": "POST",
+      "name": "patient submits T1",
+      "path": "/epro/records/rec_0014/submissions",
+      "response": {
+        "data": {
+          "duplicate": false,
+          "safety": "您有症状达到 7 分或以上。本问卷不能代替看病：如果症状严重或持续加重，请立即联系责任医生，或直接去急诊。研究团队会在工作时间查看并联系您。",
+          "submission": {
+            "alert": "high",
+            "answered": 18,
+            "completed_at": "2026-12-01T00:55:00Z",
+            "cycle_no": 1,
+            "day_offset": 3,
+            "display_mean": 0.9,
+            "filler": "self",
+            "id": "sub_0015",
+            "in_window": true,
+            "interference_mean": null,
+            "mode": "electronic",
+            "revised": false,
+            "symptom_mean": 0.92,
+            "verified": false,
+            "visit_label": "T1"
+          }
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": null,
+      "method": "GET",
+      "name": "draft cleared on submit",
+      "path": "/epro/drafts/rec_0014:1:T1",
+      "response": {
+        "data": null
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "client_id": "phone-1",
+        "completed_at": "2026-12-01T08:55:00+08:00",
+        "cycle_no": 1,
+        "duration_sec": 212.4,
+        "responses": {
+          "i1": 0,
+          "i2": null,
+          "i3": 0,
+          "i4": 0,
+          "i5": 0,
+          "i6": 0,
+          "s1": 8,
+          "s10": 0,
+          "s11": 0,
+          "s12": 0,
+          "s13": 0,
+          "s2": 0,
+          "s3": 4,
+          "s4": 0,
+          "s5": 0,
+          "s6": 0,
+          "s7": 0,
+          "s8": 0,
+          "s9": 0
+        },
+        "visit_label": "T1"
+      },
+      "method": "POST",
+      "name": "retry with same client id",
+      "path": "/epro/records/rec_0014/submissions",
+      "response": {
+        "data": {
+          "duplicate": true,
+          "safety": null,
+          "submission": {
+            "alert": "high",
+            "answered": 18,
+            "completed_at": "2026-12-01T00:55:00Z",
+            "cycle_no": 1,
+            "day_offset": 3,
+            "display_mean": 0.9,
+            "filler": "self",
+            "id": "sub_0015",
+            "in_window": true,
+            "interference_mean": null,
+            "mode": "electronic",
+            "revised": false,
+            "symptom_mean": 0.92,
+            "verified": false,
+            "visit_label": "T1"
+          }
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "client_id": "phone-2",
+        "completed_at": "2026-12-01T09:00:00+08:00",
+        "cycle_no": 1,
+        "duration_sec": 212.4,
+        "responses": {
+          "i1": 1,
+          "i2": 1,
+          "i3": 1,
+          "i4": 1,
+          "i5": 1,
+          "i6": 1,
+          "s1": 1,
+          "s10": 1,
+          "s11": 1,
+          "s12": 1,
+          "s13": 1,
+          "s2": 1,
+          "s3": 1,
+          "s4": 1,
+          "s5": 1,
+          "s6": 1,
+          "s7": 1,
+          "s8": 1,
+          "s9": 1
+        },
+        "visit_label": "T1"
+      },
+      "method": "POST",
+      "name": "second submit for T1",
+      "path": "/epro/records/rec_0014/submissions",
+      "response": {
+        "error": {
+          "code": "already_submitted",
+          "message": "该时点已提交，如需修改请联系研究护士"
+        }
+      },
+      "status": 409
+    },
+    {
+      "body": {
+        "completed_at": "2026-11-28T07:30:00+08:00",
+        "cycle_no": 1,
+        "filler": "self",
+        "mode": "electronic",
+        "responses": {
+          "i1": 2,
+          "i2": 2,
+          "i3": 2,
+          "i4": 2,
+          "i5": 2,
+          "i6": 2,
+          "s1": 2,
+          "s10": 2,
+          "s11": 2,
+          "s12": 2,
+          "s13": 2,
+          "s2": 2,
+          "s3": 2,
+          "s4": 2,
+          "s5": 2,
+          "s6": 2,
+          "s7": 2,
+          "s8": 2,
+          "s9": 2
+        },
+        "visit_label": "T0"
+      },
+      "method": "POST",
+      "name": "staff cannot claim electronic",
+      "path": "/epro/records/rec_0014/submissions",
+      "response": {
+        "error": {
+          "code": "invalid_mode",
+          "message": "医护代录只能选纸质或电话"
+        }
+      },
+      "status": 400
+    },
+    {
+      "body": {
+        "completed_at": "2026-11-28T07:30:00+08:00",
+        "cycle_no": 1,
+        "filler": "self",
+        "mode": "paper",
+        "responses": {
+          "i1": 2,
+          "i2": 2,
+          "i3": 2,
+          "i4": 2,
+          "i5": 2,
+          "i6": 2,
+          "s1": 2,
+          "s10": 2,
+          "s11": 2,
+          "s12": 2,
+          "s13": 2,
+          "s2": 2,
+          "s3": 2,
+          "s4": 2,
+          "s5": 2,
+          "s6": 2,
+          "s7": 2,
+          "s8": 2,
+          "s9": 2
+        },
+        "visit_label": "T0"
+      },
+      "method": "POST",
+      "name": "nurse enters paper T0",
+      "path": "/epro/records/rec_0014/submissions",
+      "response": {
+        "data": {
+          "duplicate": false,
+          "safety": null,
+          "submission": {
+            "alert": "none",
+            "answered": 19,
+            "completed_at": "2026-11-27T23:30:00Z",
+            "cycle_no": 1,
+            "day_offset": 0,
+            "display_mean": 2.0,
+            "filler": "self",
+            "id": "sub_0016",
+            "in_window": true,
+            "interference_mean": 2.0,
+            "mode": "paper",
+            "revised": false,
+            "symptom_mean": 2.0,
+            "verified": false,
+            "visit_label": "T0"
+          }
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "channel": "card",
+        "invitee_name": "王芳"
+      },
+      "method": "POST",
+      "name": "card for 王芳",
+      "path": "/projects/prj_rh_epro/invitations",
+      "response": {
+        "data": {
+          "channel": "card",
+          "expires_at": "2026-12-08T09:01:28Z",
+          "id": "inv_0018",
+          "max_uses": 1,
+          "share": {
+            "path": "/pages/invite/invite?t=000000000002f1e7b9c1",
+            "scene": "t=000000000002f1e7b9c1",
+            "subtitle": "仁和医院 · 肿瘤科",
+            "title": "王芳，许宁主管护师邀请您加入「化疗随访 C-194」"
+          },
+          "token": "000000000002f1e7b9c1"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "code": "patient_wang"
+      },
+      "method": "POST",
+      "name": "login patient_wang",
+      "path": "/auth/dev",
+      "response": {
+        "data": {
+          "expires_at": "2026-12-31T09:01:32Z",
+          "me": {
+            "account": {
+              "display_name": "",
+              "id": "acc_0019",
+              "theme": "companion"
+            },
+            "missing_fields": [
+              "name",
+              "sex",
+              "birth_date",
+              "phone"
+            ],
+            "persons": [
+              {
+                "birth_date": "",
+                "id": "per_0020",
+                "name": "",
+                "phone": "",
+                "relation": "self",
+                "sex": ""
+              }
+            ],
+            "profile_complete": false,
+            "roles": [],
+            "self_person": {
+              "birth_date": "",
+              "id": "per_0020",
+              "name": "",
+              "phone": "",
+              "relation": "self",
+              "sex": ""
+            }
+          },
+          "token": "000000000002f1e7b9c5000000000002f1e7b9c6"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "birth_date": "1968-03-09",
+        "name": "王芳",
+        "phone": "13900002222",
+        "sex": "female"
+      },
+      "method": "PUT",
+      "name": "profile 王芳",
+      "path": "/me/profile",
+      "response": {
+        "data": {
+          "account": {
+            "display_name": "王芳",
+            "id": "acc_0019",
+            "theme": "companion"
+          },
+          "missing_fields": [],
+          "persons": [
+            {
+              "birth_date": "1968-03-09",
+              "id": "per_0020",
+              "name": "王芳",
+              "phone": "13900002222",
+              "relation": "self",
+              "sex": "female"
+            }
+          ],
+          "profile_complete": true,
+          "roles": [],
+          "self_person": {
+            "birth_date": "1968-03-09",
+            "id": "per_0020",
+            "name": "王芳",
+            "phone": "13900002222",
+            "relation": "self",
+            "sex": "female"
+          }
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "intake": {
+          "consent": "true",
+          "diagnosis": "乳腺癌",
+          "treatment_start": "2026-11-28"
+        }
+      },
+      "method": "POST",
+      "name": "accept 王芳",
+      "path": "/invite/000000000002f1e7b9c1/accept",
+      "response": {
+        "data": {
+          "channel": "card",
+          "created_at": "2026-12-01T09:01:38Z",
+          "decided_at": null,
+          "id": "req_0023",
+          "intake": {
+            "consent": "true",
+            "diagnosis": "乳腺癌",
+            "treatment_start": "2026-11-28"
+          },
+          "inviter_name": "许宁主管护师",
+          "note": "",
+          "person": {
+            "birth_date": "1968-03-09",
+            "id": "per_0020",
+            "name": "王芳",
+            "phone_masked": "139****2222",
+            "relation": "self",
+            "sex": "female"
+          },
+          "project": {
+            "care_line": "oncology_epro",
+            "department": {
+              "id": "dep_rh_zl",
+              "name": "肿瘤科"
+            },
+            "id": "prj_rh_epro",
+            "name": "化疗随访 C-194",
+            "org": {
+              "city": "上海",
+              "id": "org_renhe",
+              "kind": "hospital",
+              "name": "仁和医院"
+            },
+            "status": "active",
+            "template_code": "oncology_epro",
+            "template_name": "肿瘤随访 ePRO"
+          },
+          "record": null,
+          "status": "pending"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": {},
+      "method": "POST",
+      "name": "approve 王芳",
+      "path": "/requests/req_0023/approve",
+      "response": {
+        "data": {
+          "channel": "card",
+          "created_at": "2026-12-01T09:01:38Z",
+          "decided_at": "2026-12-01T09:01:41Z",
+          "id": "req_0023",
+          "intake": {
+            "consent": "true",
+            "diagnosis": "乳腺癌",
+            "treatment_start": "2026-11-28"
+          },
+          "inviter_name": "许宁主管护师",
+          "note": "",
+          "person": {
+            "birth_date": "1968-03-09",
+            "id": "per_0020",
+            "name": "王芳",
+            "phone_masked": "139****2222",
+            "relation": "self",
+            "sex": "female"
+          },
+          "project": {
+            "care_line": "oncology_epro",
+            "department": {
+              "id": "dep_rh_zl",
+              "name": "肿瘤科"
+            },
+            "id": "prj_rh_epro",
+            "name": "化疗随访 C-194",
+            "org": {
+              "city": "上海",
+              "id": "org_renhe",
+              "kind": "hospital",
+              "name": "仁和医院"
+            },
+            "status": "active",
+            "template_code": "oncology_epro",
+            "template_name": "肿瘤随访 ePRO"
+          },
+          "record": {
+            "created_at": "2026-12-01T09:01:41Z",
+            "id": "rec_0024",
+            "person_id": "per_0020",
+            "primary_practitioner_id": "pr_xu",
+            "project_id": "prj_rh_epro",
+            "record_no": "RH-ZL-2026-0002",
+            "status": "active"
+          },
+          "status": "approved"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": null,
+      "method": "GET",
+      "name": "other patient cannot read",
+      "path": "/epro/records/rec_0014/diary",
+      "response": {
+        "error": {
+          "code": "not_found",
+          "message": "随访记录不存在"
+        }
+      },
+      "status": 404
+    },
+    {
+      "body": {
+        "client_id": "x",
+        "completed_at": "2026-12-01T08:00:00Z",
+        "cycle_no": 1,
+        "duration_sec": 212.4,
+        "responses": {
+          "i1": 1,
+          "i2": 1,
+          "i3": 1,
+          "i4": 1,
+          "i5": 1,
+          "i6": 1,
+          "s1": 1,
+          "s10": 1,
+          "s11": 1,
+          "s12": 1,
+          "s13": 1,
+          "s2": 1,
+          "s3": 1,
+          "s4": 1,
+          "s5": 1,
+          "s6": 1,
+          "s7": 1,
+          "s8": 1,
+          "s9": 1
+        },
+        "visit_label": "T1"
+      },
+      "method": "POST",
+      "name": "other patient cannot submit",
+      "path": "/epro/records/rec_0014/submissions",
+      "response": {
+        "error": {
+          "code": "not_found",
+          "message": "随访记录不存在"
+        }
+      },
+      "status": 404
+    },
+    {
+      "body": null,
+      "method": "GET",
+      "name": "patient cannot open staff detail",
+      "path": "/epro/records/rec_0014",
+      "response": {
+        "error": {
+          "code": "forbidden",
+          "message": "只有本项目的医护或管理员可以操作"
+        }
+      },
+      "status": 403
+    },
+    {
+      "body": null,
+      "method": "GET",
+      "name": "cohort (nurse)",
+      "path": "/epro/projects/prj_rh_epro/cohort",
+      "response": {
+        "data": {
+          "deidentified": false,
+          "hidden": [],
+          "my_role": "staff",
+          "project_id": "prj_rh_epro",
+          "project_name": "化疗随访 C-194",
+          "real_enrollment_enabled": false,
+          "rows": [
+            {
+              "alias": "陈阿姨",
+              "code": "DEMO-001",
+              "cycles": 1,
+              "latest_alert": "high",
+              "latest_completed_at": "2026-12-01T00:55:00Z",
+              "name": "陈梅",
+              "open_alerts": 1,
+              "overdue": 0,
+              "pending": null,
+              "record_id": "rec_0014",
+              "record_no": "RH-ZL-2026-0001",
+              "status": "active",
+              "submissions": 2,
+              "synthetic": true
+            },
+            {
+              "alias": "",
+              "code": "DEMO-002",
+              "cycles": 0,
+              "latest_alert": null,
+              "latest_completed_at": null,
+              "name": "王芳",
+              "open_alerts": 0,
+              "overdue": 0,
+              "pending": null,
+              "record_id": "rec_0024",
+              "record_no": "RH-ZL-2026-0002",
+              "status": "active",
+              "submissions": 0,
+              "synthetic": true
+            }
+          ],
+          "today": "2026-12-01"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": null,
+      "method": "GET",
+      "name": "cohort (researcher)",
+      "path": "/epro/projects/prj_rh_epro/cohort",
+      "response": {
+        "data": {
+          "deidentified": true,
+          "hidden": [],
+          "my_role": "researcher",
+          "project_id": "prj_rh_epro",
+          "project_name": "化疗随访 C-194",
+          "real_enrollment_enabled": false,
+          "rows": [
+            {
+              "alias": null,
+              "code": "DEMO-001",
+              "cycles": 1,
+              "latest_alert": "high",
+              "latest_completed_at": "2026-12-01T00:55:00Z",
+              "name": null,
+              "open_alerts": 1,
+              "overdue": 0,
+              "pending": null,
+              "record_id": "rec_0014",
+              "record_no": null,
+              "status": "active",
+              "submissions": 2,
+              "synthetic": true
+            },
+            {
+              "alias": null,
+              "code": "DEMO-002",
+              "cycles": 0,
+              "latest_alert": null,
+              "latest_completed_at": null,
+              "name": null,
+              "open_alerts": 0,
+              "overdue": 0,
+              "pending": null,
+              "record_id": "rec_0024",
+              "record_no": null,
+              "status": "active",
+              "submissions": 0,
+              "synthetic": true
+            }
+          ],
+          "today": "2026-12-01"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "completed_at": "2026-11-28T07:30:00+08:00",
+        "cycle_no": 1,
+        "filler": "self",
+        "mode": "phone",
+        "responses": {
+          "i1": 2,
+          "i2": 2,
+          "i3": 2,
+          "i4": 2,
+          "i5": 2,
+          "i6": 2,
+          "s1": 2,
+          "s10": 2,
+          "s11": 2,
+          "s12": 2,
+          "s13": 2,
+          "s2": 2,
+          "s3": 2,
+          "s4": 2,
+          "s5": 2,
+          "s6": 2,
+          "s7": 2,
+          "s8": 2,
+          "s9": 2
+        },
+        "visit_label": "T0"
+      },
+      "method": "POST",
+      "name": "researcher cannot submit",
+      "path": "/epro/records/rec_0014/submissions",
+      "response": {
+        "error": {
+          "code": "forbidden",
+          "message": "研究人员只读，不能修改数据"
+        }
+      },
+      "status": 403
+    },
+    {
+      "body": null,
+      "method": "GET",
+      "name": "researcher cannot read a diary",
+      "path": "/epro/records/rec_0014/diary",
+      "response": {
+        "error": {
+          "code": "forbidden",
+          "message": "研究人员只能查看去标识化数据"
+        }
+      },
+      "status": 403
+    },
+    {
+      "body": null,
+      "method": "GET",
+      "name": "researcher cannot open detail",
+      "path": "/epro/records/rec_0014",
+      "response": {
+        "error": {
+          "code": "forbidden",
+          "message": "研究人员只读，不能修改数据"
+        }
+      },
+      "status": 403
+    },
+    {
+      "body": {
+        "new_pin": "123456"
+      },
+      "method": "PUT",
+      "name": "researcher cannot set a PIN",
+      "path": "/epro/me/pin",
+      "response": {
+        "error": {
+          "code": "forbidden",
+          "message": "只有医护和管理员需要签名密码"
+        }
+      },
+      "status": 403
+    },
+    {
+      "body": {
+        "reason": "电话核实",
+        "responses": {
+          "i1": 0,
+          "i2": null,
+          "i3": 0,
+          "i4": 0,
+          "i5": 0,
+          "i6": 0,
+          "s1": 6,
+          "s10": 0,
+          "s11": 0,
+          "s12": 0,
+          "s13": 0,
+          "s2": 0,
+          "s3": 4,
+          "s4": 0,
+          "s5": 0,
+          "s6": 0,
+          "s7": 0,
+          "s8": 0,
+          "s9": 0
+        },
+        "signature_pin": "111111"
+      },
+      "method": "POST",
+      "name": "revise before a PIN exists",
+      "path": "/epro/submissions/sub_0015/revise",
+      "response": {
+        "error": {
+          "code": "pin_not_set",
+          "message": "请先在「我的」中设置签名密码"
+        }
+      },
+      "status": 403
+    },
+    {
+      "body": {
+        "new_pin": "12ab"
+      },
+      "method": "PUT",
+      "name": "PIN must be 6 digits",
+      "path": "/epro/me/pin",
+      "response": {
+        "error": {
+          "code": "bad_pin",
+          "message": "签名密码须为 6 位数字"
+        }
+      },
+      "status": 400
+    },
+    {
+      "body": {
+        "new_pin": "246810"
+      },
+      "method": "PUT",
+      "name": "nurse sets PIN",
+      "path": "/epro/me/pin",
+      "response": {
+        "data": {
+          "ok": true
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "current_pin": "000000",
+        "new_pin": "135790"
+      },
+      "method": "PUT",
+      "name": "change PIN needs the current one",
+      "path": "/epro/me/pin",
+      "response": {
+        "error": {
+          "code": "wrong_pin",
+          "message": "签名密码不正确"
+        }
+      },
+      "status": 403
+    },
+    {
+      "body": {
+        "reason": " ",
+        "responses": {
+          "i1": 0,
+          "i2": null,
+          "i3": 0,
+          "i4": 0,
+          "i5": 0,
+          "i6": 0,
+          "s1": 6,
+          "s10": 0,
+          "s11": 0,
+          "s12": 0,
+          "s13": 0,
+          "s2": 0,
+          "s3": 4,
+          "s4": 0,
+          "s5": 0,
+          "s6": 0,
+          "s7": 0,
+          "s8": 0,
+          "s9": 0
+        },
+        "signature_pin": "246810"
+      },
+      "method": "POST",
+      "name": "revise needs a reason",
+      "path": "/epro/submissions/sub_0015/revise",
+      "response": {
+        "error": {
+          "code": "reason_required",
+          "message": "请填写修改原因"
+        }
+      },
+      "status": 400
+    },
+    {
+      "body": {
+        "reason": "电话核实",
+        "responses": {
+          "i1": 0,
+          "i2": null,
+          "i3": 0,
+          "i4": 0,
+          "i5": 0,
+          "i6": 0,
+          "s1": 6,
+          "s10": 0,
+          "s11": 0,
+          "s12": 0,
+          "s13": 0,
+          "s2": 0,
+          "s3": 4,
+          "s4": 0,
+          "s5": 0,
+          "s6": 0,
+          "s7": 0,
+          "s8": 0,
+          "s9": 0
+        },
+        "signature_pin": "135790"
+      },
+      "method": "POST",
+      "name": "revise with wrong PIN",
+      "path": "/epro/submissions/sub_0015/revise",
+      "response": {
+        "error": {
+          "code": "wrong_pin",
+          "message": "签名密码不正确"
+        }
+      },
+      "status": 403
+    },
+    {
+      "body": {
+        "reason": "核对",
+        "responses": {
+          "i1": 0,
+          "i2": null,
+          "i3": 0,
+          "i4": 0,
+          "i5": 0,
+          "i6": 0,
+          "s1": 8,
+          "s10": 0,
+          "s11": 0,
+          "s12": 0,
+          "s13": 0,
+          "s2": 0,
+          "s3": 4,
+          "s4": 0,
+          "s5": 0,
+          "s6": 0,
+          "s7": 0,
+          "s8": 0,
+          "s9": 0
+        },
+        "signature_pin": "246810"
+      },
+      "method": "POST",
+      "name": "revise without changes",
+      "path": "/epro/submissions/sub_0015/revise",
+      "response": {
+        "error": {
+          "code": "no_changes",
+          "message": "答案没有变化"
+        }
+      },
+      "status": 400
+    },
+    {
+      "body": {
+        "reason": "患者电话确认疼痛为 6 分",
+        "responses": {
+          "i1": 0,
+          "i2": null,
+          "i3": 0,
+          "i4": 0,
+          "i5": 0,
+          "i6": 0,
+          "s1": 6,
+          "s10": 0,
+          "s11": 0,
+          "s12": 0,
+          "s13": 0,
+          "s2": 0,
+          "s3": 4,
+          "s4": 0,
+          "s5": 0,
+          "s6": 0,
+          "s7": 0,
+          "s8": 0,
+          "s9": 0
+        },
+        "signature_pin": "246810"
+      },
+      "method": "POST",
+      "name": "revise T1",
+      "path": "/epro/submissions/sub_0015/revise",
+      "response": {
+        "data": {
+          "changes": [
+            {
+              "from": 8,
+              "item": "s1",
+              "to": 6
+            }
+          ],
+          "revision_id": "rev_0026"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "responses": {
+          "i1": 2,
+          "i2": 2,
+          "i3": 2,
+          "i4": 2,
+          "i5": 2,
+          "i6": 2,
+          "s1": 2,
+          "s10": 2,
+          "s11": 2,
+          "s12": 2,
+          "s13": 2,
+          "s2": 2,
+          "s3": 2,
+          "s4": 2,
+          "s5": 2,
+          "s6": 2,
+          "s7": 2,
+          "s8": 2,
+          "s9": 2
+        }
+      },
+      "method": "POST",
+      "name": "verify own entry",
+      "path": "/epro/submissions/sub_0016/verify",
+      "response": {
+        "error": {
+          "code": "same_person",
+          "message": "核对须由录入人以外的人完成"
+        }
+      },
+      "status": 403
+    },
+    {
+      "body": {
+        "responses": {
+          "i1": 3,
+          "i2": 3,
+          "i3": 3,
+          "i4": 3,
+          "i5": 3,
+          "i6": 3,
+          "s1": 3,
+          "s10": 3,
+          "s11": 3,
+          "s12": 3,
+          "s13": 3,
+          "s2": 3,
+          "s3": 3,
+          "s4": 3,
+          "s5": 3,
+          "s6": 3,
+          "s7": 3,
+          "s8": 3,
+          "s9": 3
+        }
+      },
+      "method": "POST",
+      "name": "verify mismatch",
+      "path": "/epro/submissions/sub_0016/verify",
+      "response": {
+        "data": {
+          "mismatches": [
+            "s1",
+            "s2",
+            "s3",
+            "s4",
+            "s5",
+            "s6",
+            "s7",
+            "s8",
+            "s9",
+            "s10",
+            "s11",
+            "s12",
+            "s13",
+            "i1",
+            "i2",
+            "i3",
+            "i4",
+            "i5",
+            "i6"
+          ],
+          "verified": false
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "responses": {
+          "i1": 2,
+          "i2": 2,
+          "i3": 2,
+          "i4": 2,
+          "i5": 2,
+          "i6": 2,
+          "s1": 2,
+          "s10": 2,
+          "s11": 2,
+          "s12": 2,
+          "s13": 2,
+          "s2": 2,
+          "s3": 2,
+          "s4": 2,
+          "s5": 2,
+          "s6": 2,
+          "s7": 2,
+          "s8": 2,
+          "s9": 2
+        }
+      },
+      "method": "POST",
+      "name": "verify match",
+      "path": "/epro/submissions/sub_0016/verify",
+      "response": {
+        "data": {
+          "mismatches": [],
+          "verified": true
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "reason": "抄录错误",
+        "responses": {
+          "i1": 2,
+          "i2": 2,
+          "i3": 2,
+          "i4": 2,
+          "i5": 2,
+          "i6": 2,
+          "s1": 2,
+          "s10": 2,
+          "s11": 2,
+          "s12": 2,
+          "s13": 5,
+          "s2": 2,
+          "s3": 2,
+          "s4": 2,
+          "s5": 2,
+          "s6": 2,
+          "s7": 2,
+          "s8": 2,
+          "s9": 2
+        },
+        "signature_pin": "246810"
+      },
+      "method": "POST",
+      "name": "revise verified T0",
+      "path": "/epro/submissions/sub_0016/revise",
+      "response": {
+        "data": {
+          "changes": [
+            {
+              "from": 2,
+              "item": "s13",
+              "to": 5
+            }
+          ],
+          "revision_id": "rev_0027"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "type": "ignore"
+      },
+      "method": "POST",
+      "name": "unknown action",
+      "path": "/epro/submissions/sub_0015/actions",
+      "response": {
+        "error": {
+          "code": "invalid_action",
+          "message": "处理方式不正确"
+        }
+      },
+      "status": 400
+    },
+    {
+      "body": {
+        "follow_up": true,
+        "notes": "电话随访，建议止痛药按时服用",
+        "type": "teleConsult"
+      },
+      "method": "POST",
+      "name": "handle T1 alert",
+      "path": "/epro/submissions/sub_0015/actions",
+      "response": {
+        "data": {
+          "at": "2026-12-01T09:02:26Z",
+          "by": "许宁",
+          "follow_up": true,
+          "id": "act_0028",
+          "notes": "电话随访，建议止痛药按时服用",
+          "type": "teleConsult"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "channel": "push_am",
+        "cycle_no": 1,
+        "reached": false,
+        "visit_label": "T2"
+      },
+      "method": "POST",
+      "name": "log a contact",
+      "path": "/epro/records/rec_0014/contacts",
+      "response": {
+        "data": {
+          "at": "2026-12-01T09:02:29Z",
+          "by": "许宁",
+          "channel": "push_am",
+          "cycle_no": 1,
+          "id": "con_0029",
+          "note": "",
+          "reached": false,
+          "visit_label": "T2"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "cycle_no": 1,
+        "visit_label": "T2"
+      },
+      "method": "POST",
+      "name": "missed needs a reason",
+      "path": "/epro/records/rec_0014/missed",
+      "response": {
+        "error": {
+          "code": "reason_required",
+          "message": "请填写缺失原因"
+        }
+      },
+      "status": 400
+    },
+    {
+      "body": {
+        "cycle_no": 1,
+        "reason": "x",
+        "visit_label": "T1"
+      },
+      "method": "POST",
+      "name": "cannot mark a done visit missed",
+      "path": "/epro/records/rec_0014/missed",
+      "response": {
+        "error": {
+          "code": "already_submitted",
+          "message": "该时点已提交"
+        }
+      },
+      "status": 409
+    },
+    {
+      "body": {
+        "cycle_no": 1,
+        "reason": "住院，无法填写",
+        "visit_label": "T2"
+      },
+      "method": "POST",
+      "name": "mark T2 missed",
+      "path": "/epro/records/rec_0014/missed",
+      "response": {
+        "data": {
+          "at": "2026-12-01T09:02:34Z",
+          "by": "许宁",
+          "cycle_no": 1,
+          "id": "mis_0030",
+          "reason": "住院，无法填写",
+          "visit_label": "T2"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "cycles": [
+          {
+            "cycle_no": 2,
+            "infusion_date": "2026-12-19"
+          }
+        ]
+      },
+      "method": "PUT",
+      "name": "cycle with data cannot go",
+      "path": "/epro/records/rec_0014/crf",
+      "response": {
+        "error": {
+          "code": "cycle_has_data",
+          "message": "该周期已有问卷数据，不能删除"
+        }
+      },
+      "status": 409
+    },
+    {
+      "body": {
+        "cycles": [
+          {
+            "cycle_no": 1,
+            "infusion_date": "2026-11-28",
+            "outcome": {
+              "actualDose": "90",
+              "plannedDose": "100"
+            }
+          },
+          {
+            "cycle_no": 2,
+            "infusion_date": "2026-12-19"
+          }
+        ]
+      },
+      "method": "PUT",
+      "name": "add cycle 2",
+      "path": "/epro/records/rec_0014/crf",
+      "response": {
+        "data": {
+          "alias": "陈阿姨",
+          "clinical": {
+            "antiemeticProphylaxis": "",
+            "comorbidity": "",
+            "comorbidityDetail": "",
+            "ecog": "",
+            "gcsfProphylaxis": "",
+            "pathology": "",
+            "priorChemoCount": "",
+            "regimen": "AC-T",
+            "stage": "",
+            "tumorType": "乳腺癌"
+          },
+          "completeness": {
+            "clinical": 22,
+            "demographics": 38
+          },
+          "consent_at": "2026-12-01T09:00:46Z",
+          "consent_version": "",
+          "contacts": [
+            {
+              "at": "2026-12-01T09:02:29Z",
+              "by": "许宁",
+              "channel": "push_am",
+              "cycle_no": 1,
+              "id": "con_0029",
+              "note": "",
+              "reached": false,
+              "visit_label": "T2"
+            }
+          ],
+          "cycles": [
+            {
+              "cycle_no": 1,
+              "infusion_date": "2026-11-28",
+              "outcome": {
+                "actualDose": "90",
+                "nextCycleDelayDays": "",
+                "plannedDose": "100",
+                "unplannedVisit": "",
+                "unplannedVisitDate": "",
+                "unplannedVisitReason": "",
+                "unplannedVisitType": ""
+              },
+              "rdi": 0.9
+            },
+            {
+              "cycle_no": 2,
+              "infusion_date": "2026-12-19",
+              "outcome": {
+                "actualDose": "",
+                "nextCycleDelayDays": "",
+                "plannedDose": "",
+                "unplannedVisit": "",
+                "unplannedVisitDate": "",
+                "unplannedVisitReason": "",
+                "unplannedVisitType": ""
+              },
+              "rdi": null
+            }
+          ],
+          "demographics": {
+            "age": "58",
+            "education": "高中",
+            "ethnicity": "",
+            "income": "",
+            "marital": "",
+            "occupation": "",
+            "payment": "",
+            "sex": "female"
+          },
+          "diary": {
+            "can_submit": true,
+            "code": "DEMO-001",
+            "cycles": [
+              {
+                "cycle_no": 1,
+                "infusion_date": "2026-11-28",
+                "visits": [
+                  {
+                    "contacts": 0,
+                    "label": "T0",
+                    "scheduled": "2026-11-27",
+                    "status": "done",
+                    "submission": {
+                      "alert": "medium",
+                      "answered": 19,
+                      "completed_at": "2026-11-27T23:30:00Z",
+                      "cycle_no": 1,
+                      "day_offset": 0,
+                      "display_mean": 2.2,
+                      "filler": "self",
+                      "id": "sub_0016",
+                      "in_window": true,
+                      "interference_mean": 2.0,
+                      "mode": "paper",
+                      "revised": true,
+                      "symptom_mean": 2.23,
+                      "verified": false,
+                      "visit_label": "T0"
+                    },
+                    "window_from": "2026-11-27",
+                    "window_to": "2026-11-28"
+                  },
+                  {
+                    "contacts": 0,
+                    "label": "T1",
+                    "scheduled": "2026-12-01",
+                    "status": "done",
+                    "submission": {
+                      "alert": "medium",
+                      "answered": 18,
+                      "completed_at": "2026-12-01T00:55:00Z",
+                      "cycle_no": 1,
+                      "day_offset": 3,
+                      "display_mean": 0.8,
+                      "filler": "self",
+                      "id": "sub_0015",
+                      "in_window": true,
+                      "interference_mean": null,
+                      "mode": "electronic",
+                      "revised": true,
+                      "symptom_mean": 0.77,
+                      "verified": false,
+                      "visit_label": "T1"
+                    },
+                    "window_from": "2026-11-30",
+                    "window_to": "2026-12-02"
+                  },
+                  {
+                    "contacts": 1,
+                    "label": "T2",
+                    "scheduled": "2026-12-06",
+                    "status": "missed",
+                    "submission": null,
+                    "window_from": "2026-12-05",
+                    "window_to": "2026-12-07"
+                  }
+                ]
+              },
+              {
+                "cycle_no": 2,
+                "infusion_date": "2026-12-19",
+                "visits": [
+                  {
+                    "contacts": 0,
+                    "label": "T0",
+                    "scheduled": "2026-12-18",
+                    "status": "upcoming",
+                    "submission": null,
+                    "window_from": "2026-12-18",
+                    "window_to": "2026-12-19"
+                  },
+                  {
+                    "contacts": 0,
+                    "label": "T1",
+                    "scheduled": "2026-12-22",
+                    "status": "upcoming",
+                    "submission": null,
+                    "window_from": "2026-12-21",
+                    "window_to": "2026-12-23"
+                  },
+                  {
+                    "contacts": 0,
+                    "label": "T2",
+                    "scheduled": "2026-12-27",
+                    "status": "upcoming",
+                    "submission": null,
+                    "window_from": "2026-12-26",
+                    "window_to": "2026-12-28"
+                  }
+                ]
+              }
+            ],
+            "instrument_version": "label-placeholder-v1",
+            "next": {
+              "cycle_no": 2,
+              "draft_key": "rec_0014:2:T0",
+              "scheduled": "2026-12-18",
+              "status": "upcoming",
+              "visit_label": "T0",
+              "window_to": "2026-12-19"
+            },
+            "notice": "演示模式：本研究尚未开放正式入组，您的记录编号为 DEMO-001，数据不用于研究分析。本记录用于研究随访，不作诊断。身体不适请及时联系医生。",
+            "pending": null,
+            "person_name": "陈梅",
+            "project_id": "prj_rh_epro",
+            "project_name": "化疗随访 C-194",
+            "record_id": "rec_0014",
+            "record_no": "RH-ZL-2026-0001",
+            "status": "active",
+            "synthetic": true,
+            "today": "2026-12-01"
+          },
+          "missed": [
+            {
+              "at": "2026-12-01T09:02:34Z",
+              "by": "许宁",
+              "cycle_no": 1,
+              "id": "mis_0030",
+              "reason": "住院，无法填写",
+              "visit_label": "T2"
+            }
+          ],
+          "my_role": "staff",
+          "submissions": [
+            {
+              "actions": [],
+              "alert": "medium",
+              "alert_rule_version": "alert-rule-v1 (any symptom ≥7 high; ≥4 medium)",
+              "answered": 19,
+              "completed_at": "2026-11-27T23:30:00Z",
+              "cycle_no": 1,
+              "day_offset": 0,
+              "display_mean": 2.2,
+              "duration_sec": null,
+              "entered_at": "2026-12-01T09:01:25Z",
+              "entered_by": "许宁",
+              "filler": "self",
+              "id": "sub_0016",
+              "in_window": true,
+              "instrument_language": "zh-CN",
+              "instrument_version": "label-placeholder-v1",
+              "interference_mean": 2.0,
+              "mode": "paper",
+              "original": {
+                "i1": 2,
+                "i2": 2,
+                "i3": 2,
+                "i4": 2,
+                "i5": 2,
+                "i6": 2,
+                "s1": 2,
+                "s10": 2,
+                "s11": 2,
+                "s12": 2,
+                "s13": 2,
+                "s2": 2,
+                "s3": 2,
+                "s4": 2,
+                "s5": 2,
+                "s6": 2,
+                "s7": 2,
+                "s8": 2,
+                "s9": 2
+              },
+              "responses": {
+                "i1": 2,
+                "i2": 2,
+                "i3": 2,
+                "i4": 2,
+                "i5": 2,
+                "i6": 2,
+                "s1": 2,
+                "s10": 2,
+                "s11": 2,
+                "s12": 2,
+                "s13": 5,
+                "s2": 2,
+                "s3": 2,
+                "s4": 2,
+                "s5": 2,
+                "s6": 2,
+                "s7": 2,
+                "s8": 2,
+                "s9": 2
+              },
+              "revised": true,
+              "revisions": [
+                {
+                  "edited_at": "2026-12-01T09:02:22Z",
+                  "edited_by": "许宁",
+                  "id": "rev_0027",
+                  "reason": "抄录错误",
+                  "responses": {
+                    "i1": 2,
+                    "i2": 2,
+                    "i3": 2,
+                    "i4": 2,
+                    "i5": 2,
+                    "i6": 2,
+                    "s1": 2,
+                    "s10": 2,
+                    "s11": 2,
+                    "s12": 2,
+                    "s13": 5,
+                    "s2": 2,
+                    "s3": 2,
+                    "s4": 2,
+                    "s5": 2,
+                    "s6": 2,
+                    "s7": 2,
+                    "s8": 2,
+                    "s9": 2
+                  }
+                }
+              ],
+              "symptom_mean": 2.23,
+              "verification": null,
+              "verified": false,
+              "visit_label": "T0"
+            },
+            {
+              "actions": [
+                {
+                  "at": "2026-12-01T09:02:26Z",
+                  "by": "许宁",
+                  "follow_up": true,
+                  "id": "act_0028",
+                  "notes": "电话随访，建议止痛药按时服用",
+                  "type": "teleConsult"
+                }
+              ],
+              "alert": "medium",
+              "alert_rule_version": "alert-rule-v1 (any symptom ≥7 high; ≥4 medium)",
+              "answered": 18,
+              "completed_at": "2026-12-01T00:55:00Z",
+              "cycle_no": 1,
+              "day_offset": 3,
+              "display_mean": 0.8,
+              "duration_sec": 212,
+              "entered_at": "2026-12-01T09:01:16Z",
+              "entered_by": "陈梅",
+              "filler": "self",
+              "id": "sub_0015",
+              "in_window": true,
+              "instrument_language": "zh-CN",
+              "instrument_version": "label-placeholder-v1",
+              "interference_mean": null,
+              "mode": "electronic",
+              "original": {
+                "i1": 0,
+                "i2": null,
+                "i3": 0,
+                "i4": 0,
+                "i5": 0,
+                "i6": 0,
+                "s1": 8,
+                "s10": 0,
+                "s11": 0,
+                "s12": 0,
+                "s13": 0,
+                "s2": 0,
+                "s3": 4,
+                "s4": 0,
+                "s5": 0,
+                "s6": 0,
+                "s7": 0,
+                "s8": 0,
+                "s9": 0
+              },
+              "responses": {
+                "i1": 0,
+                "i2": null,
+                "i3": 0,
+                "i4": 0,
+                "i5": 0,
+                "i6": 0,
+                "s1": 6,
+                "s10": 0,
+                "s11": 0,
+                "s12": 0,
+                "s13": 0,
+                "s2": 0,
+                "s3": 4,
+                "s4": 0,
+                "s5": 0,
+                "s6": 0,
+                "s7": 0,
+                "s8": 0,
+                "s9": 0
+              },
+              "revised": true,
+              "revisions": [
+                {
+                  "edited_at": "2026-12-01T09:02:12Z",
+                  "edited_by": "许宁",
+                  "id": "rev_0026",
+                  "reason": "患者电话确认疼痛为 6 分",
+                  "responses": {
+                    "i1": 0,
+                    "i2": null,
+                    "i3": 0,
+                    "i4": 0,
+                    "i5": 0,
+                    "i6": 0,
+                    "s1": 6,
+                    "s10": 0,
+                    "s11": 0,
+                    "s12": 0,
+                    "s13": 0,
+                    "s2": 0,
+                    "s3": 4,
+                    "s4": 0,
+                    "s5": 0,
+                    "s6": 0,
+                    "s7": 0,
+                    "s8": 0,
+                    "s9": 0
+                  }
+                }
+              ],
+              "symptom_mean": 0.77,
+              "verification": null,
+              "verified": false,
+              "visit_label": "T1"
+            }
+          ],
+          "sus_score": "",
+          "withdraw_reason": "",
+          "withdrawn_at": null
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": null,
+      "method": "GET",
+      "name": "participant detail",
+      "path": "/epro/records/rec_0014",
+      "response": {
+        "data": {
+          "alias": "陈阿姨",
+          "clinical": {
+            "antiemeticProphylaxis": "",
+            "comorbidity": "",
+            "comorbidityDetail": "",
+            "ecog": "",
+            "gcsfProphylaxis": "",
+            "pathology": "",
+            "priorChemoCount": "",
+            "regimen": "AC-T",
+            "stage": "",
+            "tumorType": "乳腺癌"
+          },
+          "completeness": {
+            "clinical": 22,
+            "demographics": 38
+          },
+          "consent_at": "2026-12-01T09:00:46Z",
+          "consent_version": "",
+          "contacts": [
+            {
+              "at": "2026-12-01T09:02:29Z",
+              "by": "许宁",
+              "channel": "push_am",
+              "cycle_no": 1,
+              "id": "con_0029",
+              "note": "",
+              "reached": false,
+              "visit_label": "T2"
+            }
+          ],
+          "cycles": [
+            {
+              "cycle_no": 1,
+              "infusion_date": "2026-11-28",
+              "outcome": {
+                "actualDose": "90",
+                "nextCycleDelayDays": "",
+                "plannedDose": "100",
+                "unplannedVisit": "",
+                "unplannedVisitDate": "",
+                "unplannedVisitReason": "",
+                "unplannedVisitType": ""
+              },
+              "rdi": 0.9
+            },
+            {
+              "cycle_no": 2,
+              "infusion_date": "2026-12-19",
+              "outcome": {
+                "actualDose": "",
+                "nextCycleDelayDays": "",
+                "plannedDose": "",
+                "unplannedVisit": "",
+                "unplannedVisitDate": "",
+                "unplannedVisitReason": "",
+                "unplannedVisitType": ""
+              },
+              "rdi": null
+            }
+          ],
+          "demographics": {
+            "age": "58",
+            "education": "高中",
+            "ethnicity": "",
+            "income": "",
+            "marital": "",
+            "occupation": "",
+            "payment": "",
+            "sex": "female"
+          },
+          "diary": {
+            "can_submit": true,
+            "code": "DEMO-001",
+            "cycles": [
+              {
+                "cycle_no": 1,
+                "infusion_date": "2026-11-28",
+                "visits": [
+                  {
+                    "contacts": 0,
+                    "label": "T0",
+                    "scheduled": "2026-11-27",
+                    "status": "done",
+                    "submission": {
+                      "alert": "medium",
+                      "answered": 19,
+                      "completed_at": "2026-11-27T23:30:00Z",
+                      "cycle_no": 1,
+                      "day_offset": 0,
+                      "display_mean": 2.2,
+                      "filler": "self",
+                      "id": "sub_0016",
+                      "in_window": true,
+                      "interference_mean": 2.0,
+                      "mode": "paper",
+                      "revised": true,
+                      "symptom_mean": 2.23,
+                      "verified": false,
+                      "visit_label": "T0"
+                    },
+                    "window_from": "2026-11-27",
+                    "window_to": "2026-11-28"
+                  },
+                  {
+                    "contacts": 0,
+                    "label": "T1",
+                    "scheduled": "2026-12-01",
+                    "status": "done",
+                    "submission": {
+                      "alert": "medium",
+                      "answered": 18,
+                      "completed_at": "2026-12-01T00:55:00Z",
+                      "cycle_no": 1,
+                      "day_offset": 3,
+                      "display_mean": 0.8,
+                      "filler": "self",
+                      "id": "sub_0015",
+                      "in_window": true,
+                      "interference_mean": null,
+                      "mode": "electronic",
+                      "revised": true,
+                      "symptom_mean": 0.77,
+                      "verified": false,
+                      "visit_label": "T1"
+                    },
+                    "window_from": "2026-11-30",
+                    "window_to": "2026-12-02"
+                  },
+                  {
+                    "contacts": 1,
+                    "label": "T2",
+                    "scheduled": "2026-12-06",
+                    "status": "missed",
+                    "submission": null,
+                    "window_from": "2026-12-05",
+                    "window_to": "2026-12-07"
+                  }
+                ]
+              },
+              {
+                "cycle_no": 2,
+                "infusion_date": "2026-12-19",
+                "visits": [
+                  {
+                    "contacts": 0,
+                    "label": "T0",
+                    "scheduled": "2026-12-18",
+                    "status": "upcoming",
+                    "submission": null,
+                    "window_from": "2026-12-18",
+                    "window_to": "2026-12-19"
+                  },
+                  {
+                    "contacts": 0,
+                    "label": "T1",
+                    "scheduled": "2026-12-22",
+                    "status": "upcoming",
+                    "submission": null,
+                    "window_from": "2026-12-21",
+                    "window_to": "2026-12-23"
+                  },
+                  {
+                    "contacts": 0,
+                    "label": "T2",
+                    "scheduled": "2026-12-27",
+                    "status": "upcoming",
+                    "submission": null,
+                    "window_from": "2026-12-26",
+                    "window_to": "2026-12-28"
+                  }
+                ]
+              }
+            ],
+            "instrument_version": "label-placeholder-v1",
+            "next": {
+              "cycle_no": 2,
+              "draft_key": "rec_0014:2:T0",
+              "scheduled": "2026-12-18",
+              "status": "upcoming",
+              "visit_label": "T0",
+              "window_to": "2026-12-19"
+            },
+            "notice": "演示模式：本研究尚未开放正式入组，您的记录编号为 DEMO-001，数据不用于研究分析。本记录用于研究随访，不作诊断。身体不适请及时联系医生。",
+            "pending": null,
+            "person_name": "陈梅",
+            "project_id": "prj_rh_epro",
+            "project_name": "化疗随访 C-194",
+            "record_id": "rec_0014",
+            "record_no": "RH-ZL-2026-0001",
+            "status": "active",
+            "synthetic": true,
+            "today": "2026-12-01"
+          },
+          "missed": [
+            {
+              "at": "2026-12-01T09:02:34Z",
+              "by": "许宁",
+              "cycle_no": 1,
+              "id": "mis_0030",
+              "reason": "住院，无法填写",
+              "visit_label": "T2"
+            }
+          ],
+          "my_role": "staff",
+          "submissions": [
+            {
+              "actions": [],
+              "alert": "medium",
+              "alert_rule_version": "alert-rule-v1 (any symptom ≥7 high; ≥4 medium)",
+              "answered": 19,
+              "completed_at": "2026-11-27T23:30:00Z",
+              "cycle_no": 1,
+              "day_offset": 0,
+              "display_mean": 2.2,
+              "duration_sec": null,
+              "entered_at": "2026-12-01T09:01:25Z",
+              "entered_by": "许宁",
+              "filler": "self",
+              "id": "sub_0016",
+              "in_window": true,
+              "instrument_language": "zh-CN",
+              "instrument_version": "label-placeholder-v1",
+              "interference_mean": 2.0,
+              "mode": "paper",
+              "original": {
+                "i1": 2,
+                "i2": 2,
+                "i3": 2,
+                "i4": 2,
+                "i5": 2,
+                "i6": 2,
+                "s1": 2,
+                "s10": 2,
+                "s11": 2,
+                "s12": 2,
+                "s13": 2,
+                "s2": 2,
+                "s3": 2,
+                "s4": 2,
+                "s5": 2,
+                "s6": 2,
+                "s7": 2,
+                "s8": 2,
+                "s9": 2
+              },
+              "responses": {
+                "i1": 2,
+                "i2": 2,
+                "i3": 2,
+                "i4": 2,
+                "i5": 2,
+                "i6": 2,
+                "s1": 2,
+                "s10": 2,
+                "s11": 2,
+                "s12": 2,
+                "s13": 5,
+                "s2": 2,
+                "s3": 2,
+                "s4": 2,
+                "s5": 2,
+                "s6": 2,
+                "s7": 2,
+                "s8": 2,
+                "s9": 2
+              },
+              "revised": true,
+              "revisions": [
+                {
+                  "edited_at": "2026-12-01T09:02:22Z",
+                  "edited_by": "许宁",
+                  "id": "rev_0027",
+                  "reason": "抄录错误",
+                  "responses": {
+                    "i1": 2,
+                    "i2": 2,
+                    "i3": 2,
+                    "i4": 2,
+                    "i5": 2,
+                    "i6": 2,
+                    "s1": 2,
+                    "s10": 2,
+                    "s11": 2,
+                    "s12": 2,
+                    "s13": 5,
+                    "s2": 2,
+                    "s3": 2,
+                    "s4": 2,
+                    "s5": 2,
+                    "s6": 2,
+                    "s7": 2,
+                    "s8": 2,
+                    "s9": 2
+                  }
+                }
+              ],
+              "symptom_mean": 2.23,
+              "verification": null,
+              "verified": false,
+              "visit_label": "T0"
+            },
+            {
+              "actions": [
+                {
+                  "at": "2026-12-01T09:02:26Z",
+                  "by": "许宁",
+                  "follow_up": true,
+                  "id": "act_0028",
+                  "notes": "电话随访，建议止痛药按时服用",
+                  "type": "teleConsult"
+                }
+              ],
+              "alert": "medium",
+              "alert_rule_version": "alert-rule-v1 (any symptom ≥7 high; ≥4 medium)",
+              "answered": 18,
+              "completed_at": "2026-12-01T00:55:00Z",
+              "cycle_no": 1,
+              "day_offset": 3,
+              "display_mean": 0.8,
+              "duration_sec": 212,
+              "entered_at": "2026-12-01T09:01:16Z",
+              "entered_by": "陈梅",
+              "filler": "self",
+              "id": "sub_0015",
+              "in_window": true,
+              "instrument_language": "zh-CN",
+              "instrument_version": "label-placeholder-v1",
+              "interference_mean": null,
+              "mode": "electronic",
+              "original": {
+                "i1": 0,
+                "i2": null,
+                "i3": 0,
+                "i4": 0,
+                "i5": 0,
+                "i6": 0,
+                "s1": 8,
+                "s10": 0,
+                "s11": 0,
+                "s12": 0,
+                "s13": 0,
+                "s2": 0,
+                "s3": 4,
+                "s4": 0,
+                "s5": 0,
+                "s6": 0,
+                "s7": 0,
+                "s8": 0,
+                "s9": 0
+              },
+              "responses": {
+                "i1": 0,
+                "i2": null,
+                "i3": 0,
+                "i4": 0,
+                "i5": 0,
+                "i6": 0,
+                "s1": 6,
+                "s10": 0,
+                "s11": 0,
+                "s12": 0,
+                "s13": 0,
+                "s2": 0,
+                "s3": 4,
+                "s4": 0,
+                "s5": 0,
+                "s6": 0,
+                "s7": 0,
+                "s8": 0,
+                "s9": 0
+              },
+              "revised": true,
+              "revisions": [
+                {
+                  "edited_at": "2026-12-01T09:02:12Z",
+                  "edited_by": "许宁",
+                  "id": "rev_0026",
+                  "reason": "患者电话确认疼痛为 6 分",
+                  "responses": {
+                    "i1": 0,
+                    "i2": null,
+                    "i3": 0,
+                    "i4": 0,
+                    "i5": 0,
+                    "i6": 0,
+                    "s1": 6,
+                    "s10": 0,
+                    "s11": 0,
+                    "s12": 0,
+                    "s13": 0,
+                    "s2": 0,
+                    "s3": 4,
+                    "s4": 0,
+                    "s5": 0,
+                    "s6": 0,
+                    "s7": 0,
+                    "s8": 0,
+                    "s9": 0
+                  }
+                }
+              ],
+              "symptom_mean": 0.77,
+              "verification": null,
+              "verified": false,
+              "visit_label": "T1"
+            }
+          ],
+          "sus_score": "",
+          "withdraw_reason": "",
+          "withdrawn_at": null
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "notes": "麻木感 5 分，已告知观察",
+        "type": "adviceOnly"
+      },
+      "method": "POST",
+      "name": "handle T0 alert",
+      "path": "/epro/submissions/sub_0016/actions",
+      "response": {
+        "data": {
+          "at": "2026-12-01T09:02:43Z",
+          "by": "许宁",
+          "follow_up": false,
+          "id": "act_0031",
+          "notes": "麻木感 5 分，已告知观察",
+          "type": "adviceOnly"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": null,
+      "method": "GET",
+      "name": "cohort after handling",
+      "path": "/epro/projects/prj_rh_epro/cohort",
+      "response": {
+        "data": {
+          "deidentified": false,
+          "hidden": [],
+          "my_role": "staff",
+          "project_id": "prj_rh_epro",
+          "project_name": "化疗随访 C-194",
+          "real_enrollment_enabled": false,
+          "rows": [
+            {
+              "alias": "陈阿姨",
+              "code": "DEMO-001",
+              "cycles": 2,
+              "latest_alert": "medium",
+              "latest_completed_at": "2026-12-01T00:55:00Z",
+              "name": "陈梅",
+              "open_alerts": 0,
+              "overdue": 0,
+              "pending": null,
+              "record_id": "rec_0014",
+              "record_no": "RH-ZL-2026-0001",
+              "status": "active",
+              "submissions": 2,
+              "synthetic": true
+            },
+            {
+              "alias": "",
+              "code": "DEMO-002",
+              "cycles": 0,
+              "latest_alert": null,
+              "latest_completed_at": null,
+              "name": "王芳",
+              "open_alerts": 0,
+              "overdue": 0,
+              "pending": null,
+              "record_id": "rec_0024",
+              "record_no": "RH-ZL-2026-0002",
+              "status": "active",
+              "submissions": 0,
+              "synthetic": true
+            }
+          ],
+          "today": "2026-12-01"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": null,
+      "method": "GET",
+      "name": "home with next visit",
+      "path": "/home",
+      "response": {
+        "data": {
+          "care": [
+            {
+              "action": {
+                "kind": "epro",
+                "label": "下次症状评估：2026-12-18（第 2 周期 T0）",
+                "path": "/pages/epro/epro?record=rec_0014",
+                "status": "upcoming"
+              },
+              "care_team": [
+                {
+                  "department": "肿瘤科",
+                  "id": "pr_xu",
+                  "name": "许宁",
+                  "role": "nurse",
+                  "specialty": "化疗随访",
+                  "title": "主管护师"
+                },
+                {
+                  "department": "肿瘤科",
+                  "id": "pr_zhou",
+                  "name": "周岚",
+                  "role": "doctor",
+                  "specialty": "肿瘤内科",
+                  "title": "主任医师"
+                }
+              ],
+              "project": {
+                "care_line": "oncology_epro",
+                "department": {
+                  "id": "dep_rh_zl",
+                  "name": "肿瘤科"
+                },
+                "id": "prj_rh_epro",
+                "name": "化疗随访 C-194",
+                "org": {
+                  "city": "上海",
+                  "id": "org_renhe",
+                  "kind": "hospital",
+                  "name": "仁和医院"
+                },
+                "status": "active",
+                "template_code": "oncology_epro",
+                "template_name": "肿瘤随访 ePRO"
+              },
+              "record": {
+                "created_at": "2026-12-01T09:00:49Z",
+                "id": "rec_0014",
+                "person_id": "per_0010",
+                "primary_practitioner_id": "pr_xu",
+                "project_id": "prj_rh_epro",
+                "record_no": "RH-ZL-2026-0001",
+                "status": "active"
+              }
+            }
+          ],
+          "is_staff": false,
+          "pending": [],
+          "person": {
+            "birth_date": "1968-03-09",
+            "id": "per_0010",
+            "name": "陈梅",
+            "phone": "13900001111",
+            "relation": "self",
+            "sex": "female"
+          },
+          "persons": [
+            {
+              "birth_date": "1968-03-09",
+              "id": "per_0010",
+              "name": "陈梅",
+              "phone_masked": "139****1111",
+              "relation": "self",
+              "sex": "female"
+            }
+          ],
+          "profile_complete": true,
+          "status": {
+            "headline": "还没有健康记录，先记一次血压或体重吧",
+            "level": "unknown",
+            "readings": []
+          },
+          "theme": "companion"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "reason": "测试"
+      },
+      "method": "POST",
+      "name": "nurse cannot hide",
+      "path": "/epro/records/rec_0014/hide",
+      "response": {
+        "error": {
+          "code": "forbidden",
+          "message": "只有机构或项目管理员可以操作"
+        }
+      },
+      "status": 403
+    },
+    {
+      "body": {},
+      "method": "POST",
+      "name": "hide needs a reason",
+      "path": "/epro/records/rec_0014/hide",
+      "response": {
+        "error": {
+          "code": "reason_required",
+          "message": "请填写原因"
+        }
+      },
+      "status": 400
+    },
+    {
+      "body": {
+        "reason": "重复建档，待核实"
+      },
+      "method": "POST",
+      "name": "admin hides",
+      "path": "/epro/records/rec_0014/hide",
+      "response": {
+        "data": {
+          "hidden": true,
+          "record_id": "rec_0014"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": null,
+      "method": "GET",
+      "name": "hidden: patient",
+      "path": "/epro/records/rec_0014/diary",
+      "response": {
+        "error": {
+          "code": "not_found",
+          "message": "随访记录不存在"
+        }
+      },
+      "status": 404
+    },
+    {
+      "body": null,
+      "method": "GET",
+      "name": "hidden: nurse",
+      "path": "/epro/records/rec_0014",
+      "response": {
+        "error": {
+          "code": "not_found",
+          "message": "随访记录不存在"
+        }
+      },
+      "status": 404
+    },
+    {
+      "body": null,
+      "method": "GET",
+      "name": "cohort without hidden (nurse)",
+      "path": "/epro/projects/prj_rh_epro/cohort",
+      "response": {
+        "data": {
+          "deidentified": false,
+          "hidden": [],
+          "my_role": "staff",
+          "project_id": "prj_rh_epro",
+          "project_name": "化疗随访 C-194",
+          "real_enrollment_enabled": false,
+          "rows": [
+            {
+              "alias": "",
+              "code": "DEMO-002",
+              "cycles": 0,
+              "latest_alert": null,
+              "latest_completed_at": null,
+              "name": "王芳",
+              "open_alerts": 0,
+              "overdue": 0,
+              "pending": null,
+              "record_id": "rec_0024",
+              "record_no": "RH-ZL-2026-0002",
+              "status": "active",
+              "submissions": 0,
+              "synthetic": true
+            }
+          ],
+          "today": "2026-12-01"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": null,
+      "method": "GET",
+      "name": "cohort with hidden list (admin)",
+      "path": "/epro/projects/prj_rh_epro/cohort",
+      "response": {
+        "data": {
+          "deidentified": false,
+          "hidden": [
+            {
+              "code": "DEMO-001",
+              "hidden_at": "2026-12-01T09:02:52Z",
+              "hidden_reason": "重复建档，待核实",
+              "record_id": "rec_0014"
+            }
+          ],
+          "my_role": "org_admin",
+          "project_id": "prj_rh_epro",
+          "project_name": "化疗随访 C-194",
+          "real_enrollment_enabled": false,
+          "rows": [
+            {
+              "alias": "",
+              "code": "DEMO-002",
+              "cycles": 0,
+              "latest_alert": null,
+              "latest_completed_at": null,
+              "name": "王芳",
+              "open_alerts": 0,
+              "overdue": 0,
+              "pending": null,
+              "record_id": "rec_0024",
+              "record_no": "RH-ZL-2026-0002",
+              "status": "active",
+              "submissions": 0,
+              "synthetic": true
+            }
+          ],
+          "today": "2026-12-01"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": null,
+      "method": "GET",
+      "name": "export while hidden",
+      "path": "/epro/projects/prj_rh_epro/export",
+      "response": {
+        "data": {
+          "columns": [
+            "participant",
+            "synthetic",
+            "status",
+            "cycle_no",
+            "visit_label",
+            "infusion_date",
+            "completed_at",
+            "day_offset",
+            "in_window",
+            "mode",
+            "filler",
+            "instrument_version",
+            "alert_rule_version",
+            "s1",
+            "s2",
+            "s3",
+            "s4",
+            "s5",
+            "s6",
+            "s7",
+            "s8",
+            "s9",
+            "s10",
+            "s11",
+            "s12",
+            "s13",
+            "i1",
+            "i2",
+            "i3",
+            "i4",
+            "i5",
+            "i6",
+            "symptom_mean",
+            "interference_mean",
+            "alert",
+            "revised",
+            "verified"
+          ],
+          "generated_at": "2026-12-01T09:03:02Z",
+          "project_id": "prj_rh_epro",
+          "rows": [],
+          "study_code": "C-194"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "reason": "核实为同一人，恢复"
+      },
+      "method": "POST",
+      "name": "admin restores",
+      "path": "/epro/records/rec_0014/restore",
+      "response": {
+        "data": {
+          "hidden": false,
+          "record_id": "rec_0014"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "new_pin": "975310"
+      },
+      "method": "PUT",
+      "name": "admin sets PIN",
+      "path": "/epro/me/pin",
+      "response": {
+        "data": {
+          "ok": true
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "consent_version": "v1",
+        "signature_pin": "246810"
+      },
+      "method": "PUT",
+      "name": "nurse cannot change config",
+      "path": "/epro/projects/prj_rh_epro/config",
+      "response": {
+        "error": {
+          "code": "forbidden",
+          "message": "只有机构或项目管理员可以操作"
+        }
+      },
+      "status": 403
+    },
+    {
+      "body": {
+        "enabled": true,
+        "signature_pin": "975310"
+      },
+      "method": "POST",
+      "name": "open real enrolment too early",
+      "path": "/epro/projects/prj_rh_epro/real-enrollment",
+      "response": {
+        "error": {
+          "code": "preconditions_not_met",
+          "message": "正式入组条件未满足：instrument_licensed, instrument_version, consent_version, ethics_approval_no, checklist.license, checklist.itemText, checklist.ethics, checklist.protocolV11, checklist.consentForm, checklist.alertSop, checklist.notDiagnostic, checklist.linkSecurity, checklist.serverSecurity, checklist.withdrawalRule, checklist.piSignoff"
+        }
+      },
+      "status": 409
+    },
+    {
+      "body": {
+        "consent_version": "ICF v1.1 2026-11-20",
+        "ethics_approval_date": "2026-11-15",
+        "ethics_approval_no": "RH-IRB-2026-088",
+        "instrument_licensed": true,
+        "instrument_version": "MDASI-C licensed v1",
+        "signature_pin": "975310"
+      },
+      "method": "PUT",
+      "name": "admin updates config",
+      "path": "/epro/projects/prj_rh_epro/config",
+      "response": {
+        "data": {
+          "can_edit": true,
+          "checklist_keys": [
+            "license",
+            "itemText",
+            "ethics",
+            "protocolV11",
+            "consentForm",
+            "alertSop",
+            "notDiagnostic",
+            "linkSecurity",
+            "serverSecurity",
+            "withdrawalRule",
+            "piSignoff"
+          ],
+          "config": {
+            "alert_rule_version": "alert-rule-v1 (any symptom ≥7 high; ≥4 medium)",
+            "checklist": {},
+            "consent_version": "ICF v1.1 2026-11-20",
+            "ethics_approval_date": "2026-11-15",
+            "ethics_approval_no": "RH-IRB-2026-088",
+            "instrument_language": "zh-CN",
+            "instrument_licensed": true,
+            "instrument_version": "MDASI-C licensed v1",
+            "real_enrollment_changed_at": "",
+            "real_enrollment_changed_by": "",
+            "real_enrollment_enabled": false,
+            "study_code": "C-194"
+          },
+          "missing_preconditions": [
+            "checklist.license",
+            "checklist.itemText",
+            "checklist.ethics",
+            "checklist.protocolV11",
+            "checklist.consentForm",
+            "checklist.alertSop",
+            "checklist.notDiagnostic",
+            "checklist.linkSecurity",
+            "checklist.serverSecurity",
+            "checklist.withdrawalRule",
+            "checklist.piSignoff"
+          ],
+          "project_id": "prj_rh_epro"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "done": true,
+        "key": "license"
+      },
+      "method": "POST",
+      "name": "tick license",
+      "path": "/epro/projects/prj_rh_epro/checklist",
+      "response": {
+        "data": {
+          "can_edit": true,
+          "checklist_keys": [
+            "license",
+            "itemText",
+            "ethics",
+            "protocolV11",
+            "consentForm",
+            "alertSop",
+            "notDiagnostic",
+            "linkSecurity",
+            "serverSecurity",
+            "withdrawalRule",
+            "piSignoff"
+          ],
+          "config": {
+            "alert_rule_version": "alert-rule-v1 (any symptom ≥7 high; ≥4 medium)",
+            "checklist": {
+              "license": {
+                "at": "2026-12-01T09:03:16Z",
+                "by": "acc_admin_renhe"
+              }
+            },
+            "consent_version": "ICF v1.1 2026-11-20",
+            "ethics_approval_date": "2026-11-15",
+            "ethics_approval_no": "RH-IRB-2026-088",
+            "instrument_language": "zh-CN",
+            "instrument_licensed": true,
+            "instrument_version": "MDASI-C licensed v1",
+            "real_enrollment_changed_at": "",
+            "real_enrollment_changed_by": "",
+            "real_enrollment_enabled": false,
+            "study_code": "C-194"
+          },
+          "missing_preconditions": [
+            "checklist.itemText",
+            "checklist.ethics",
+            "checklist.protocolV11",
+            "checklist.consentForm",
+            "checklist.alertSop",
+            "checklist.notDiagnostic",
+            "checklist.linkSecurity",
+            "checklist.serverSecurity",
+            "checklist.withdrawalRule",
+            "checklist.piSignoff"
+          ],
+          "project_id": "prj_rh_epro"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "done": true,
+        "key": "itemText"
+      },
+      "method": "POST",
+      "name": "tick itemText",
+      "path": "/epro/projects/prj_rh_epro/checklist",
+      "response": {
+        "data": {
+          "can_edit": true,
+          "checklist_keys": [
+            "license",
+            "itemText",
+            "ethics",
+            "protocolV11",
+            "consentForm",
+            "alertSop",
+            "notDiagnostic",
+            "linkSecurity",
+            "serverSecurity",
+            "withdrawalRule",
+            "piSignoff"
+          ],
+          "config": {
+            "alert_rule_version": "alert-rule-v1 (any symptom ≥7 high; ≥4 medium)",
+            "checklist": {
+              "itemText": {
+                "at": "2026-12-01T09:03:20Z",
+                "by": "acc_admin_renhe"
+              },
+              "license": {
+                "at": "2026-12-01T09:03:16Z",
+                "by": "acc_admin_renhe"
+              }
+            },
+            "consent_version": "ICF v1.1 2026-11-20",
+            "ethics_approval_date": "2026-11-15",
+            "ethics_approval_no": "RH-IRB-2026-088",
+            "instrument_language": "zh-CN",
+            "instrument_licensed": true,
+            "instrument_version": "MDASI-C licensed v1",
+            "real_enrollment_changed_at": "",
+            "real_enrollment_changed_by": "",
+            "real_enrollment_enabled": false,
+            "study_code": "C-194"
+          },
+          "missing_preconditions": [
+            "checklist.ethics",
+            "checklist.protocolV11",
+            "checklist.consentForm",
+            "checklist.alertSop",
+            "checklist.notDiagnostic",
+            "checklist.linkSecurity",
+            "checklist.serverSecurity",
+            "checklist.withdrawalRule",
+            "checklist.piSignoff"
+          ],
+          "project_id": "prj_rh_epro"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "done": true,
+        "key": "ethics"
+      },
+      "method": "POST",
+      "name": "tick ethics",
+      "path": "/epro/projects/prj_rh_epro/checklist",
+      "response": {
+        "data": {
+          "can_edit": true,
+          "checklist_keys": [
+            "license",
+            "itemText",
+            "ethics",
+            "protocolV11",
+            "consentForm",
+            "alertSop",
+            "notDiagnostic",
+            "linkSecurity",
+            "serverSecurity",
+            "withdrawalRule",
+            "piSignoff"
+          ],
+          "config": {
+            "alert_rule_version": "alert-rule-v1 (any symptom ≥7 high; ≥4 medium)",
+            "checklist": {
+              "ethics": {
+                "at": "2026-12-01T09:03:24Z",
+                "by": "acc_admin_renhe"
+              },
+              "itemText": {
+                "at": "2026-12-01T09:03:20Z",
+                "by": "acc_admin_renhe"
+              },
+              "license": {
+                "at": "2026-12-01T09:03:16Z",
+                "by": "acc_admin_renhe"
+              }
+            },
+            "consent_version": "ICF v1.1 2026-11-20",
+            "ethics_approval_date": "2026-11-15",
+            "ethics_approval_no": "RH-IRB-2026-088",
+            "instrument_language": "zh-CN",
+            "instrument_licensed": true,
+            "instrument_version": "MDASI-C licensed v1",
+            "real_enrollment_changed_at": "",
+            "real_enrollment_changed_by": "",
+            "real_enrollment_enabled": false,
+            "study_code": "C-194"
+          },
+          "missing_preconditions": [
+            "checklist.protocolV11",
+            "checklist.consentForm",
+            "checklist.alertSop",
+            "checklist.notDiagnostic",
+            "checklist.linkSecurity",
+            "checklist.serverSecurity",
+            "checklist.withdrawalRule",
+            "checklist.piSignoff"
+          ],
+          "project_id": "prj_rh_epro"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "done": true,
+        "key": "protocolV11"
+      },
+      "method": "POST",
+      "name": "tick protocolV11",
+      "path": "/epro/projects/prj_rh_epro/checklist",
+      "response": {
+        "data": {
+          "can_edit": true,
+          "checklist_keys": [
+            "license",
+            "itemText",
+            "ethics",
+            "protocolV11",
+            "consentForm",
+            "alertSop",
+            "notDiagnostic",
+            "linkSecurity",
+            "serverSecurity",
+            "withdrawalRule",
+            "piSignoff"
+          ],
+          "config": {
+            "alert_rule_version": "alert-rule-v1 (any symptom ≥7 high; ≥4 medium)",
+            "checklist": {
+              "ethics": {
+                "at": "2026-12-01T09:03:24Z",
+                "by": "acc_admin_renhe"
+              },
+              "itemText": {
+                "at": "2026-12-01T09:03:20Z",
+                "by": "acc_admin_renhe"
+              },
+              "license": {
+                "at": "2026-12-01T09:03:16Z",
+                "by": "acc_admin_renhe"
+              },
+              "protocolV11": {
+                "at": "2026-12-01T09:03:28Z",
+                "by": "acc_admin_renhe"
+              }
+            },
+            "consent_version": "ICF v1.1 2026-11-20",
+            "ethics_approval_date": "2026-11-15",
+            "ethics_approval_no": "RH-IRB-2026-088",
+            "instrument_language": "zh-CN",
+            "instrument_licensed": true,
+            "instrument_version": "MDASI-C licensed v1",
+            "real_enrollment_changed_at": "",
+            "real_enrollment_changed_by": "",
+            "real_enrollment_enabled": false,
+            "study_code": "C-194"
+          },
+          "missing_preconditions": [
+            "checklist.consentForm",
+            "checklist.alertSop",
+            "checklist.notDiagnostic",
+            "checklist.linkSecurity",
+            "checklist.serverSecurity",
+            "checklist.withdrawalRule",
+            "checklist.piSignoff"
+          ],
+          "project_id": "prj_rh_epro"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "done": true,
+        "key": "consentForm"
+      },
+      "method": "POST",
+      "name": "tick consentForm",
+      "path": "/epro/projects/prj_rh_epro/checklist",
+      "response": {
+        "data": {
+          "can_edit": true,
+          "checklist_keys": [
+            "license",
+            "itemText",
+            "ethics",
+            "protocolV11",
+            "consentForm",
+            "alertSop",
+            "notDiagnostic",
+            "linkSecurity",
+            "serverSecurity",
+            "withdrawalRule",
+            "piSignoff"
+          ],
+          "config": {
+            "alert_rule_version": "alert-rule-v1 (any symptom ≥7 high; ≥4 medium)",
+            "checklist": {
+              "consentForm": {
+                "at": "2026-12-01T09:03:32Z",
+                "by": "acc_admin_renhe"
+              },
+              "ethics": {
+                "at": "2026-12-01T09:03:24Z",
+                "by": "acc_admin_renhe"
+              },
+              "itemText": {
+                "at": "2026-12-01T09:03:20Z",
+                "by": "acc_admin_renhe"
+              },
+              "license": {
+                "at": "2026-12-01T09:03:16Z",
+                "by": "acc_admin_renhe"
+              },
+              "protocolV11": {
+                "at": "2026-12-01T09:03:28Z",
+                "by": "acc_admin_renhe"
+              }
+            },
+            "consent_version": "ICF v1.1 2026-11-20",
+            "ethics_approval_date": "2026-11-15",
+            "ethics_approval_no": "RH-IRB-2026-088",
+            "instrument_language": "zh-CN",
+            "instrument_licensed": true,
+            "instrument_version": "MDASI-C licensed v1",
+            "real_enrollment_changed_at": "",
+            "real_enrollment_changed_by": "",
+            "real_enrollment_enabled": false,
+            "study_code": "C-194"
+          },
+          "missing_preconditions": [
+            "checklist.alertSop",
+            "checklist.notDiagnostic",
+            "checklist.linkSecurity",
+            "checklist.serverSecurity",
+            "checklist.withdrawalRule",
+            "checklist.piSignoff"
+          ],
+          "project_id": "prj_rh_epro"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "done": true,
+        "key": "alertSop"
+      },
+      "method": "POST",
+      "name": "tick alertSop",
+      "path": "/epro/projects/prj_rh_epro/checklist",
+      "response": {
+        "data": {
+          "can_edit": true,
+          "checklist_keys": [
+            "license",
+            "itemText",
+            "ethics",
+            "protocolV11",
+            "consentForm",
+            "alertSop",
+            "notDiagnostic",
+            "linkSecurity",
+            "serverSecurity",
+            "withdrawalRule",
+            "piSignoff"
+          ],
+          "config": {
+            "alert_rule_version": "alert-rule-v1 (any symptom ≥7 high; ≥4 medium)",
+            "checklist": {
+              "alertSop": {
+                "at": "2026-12-01T09:03:36Z",
+                "by": "acc_admin_renhe"
+              },
+              "consentForm": {
+                "at": "2026-12-01T09:03:32Z",
+                "by": "acc_admin_renhe"
+              },
+              "ethics": {
+                "at": "2026-12-01T09:03:24Z",
+                "by": "acc_admin_renhe"
+              },
+              "itemText": {
+                "at": "2026-12-01T09:03:20Z",
+                "by": "acc_admin_renhe"
+              },
+              "license": {
+                "at": "2026-12-01T09:03:16Z",
+                "by": "acc_admin_renhe"
+              },
+              "protocolV11": {
+                "at": "2026-12-01T09:03:28Z",
+                "by": "acc_admin_renhe"
+              }
+            },
+            "consent_version": "ICF v1.1 2026-11-20",
+            "ethics_approval_date": "2026-11-15",
+            "ethics_approval_no": "RH-IRB-2026-088",
+            "instrument_language": "zh-CN",
+            "instrument_licensed": true,
+            "instrument_version": "MDASI-C licensed v1",
+            "real_enrollment_changed_at": "",
+            "real_enrollment_changed_by": "",
+            "real_enrollment_enabled": false,
+            "study_code": "C-194"
+          },
+          "missing_preconditions": [
+            "checklist.notDiagnostic",
+            "checklist.linkSecurity",
+            "checklist.serverSecurity",
+            "checklist.withdrawalRule",
+            "checklist.piSignoff"
+          ],
+          "project_id": "prj_rh_epro"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "done": true,
+        "key": "notDiagnostic"
+      },
+      "method": "POST",
+      "name": "tick notDiagnostic",
+      "path": "/epro/projects/prj_rh_epro/checklist",
+      "response": {
+        "data": {
+          "can_edit": true,
+          "checklist_keys": [
+            "license",
+            "itemText",
+            "ethics",
+            "protocolV11",
+            "consentForm",
+            "alertSop",
+            "notDiagnostic",
+            "linkSecurity",
+            "serverSecurity",
+            "withdrawalRule",
+            "piSignoff"
+          ],
+          "config": {
+            "alert_rule_version": "alert-rule-v1 (any symptom ≥7 high; ≥4 medium)",
+            "checklist": {
+              "alertSop": {
+                "at": "2026-12-01T09:03:36Z",
+                "by": "acc_admin_renhe"
+              },
+              "consentForm": {
+                "at": "2026-12-01T09:03:32Z",
+                "by": "acc_admin_renhe"
+              },
+              "ethics": {
+                "at": "2026-12-01T09:03:24Z",
+                "by": "acc_admin_renhe"
+              },
+              "itemText": {
+                "at": "2026-12-01T09:03:20Z",
+                "by": "acc_admin_renhe"
+              },
+              "license": {
+                "at": "2026-12-01T09:03:16Z",
+                "by": "acc_admin_renhe"
+              },
+              "notDiagnostic": {
+                "at": "2026-12-01T09:03:40Z",
+                "by": "acc_admin_renhe"
+              },
+              "protocolV11": {
+                "at": "2026-12-01T09:03:28Z",
+                "by": "acc_admin_renhe"
+              }
+            },
+            "consent_version": "ICF v1.1 2026-11-20",
+            "ethics_approval_date": "2026-11-15",
+            "ethics_approval_no": "RH-IRB-2026-088",
+            "instrument_language": "zh-CN",
+            "instrument_licensed": true,
+            "instrument_version": "MDASI-C licensed v1",
+            "real_enrollment_changed_at": "",
+            "real_enrollment_changed_by": "",
+            "real_enrollment_enabled": false,
+            "study_code": "C-194"
+          },
+          "missing_preconditions": [
+            "checklist.linkSecurity",
+            "checklist.serverSecurity",
+            "checklist.withdrawalRule",
+            "checklist.piSignoff"
+          ],
+          "project_id": "prj_rh_epro"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "done": true,
+        "key": "linkSecurity"
+      },
+      "method": "POST",
+      "name": "tick linkSecurity",
+      "path": "/epro/projects/prj_rh_epro/checklist",
+      "response": {
+        "data": {
+          "can_edit": true,
+          "checklist_keys": [
+            "license",
+            "itemText",
+            "ethics",
+            "protocolV11",
+            "consentForm",
+            "alertSop",
+            "notDiagnostic",
+            "linkSecurity",
+            "serverSecurity",
+            "withdrawalRule",
+            "piSignoff"
+          ],
+          "config": {
+            "alert_rule_version": "alert-rule-v1 (any symptom ≥7 high; ≥4 medium)",
+            "checklist": {
+              "alertSop": {
+                "at": "2026-12-01T09:03:36Z",
+                "by": "acc_admin_renhe"
+              },
+              "consentForm": {
+                "at": "2026-12-01T09:03:32Z",
+                "by": "acc_admin_renhe"
+              },
+              "ethics": {
+                "at": "2026-12-01T09:03:24Z",
+                "by": "acc_admin_renhe"
+              },
+              "itemText": {
+                "at": "2026-12-01T09:03:20Z",
+                "by": "acc_admin_renhe"
+              },
+              "license": {
+                "at": "2026-12-01T09:03:16Z",
+                "by": "acc_admin_renhe"
+              },
+              "linkSecurity": {
+                "at": "2026-12-01T09:03:44Z",
+                "by": "acc_admin_renhe"
+              },
+              "notDiagnostic": {
+                "at": "2026-12-01T09:03:40Z",
+                "by": "acc_admin_renhe"
+              },
+              "protocolV11": {
+                "at": "2026-12-01T09:03:28Z",
+                "by": "acc_admin_renhe"
+              }
+            },
+            "consent_version": "ICF v1.1 2026-11-20",
+            "ethics_approval_date": "2026-11-15",
+            "ethics_approval_no": "RH-IRB-2026-088",
+            "instrument_language": "zh-CN",
+            "instrument_licensed": true,
+            "instrument_version": "MDASI-C licensed v1",
+            "real_enrollment_changed_at": "",
+            "real_enrollment_changed_by": "",
+            "real_enrollment_enabled": false,
+            "study_code": "C-194"
+          },
+          "missing_preconditions": [
+            "checklist.serverSecurity",
+            "checklist.withdrawalRule",
+            "checklist.piSignoff"
+          ],
+          "project_id": "prj_rh_epro"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "done": true,
+        "key": "serverSecurity"
+      },
+      "method": "POST",
+      "name": "tick serverSecurity",
+      "path": "/epro/projects/prj_rh_epro/checklist",
+      "response": {
+        "data": {
+          "can_edit": true,
+          "checklist_keys": [
+            "license",
+            "itemText",
+            "ethics",
+            "protocolV11",
+            "consentForm",
+            "alertSop",
+            "notDiagnostic",
+            "linkSecurity",
+            "serverSecurity",
+            "withdrawalRule",
+            "piSignoff"
+          ],
+          "config": {
+            "alert_rule_version": "alert-rule-v1 (any symptom ≥7 high; ≥4 medium)",
+            "checklist": {
+              "alertSop": {
+                "at": "2026-12-01T09:03:36Z",
+                "by": "acc_admin_renhe"
+              },
+              "consentForm": {
+                "at": "2026-12-01T09:03:32Z",
+                "by": "acc_admin_renhe"
+              },
+              "ethics": {
+                "at": "2026-12-01T09:03:24Z",
+                "by": "acc_admin_renhe"
+              },
+              "itemText": {
+                "at": "2026-12-01T09:03:20Z",
+                "by": "acc_admin_renhe"
+              },
+              "license": {
+                "at": "2026-12-01T09:03:16Z",
+                "by": "acc_admin_renhe"
+              },
+              "linkSecurity": {
+                "at": "2026-12-01T09:03:44Z",
+                "by": "acc_admin_renhe"
+              },
+              "notDiagnostic": {
+                "at": "2026-12-01T09:03:40Z",
+                "by": "acc_admin_renhe"
+              },
+              "protocolV11": {
+                "at": "2026-12-01T09:03:28Z",
+                "by": "acc_admin_renhe"
+              },
+              "serverSecurity": {
+                "at": "2026-12-01T09:03:48Z",
+                "by": "acc_admin_renhe"
+              }
+            },
+            "consent_version": "ICF v1.1 2026-11-20",
+            "ethics_approval_date": "2026-11-15",
+            "ethics_approval_no": "RH-IRB-2026-088",
+            "instrument_language": "zh-CN",
+            "instrument_licensed": true,
+            "instrument_version": "MDASI-C licensed v1",
+            "real_enrollment_changed_at": "",
+            "real_enrollment_changed_by": "",
+            "real_enrollment_enabled": false,
+            "study_code": "C-194"
+          },
+          "missing_preconditions": [
+            "checklist.withdrawalRule",
+            "checklist.piSignoff"
+          ],
+          "project_id": "prj_rh_epro"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "done": true,
+        "key": "withdrawalRule"
+      },
+      "method": "POST",
+      "name": "tick withdrawalRule",
+      "path": "/epro/projects/prj_rh_epro/checklist",
+      "response": {
+        "data": {
+          "can_edit": true,
+          "checklist_keys": [
+            "license",
+            "itemText",
+            "ethics",
+            "protocolV11",
+            "consentForm",
+            "alertSop",
+            "notDiagnostic",
+            "linkSecurity",
+            "serverSecurity",
+            "withdrawalRule",
+            "piSignoff"
+          ],
+          "config": {
+            "alert_rule_version": "alert-rule-v1 (any symptom ≥7 high; ≥4 medium)",
+            "checklist": {
+              "alertSop": {
+                "at": "2026-12-01T09:03:36Z",
+                "by": "acc_admin_renhe"
+              },
+              "consentForm": {
+                "at": "2026-12-01T09:03:32Z",
+                "by": "acc_admin_renhe"
+              },
+              "ethics": {
+                "at": "2026-12-01T09:03:24Z",
+                "by": "acc_admin_renhe"
+              },
+              "itemText": {
+                "at": "2026-12-01T09:03:20Z",
+                "by": "acc_admin_renhe"
+              },
+              "license": {
+                "at": "2026-12-01T09:03:16Z",
+                "by": "acc_admin_renhe"
+              },
+              "linkSecurity": {
+                "at": "2026-12-01T09:03:44Z",
+                "by": "acc_admin_renhe"
+              },
+              "notDiagnostic": {
+                "at": "2026-12-01T09:03:40Z",
+                "by": "acc_admin_renhe"
+              },
+              "protocolV11": {
+                "at": "2026-12-01T09:03:28Z",
+                "by": "acc_admin_renhe"
+              },
+              "serverSecurity": {
+                "at": "2026-12-01T09:03:48Z",
+                "by": "acc_admin_renhe"
+              },
+              "withdrawalRule": {
+                "at": "2026-12-01T09:03:52Z",
+                "by": "acc_admin_renhe"
+              }
+            },
+            "consent_version": "ICF v1.1 2026-11-20",
+            "ethics_approval_date": "2026-11-15",
+            "ethics_approval_no": "RH-IRB-2026-088",
+            "instrument_language": "zh-CN",
+            "instrument_licensed": true,
+            "instrument_version": "MDASI-C licensed v1",
+            "real_enrollment_changed_at": "",
+            "real_enrollment_changed_by": "",
+            "real_enrollment_enabled": false,
+            "study_code": "C-194"
+          },
+          "missing_preconditions": [
+            "checklist.piSignoff"
+          ],
+          "project_id": "prj_rh_epro"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "done": true,
+        "key": "piSignoff"
+      },
+      "method": "POST",
+      "name": "tick piSignoff",
+      "path": "/epro/projects/prj_rh_epro/checklist",
+      "response": {
+        "data": {
+          "can_edit": true,
+          "checklist_keys": [
+            "license",
+            "itemText",
+            "ethics",
+            "protocolV11",
+            "consentForm",
+            "alertSop",
+            "notDiagnostic",
+            "linkSecurity",
+            "serverSecurity",
+            "withdrawalRule",
+            "piSignoff"
+          ],
+          "config": {
+            "alert_rule_version": "alert-rule-v1 (any symptom ≥7 high; ≥4 medium)",
+            "checklist": {
+              "alertSop": {
+                "at": "2026-12-01T09:03:36Z",
+                "by": "acc_admin_renhe"
+              },
+              "consentForm": {
+                "at": "2026-12-01T09:03:32Z",
+                "by": "acc_admin_renhe"
+              },
+              "ethics": {
+                "at": "2026-12-01T09:03:24Z",
+                "by": "acc_admin_renhe"
+              },
+              "itemText": {
+                "at": "2026-12-01T09:03:20Z",
+                "by": "acc_admin_renhe"
+              },
+              "license": {
+                "at": "2026-12-01T09:03:16Z",
+                "by": "acc_admin_renhe"
+              },
+              "linkSecurity": {
+                "at": "2026-12-01T09:03:44Z",
+                "by": "acc_admin_renhe"
+              },
+              "notDiagnostic": {
+                "at": "2026-12-01T09:03:40Z",
+                "by": "acc_admin_renhe"
+              },
+              "piSignoff": {
+                "at": "2026-12-01T09:03:56Z",
+                "by": "acc_admin_renhe"
+              },
+              "protocolV11": {
+                "at": "2026-12-01T09:03:28Z",
+                "by": "acc_admin_renhe"
+              },
+              "serverSecurity": {
+                "at": "2026-12-01T09:03:48Z",
+                "by": "acc_admin_renhe"
+              },
+              "withdrawalRule": {
+                "at": "2026-12-01T09:03:52Z",
+                "by": "acc_admin_renhe"
+              }
+            },
+            "consent_version": "ICF v1.1 2026-11-20",
+            "ethics_approval_date": "2026-11-15",
+            "ethics_approval_no": "RH-IRB-2026-088",
+            "instrument_language": "zh-CN",
+            "instrument_licensed": true,
+            "instrument_version": "MDASI-C licensed v1",
+            "real_enrollment_changed_at": "",
+            "real_enrollment_changed_by": "",
+            "real_enrollment_enabled": false,
+            "study_code": "C-194"
+          },
+          "missing_preconditions": [],
+          "project_id": "prj_rh_epro"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": null,
+      "method": "GET",
+      "name": "researcher reads config",
+      "path": "/epro/projects/prj_rh_epro/config",
+      "response": {
+        "data": {
+          "can_edit": false,
+          "checklist_keys": [
+            "license",
+            "itemText",
+            "ethics",
+            "protocolV11",
+            "consentForm",
+            "alertSop",
+            "notDiagnostic",
+            "linkSecurity",
+            "serverSecurity",
+            "withdrawalRule",
+            "piSignoff"
+          ],
+          "config": {
+            "alert_rule_version": "alert-rule-v1 (any symptom ≥7 high; ≥4 medium)",
+            "checklist": {
+              "alertSop": {
+                "at": "2026-12-01T09:03:36Z",
+                "by": "acc_admin_renhe"
+              },
+              "consentForm": {
+                "at": "2026-12-01T09:03:32Z",
+                "by": "acc_admin_renhe"
+              },
+              "ethics": {
+                "at": "2026-12-01T09:03:24Z",
+                "by": "acc_admin_renhe"
+              },
+              "itemText": {
+                "at": "2026-12-01T09:03:20Z",
+                "by": "acc_admin_renhe"
+              },
+              "license": {
+                "at": "2026-12-01T09:03:16Z",
+                "by": "acc_admin_renhe"
+              },
+              "linkSecurity": {
+                "at": "2026-12-01T09:03:44Z",
+                "by": "acc_admin_renhe"
+              },
+              "notDiagnostic": {
+                "at": "2026-12-01T09:03:40Z",
+                "by": "acc_admin_renhe"
+              },
+              "piSignoff": {
+                "at": "2026-12-01T09:03:56Z",
+                "by": "acc_admin_renhe"
+              },
+              "protocolV11": {
+                "at": "2026-12-01T09:03:28Z",
+                "by": "acc_admin_renhe"
+              },
+              "serverSecurity": {
+                "at": "2026-12-01T09:03:48Z",
+                "by": "acc_admin_renhe"
+              },
+              "withdrawalRule": {
+                "at": "2026-12-01T09:03:52Z",
+                "by": "acc_admin_renhe"
+              }
+            },
+            "consent_version": "ICF v1.1 2026-11-20",
+            "ethics_approval_date": "2026-11-15",
+            "ethics_approval_no": "RH-IRB-2026-088",
+            "instrument_language": "zh-CN",
+            "instrument_licensed": true,
+            "instrument_version": "MDASI-C licensed v1",
+            "real_enrollment_changed_at": "",
+            "real_enrollment_changed_by": "",
+            "real_enrollment_enabled": false,
+            "study_code": "C-194"
+          },
+          "missing_preconditions": [],
+          "project_id": "prj_rh_epro"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "enabled": true,
+        "signature_pin": "975310"
+      },
+      "method": "POST",
+      "name": "open real enrolment",
+      "path": "/epro/projects/prj_rh_epro/real-enrollment",
+      "response": {
+        "data": {
+          "can_edit": true,
+          "checklist_keys": [
+            "license",
+            "itemText",
+            "ethics",
+            "protocolV11",
+            "consentForm",
+            "alertSop",
+            "notDiagnostic",
+            "linkSecurity",
+            "serverSecurity",
+            "withdrawalRule",
+            "piSignoff"
+          ],
+          "config": {
+            "alert_rule_version": "alert-rule-v1 (any symptom ≥7 high; ≥4 medium)",
+            "checklist": {
+              "alertSop": {
+                "at": "2026-12-01T09:03:36Z",
+                "by": "acc_admin_renhe"
+              },
+              "consentForm": {
+                "at": "2026-12-01T09:03:32Z",
+                "by": "acc_admin_renhe"
+              },
+              "ethics": {
+                "at": "2026-12-01T09:03:24Z",
+                "by": "acc_admin_renhe"
+              },
+              "itemText": {
+                "at": "2026-12-01T09:03:20Z",
+                "by": "acc_admin_renhe"
+              },
+              "license": {
+                "at": "2026-12-01T09:03:16Z",
+                "by": "acc_admin_renhe"
+              },
+              "linkSecurity": {
+                "at": "2026-12-01T09:03:44Z",
+                "by": "acc_admin_renhe"
+              },
+              "notDiagnostic": {
+                "at": "2026-12-01T09:03:40Z",
+                "by": "acc_admin_renhe"
+              },
+              "piSignoff": {
+                "at": "2026-12-01T09:03:56Z",
+                "by": "acc_admin_renhe"
+              },
+              "protocolV11": {
+                "at": "2026-12-01T09:03:28Z",
+                "by": "acc_admin_renhe"
+              },
+              "serverSecurity": {
+                "at": "2026-12-01T09:03:48Z",
+                "by": "acc_admin_renhe"
+              },
+              "withdrawalRule": {
+                "at": "2026-12-01T09:03:52Z",
+                "by": "acc_admin_renhe"
+              }
+            },
+            "consent_version": "ICF v1.1 2026-11-20",
+            "ethics_approval_date": "2026-11-15",
+            "ethics_approval_no": "RH-IRB-2026-088",
+            "instrument_language": "zh-CN",
+            "instrument_licensed": true,
+            "instrument_version": "MDASI-C licensed v1",
+            "real_enrollment_changed_at": "2026-12-01T09:04:02Z",
+            "real_enrollment_changed_by": "acc_admin_renhe",
+            "real_enrollment_enabled": true,
+            "study_code": "C-194"
+          },
+          "missing_preconditions": [],
+          "project_id": "prj_rh_epro"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "channel": "card",
+        "invitee_name": "李娟"
+      },
+      "method": "POST",
+      "name": "card for 李娟",
+      "path": "/projects/prj_rh_epro/invitations",
+      "response": {
+        "data": {
+          "channel": "card",
+          "expires_at": "2026-12-08T09:04:06Z",
+          "id": "inv_0034",
+          "max_uses": 1,
+          "share": {
+            "path": "/pages/invite/invite?t=000000000002f1e7b9d1",
+            "scene": "t=000000000002f1e7b9d1",
+            "subtitle": "仁和医院 · 肿瘤科",
+            "title": "李娟，许宁主管护师邀请您加入「化疗随访 C-194」"
+          },
+          "token": "000000000002f1e7b9d1"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "code": "patient_li"
+      },
+      "method": "POST",
+      "name": "login patient_li",
+      "path": "/auth/dev",
+      "response": {
+        "data": {
+          "expires_at": "2026-12-31T09:04:10Z",
+          "me": {
+            "account": {
+              "display_name": "",
+              "id": "acc_0035",
+              "theme": "companion"
+            },
+            "missing_fields": [
+              "name",
+              "sex",
+              "birth_date",
+              "phone"
+            ],
+            "persons": [
+              {
+                "birth_date": "",
+                "id": "per_0036",
+                "name": "",
+                "phone": "",
+                "relation": "self",
+                "sex": ""
+              }
+            ],
+            "profile_complete": false,
+            "roles": [],
+            "self_person": {
+              "birth_date": "",
+              "id": "per_0036",
+              "name": "",
+              "phone": "",
+              "relation": "self",
+              "sex": ""
+            }
+          },
+          "token": "000000000002f1e7b9d5000000000002f1e7b9d6"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "birth_date": "1968-03-09",
+        "name": "李娟",
+        "phone": "13900003333",
+        "sex": "female"
+      },
+      "method": "PUT",
+      "name": "profile 李娟",
+      "path": "/me/profile",
+      "response": {
+        "data": {
+          "account": {
+            "display_name": "李娟",
+            "id": "acc_0035",
+            "theme": "companion"
+          },
+          "missing_fields": [],
+          "persons": [
+            {
+              "birth_date": "1968-03-09",
+              "id": "per_0036",
+              "name": "李娟",
+              "phone": "13900003333",
+              "relation": "self",
+              "sex": "female"
+            }
+          ],
+          "profile_complete": true,
+          "roles": [],
+          "self_person": {
+            "birth_date": "1968-03-09",
+            "id": "per_0036",
+            "name": "李娟",
+            "phone": "13900003333",
+            "relation": "self",
+            "sex": "female"
+          }
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "intake": {
+          "consent": "true",
+          "diagnosis": "乳腺癌",
+          "treatment_start": "2026-11-28"
+        }
+      },
+      "method": "POST",
+      "name": "accept 李娟",
+      "path": "/invite/000000000002f1e7b9d1/accept",
+      "response": {
+        "data": {
+          "channel": "card",
+          "created_at": "2026-12-01T09:04:16Z",
+          "decided_at": null,
+          "id": "req_0039",
+          "intake": {
+            "consent": "true",
+            "diagnosis": "乳腺癌",
+            "treatment_start": "2026-11-28"
+          },
+          "inviter_name": "许宁主管护师",
+          "note": "",
+          "person": {
+            "birth_date": "1968-03-09",
+            "id": "per_0036",
+            "name": "李娟",
+            "phone_masked": "139****3333",
+            "relation": "self",
+            "sex": "female"
+          },
+          "project": {
+            "care_line": "oncology_epro",
+            "department": {
+              "id": "dep_rh_zl",
+              "name": "肿瘤科"
+            },
+            "id": "prj_rh_epro",
+            "name": "化疗随访 C-194",
+            "org": {
+              "city": "上海",
+              "id": "org_renhe",
+              "kind": "hospital",
+              "name": "仁和医院"
+            },
+            "status": "active",
+            "template_code": "oncology_epro",
+            "template_name": "肿瘤随访 ePRO"
+          },
+          "record": null,
+          "status": "pending"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": {},
+      "method": "POST",
+      "name": "approve 李娟",
+      "path": "/requests/req_0039/approve",
+      "response": {
+        "data": {
+          "channel": "card",
+          "created_at": "2026-12-01T09:04:16Z",
+          "decided_at": "2026-12-01T09:04:19Z",
+          "id": "req_0039",
+          "intake": {
+            "consent": "true",
+            "diagnosis": "乳腺癌",
+            "treatment_start": "2026-11-28"
+          },
+          "inviter_name": "许宁主管护师",
+          "note": "",
+          "person": {
+            "birth_date": "1968-03-09",
+            "id": "per_0036",
+            "name": "李娟",
+            "phone_masked": "139****3333",
+            "relation": "self",
+            "sex": "female"
+          },
+          "project": {
+            "care_line": "oncology_epro",
+            "department": {
+              "id": "dep_rh_zl",
+              "name": "肿瘤科"
+            },
+            "id": "prj_rh_epro",
+            "name": "化疗随访 C-194",
+            "org": {
+              "city": "上海",
+              "id": "org_renhe",
+              "kind": "hospital",
+              "name": "仁和医院"
+            },
+            "status": "active",
+            "template_code": "oncology_epro",
+            "template_name": "肿瘤随访 ePRO"
+          },
+          "record": {
+            "created_at": "2026-12-01T09:04:19Z",
+            "id": "rec_0040",
+            "person_id": "per_0036",
+            "primary_practitioner_id": "pr_xu",
+            "project_id": "prj_rh_epro",
+            "record_no": "RH-ZL-2026-0003",
+            "status": "active"
+          },
+          "status": "approved"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": null,
+      "method": "GET",
+      "name": "real participant diary",
+      "path": "/epro/records/rec_0040/diary",
+      "response": {
+        "data": {
+          "can_submit": true,
+          "code": "C194-001",
+          "cycles": [],
+          "instrument_version": "MDASI-C licensed v1",
+          "next": null,
+          "notice": "本记录用于研究随访，不作诊断。身体不适请及时联系医生。",
+          "pending": null,
+          "person_name": "李娟",
+          "project_id": "prj_rh_epro",
+          "project_name": "化疗随访 C-194",
+          "record_id": "rec_0040",
+          "record_no": "RH-ZL-2026-0003",
+          "status": "active",
+          "synthetic": false,
+          "today": "2026-12-01"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "withdraw": true
+      },
+      "method": "PUT",
+      "name": "withdraw needs a reason",
+      "path": "/epro/records/rec_0014/crf",
+      "response": {
+        "error": {
+          "code": "reason_required",
+          "message": "请填写退出原因"
+        }
+      },
+      "status": 400
+    },
+    {
+      "body": {
+        "withdraw": true,
+        "withdraw_reason": "患者本人要求退出"
+      },
+      "method": "PUT",
+      "name": "withdraw 陈梅",
+      "path": "/epro/records/rec_0014/crf",
+      "response": {
+        "data": {
+          "alias": "陈阿姨",
+          "clinical": {
+            "antiemeticProphylaxis": "",
+            "comorbidity": "",
+            "comorbidityDetail": "",
+            "ecog": "",
+            "gcsfProphylaxis": "",
+            "pathology": "",
+            "priorChemoCount": "",
+            "regimen": "AC-T",
+            "stage": "",
+            "tumorType": "乳腺癌"
+          },
+          "completeness": {
+            "clinical": 22,
+            "demographics": 38
+          },
+          "consent_at": "2026-12-01T09:00:46Z",
+          "consent_version": "",
+          "contacts": [
+            {
+              "at": "2026-12-01T09:02:29Z",
+              "by": "许宁",
+              "channel": "push_am",
+              "cycle_no": 1,
+              "id": "con_0029",
+              "note": "",
+              "reached": false,
+              "visit_label": "T2"
+            }
+          ],
+          "cycles": [
+            {
+              "cycle_no": 1,
+              "infusion_date": "2026-11-28",
+              "outcome": {
+                "actualDose": "90",
+                "nextCycleDelayDays": "",
+                "plannedDose": "100",
+                "unplannedVisit": "",
+                "unplannedVisitDate": "",
+                "unplannedVisitReason": "",
+                "unplannedVisitType": ""
+              },
+              "rdi": 0.9
+            },
+            {
+              "cycle_no": 2,
+              "infusion_date": "2026-12-19",
+              "outcome": {
+                "actualDose": "",
+                "nextCycleDelayDays": "",
+                "plannedDose": "",
+                "unplannedVisit": "",
+                "unplannedVisitDate": "",
+                "unplannedVisitReason": "",
+                "unplannedVisitType": ""
+              },
+              "rdi": null
+            }
+          ],
+          "demographics": {
+            "age": "58",
+            "education": "高中",
+            "ethnicity": "",
+            "income": "",
+            "marital": "",
+            "occupation": "",
+            "payment": "",
+            "sex": "female"
+          },
+          "diary": {
+            "can_submit": false,
+            "code": "DEMO-001",
+            "cycles": [
+              {
+                "cycle_no": 1,
+                "infusion_date": "2026-11-28",
+                "visits": [
+                  {
+                    "contacts": 0,
+                    "label": "T0",
+                    "scheduled": "2026-11-27",
+                    "status": "done",
+                    "submission": {
+                      "alert": "medium",
+                      "answered": 19,
+                      "completed_at": "2026-11-27T23:30:00Z",
+                      "cycle_no": 1,
+                      "day_offset": 0,
+                      "display_mean": 2.2,
+                      "filler": "self",
+                      "id": "sub_0016",
+                      "in_window": true,
+                      "interference_mean": 2.0,
+                      "mode": "paper",
+                      "revised": true,
+                      "symptom_mean": 2.23,
+                      "verified": false,
+                      "visit_label": "T0"
+                    },
+                    "window_from": "2026-11-27",
+                    "window_to": "2026-11-28"
+                  },
+                  {
+                    "contacts": 0,
+                    "label": "T1",
+                    "scheduled": "2026-12-01",
+                    "status": "done",
+                    "submission": {
+                      "alert": "medium",
+                      "answered": 18,
+                      "completed_at": "2026-12-01T00:55:00Z",
+                      "cycle_no": 1,
+                      "day_offset": 3,
+                      "display_mean": 0.8,
+                      "filler": "self",
+                      "id": "sub_0015",
+                      "in_window": true,
+                      "interference_mean": null,
+                      "mode": "electronic",
+                      "revised": true,
+                      "symptom_mean": 0.77,
+                      "verified": false,
+                      "visit_label": "T1"
+                    },
+                    "window_from": "2026-11-30",
+                    "window_to": "2026-12-02"
+                  },
+                  {
+                    "contacts": 1,
+                    "label": "T2",
+                    "scheduled": "2026-12-06",
+                    "status": "missed",
+                    "submission": null,
+                    "window_from": "2026-12-05",
+                    "window_to": "2026-12-07"
+                  }
+                ]
+              },
+              {
+                "cycle_no": 2,
+                "infusion_date": "2026-12-19",
+                "visits": [
+                  {
+                    "contacts": 0,
+                    "label": "T0",
+                    "scheduled": "2026-12-18",
+                    "status": "upcoming",
+                    "submission": null,
+                    "window_from": "2026-12-18",
+                    "window_to": "2026-12-19"
+                  },
+                  {
+                    "contacts": 0,
+                    "label": "T1",
+                    "scheduled": "2026-12-22",
+                    "status": "upcoming",
+                    "submission": null,
+                    "window_from": "2026-12-21",
+                    "window_to": "2026-12-23"
+                  },
+                  {
+                    "contacts": 0,
+                    "label": "T2",
+                    "scheduled": "2026-12-27",
+                    "status": "upcoming",
+                    "submission": null,
+                    "window_from": "2026-12-26",
+                    "window_to": "2026-12-28"
+                  }
+                ]
+              }
+            ],
+            "instrument_version": "MDASI-C licensed v1",
+            "next": {
+              "cycle_no": 2,
+              "draft_key": "rec_0014:2:T0",
+              "scheduled": "2026-12-18",
+              "status": "upcoming",
+              "visit_label": "T0",
+              "window_to": "2026-12-19"
+            },
+            "notice": "演示模式：本研究尚未开放正式入组，您的记录编号为 DEMO-001，数据不用于研究分析。本记录用于研究随访，不作诊断。身体不适请及时联系医生。",
+            "pending": null,
+            "person_name": "陈梅",
+            "project_id": "prj_rh_epro",
+            "project_name": "化疗随访 C-194",
+            "record_id": "rec_0014",
+            "record_no": "RH-ZL-2026-0001",
+            "status": "withdrawn",
+            "synthetic": true,
+            "today": "2026-12-01"
+          },
+          "missed": [
+            {
+              "at": "2026-12-01T09:02:34Z",
+              "by": "许宁",
+              "cycle_no": 1,
+              "id": "mis_0030",
+              "reason": "住院，无法填写",
+              "visit_label": "T2"
+            }
+          ],
+          "my_role": "staff",
+          "submissions": [
+            {
+              "actions": [
+                {
+                  "at": "2026-12-01T09:02:43Z",
+                  "by": "许宁",
+                  "follow_up": false,
+                  "id": "act_0031",
+                  "notes": "麻木感 5 分，已告知观察",
+                  "type": "adviceOnly"
+                }
+              ],
+              "alert": "medium",
+              "alert_rule_version": "alert-rule-v1 (any symptom ≥7 high; ≥4 medium)",
+              "answered": 19,
+              "completed_at": "2026-11-27T23:30:00Z",
+              "cycle_no": 1,
+              "day_offset": 0,
+              "display_mean": 2.2,
+              "duration_sec": null,
+              "entered_at": "2026-12-01T09:01:25Z",
+              "entered_by": "许宁",
+              "filler": "self",
+              "id": "sub_0016",
+              "in_window": true,
+              "instrument_language": "zh-CN",
+              "instrument_version": "label-placeholder-v1",
+              "interference_mean": 2.0,
+              "mode": "paper",
+              "original": {
+                "i1": 2,
+                "i2": 2,
+                "i3": 2,
+                "i4": 2,
+                "i5": 2,
+                "i6": 2,
+                "s1": 2,
+                "s10": 2,
+                "s11": 2,
+                "s12": 2,
+                "s13": 2,
+                "s2": 2,
+                "s3": 2,
+                "s4": 2,
+                "s5": 2,
+                "s6": 2,
+                "s7": 2,
+                "s8": 2,
+                "s9": 2
+              },
+              "responses": {
+                "i1": 2,
+                "i2": 2,
+                "i3": 2,
+                "i4": 2,
+                "i5": 2,
+                "i6": 2,
+                "s1": 2,
+                "s10": 2,
+                "s11": 2,
+                "s12": 2,
+                "s13": 5,
+                "s2": 2,
+                "s3": 2,
+                "s4": 2,
+                "s5": 2,
+                "s6": 2,
+                "s7": 2,
+                "s8": 2,
+                "s9": 2
+              },
+              "revised": true,
+              "revisions": [
+                {
+                  "edited_at": "2026-12-01T09:02:22Z",
+                  "edited_by": "许宁",
+                  "id": "rev_0027",
+                  "reason": "抄录错误",
+                  "responses": {
+                    "i1": 2,
+                    "i2": 2,
+                    "i3": 2,
+                    "i4": 2,
+                    "i5": 2,
+                    "i6": 2,
+                    "s1": 2,
+                    "s10": 2,
+                    "s11": 2,
+                    "s12": 2,
+                    "s13": 5,
+                    "s2": 2,
+                    "s3": 2,
+                    "s4": 2,
+                    "s5": 2,
+                    "s6": 2,
+                    "s7": 2,
+                    "s8": 2,
+                    "s9": 2
+                  }
+                }
+              ],
+              "symptom_mean": 2.23,
+              "verification": null,
+              "verified": false,
+              "visit_label": "T0"
+            },
+            {
+              "actions": [
+                {
+                  "at": "2026-12-01T09:02:26Z",
+                  "by": "许宁",
+                  "follow_up": true,
+                  "id": "act_0028",
+                  "notes": "电话随访，建议止痛药按时服用",
+                  "type": "teleConsult"
+                }
+              ],
+              "alert": "medium",
+              "alert_rule_version": "alert-rule-v1 (any symptom ≥7 high; ≥4 medium)",
+              "answered": 18,
+              "completed_at": "2026-12-01T00:55:00Z",
+              "cycle_no": 1,
+              "day_offset": 3,
+              "display_mean": 0.8,
+              "duration_sec": 212,
+              "entered_at": "2026-12-01T09:01:16Z",
+              "entered_by": "陈梅",
+              "filler": "self",
+              "id": "sub_0015",
+              "in_window": true,
+              "instrument_language": "zh-CN",
+              "instrument_version": "label-placeholder-v1",
+              "interference_mean": null,
+              "mode": "electronic",
+              "original": {
+                "i1": 0,
+                "i2": null,
+                "i3": 0,
+                "i4": 0,
+                "i5": 0,
+                "i6": 0,
+                "s1": 8,
+                "s10": 0,
+                "s11": 0,
+                "s12": 0,
+                "s13": 0,
+                "s2": 0,
+                "s3": 4,
+                "s4": 0,
+                "s5": 0,
+                "s6": 0,
+                "s7": 0,
+                "s8": 0,
+                "s9": 0
+              },
+              "responses": {
+                "i1": 0,
+                "i2": null,
+                "i3": 0,
+                "i4": 0,
+                "i5": 0,
+                "i6": 0,
+                "s1": 6,
+                "s10": 0,
+                "s11": 0,
+                "s12": 0,
+                "s13": 0,
+                "s2": 0,
+                "s3": 4,
+                "s4": 0,
+                "s5": 0,
+                "s6": 0,
+                "s7": 0,
+                "s8": 0,
+                "s9": 0
+              },
+              "revised": true,
+              "revisions": [
+                {
+                  "edited_at": "2026-12-01T09:02:12Z",
+                  "edited_by": "许宁",
+                  "id": "rev_0026",
+                  "reason": "患者电话确认疼痛为 6 分",
+                  "responses": {
+                    "i1": 0,
+                    "i2": null,
+                    "i3": 0,
+                    "i4": 0,
+                    "i5": 0,
+                    "i6": 0,
+                    "s1": 6,
+                    "s10": 0,
+                    "s11": 0,
+                    "s12": 0,
+                    "s13": 0,
+                    "s2": 0,
+                    "s3": 4,
+                    "s4": 0,
+                    "s5": 0,
+                    "s6": 0,
+                    "s7": 0,
+                    "s8": 0,
+                    "s9": 0
+                  }
+                }
+              ],
+              "symptom_mean": 0.77,
+              "verification": null,
+              "verified": false,
+              "visit_label": "T1"
+            }
+          ],
+          "sus_score": "",
+          "withdraw_reason": "患者本人要求退出",
+          "withdrawn_at": "2026-12-01T09:04:27Z"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "completed_at": "2026-12-01T08:00:00Z",
+        "cycle_no": 2,
+        "responses": {
+          "i1": 1,
+          "i2": 1,
+          "i3": 1,
+          "i4": 1,
+          "i5": 1,
+          "i6": 1,
+          "s1": 1,
+          "s10": 1,
+          "s11": 1,
+          "s12": 1,
+          "s13": 1,
+          "s2": 1,
+          "s3": 1,
+          "s4": 1,
+          "s5": 1,
+          "s6": 1,
+          "s7": 1,
+          "s8": 1,
+          "s9": 1
+        },
+        "visit_label": "T0"
+      },
+      "method": "POST",
+      "name": "withdrawn cannot submit",
+      "path": "/epro/records/rec_0014/submissions",
+      "response": {
+        "error": {
+          "code": "withdrawn",
+          "message": "已退出研究，不能再提交"
+        }
+      },
+      "status": 409
+    },
+    {
+      "body": null,
+      "method": "GET",
+      "name": "home after withdrawal",
+      "path": "/home",
+      "response": {
+        "data": {
+          "care": [
+            {
+              "action": null,
+              "care_team": [
+                {
+                  "department": "肿瘤科",
+                  "id": "pr_xu",
+                  "name": "许宁",
+                  "role": "nurse",
+                  "specialty": "化疗随访",
+                  "title": "主管护师"
+                },
+                {
+                  "department": "肿瘤科",
+                  "id": "pr_zhou",
+                  "name": "周岚",
+                  "role": "doctor",
+                  "specialty": "肿瘤内科",
+                  "title": "主任医师"
+                }
+              ],
+              "project": {
+                "care_line": "oncology_epro",
+                "department": {
+                  "id": "dep_rh_zl",
+                  "name": "肿瘤科"
+                },
+                "id": "prj_rh_epro",
+                "name": "化疗随访 C-194",
+                "org": {
+                  "city": "上海",
+                  "id": "org_renhe",
+                  "kind": "hospital",
+                  "name": "仁和医院"
+                },
+                "status": "active",
+                "template_code": "oncology_epro",
+                "template_name": "肿瘤随访 ePRO"
+              },
+              "record": {
+                "created_at": "2026-12-01T09:00:49Z",
+                "id": "rec_0014",
+                "person_id": "per_0010",
+                "primary_practitioner_id": "pr_xu",
+                "project_id": "prj_rh_epro",
+                "record_no": "RH-ZL-2026-0001",
+                "status": "active"
+              }
+            }
+          ],
+          "is_staff": false,
+          "pending": [],
+          "person": {
+            "birth_date": "1968-03-09",
+            "id": "per_0010",
+            "name": "陈梅",
+            "phone": "13900001111",
+            "relation": "self",
+            "sex": "female"
+          },
+          "persons": [
+            {
+              "birth_date": "1968-03-09",
+              "id": "per_0010",
+              "name": "陈梅",
+              "phone_masked": "139****1111",
+              "relation": "self",
+              "sex": "female"
+            }
+          ],
+          "profile_complete": true,
+          "status": {
+            "headline": "还没有健康记录，先记一次血压或体重吧",
+            "level": "unknown",
+            "readings": []
+          },
+          "theme": "companion"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": null,
+      "method": "GET",
+      "name": "export",
+      "path": "/epro/projects/prj_rh_epro/export",
+      "response": {
+        "data": {
+          "columns": [
+            "participant",
+            "synthetic",
+            "status",
+            "cycle_no",
+            "visit_label",
+            "infusion_date",
+            "completed_at",
+            "day_offset",
+            "in_window",
+            "mode",
+            "filler",
+            "instrument_version",
+            "alert_rule_version",
+            "s1",
+            "s2",
+            "s3",
+            "s4",
+            "s5",
+            "s6",
+            "s7",
+            "s8",
+            "s9",
+            "s10",
+            "s11",
+            "s12",
+            "s13",
+            "i1",
+            "i2",
+            "i3",
+            "i4",
+            "i5",
+            "i6",
+            "symptom_mean",
+            "interference_mean",
+            "alert",
+            "revised",
+            "verified"
+          ],
+          "generated_at": "2026-12-01T09:04:34Z",
+          "project_id": "prj_rh_epro",
+          "rows": [
+            [
+              "DEMO-001",
+              true,
+              "withdrawn",
+              1,
+              "T0",
+              "2026-11-28",
+              "2026-11-27T23:30:00Z",
+              0,
+              true,
+              "paper",
+              "self",
+              "label-placeholder-v1",
+              "alert-rule-v1 (any symptom ≥7 high; ≥4 medium)",
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              5,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2.23,
+              2.0,
+              "medium",
+              true,
+              false
+            ],
+            [
+              "DEMO-001",
+              true,
+              "withdrawn",
+              1,
+              "T1",
+              "2026-11-28",
+              "2026-12-01T00:55:00Z",
+              3,
+              true,
+              "electronic",
+              "self",
+              "label-placeholder-v1",
+              "alert-rule-v1 (any symptom ≥7 high; ≥4 medium)",
+              6,
+              0,
+              4,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              null,
+              0,
+              0,
+              0,
+              0,
+              0.77,
+              null,
+              "medium",
+              true,
+              false
+            ]
+          ],
+          "study_code": "C-194"
+        }
+      },
+      "status": 200
+    }
+  ],
+  "generated_by": "api/tests/epro.rs"
+}

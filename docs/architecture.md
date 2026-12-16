@@ -99,8 +99,10 @@ The page is styled with the account's theme. The four persona themes reuse the p
 | WeChat mini-program | `miniapp/` | **TypeScript (strict)**, native WXML/WXSS | Compiled by the developer tools' TypeScript plugin; no `.js` in the source |
 | API contract | `api/src/model.rs` ↔ `miniapp/miniprogram/lib/types.ts` + `guards.ts` | Rust / TS | The golden file `api/tests/golden/flow.json` is replayed by the TS test |
 | Health portal (H5 / web-view) | `portal/` | **TypeScript (strict)**, Vite | Next: read `/api/v1/home` instead of the in-page demo store |
-| Oncology ePRO H5 | `h5/` | **TypeScript** (React) | Becomes the `oncology_epro` template's client; see §5 |
-| ePRO study server | branch `admin-hide-patients`, `server/*.mjs` | **JavaScript → Rust** | To port into `api/` as the `oncology_epro` module; see §5 |
+| Oncology ePRO (症状记录) | `api/src/epro.rs`; `miniapp/miniprogram/pages/{epro,cohort,participant}` | **Rust** + **TypeScript** | Port of `server/*.mjs` and the H5 `/patient/assessment` page; see §6 |
+| Instrument | `ontology/instruments/mdasi_c.json` | JSON data | 19 items, T0/T1/T2 windows, alert rule v1, checklist, CRF keys; served by `GET /epro/instrument` |
+| Oncology ePRO H5 (old) | `h5/` | **TypeScript** (React) | Superseded for patients by the mini-program page; kept until the study team signs off |
+| ePRO study server (old) | branch `admin-hide-patients`, `server/*.mjs` | JavaScript | Ported; do not merge that branch's server |
 | Deploy and backup | `scripts/` | shell for now | `careconnect-api backup` replaces the `VACUUM INTO` step |
 
 **Secrets.** `WECHAT_APP_SECRET` comes from the secret manager into the process environment at start-up. It is never stored in the repository, a config file or the database.
@@ -131,16 +133,63 @@ If VCare is meant to host CareConnect too, convert it to TypeScript before mergi
 - JSON-only writes;
 - `VACUUM INTO` backups.
 
-To port into Rust as the `oncology_epro` template module:
-- study configuration, participants, submissions with revisions, verification, contacts, missed visits, alert actions, drafts;
-- the reversible "hide patient" with its audit entries.
+It is now ported into Rust as the `oncology_epro` template module (§6). The patient side joins through the same invitation and 建档 flow as every other template, rather than the separate self-registration endpoint.
 
-The patient side then joins through the same invitation and 建档 flow as every other template, rather than the separate self-registration endpoint.
+## 6. Oncology ePRO: the old 肿瘤每日记录 page
 
-## 6. Not done yet
+**Where the old page is.** The patient symptom self-report of study C-194 is the H5 route `/patient/assessment`:
+- On `main` it is `h5/src/pages/patient/Assessment.tsx`, a mock reached from the home page's 今日待办, with `AssessmentSuccess.tsx` after submit.
+- The working study version is on the unmerged branch `admin-hide-patients`. It uses the same route with `h5/src/components/study/SurveyRunner.tsx` and `h5/src/study/{instrument,logic}.ts`, backed by `server/study.mjs`.
+
+It is not literally daily. Patients rate 19 items for the past 24 hours, on 0–10, at three visits of each chemotherapy cycle:
+
+| Visit | When | Window |
+|---|---|---|
+| T0 | the day before infusion | day −1 to day 0 |
+| T1 | day 3 | days 2–4 |
+| T2 | day 8 | days 7–9 |
+
+**Rewrite.**
+
+| Old | New |
+|---|---|
+| `server/study.mjs` ops (`submit`, `revise`, `verify`, `contact`, `markMissed`, `alertAction`, `updateParticipant`, `hideParticipant`, `updateConfig`, `checklist`, `setRealEnrollment`, drafts) | `api/src/epro.rs`, REST under `/api/v1/epro` (see `api/README.md`) |
+| `h5/src/study/instrument.ts`, `logic.ts` | `ontology/instruments/mdasi_c.json` + the same rules in Rust (scoring, alerts, visit status) |
+| `SurveyRunner.tsx` (one item per screen, 0–10, skip, review, calm colour, autosaved draft) | `miniapp/…/pages/epro` |
+| Staff dashboard participant list and detail | `miniapp/…/pages/cohort`, `pages/participant` |
+| `enroll` + patient self-registration | approval (建档) in an `oncology_epro` project enrols the participant |
+| password re-entry for revise and study configuration | a six-digit staff **signature PIN** (PBKDF2, five wrong tries lock it for 15 minutes) |
+| `research` portal | membership role `researcher`: cohort and export with study codes only, no writes |
+
+**Rules kept.**
+- 0 is an answer and `null` is a skipped item.
+- Domain means need every item in the domain answered; there is no imputation.
+- Alert rule v1: any symptom ≥7 is high, ≥4 is medium; interference items never alert.
+- One submission per cycle and visit; a retry with the same `client_id` is idempotent.
+- `completed_at` may be at most 10 minutes in the future.
+- Submissions and revisions are immutable (database triggers). A revision needs a reason, keeps the original and voids verification. Double entry must be done by someone other than the person who entered or last edited.
+- Hiding is admin-only, needs a reason, is reversible and is audited. A hidden participant drops out of every list and export.
+- Withdrawal needs a reason and stops further entries.
+- Real enrolment stays closed until the instrument is licensed and versioned, the consent version and ethics approval number are set and all 11 checklist items are ticked. Until then, approvals enrol `DEMO-nnn` participants and the patient sees a demo notice.
+- Every submission stores the instrument version, language and alert-rule version in force.
+
+**Changed on purpose.**
+- Consent is a required yes in the `oncology_epro` intake. The consent version in force is stored on the participant.
+- A family member can fill for a person the account looks after; it is recorded as `proxy`.
+- Staff can enter only paper or phone forms; `electronic` is the patient's own channel.
+- Unknown answer keys and unknown CRF fields are refused rather than ignored.
+
+**Safety.** A high alert shows the patient a message to contact the responsible doctor or go to the emergency department. The diary says the record is for research follow-up and is not a diagnosis. Item labels are placeholders, not the licensed MDASI-C wording.
+
+## 7. Not done yet
+
+- **ePRO screens.** Revise, double-entry verification, study configuration, the checklist and setting the signature PIN work in the API and are tested. They have no mini-program screens yet.
+- **ePRO reminders.** Visit reminders (WeChat subscribe messages) are not sent yet.
+- **Licensed wording.** The MDASI-C item wording needs the licence; until then real enrolment cannot be opened.
+- **Old H5.** The old H5 patient page and the `admin-hide-patients` server are not deleted. Retire them once the study team accepts the mini-program.
 
 - **Portal.** The portal (`portal/`) still runs its in-page demo backend. Next it should read `GET /api/v1/home` when the API is reachable, so the web-view and H5 show the same data as the mini-program.
-- **Staff onboarding.** Staff accounts are granted with `careconnect-api grant <account> <org|project> <id> <role>`. A staff invitation flow, where an admin invites a colleague by card, is the obvious next step.
+- **Staff onboarding.** Staff accounts are granted with `careconnect-api grant <account> <org|project> <id> <role>` (role: org_admin, project_admin, staff or researcher). A staff invitation flow, where an admin invites a colleague by card, is the obvious next step.
 - **WeChat setup.** WeChat sign-in and the mini-program code image need the real AppID and secret, and the API domain registered as a legal request domain in the mini-program console. The developer tools project uses `touristappid` until then.
 - **Not covered by tests.** The WeChat calls (`jscode2session`, `getwxacodeunlimit`) are not exercised against WeChat in tests. Only the paths that refuse the call (unconfigured, forbidden, expired) are.
 - **Deploy.** Nothing is deployed yet. There is no container for `api/`, and it binds to `127.0.0.1` by default.

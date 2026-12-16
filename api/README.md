@@ -55,10 +55,31 @@ careconnect-api backup /path/to/backup.db                    # consistent online
 | GET | `/me/requests`, `/staff/requests?status=` | signed in / admin | Requests |
 | POST | `/requests/{id}/approve` · `reject` · `withdraw` | admin / admin / requester | Decide |
 
+### Oncology ePRO (症状记录), `/api/v1/epro`
+
+| Method | Path | Who | What |
+|---|---|---|---|
+| GET | `/instrument` | anyone | Items, visits, alert rule, checklist, CRF keys |
+| PUT | `/me/pin` `{current_pin?, new_pin}` | staff/admin | Set or change the signature PIN |
+| GET | `/records/{id}/diary` | owner, staff | Visits by cycle, what is due, notice |
+| POST | `/records/{id}/submissions` | owner (electronic), staff (paper/phone) | Submit a visit |
+| GET/PUT/DELETE | `/drafts/{key}` | signed in | Autosaved answers, per account |
+| GET | `/records/{id}` | staff/admin | Participant detail: CRF, answers, revisions, contacts |
+| PUT | `/records/{id}/crf` | staff/admin | Alias, demographics, clinical, SUS, cycles, withdraw |
+| POST | `/records/{id}/contacts` · `/missed` | staff/admin | Log a contact; mark a visit missed |
+| POST | `/records/{id}/hide` · `/restore` | admin | Reversible hide, with reason |
+| POST | `/submissions/{id}/revise` | staff/admin + PIN | Corrected answers with a reason |
+| POST | `/submissions/{id}/verify` | another staff member | Blind double entry |
+| POST | `/submissions/{id}/actions` | staff/admin | What was done about an alert |
+| GET | `/projects/{id}/cohort` | staff/admin/researcher | Participant list (codes only for researchers) |
+| GET | `/projects/{id}/export` | staff/admin/researcher | De-identified rows, one per submission |
+| GET/PUT | `/projects/{id}/config` | read: any role; write: admin + PIN | Study configuration |
+| POST | `/projects/{id}/checklist` · `/real-enrollment` | admin (+ PIN to open) | Readiness checklist; open real enrolment |
+
 ## Check
 
 ```bash
 cargo fmt --check && cargo clippy --all-targets -- -D warnings && cargo test
 ```
 
-`tests/flow.rs` runs the whole onboarding over HTTP with a fixed clock. It writes `tests/golden/flow.json`, which the mini-program's contract test replays. After an intended API change, run `UPDATE_GOLDEN=1 cargo test` and review the diff.
+`tests/flow.rs` runs the whole onboarding over HTTP with a fixed clock, and `tests/epro.rs` runs the symptom diary and the study rules ported from the JavaScript server's tests. They write `tests/golden/flow.json` and `epro.json`, which the mini-program's contract test replays. After an intended API change, run `UPDATE_GOLDEN=1 cargo test` and review the diff.

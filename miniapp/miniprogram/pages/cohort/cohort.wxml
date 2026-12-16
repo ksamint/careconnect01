@@ -1,0 +1,22 @@
+<view class="page" style="{{style}}">
+  <view wx:if="{{loading}}" class="empty">正在打开…</view>
+  <view wx:elif="{{error}}" class="card"><view>{{error}}</view><button class="btn small" bindtap="load">重试</button></view>
+  <block wx:else>
+    <view class="h1">{{title}}</view>
+    <view class="sub">我的身份：{{role}}{{deidentified ? ' · 仅显示研究编号' : ''}}</view>
+    <view wx:if="{{!realEnrollment}}" class="banner tone-warn">正式入组尚未开放：现在确认建档的患者均为演示受试者（DEMO 编号），数据不用于分析。</view>
+    <view wx:if="{{!items.length}}" class="card empty">还没有受试者。请在医护工作台发送邀请卡。</view>
+    <view wx:for="{{items}}" wx:key="id" class="card" data-id="{{item.id}}" bindtap="open">
+      <view class="row sp">
+        <view class="grow"><view style="font-weight:700">{{item.who}}</view><view class="sub">{{item.code}}{{item.status ? ' · 待填 ' + item.status : ''}}</view></view>
+        <view wx:if="{{!deidentified}}" class="sub">›</view>
+      </view>
+      <view class="row wrap" style="margin-top:8rpx"><view wx:for="{{item.badges}}" wx:for-item="b" wx:key="text" class="chip tone-{{b.tone}}">{{b.text}}</view></view>
+      <view class="sub" style="margin-top:8rpx">{{item.line}}</view>
+    </view>
+    <block wx:if="{{hidden.length}}">
+      <view class="h2">已隐藏（仅管理员可见）</view>
+      <view wx:for="{{hidden}}" wx:key="record_id" class="card"><view>{{item.code}}</view><view class="sub">{{item.hidden_at}} · {{item.hidden_reason}}</view></view>
+    </block>
+  </block>
+</view>

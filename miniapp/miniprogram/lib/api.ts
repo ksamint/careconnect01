@@ -7,6 +7,9 @@ import type {
   AccountView, HomeView, InvitationCreated, InvitationPreview, ManagedProject, MeView, PersonView, Reading,
   RequestView, Session, Templates, Theme,
 } from "./types"
+import type {
+  ActionType, Channel, Cohort, ContactView, Diary, Draft, Instrument, MissedView, ParticipantDetail, Responses, SubmitResult, ActionView,
+} from "./epro"
 
 const SESSION_KEY = "careconnect:session"
 
@@ -148,6 +151,44 @@ export const api = {
   approve: (id: string, practitionerId?: string) =>
     request<RequestView>("POST", `/requests/${q(id)}/approve`, "request", practitionerId ? { practitioner_id: practitionerId } : {}),
   reject: (id: string, reason: string) => request<RequestView>("POST", `/requests/${q(id)}/reject`, "request", { reason }),
+}
+
+let instrumentCache: Instrument | null = null
+export async function instrument(): Promise<Instrument> {
+  instrumentCache ??= await request<Instrument>("GET", "/epro/instrument", "instrument", undefined, false)
+  return instrumentCache
+}
+
+export interface SubmitBody {
+  cycle_no: number
+  visit_label: string
+  responses: Responses
+  completed_at: string
+  client_id: string
+  duration_sec?: number
+  mode?: "paper" | "phone"
+  filler?: "self" | "proxy"
+}
+
+/** Oncology ePRO (症状记录): patient diary, drafts, staff cohort and follow-up actions. */
+export const epro = {
+  diary: (record: string) => request<Diary>("GET", `/epro/records/${q(record)}/diary`, "diary"),
+  submit: (record: string, body: SubmitBody) => request<SubmitResult>("POST", `/epro/records/${q(record)}/submissions`, "submit", body),
+  draft: (key: string) => request<Draft | null>("GET", `/epro/drafts/${q(key)}`, "draft"),
+  saveDraft: (key: string, data: object) => request<Draft>("PUT", `/epro/drafts/${q(key)}`, "draft", data),
+  dropDraft: (key: string) => request<unknown>("DELETE", `/epro/drafts/${q(key)}`, "ok"),
+  cohort: (project: string) => request<Cohort>("GET", `/epro/projects/${q(project)}/cohort`, "cohort"),
+  detail: (record: string) => request<ParticipantDetail>("GET", `/epro/records/${q(record)}`, "detail"),
+  scheduleCycles: (record: string, cycles: { cycle_no: number; infusion_date: string; outcome?: Record<string, string> }[]) =>
+    request<ParticipantDetail>("PUT", `/epro/records/${q(record)}/crf`, "detail", { cycles }),
+  withdraw: (record: string, reason: string) =>
+    request<ParticipantDetail>("PUT", `/epro/records/${q(record)}/crf`, "detail", { withdraw: true, withdraw_reason: reason }),
+  contact: (record: string, body: { cycle_no: number; visit_label: string; channel: Channel; reached: boolean; note?: string }) =>
+    request<ContactView>("POST", `/epro/records/${q(record)}/contacts`, "contact", body),
+  missed: (record: string, body: { cycle_no: number; visit_label: string; reason: string }) =>
+    request<MissedView>("POST", `/epro/records/${q(record)}/missed`, "missed", body),
+  action: (submission: string, body: { type: ActionType; notes: string; follow_up: boolean }) =>
+    request<ActionView>("POST", `/epro/submissions/${q(submission)}/actions`, "action", body),
 }
 
 /** Mini-program code image for a QR poster, written to a local file for preview, save or print. */

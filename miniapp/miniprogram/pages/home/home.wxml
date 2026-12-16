@@ -54,6 +54,7 @@
         <view wx:if="{{d.primary}}" class="chip tone-good">责任医生</view>
       </view>
       <view class="sub" style="margin-top:8rpx">档案号 {{item.recordNo}}</view>
+      <view wx:if="{{item.action}}" class="banner tone-{{item.action.tone}}" style="margin-top:12rpx" data-path="{{item.action.path}}" data-open="{{item.action.open}}" catchtap="openAction">{{item.action.label}}{{item.action.open ? ' ›' : ''}}</view>
     </view>
 
     <view wx:for="{{model.pending}}" wx:key="id" class="card">

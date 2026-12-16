@@ -1,6 +1,7 @@
 //! HTTP surface: `/api/v1/*`, JSON in, `{ "data": … }` or `{ "error": … }` out.
 
 use crate::core::{Core, sha256};
+use crate::epro::{self, *};
 use crate::error::{ApiError, ApiResult};
 use crate::model::*;
 use axum::extract::{Path, Query, State};
@@ -102,7 +103,36 @@ pub fn router(state: AppState) -> Router {
         .route("/staff/requests", get(admin_requests))
         .route("/requests/{id}/approve", post(approve))
         .route("/requests/{id}/reject", post(reject))
-        .route("/requests/{id}/withdraw", post(withdraw));
+        .route("/requests/{id}/withdraw", post(withdraw))
+        // Oncology ePRO (症状记录) ------------------------------------------
+        .route("/epro/instrument", get(epro_instrument))
+        .route("/epro/me/pin", put(epro_pin))
+        .route("/epro/records/{id}/diary", get(epro_diary))
+        .route("/epro/records/{id}/submissions", post(epro_submit))
+        .route("/epro/records/{id}", get(epro_detail))
+        .route("/epro/records/{id}/crf", put(epro_crf))
+        .route("/epro/records/{id}/contacts", post(epro_contact))
+        .route("/epro/records/{id}/missed", post(epro_missed))
+        .route("/epro/records/{id}/hide", post(epro_hide))
+        .route("/epro/records/{id}/restore", post(epro_restore))
+        .route("/epro/submissions/{id}/revise", post(epro_revise))
+        .route("/epro/submissions/{id}/verify", post(epro_verify))
+        .route("/epro/submissions/{id}/actions", post(epro_action))
+        .route(
+            "/epro/drafts/{key}",
+            get(draft_get).put(draft_put).delete(draft_delete),
+        )
+        .route("/epro/projects/{id}/cohort", get(epro_cohort))
+        .route("/epro/projects/{id}/export", get(epro_export))
+        .route(
+            "/epro/projects/{id}/config",
+            get(epro_config).put(epro_update_config),
+        )
+        .route("/epro/projects/{id}/checklist", post(epro_checklist))
+        .route(
+            "/epro/projects/{id}/real-enrollment",
+            post(epro_real_enrollment),
+        );
     Router::new().nest("/api/v1", api).with_state(state)
 }
 
@@ -457,4 +487,126 @@ async fn qrcode(
         bytes,
     )
         .into_response())
+}
+
+// ---- oncology ePRO ----------------------------------------------------------
+
+/// Handlers that take the signed-in account, one path id and an optional JSON body.
+macro_rules! authed {
+    ($name:ident, $method:ident, $out:ty) => {
+        async fn $name(
+            State(s): State<AppState>,
+            headers: HeaderMap,
+            Path(id): Path<String>,
+        ) -> Reply<$out> {
+            let core = s.core();
+            let a = account(&core, &headers)?;
+            ok(core.$method(&a, &id)?)
+        }
+    };
+    ($name:ident, $method:ident, $body:ty, $out:ty) => {
+        async fn $name(
+            State(s): State<AppState>,
+            headers: HeaderMap,
+            Path(id): Path<String>,
+            Json(b): Json<$body>,
+        ) -> Reply<$out> {
+            let core = s.core();
+            let a = account(&core, &headers)?;
+            ok(core.$method(&a, &id, &b)?)
+        }
+    };
+}
+
+async fn epro_instrument() -> Reply<&'static Instrument> {
+    ok(epro::instrument())
+}
+
+async fn epro_pin(
+    State(s): State<AppState>,
+    headers: HeaderMap,
+    Json(b): Json<PinBody>,
+) -> Reply<Value> {
+    let core = s.core();
+    let a = account(&core, &headers)?;
+    ok(core.set_pin(&a, &b)?)
+}
+
+authed!(epro_diary, epro_diary, Diary);
+authed!(epro_submit, epro_submit, SubmitBody, SubmitResult);
+authed!(epro_detail, epro_detail, ParticipantDetail);
+authed!(epro_crf, epro_update_crf, CrfBody, ParticipantDetail);
+authed!(epro_contact, epro_contact, ContactBody, ContactView);
+authed!(epro_missed, epro_missed, MissedBody, MissedView);
+authed!(epro_revise, epro_revise, ReviseBody, ReviseResult);
+authed!(epro_verify, epro_verify, VerifyBody, VerifyResult);
+authed!(epro_action, epro_alert_action, ActionBody, ActionView);
+authed!(epro_cohort, epro_cohort, Cohort);
+authed!(epro_export, epro_export, Export);
+authed!(epro_config, epro_config_view, ConfigView);
+authed!(
+    epro_update_config,
+    epro_update_config,
+    ConfigBody,
+    ConfigView
+);
+authed!(epro_checklist, epro_checklist, ChecklistBody, ConfigView);
+authed!(
+    epro_real_enrollment,
+    epro_real_enrollment,
+    RealEnrollmentBody,
+    ConfigView
+);
+
+async fn epro_hide(
+    State(s): State<AppState>,
+    headers: HeaderMap,
+    Path(id): Path<String>,
+    Json(b): Json<HideBody>,
+) -> Reply<Value> {
+    let core = s.core();
+    let a = account(&core, &headers)?;
+    ok(core.epro_set_hidden(&a, &id, true, &b)?)
+}
+
+async fn epro_restore(
+    State(s): State<AppState>,
+    headers: HeaderMap,
+    Path(id): Path<String>,
+    Json(b): Json<HideBody>,
+) -> Reply<Value> {
+    let core = s.core();
+    let a = account(&core, &headers)?;
+    ok(core.epro_set_hidden(&a, &id, false, &b)?)
+}
+
+async fn draft_get(
+    State(s): State<AppState>,
+    headers: HeaderMap,
+    Path(key): Path<String>,
+) -> Reply<Option<Draft>> {
+    let core = s.core();
+    let a = account(&core, &headers)?;
+    ok(core.draft_get(&a, &key)?)
+}
+
+async fn draft_put(
+    State(s): State<AppState>,
+    headers: HeaderMap,
+    Path(key): Path<String>,
+    Json(b): Json<Value>,
+) -> Reply<Draft> {
+    let core = s.core();
+    let a = account(&core, &headers)?;
+    ok(core.draft_put(&a, &key, &b)?)
+}
+
+async fn draft_delete(
+    State(s): State<AppState>,
+    headers: HeaderMap,
+    Path(key): Path<String>,
+) -> Reply<Value> {
+    let core = s.core();
+    let a = account(&core, &headers)?;
+    ok(core.draft_delete(&a, &key)?)
 }

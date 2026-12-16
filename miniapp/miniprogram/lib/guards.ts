@@ -62,6 +62,7 @@ const CARE_LINE = { enum: ["dental", "general", "oncology_epro"] } as const
 const RELATION = { enum: ["self", "child", "parent", "spouse", "other"] } as const
 const SEX = { enum: ["", "female", "male"] } as const
 const CHANNEL = { enum: ["qr", "card"] } as const
+const ROLE = { enum: ["org_admin", "project_admin", "staff", "researcher"] } as const
 
 const FIELD: Shape = {
   key: "string",
@@ -109,11 +110,97 @@ const ME: Shape = {
   account: S.account, self_person: S.person, persons: { array: S.person },
   roles: {
     array: {
-      scope_kind: { enum: ["org", "project"] }, scope_id: "string", role: { enum: ["org_admin", "project_admin", "staff"] },
+      scope_kind: { enum: ["org", "project"] }, scope_id: "string", role: ROLE,
       org_id: "string", org_name: "string", project_name: { nullable: "string" },
     },
   },
   profile_complete: "boolean", missing_fields: { array: "string" },
+}
+
+// ---- oncology ePRO -----------------------------------------------------------
+const VISIT_STATUS = { enum: ["done", "missed", "due", "overdue", "upcoming"] } as const
+const ALERT = { enum: ["none", "medium", "high"] } as const
+const RESPONSES: Shape = { record: { nullable: "number" } }
+const CARE_ACTION: Shape = { kind: { enum: ["epro"] }, label: "string", status: { enum: [...VISIT_STATUS.enum, "waiting"] }, path: "string" }
+const DUE: Shape = { cycle_no: "number", visit_label: "string", status: VISIT_STATUS, scheduled: "string", window_to: "string", draft_key: "string" }
+const SUB_BRIEF = {
+  id: "string", cycle_no: "number", visit_label: "string", completed_at: "string", mode: { enum: ["electronic", "paper", "phone"] },
+  filler: { enum: ["self", "proxy"] }, alert: ALERT, symptom_mean: { nullable: "number" }, interference_mean: { nullable: "number" },
+  display_mean: { nullable: "number" }, answered: "number", day_offset: "number", in_window: "boolean", revised: "boolean", verified: "boolean",
+} satisfies Record<string, Shape>
+const DIARY: Shape = {
+  record_id: "string", record_no: "string", project_id: "string", project_name: "string", person_name: "string", code: "string",
+  synthetic: "boolean", status: { enum: ["active", "withdrawn"] }, today: "string", instrument_version: "string",
+  pending: { nullable: DUE }, next: { nullable: DUE }, notice: "string", can_submit: "boolean",
+  cycles: {
+    array: {
+      cycle_no: "number", infusion_date: "string",
+      visits: { array: { label: "string", scheduled: "string", window_from: "string", window_to: "string", status: VISIT_STATUS, contacts: "number", submission: { nullable: SUB_BRIEF } } },
+    },
+  },
+}
+const ACTION_TYPE = { enum: ["teleConsult", "pathwayUpdate", "medicationAdjust", "adviceOnly"] } as const
+const ACTION: Shape = { id: "string", type: ACTION_TYPE, notes: "string", follow_up: "boolean", at: "string", by: "string" }
+const CONTACT: Shape = { id: "string", cycle_no: "number", visit_label: "string", channel: { enum: ["push_am", "push_pm", "phone"] }, reached: "boolean", note: "string", at: "string", by: "string" }
+const MISSED: Shape = { id: "string", cycle_no: "number", visit_label: "string", reason: "string", at: "string", by: "string" }
+const I18N_LIST: Shape = { record: { array: "string" } }
+const CONFIG: Shape = {
+  project_id: "string", checklist_keys: { array: "string" }, missing_preconditions: { array: "string" }, can_edit: "boolean",
+  config: {
+    study_code: "string", instrument_version: "string", instrument_language: "string", instrument_licensed: "boolean",
+    alert_rule_version: "string", consent_version: "string", ethics_approval_no: "string", ethics_approval_date: "string",
+    checklist: { record: { by: "string", at: "string" } }, real_enrollment_enabled: "boolean",
+    real_enrollment_changed_by: "string", real_enrollment_changed_at: "string",
+  },
+}
+
+export const EPRO_SHAPES = {
+  instrument: {
+    id: "string", version: "string", note: "string", timezone_offset_hours: "number", scale: { min: "number", max: "number" },
+    items: { array: { id: "string", order: "number", domain: { enum: ["symptom", "interference"] }, label: I18N } },
+    prompts: { record: I18N }, anchors: { record: I18N_LIST },
+    visits: { array: { label: "string", target_day: "number", window_from: "number", window_to: "number" } },
+    alert_rule: { version: "string", high: "number", medium: "number", domain: "string" },
+    max_contacts_before_missing: "number", checklist: { array: "string" },
+    crf: { demographics: { array: "string" }, clinical: { array: "string" }, outcome: { array: "string" } },
+  } as Shape,
+  diary: DIARY,
+  submit: { submission: SUB_BRIEF, duplicate: "boolean", safety: { nullable: "string" } } as Shape,
+  draft: { nullable: { key: "string", data: "any", updated_at: "string" } } as Shape,
+  cohort: {
+    project_id: "string", project_name: "string", my_role: ROLE, deidentified: "boolean", today: "string", real_enrollment_enabled: "boolean",
+    rows: {
+      array: {
+        record_id: "string", code: "string", synthetic: "boolean", status: { enum: ["active", "withdrawn"] }, name: { nullable: "string" },
+        alias: { nullable: "string" }, record_no: { nullable: "string" }, cycles: "number", submissions: "number",
+        latest_alert: { nullable: ALERT }, latest_completed_at: { nullable: "string" }, open_alerts: "number", pending: { nullable: DUE }, overdue: "number",
+      },
+    },
+    hidden: { array: { record_id: "string", code: "string", hidden_at: "string", hidden_reason: "string" } },
+  } as Shape,
+  detail: {
+    diary: DIARY, my_role: { enum: ["admin", "staff"] }, alias: "string", consent_version: "string", consent_at: "string",
+    withdrawn_at: { nullable: "string" }, withdraw_reason: "string", demographics: { record: "string" }, clinical: { record: "string" },
+    sus_score: "string", completeness: { demographics: "number", clinical: "number" },
+    cycles: { array: { cycle_no: "number", infusion_date: "string", outcome: { record: "string" }, rdi: { nullable: "number" } } },
+    submissions: {
+      array: {
+        ...SUB_BRIEF, responses: RESPONSES, original: RESPONSES, entered_by: "string", entered_at: "string", duration_sec: { nullable: "number" },
+        instrument_version: "string", instrument_language: "string", alert_rule_version: "string",
+        revisions: { array: { id: "string", responses: RESPONSES, reason: "string", edited_by: "string", edited_at: "string" } },
+        verification: { nullable: { by: "string", at: "string" } }, actions: { array: ACTION },
+      },
+    },
+    contacts: { array: CONTACT }, missed: { array: MISSED },
+  } as Shape,
+  contact: CONTACT,
+  missed: MISSED,
+  action: ACTION,
+  revise: { revision_id: "string", changes: { array: { item: "string", from: { nullable: "number" }, to: { nullable: "number" } } } } as Shape,
+  verify: { verified: "boolean", mismatches: { array: "string" } } as Shape,
+  config: CONFIG,
+  hidden: { record_id: "string", hidden: "boolean" } as Shape,
+  export: { project_id: "string", study_code: "string", generated_at: "string", columns: { array: "string" }, rows: { array: { array: "any" } } } as Shape,
 }
 
 const READING: Shape = { code: "string", name: "string", unit: "string", value: "number", at: "string", status: { enum: ["in_range", "low", "high", "unrated"] } }
@@ -140,18 +227,19 @@ export const SHAPES = {
   home: {
     person: S.person, persons: { array: S.brief }, theme: THEME, profile_complete: "boolean",
     status: { level: { enum: ["good", "watch", "unknown"] }, headline: "string", readings: { array: READING } },
-    care: { array: { record: S.record, project: PROJECT, care_team: { array: S.practitioner } } },
+    care: { array: { record: S.record, action: { nullable: CARE_ACTION }, project: PROJECT, care_team: { array: S.practitioner } } },
     pending: { array: REQUEST }, is_staff: "boolean",
   } as Shape,
   managed: {
     array: {
-      project: PROJECT, my_role: { enum: ["org_admin", "project_admin", "staff"] }, can_approve: "boolean",
-      can_invite_qr: "boolean", pending_count: "number", care_team: { array: S.practitioner },
+      project: PROJECT, my_role: ROLE, can_approve: "boolean",
+      can_invite: "boolean", can_invite_qr: "boolean", pending_count: "number", care_team: { array: S.practitioner },
     },
   } as Shape,
   ok: { ok: "boolean" } as Shape,
   health: "any" as Shape,
   error: { error: { code: "string", message: "string" } } as Shape,
+  ...EPRO_SHAPES,
 }
 
 export type ShapeName = keyof typeof SHAPES

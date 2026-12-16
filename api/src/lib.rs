@@ -6,10 +6,14 @@
 //! completes their profile and intake; an org or project admin approves, and
 //! the patient record (建档) is created. The home view always starts from the
 //! signed-in person's own health status, then their care teams.
+//!
+//! `epro` is the oncology symptom self-report (肿瘤症状记录) of the
+//! `oncology_epro` template: the Rust port of the earlier JavaScript study server.
 
 pub mod catalog;
 pub mod core;
 pub mod db;
+pub mod epro;
 pub mod error;
 pub mod http;
 pub mod model;

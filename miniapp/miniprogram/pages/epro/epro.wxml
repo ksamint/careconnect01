@@ -1,0 +1,69 @@
+<view class="page" style="{{style}}">
+  <view wx:if="{{loading}}" class="empty">正在打开…</view>
+  <view wx:elif="{{error}}" class="card"><view>{{error}}</view><button class="btn small" bindtap="load">重试</button></view>
+
+  <block wx:elif="{{mode === 'overview' && model}}">
+    <view class="h1">{{model.title}}</view>
+    <view class="sub">研究编号 {{model.code}}</view>
+    <view class="banner {{model.demo ? 'tone-warn' : ''}}">{{model.notice}}</view>
+
+    <view wx:if="{{model.withdrawn}}" class="card empty">您已退出本研究，不需要再填写。感谢您的参与。</view>
+    <view wx:elif="{{model.pending}}" class="card">
+      <view class="row sp"><view class="h2" style="margin:0">今天要做</view><view class="chip tone-{{model.pending.tone}}">{{model.pending.status}}</view></view>
+      <view style="font-weight:700;margin:12rpx 0 4rpx">{{model.pending.title}}</view>
+      <view class="sub">回想过去 24 小时，19 个问题，每题 0–10 分，约 3 分钟。{{model.pending.until}}</view>
+      <button class="btn" style="margin-top:20rpx" bindtap="start">开始填写</button>
+    </view>
+    <view wx:elif="{{model.waiting}}" class="card empty">医护会在安排化疗周期后通知您填写。</view>
+    <view wx:elif="{{model.next}}" class="card">
+      <view class="h2" style="margin:0">下次填写</view>
+      <view style="margin-top:8rpx">{{model.next.title}}</view>
+      <view class="sub">{{model.next.date}} 起可以填写，到时会提醒您。</view>
+    </view>
+
+    <view wx:if="{{model.history.length}}" class="h2">记录</view>
+    <view wx:for="{{model.history}}" wx:key="key" class="card">
+      <view class="row sp"><view style="font-weight:700">{{item.title}}</view><view class="chip tone-{{item.tone}}">{{item.status}}</view></view>
+      <view class="sub">{{item.detail}}</view>
+      <view wx:if="{{item.alert}}" class="chip tone-{{item.alertTone}}" style="margin-top:8rpx">{{item.alert}}</view>
+    </view>
+  </block>
+
+  <view wx:elif="{{mode === 'run' && screen}}" class="runner" style="background:{{screen.background}}">
+    <view class="row sp"><view class="sub">{{title}}</view><view class="sub">{{screen.position}}</view></view>
+    <view class="chip" style="margin-top:16rpx">{{screen.domainText}}</view>
+    <view class="h1" style="margin:16rpx 0">{{screen.label}}</view>
+    <view>{{screen.prompt}}</view>
+    <view class="scale">
+      <view wx:for="{{screen.buttons}}" wx:key="value" class="score {{item.selected ? 'on' : ''}}" data-value="{{item.value}}" bindtap="pick">{{item.value}}</view>
+    </view>
+    <view class="row sp sub"><text>{{screen.anchors[0]}}</text><text>{{screen.anchors[1]}}</text></view>
+    <view class="row sp" style="margin-top:32rpx">
+      <button class="btn ghost small" bindtap="back">上一题</button>
+      <button class="btn ghost small" bindtap="skip">跳过此题</button>
+    </view>
+    <view class="sub" style="margin-top:16rpx">答案会自动保存，中途退出下次可以接着填。</view>
+  </view>
+
+  <block wx:elif="{{mode === 'review'}}">
+    <view class="h1">请核对</view>
+    <view class="sub">{{title}} · {{missing ? missing + ' 题未作答，点一下可以补答' : '全部已作答'}}</view>
+    <view class="card">
+      <view wx:for="{{review}}" wx:key="id" class="row sp review" data-index="{{item.index}}" bindtap="edit">
+        <text>{{item.label}}</text><text class="{{item.missing ? 'req' : ''}}">{{item.text}} ›</text>
+      </view>
+    </view>
+    <button class="btn" disabled="{{busy}}" bindtap="submit">{{staff ? '提交代录' : '提交'}}</button>
+    <button class="btn ghost small" style="margin-top:16rpx" bindtap="leave">稍后再填</button>
+  </block>
+
+  <block wx:elif="{{mode === 'done' && result}}">
+    <view class="card">
+      <view class="h1">已提交，谢谢</view>
+      <view class="sub">{{result.answered}}</view>
+      <view class="chip tone-{{result.tone}}" style="margin-top:12rpx">{{result.alert}}</view>
+      <view wx:if="{{result.safety}}" class="banner tone-bad" style="margin-top:20rpx">{{result.safety}}</view>
+    </view>
+    <button class="btn" bindtap="finish">完成</button>
+  </block>
+</view>

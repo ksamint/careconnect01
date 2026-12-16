@@ -91,6 +91,11 @@ Page({
     this.refreshPerson()
   },
 
+  onSwitch(e: WechatMiniprogram.SwitchChange) {
+    const { group, key } = e.currentTarget.dataset as { group: "profile" | "intake"; key: string }
+    this.setField(group, key, e.detail.value ? "true" : "false")
+  },
+
   setField(group: "profile" | "intake", key: string, value: string) {
     const values = { ...this.data[group], [key]: value }
     const fields = group === "profile" ? this.profileFields : this.intakeFields

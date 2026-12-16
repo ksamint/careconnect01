@@ -3,7 +3,7 @@
 use rusqlite::Connection;
 use std::path::Path;
 
-pub const SCHEMA_VERSION: i64 = 1;
+pub const SCHEMA_VERSION: i64 = 2;
 
 const SCHEMA: &str = r#"
 PRAGMA journal_mode = WAL;
@@ -92,7 +92,7 @@ CREATE TABLE IF NOT EXISTS memberships (
   account_id TEXT NOT NULL REFERENCES accounts(id),
   scope_kind TEXT NOT NULL CHECK (scope_kind IN ('org','project')),
   scope_id TEXT NOT NULL,
-  role TEXT NOT NULL CHECK (role IN ('org_admin','project_admin','staff')),
+  role TEXT NOT NULL CHECK (role IN ('org_admin','project_admin','staff','researcher')),
   created_at TEXT NOT NULL,
   PRIMARY KEY (account_id, scope_kind, scope_id, role)
 );
@@ -165,6 +165,142 @@ CREATE TRIGGER IF NOT EXISTS audit_no_delete BEFORE DELETE ON audit BEGIN SELECT
 CREATE TRIGGER IF NOT EXISTS records_no_delete BEFORE DELETE ON patient_records BEGIN SELECT RAISE(ABORT, 'patient records are never deleted'); END;
 "#;
 
+/// Schema v2: oncology ePRO (symptom self-report at T0/T1/T2 of each chemotherapy
+/// cycle). Ported from the JavaScript study server; one participant per patient
+/// record of an `oncology_epro` project. Submissions and revisions are immutable.
+const EPRO_SCHEMA: &str = r#"
+CREATE TABLE IF NOT EXISTS epro_config (
+  project_id TEXT PRIMARY KEY REFERENCES projects(id),
+  data TEXT NOT NULL,
+  updated_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS epro_participants (
+  record_id TEXT PRIMARY KEY REFERENCES patient_records(id),
+  project_id TEXT NOT NULL REFERENCES projects(id),
+  code TEXT NOT NULL,
+  synthetic INTEGER NOT NULL CHECK (synthetic IN (0,1)),
+  consent_version TEXT NOT NULL DEFAULT '',
+  consent_at TEXT NOT NULL,
+  status TEXT NOT NULL DEFAULT 'active' CHECK (status IN ('active','withdrawn')),
+  withdrawn_at TEXT,
+  withdraw_reason TEXT NOT NULL DEFAULT '',
+  alias TEXT NOT NULL DEFAULT '',
+  demographics TEXT NOT NULL DEFAULT '{}',
+  clinical TEXT NOT NULL DEFAULT '{}',
+  sus_score TEXT NOT NULL DEFAULT '',
+  hidden_at TEXT,
+  hidden_by TEXT,
+  hidden_reason TEXT NOT NULL DEFAULT '',
+  created_at TEXT NOT NULL,
+  UNIQUE (project_id, code)
+);
+CREATE TABLE IF NOT EXISTS epro_cycles (
+  record_id TEXT NOT NULL REFERENCES epro_participants(record_id),
+  cycle_no INTEGER NOT NULL CHECK (cycle_no BETWEEN 1 AND 99),
+  infusion_date TEXT NOT NULL,
+  outcome TEXT NOT NULL DEFAULT '{}',
+  PRIMARY KEY (record_id, cycle_no)
+);
+CREATE TABLE IF NOT EXISTS epro_submissions (
+  id TEXT PRIMARY KEY,
+  record_id TEXT NOT NULL REFERENCES epro_participants(record_id),
+  cycle_no INTEGER NOT NULL,
+  visit_label TEXT NOT NULL,
+  client_id TEXT,
+  completed_at TEXT NOT NULL,
+  entered_at TEXT NOT NULL,
+  entered_by TEXT NOT NULL REFERENCES accounts(id),
+  mode TEXT NOT NULL CHECK (mode IN ('electronic','paper','phone')),
+  filler TEXT NOT NULL CHECK (filler IN ('self','proxy')),
+  duration_sec INTEGER,
+  instrument_version TEXT NOT NULL,
+  instrument_language TEXT NOT NULL,
+  alert_rule_version TEXT NOT NULL,
+  responses TEXT NOT NULL,
+  UNIQUE (record_id, cycle_no, visit_label)
+);
+CREATE TABLE IF NOT EXISTS epro_revisions (
+  id TEXT PRIMARY KEY,
+  submission_id TEXT NOT NULL REFERENCES epro_submissions(id),
+  responses TEXT NOT NULL,
+  reason TEXT NOT NULL,
+  edited_by TEXT NOT NULL REFERENCES accounts(id),
+  edited_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS epro_verifications (
+  submission_id TEXT PRIMARY KEY REFERENCES epro_submissions(id),
+  verified_by TEXT NOT NULL REFERENCES accounts(id),
+  verified_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS epro_contacts (
+  id TEXT PRIMARY KEY,
+  record_id TEXT NOT NULL REFERENCES epro_participants(record_id),
+  cycle_no INTEGER NOT NULL,
+  visit_label TEXT NOT NULL,
+  channel TEXT NOT NULL CHECK (channel IN ('push_am','push_pm','phone')),
+  reached INTEGER NOT NULL CHECK (reached IN (0,1)),
+  note TEXT NOT NULL DEFAULT '',
+  at TEXT NOT NULL,
+  by_account TEXT NOT NULL REFERENCES accounts(id)
+);
+CREATE TABLE IF NOT EXISTS epro_missed (
+  id TEXT PRIMARY KEY,
+  record_id TEXT NOT NULL REFERENCES epro_participants(record_id),
+  cycle_no INTEGER NOT NULL,
+  visit_label TEXT NOT NULL,
+  reason TEXT NOT NULL,
+  at TEXT NOT NULL,
+  by_account TEXT NOT NULL REFERENCES accounts(id),
+  UNIQUE (record_id, cycle_no, visit_label)
+);
+CREATE TABLE IF NOT EXISTS epro_alert_actions (
+  id TEXT PRIMARY KEY,
+  submission_id TEXT NOT NULL REFERENCES epro_submissions(id),
+  type TEXT NOT NULL CHECK (type IN ('teleConsult','pathwayUpdate','medicationAdjust','adviceOnly')),
+  notes TEXT NOT NULL DEFAULT '',
+  follow_up INTEGER NOT NULL CHECK (follow_up IN (0,1)),
+  at TEXT NOT NULL,
+  by_account TEXT NOT NULL REFERENCES accounts(id)
+);
+CREATE TABLE IF NOT EXISTS epro_drafts (
+  account_id TEXT NOT NULL REFERENCES accounts(id),
+  draft_key TEXT NOT NULL,
+  data TEXT NOT NULL,
+  updated_at TEXT NOT NULL,
+  PRIMARY KEY (account_id, draft_key)
+);
+-- Staff signature PIN: re-entered to sign revisions and study-configuration changes.
+CREATE TABLE IF NOT EXISTS staff_pins (
+  account_id TEXT PRIMARY KEY REFERENCES accounts(id),
+  salt TEXT NOT NULL,
+  hash TEXT NOT NULL,
+  failures INTEGER NOT NULL DEFAULT 0,
+  locked_until TEXT,
+  updated_at TEXT NOT NULL
+);
+CREATE TRIGGER IF NOT EXISTS epro_submissions_immutable BEFORE UPDATE ON epro_submissions BEGIN SELECT RAISE(ABORT, 'submissions are immutable; add a revision'); END;
+CREATE TRIGGER IF NOT EXISTS epro_submissions_no_delete BEFORE DELETE ON epro_submissions BEGIN SELECT RAISE(ABORT, 'submissions are never deleted'); END;
+CREATE TRIGGER IF NOT EXISTS epro_revisions_immutable BEFORE UPDATE ON epro_revisions BEGIN SELECT RAISE(ABORT, 'revisions are immutable'); END;
+CREATE TRIGGER IF NOT EXISTS epro_revisions_no_delete BEFORE DELETE ON epro_revisions BEGIN SELECT RAISE(ABORT, 'revisions are never deleted'); END;
+CREATE TRIGGER IF NOT EXISTS epro_participants_no_delete BEFORE DELETE ON epro_participants BEGIN SELECT RAISE(ABORT, 'participants are hidden or withdrawn, never deleted'); END;
+"#;
+
+/// v1 databases have a memberships CHECK without 'researcher'; SQLite cannot alter a
+/// CHECK, so the table is rebuilt once, keeping every row.
+const MEMBERSHIPS_V2: &str = r#"
+CREATE TABLE memberships_v2 (
+  account_id TEXT NOT NULL REFERENCES accounts(id),
+  scope_kind TEXT NOT NULL CHECK (scope_kind IN ('org','project')),
+  scope_id TEXT NOT NULL,
+  role TEXT NOT NULL CHECK (role IN ('org_admin','project_admin','staff','researcher')),
+  created_at TEXT NOT NULL,
+  PRIMARY KEY (account_id, scope_kind, scope_id, role)
+);
+INSERT INTO memberships_v2 SELECT account_id, scope_kind, scope_id, role, created_at FROM memberships;
+DROP TABLE memberships;
+ALTER TABLE memberships_v2 RENAME TO memberships;
+"#;
+
 pub fn open(path: &Path) -> rusqlite::Result<Connection> {
     let conn = Connection::open(path)?;
     migrate(&conn)?;
@@ -179,6 +315,17 @@ pub fn open_memory() -> rusqlite::Result<Connection> {
 
 fn migrate(conn: &Connection) -> rusqlite::Result<()> {
     conn.execute_batch(SCHEMA)?;
+    let memberships_sql: String = conn.query_row(
+        "SELECT sql FROM sqlite_master WHERE type = 'table' AND name = 'memberships'",
+        [],
+        |r| r.get(0),
+    )?;
+    if !memberships_sql.contains("researcher") {
+        let tx = conn.unchecked_transaction()?;
+        conn.execute_batch(MEMBERSHIPS_V2)?;
+        tx.commit()?;
+    }
+    conn.execute_batch(EPRO_SCHEMA)?;
     conn.execute(
         "INSERT INTO meta(key, value) VALUES ('schema_version', ?1)
          ON CONFLICT(key) DO UPDATE SET value = excluded.value",

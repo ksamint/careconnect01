@@ -7,7 +7,7 @@ use std::process::ExitCode;
 const USAGE: &str = "usage:
   careconnect-api serve                      start the HTTP server (PORT, DATA_DIR)
   careconnect-api seed-demo                  load the invented demo directory
-  careconnect-api grant <account> <org|project> <scope_id> <org_admin|project_admin|staff>
+  careconnect-api grant <account> <org|project> <scope_id> <org_admin|project_admin|staff|researcher>
   careconnect-api backup <file>              consistent copy of the database
 
 environment:
