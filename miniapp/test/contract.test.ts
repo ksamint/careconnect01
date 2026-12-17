@@ -1,5 +1,5 @@
 // Replays every response the Rust API produced in its end-to-end test
-// tests (api/tests/golden/flow.json and epro.json) through the TS response shapes.
+// tests (api/tests/golden/flow.json, epro.json and webauth.json) through the TS response shapes.
 
 import { test } from "node:test"
 import assert from "node:assert/strict"
@@ -11,12 +11,18 @@ interface Call { name: string; method: string; path: string; status: number; res
 const load = (f: string) => JSON.parse(readFileSync(new URL(`../../api/tests/golden/${f}`, import.meta.url), "utf8")) as { calls: Call[] }
 const golden = load("flow.json")
 const eproGolden = load("epro.json")
+const webGolden = load("webauth.json")
 
 const ROUTES: [string, RegExp, ShapeName][] = [
   ["GET", /^\/health$/, "health"],
   ["GET", /^\/templates$/, "templates"],
   ["POST", /^\/auth\/dev$/, "session"],
   ["POST", /^\/auth\/logout$/, "ok"],
+  ["POST", /^\/auth\/password$/, "session"],
+  ["PUT", /^\/auth\/password$/, "ok"],
+  ["POST", /^\/auth\/tickets$/, "ticket"],
+  ["POST", /^\/auth\/tickets\/[^/]+\/poll$/, "ticketPoll"],
+  ["POST", /^\/auth\/tickets\/[^/]+\/(scan|approve|deny)$/, "ticketView"],
   ["GET", /^\/me$/, "me"],
   ["PUT", /^\/me\/profile$/, "me"],
   ["PUT", /^\/me\/theme$/, "account"],
@@ -62,7 +68,7 @@ test("golden file covers the onboarding flow", () => {
 
 test("every response matches the TS contract", () => {
   const seen = new Set<ShapeName>()
-  for (const call of [...golden.calls, ...eproGolden.calls]) {
+  for (const call of [...golden.calls, ...eproGolden.calls, ...webGolden.calls]) {
     if (call.status !== 200) {
       check(call.response, SHAPES.error, `${call.name} (error)`)
       continue
@@ -72,7 +78,7 @@ test("every response matches the TS contract", () => {
     check(call.response.data, SHAPES[route[2]], call.name)
     seen.add(route[2])
   }
-  for (const shape of ["session", "home", "preview", "request", "invitation", "managed", "directory", "instrument", "diary", "submit", "draft", "cohort", "detail", "contact", "missed", "action", "revise", "verify", "config", "export", "hidden"] as ShapeName[]) assert.ok(seen.has(shape), shape)
+  for (const shape of ["session", "home", "preview", "request", "invitation", "managed", "directory", "instrument", "diary", "submit", "draft", "cohort", "detail", "contact", "missed", "action", "revise", "verify", "config", "export", "hidden", "ticket", "ticketPoll", "ticketView"] as ShapeName[]) assert.ok(seen.has(shape), shape)
 })
 
 test("unknown fields are reported", () => {

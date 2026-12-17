@@ -43,7 +43,6 @@ pub struct NewTicket {
 pub struct TicketPoll {
     /// waiting, scanned, approved, denied, expired or used
     pub status: String,
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub session: Option<Session>,
 }
 

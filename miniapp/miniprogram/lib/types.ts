@@ -148,3 +148,9 @@ export interface ManagedProject {
 }
 
 export interface ApiErrorBody { error: { code: string; message: string } }
+
+// ---- web sign-in (scan the browser's QR code with the mini-program) -------------
+export type TicketStatus = "waiting" | "scanned" | "approved" | "denied" | "expired" | "used"
+export interface LoginTicket { id: string; secret: string; qr: string; expires_at: string; poll_ms: number }
+export interface TicketPoll { status: TicketStatus; session: Session | null }
+export interface TicketView { id: string; status: "scanned" | "approved" | "denied"; device: string; created_at: string; expires_at: string }

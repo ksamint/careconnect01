@@ -25,6 +25,7 @@
       "path": "/auth/tickets/000000000002f1e7b9b6/poll",
       "response": {
         "data": {
+          "session": null,
           "status": "waiting"
         }
       },
@@ -131,6 +132,7 @@
       "path": "/auth/tickets/000000000002f1e7b9b6/poll",
       "response": {
         "data": {
+          "session": null,
           "status": "scanned"
         }
       },
@@ -273,6 +275,7 @@
       "path": "/auth/tickets/000000000002f1e7b9b6/poll",
       "response": {
         "data": {
+          "session": null,
           "status": "used"
         }
       },
@@ -361,6 +364,7 @@
       "path": "/auth/tickets/000000000002f1e7b9c1/poll",
       "response": {
         "data": {
+          "session": null,
           "status": "denied"
         }
       },

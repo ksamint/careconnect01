@@ -237,6 +237,14 @@ export const SHAPES = {
     },
   } as Shape,
   ok: { ok: "boolean" } as Shape,
+  ticket: { id: "string", secret: "string", qr: "string", expires_at: "string", poll_ms: "number" } as Shape,
+  ticketPoll: {
+    status: { enum: ["waiting", "scanned", "approved", "denied", "expired", "used"] },
+    session: { nullable: { token: "string", expires_at: "string", me: ME } },
+  } as Shape,
+  ticketView: {
+    id: "string", status: { enum: ["scanned", "approved", "denied"] }, device: "string", created_at: "string", expires_at: "string",
+  } as Shape,
   health: "any" as Shape,
   error: { error: { code: "string", message: "string" } } as Shape,
   ...EPRO_SHAPES,
