@@ -9,6 +9,9 @@
 //!
 //! `epro` is the oncology symptom self-report (肿瘤症状记录) of the
 //! `oncology_epro` template: the Rust port of the earlier JavaScript study server.
+//!
+//! `webauth` signs people in to the web portal: patients scan a QR code with the
+//! mini-program and confirm; staff may also use a username and password.
 
 pub mod catalog;
 pub mod core;
@@ -18,3 +21,4 @@ pub mod error;
 pub mod http;
 pub mod model;
 pub mod seed;
+pub mod webauth;

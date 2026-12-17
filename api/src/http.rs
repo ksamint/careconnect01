@@ -86,6 +86,12 @@ pub fn router(state: AppState) -> Router {
         .route("/auth/wechat", post(login_wechat))
         .route("/auth/dev", post(login_dev))
         .route("/auth/logout", post(logout))
+        .route("/auth/tickets", post(ticket_new))
+        .route("/auth/tickets/{id}/poll", post(ticket_poll))
+        .route("/auth/tickets/{id}/scan", post(ticket_scan))
+        .route("/auth/tickets/{id}/approve", post(ticket_approve))
+        .route("/auth/tickets/{id}/deny", post(ticket_deny))
+        .route("/auth/password", post(login_password).put(change_password))
         .route("/me", get(me))
         .route("/me/profile", put(update_profile))
         .route("/me/theme", put(set_theme))
@@ -136,6 +142,31 @@ pub fn router(state: AppState) -> Router {
     Router::new().nest("/api/v1", api).with_state(state)
 }
 
+/// The API plus the web portal's static files (built `web/dist`), same origin, so the
+/// portal needs no CORS. Unknown paths outside `/api` fall back to `index.html`.
+pub fn router_with_web(state: AppState, web_dir: &std::path::Path) -> Router {
+    use axum::http::{HeaderName, HeaderValue};
+    use tower_http::services::{ServeDir, ServeFile};
+    use tower_http::set_header::SetResponseHeaderLayer;
+    let files = ServeDir::new(web_dir).fallback(ServeFile::new(web_dir.join("index.html")));
+    router(state)
+        .fallback_service(files)
+        .layer(SetResponseHeaderLayer::if_not_present(
+            HeaderName::from_static("content-security-policy"),
+            HeaderValue::from_static(
+                "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'",
+            ),
+        ))
+        .layer(SetResponseHeaderLayer::if_not_present(
+            HeaderName::from_static("x-content-type-options"),
+            HeaderValue::from_static("nosniff"),
+        ))
+        .layer(SetResponseHeaderLayer::if_not_present(
+            HeaderName::from_static("referrer-policy"),
+            HeaderValue::from_static("no-referrer"),
+        ))
+}
+
 async fn health(State(s): State<AppState>) -> Reply<Value> {
     let schema: String = s.core().conn.query_row(
         "SELECT value FROM meta WHERE key = 'schema_version'",
@@ -147,7 +178,7 @@ async fn health(State(s): State<AppState>) -> Reply<Value> {
         "api_version": API_VERSION,
         "schema_version": schema,
         "templates_version": crate::catalog::templates().version,
-        "auth": { "wechat": s.auth.wechat.is_some(), "dev": s.auth.dev_login },
+        "auth": { "wechat": s.auth.wechat.is_some(), "dev": s.auth.dev_login, "scan": true, "password": true },
     }))
 }
 
@@ -221,6 +252,90 @@ async fn logout(State(s): State<AppState>, headers: HeaderMap) -> Reply<Value> {
     if let Some(t) = bearer(&headers) {
         s.core().logout(&t)?;
     }
+    ok(json!({ "ok": true }))
+}
+
+// ---- web portal sign-in ------------------------------------------------------
+
+async fn ticket_new(
+    State(s): State<AppState>,
+    headers: HeaderMap,
+) -> Reply<crate::webauth::NewTicket> {
+    let ua = headers
+        .get("user-agent")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("");
+    ok(s.core().create_ticket(ua)?)
+}
+
+async fn ticket_poll(
+    State(s): State<AppState>,
+    Path(id): Path<String>,
+    Json(b): Json<crate::webauth::PollBody>,
+) -> Reply<crate::webauth::TicketPoll> {
+    ok(s.core().poll_ticket(&id, &b.secret)?)
+}
+
+async fn ticket_scan(
+    State(s): State<AppState>,
+    headers: HeaderMap,
+    Path(id): Path<String>,
+) -> Reply<crate::webauth::TicketView> {
+    let core = s.core();
+    let a = account(&core, &headers)?;
+    ok(core.scan_ticket(&a, &id)?)
+}
+
+async fn ticket_decide(
+    s: AppState,
+    headers: HeaderMap,
+    id: String,
+    approve: bool,
+) -> Reply<crate::webauth::TicketView> {
+    let core = s.core();
+    let a = account(&core, &headers)?;
+    ok(core.decide_ticket(&a, &id, approve)?)
+}
+
+async fn ticket_approve(
+    State(s): State<AppState>,
+    headers: HeaderMap,
+    Path(id): Path<String>,
+) -> Reply<crate::webauth::TicketView> {
+    ticket_decide(s, headers, id, true).await
+}
+
+async fn ticket_deny(
+    State(s): State<AppState>,
+    headers: HeaderMap,
+    Path(id): Path<String>,
+) -> Reply<crate::webauth::TicketView> {
+    ticket_decide(s, headers, id, false).await
+}
+
+async fn login_password(
+    State(s): State<AppState>,
+    Json(b): Json<crate::webauth::PasswordLogin>,
+) -> Reply<Session> {
+    // The slow hash runs off the lock and off the async workers.
+    let rec = s.core().password_record(&b.username)?;
+    let (rec, matched) = tokio::task::spawn_blocking(move || {
+        let m = crate::webauth::verify_password(rec.as_ref(), &b.password);
+        (rec, m)
+    })
+    .await
+    .map_err(|_| ApiError::new(500, "internal", "服务器内部错误"))?;
+    ok(s.core().finish_password_login(rec, matched)?)
+}
+
+async fn change_password(
+    State(s): State<AppState>,
+    headers: HeaderMap,
+    Json(b): Json<crate::webauth::PasswordChange>,
+) -> Reply<Value> {
+    let core = s.core();
+    let a = account(&core, &headers)?;
+    core.change_password(&a, &b)?;
     ok(json!({ "ok": true }))
 }
 

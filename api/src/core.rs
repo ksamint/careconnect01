@@ -77,6 +77,13 @@ impl Core {
         }
     }
 
+    /// Move a fixed (test) clock forward; the system clock is left alone.
+    pub fn advance_clock(&self, by: Duration) {
+        if let Clock::Fixed(c) = &self.clock {
+            c.set(c.get() + by);
+        }
+    }
+
     pub fn stamp(&self) -> String {
         self.now().format(&Rfc3339).expect("rfc3339")
     }
@@ -155,20 +162,25 @@ impl Core {
                 id
             }
         };
+        let session = self.issue_session(&account_id, Duration::days(SESSION_DAYS))?;
+        tx.commit()?;
+        Ok(session)
+    }
+
+    /// A new bearer session for an existing account. The token is returned once and
+    /// stored only as its hash.
+    pub(crate) fn issue_session(&self, account_id: &str, ttl: Duration) -> ApiResult<Session> {
         let token = self.new_secret() + &self.new_secret();
         let now = self.now();
-        let expires = (now + Duration::days(SESSION_DAYS))
-            .format(&Rfc3339)
-            .expect("rfc3339");
+        let expires = (now + ttl).format(&Rfc3339).expect("rfc3339");
         self.conn.execute(
             "INSERT INTO sessions (token_hash, account_id, created_at, expires_at) VALUES (?1,?2,?3,?4)",
             params![sha256(&token), account_id, now.format(&Rfc3339).expect("rfc3339"), expires],
         )?;
-        tx.commit()?;
         Ok(Session {
             token,
             expires_at: expires,
-            me: self.me(&account_id)?,
+            me: self.me(account_id)?,
         })
     }
 

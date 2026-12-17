@@ -10,10 +10,12 @@
           "api_version": "1.0.0",
           "auth": {
             "dev": true,
+            "password": true,
+            "scan": true,
             "wechat": false
           },
           "ok": true,
-          "schema_version": "2",
+          "schema_version": "3",
           "templates_version": "0.1.0"
         }
       },

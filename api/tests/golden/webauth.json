@@ -1,0 +1,658 @@
+{
+  "calls": [
+    {
+      "body": null,
+      "method": "POST",
+      "name": "web asks for a ticket",
+      "path": "/auth/tickets",
+      "response": {
+        "data": {
+          "expires_at": "2026-12-01T09:02:33Z",
+          "id": "000000000002f1e7b9b6",
+          "poll_ms": 1500,
+          "qr": "careconnect:login:000000000002f1e7b9b6",
+          "secret": "000000000002f1e7b9b7000000000002f1e7b9b8"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "secret": "000000000002f1e7b9b7000000000002f1e7b9b8"
+      },
+      "method": "POST",
+      "name": "web polls (waiting)",
+      "path": "/auth/tickets/000000000002f1e7b9b6/poll",
+      "response": {
+        "data": {
+          "status": "waiting"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "secret": "0000000000000000000000000000000000000000"
+      },
+      "method": "POST",
+      "name": "poll with a wrong secret",
+      "path": "/auth/tickets/000000000002f1e7b9b6/poll",
+      "response": {
+        "error": {
+          "code": "not_found",
+          "message": "登录码不存在"
+        }
+      },
+      "status": 404
+    },
+    {
+      "body": null,
+      "method": "POST",
+      "name": "scan needs the app's sign-in",
+      "path": "/auth/tickets/000000000002f1e7b9b6/scan",
+      "response": {
+        "error": {
+          "code": "unauthorized",
+          "message": "请先登录"
+        }
+      },
+      "status": 401
+    },
+    {
+      "body": {
+        "code": "zhao"
+      },
+      "method": "POST",
+      "name": "login zhao",
+      "path": "/auth/dev",
+      "response": {
+        "data": {
+          "expires_at": "2026-12-31T09:00:36Z",
+          "me": {
+            "account": {
+              "display_name": "",
+              "id": "acc_0002",
+              "theme": "companion"
+            },
+            "missing_fields": [
+              "name",
+              "sex",
+              "birth_date",
+              "phone"
+            ],
+            "persons": [
+              {
+                "birth_date": "",
+                "id": "per_0003",
+                "name": "",
+                "phone": "",
+                "relation": "self",
+                "sex": ""
+              }
+            ],
+            "profile_complete": false,
+            "roles": [],
+            "self_person": {
+              "birth_date": "",
+              "id": "per_0003",
+              "name": "",
+              "phone": "",
+              "relation": "self",
+              "sex": ""
+            }
+          },
+          "token": "000000000002f1e7b9b9000000000002f1e7b9ba"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": null,
+      "method": "POST",
+      "name": "app scans",
+      "path": "/auth/tickets/000000000002f1e7b9b6/scan",
+      "response": {
+        "data": {
+          "created_at": "2026-12-01T09:00:33Z",
+          "device": "未知系统 · 浏览器",
+          "expires_at": "2026-12-01T09:02:33Z",
+          "id": "000000000002f1e7b9b6",
+          "status": "scanned"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "secret": "000000000002f1e7b9b7000000000002f1e7b9b8"
+      },
+      "method": "POST",
+      "name": "web polls (scanned)",
+      "path": "/auth/tickets/000000000002f1e7b9b6/poll",
+      "response": {
+        "data": {
+          "status": "scanned"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "code": "someone_else"
+      },
+      "method": "POST",
+      "name": "login someone_else",
+      "path": "/auth/dev",
+      "response": {
+        "data": {
+          "expires_at": "2026-12-31T09:00:42Z",
+          "me": {
+            "account": {
+              "display_name": "",
+              "id": "acc_0011",
+              "theme": "companion"
+            },
+            "missing_fields": [
+              "name",
+              "sex",
+              "birth_date",
+              "phone"
+            ],
+            "persons": [
+              {
+                "birth_date": "",
+                "id": "per_0012",
+                "name": "",
+                "phone": "",
+                "relation": "self",
+                "sex": ""
+              }
+            ],
+            "profile_complete": false,
+            "roles": [],
+            "self_person": {
+              "birth_date": "",
+              "id": "per_0012",
+              "name": "",
+              "phone": "",
+              "relation": "self",
+              "sex": ""
+            }
+          },
+          "token": "000000000002f1e7b9bd000000000002f1e7b9be"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": null,
+      "method": "POST",
+      "name": "another account cannot approve",
+      "path": "/auth/tickets/000000000002f1e7b9b6/approve",
+      "response": {
+        "error": {
+          "code": "ticket_used",
+          "message": "这个登录码已被使用"
+        }
+      },
+      "status": 409
+    },
+    {
+      "body": null,
+      "method": "POST",
+      "name": "app confirms",
+      "path": "/auth/tickets/000000000002f1e7b9b6/approve",
+      "response": {
+        "data": {
+          "created_at": "2026-12-01T09:00:33Z",
+          "device": "未知系统 · 浏览器",
+          "expires_at": "2026-12-01T09:02:33Z",
+          "id": "000000000002f1e7b9b6",
+          "status": "approved"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "secret": "000000000002f1e7b9b7000000000002f1e7b9b8"
+      },
+      "method": "POST",
+      "name": "web polls (approved)",
+      "path": "/auth/tickets/000000000002f1e7b9b6/poll",
+      "response": {
+        "data": {
+          "session": {
+            "expires_at": "2026-12-01T21:00:50Z",
+            "me": {
+              "account": {
+                "display_name": "",
+                "id": "acc_0002",
+                "theme": "companion"
+              },
+              "missing_fields": [
+                "name",
+                "sex",
+                "birth_date",
+                "phone"
+              ],
+              "persons": [
+                {
+                  "birth_date": "",
+                  "id": "per_0003",
+                  "name": "",
+                  "phone": "",
+                  "relation": "self",
+                  "sex": ""
+                }
+              ],
+              "profile_complete": false,
+              "roles": [],
+              "self_person": {
+                "birth_date": "",
+                "id": "per_0003",
+                "name": "",
+                "phone": "",
+                "relation": "self",
+                "sex": ""
+              }
+            },
+            "token": "000000000002f1e7b9bf000000000002f1e7b9c0"
+          },
+          "status": "approved"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "secret": "000000000002f1e7b9b7000000000002f1e7b9b8"
+      },
+      "method": "POST",
+      "name": "a ticket gives one session",
+      "path": "/auth/tickets/000000000002f1e7b9b6/poll",
+      "response": {
+        "data": {
+          "status": "used"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": null,
+      "method": "GET",
+      "name": "web session works",
+      "path": "/me",
+      "response": {
+        "data": {
+          "account": {
+            "display_name": "",
+            "id": "acc_0002",
+            "theme": "companion"
+          },
+          "missing_fields": [
+            "name",
+            "sex",
+            "birth_date",
+            "phone"
+          ],
+          "persons": [
+            {
+              "birth_date": "",
+              "id": "per_0003",
+              "name": "",
+              "phone": "",
+              "relation": "self",
+              "sex": ""
+            }
+          ],
+          "profile_complete": false,
+          "roles": [],
+          "self_person": {
+            "birth_date": "",
+            "id": "per_0003",
+            "name": "",
+            "phone": "",
+            "relation": "self",
+            "sex": ""
+          }
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": null,
+      "method": "POST",
+      "name": "second ticket",
+      "path": "/auth/tickets",
+      "response": {
+        "data": {
+          "expires_at": "2026-12-01T09:02:54Z",
+          "id": "000000000002f1e7b9c1",
+          "poll_ms": 1500,
+          "qr": "careconnect:login:000000000002f1e7b9c1",
+          "secret": "000000000002f1e7b9c2000000000002f1e7b9c3"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": null,
+      "method": "POST",
+      "name": "app refuses",
+      "path": "/auth/tickets/000000000002f1e7b9c1/deny",
+      "response": {
+        "data": {
+          "created_at": "2026-12-01T09:00:54Z",
+          "device": "未知系统 · 浏览器",
+          "expires_at": "2026-12-01T09:02:54Z",
+          "id": "000000000002f1e7b9c1",
+          "status": "denied"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "secret": "000000000002f1e7b9c2000000000002f1e7b9c3"
+      },
+      "method": "POST",
+      "name": "web sees the refusal",
+      "path": "/auth/tickets/000000000002f1e7b9c1/poll",
+      "response": {
+        "data": {
+          "status": "denied"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": null,
+      "method": "POST",
+      "name": "unknown ticket",
+      "path": "/auth/tickets/../scan",
+      "response": {
+        "error": {
+          "code": "not_found",
+          "message": "登录码不存在"
+        }
+      },
+      "status": 404
+    },
+    {
+      "body": {
+        "password": "correct horse battery",
+        "username": "Admin_GM"
+      },
+      "method": "POST",
+      "name": "admin signs in with a password",
+      "path": "/auth/password",
+      "response": {
+        "data": {
+          "expires_at": "2026-12-01T21:01:01Z",
+          "me": {
+            "account": {
+              "display_name": "冠美口腔管理员",
+              "id": "acc_admin_gm",
+              "theme": "companion"
+            },
+            "missing_fields": [
+              "sex",
+              "birth_date",
+              "phone"
+            ],
+            "persons": [
+              {
+                "birth_date": "",
+                "id": "per_admin_gm",
+                "name": "冠美口腔管理员",
+                "phone": "",
+                "relation": "self",
+                "sex": ""
+              }
+            ],
+            "profile_complete": false,
+            "roles": [
+              {
+                "org_id": "org_gm",
+                "org_name": "冠美口腔",
+                "project_name": null,
+                "role": "org_admin",
+                "scope_id": "org_gm",
+                "scope_kind": "org"
+              }
+            ],
+            "self_person": {
+              "birth_date": "",
+              "id": "per_admin_gm",
+              "name": "冠美口腔管理员",
+              "phone": "",
+              "relation": "self",
+              "sex": ""
+            }
+          },
+          "token": "000000000002f1e7b9c4000000000002f1e7b9c5"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": null,
+      "method": "GET",
+      "name": "admin's projects",
+      "path": "/staff/projects",
+      "response": {
+        "data": [
+          {
+            "can_approve": true,
+            "can_invite": true,
+            "can_invite_qr": true,
+            "care_team": [
+              {
+                "department": "综合口腔",
+                "id": "pr_lin",
+                "name": "林知远",
+                "role": "doctor",
+                "specialty": "牙周、修复",
+                "title": "主治医师"
+              },
+              {
+                "department": "综合口腔",
+                "id": "pr_wu",
+                "name": "吴清",
+                "role": "hygienist",
+                "specialty": "洁治与刷牙指导",
+                "title": "主管技师"
+              }
+            ],
+            "my_role": "org_admin",
+            "pending_count": 0,
+            "project": {
+              "care_line": "dental",
+              "department": {
+                "id": "dep_gm_kq",
+                "name": "综合口腔"
+              },
+              "id": "prj_gm_dental",
+              "name": "口腔健康管理",
+              "org": {
+                "city": "北京",
+                "id": "org_gm",
+                "kind": "clinic",
+                "name": "冠美口腔"
+              },
+              "status": "active",
+              "template_code": "dental",
+              "template_name": "口腔健康管理"
+            }
+          },
+          {
+            "can_approve": true,
+            "can_invite": true,
+            "can_invite_qr": true,
+            "care_team": [
+              {
+                "department": "儿童口腔",
+                "id": "pr_gao",
+                "name": "高原",
+                "role": "doctor",
+                "specialty": "儿童口腔",
+                "title": "医师"
+              }
+            ],
+            "my_role": "org_admin",
+            "pending_count": 0,
+            "project": {
+              "care_line": "dental",
+              "department": {
+                "id": "dep_gm_et",
+                "name": "儿童口腔"
+              },
+              "id": "prj_gm_kids",
+              "name": "儿童口腔窝沟封闭",
+              "org": {
+                "city": "北京",
+                "id": "org_gm",
+                "kind": "clinic",
+                "name": "冠美口腔"
+              },
+              "status": "active",
+              "template_code": "dental",
+              "template_name": "口腔健康管理"
+            }
+          }
+        ]
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "password": "correct horse battery",
+        "username": "nobody"
+      },
+      "method": "POST",
+      "name": "unknown username looks the same",
+      "path": "/auth/password",
+      "response": {
+        "error": {
+          "code": "bad_credentials",
+          "message": "用户名或密码不正确"
+        }
+      },
+      "status": 401
+    },
+    {
+      "body": {
+        "password": "wrong password",
+        "username": "admin_gm"
+      },
+      "method": "POST",
+      "name": "wrong password 1",
+      "path": "/auth/password",
+      "response": {
+        "error": {
+          "code": "bad_credentials",
+          "message": "用户名或密码不正确"
+        }
+      },
+      "status": 401
+    },
+    {
+      "body": {
+        "password": "wrong password",
+        "username": "admin_gm"
+      },
+      "method": "POST",
+      "name": "wrong password 2",
+      "path": "/auth/password",
+      "response": {
+        "error": {
+          "code": "bad_credentials",
+          "message": "用户名或密码不正确"
+        }
+      },
+      "status": 401
+    },
+    {
+      "body": {
+        "password": "wrong password",
+        "username": "admin_gm"
+      },
+      "method": "POST",
+      "name": "wrong password 3",
+      "path": "/auth/password",
+      "response": {
+        "error": {
+          "code": "bad_credentials",
+          "message": "用户名或密码不正确"
+        }
+      },
+      "status": 401
+    },
+    {
+      "body": {
+        "password": "wrong password",
+        "username": "admin_gm"
+      },
+      "method": "POST",
+      "name": "wrong password 4",
+      "path": "/auth/password",
+      "response": {
+        "error": {
+          "code": "bad_credentials",
+          "message": "用户名或密码不正确"
+        }
+      },
+      "status": 401
+    },
+    {
+      "body": {
+        "password": "wrong password",
+        "username": "admin_gm"
+      },
+      "method": "POST",
+      "name": "wrong password 5",
+      "path": "/auth/password",
+      "response": {
+        "error": {
+          "code": "bad_credentials",
+          "message": "用户名或密码不正确"
+        }
+      },
+      "status": 401
+    },
+    {
+      "body": {
+        "password": "correct horse battery",
+        "username": "admin_gm"
+      },
+      "method": "POST",
+      "name": "locked after five",
+      "path": "/auth/password",
+      "response": {
+        "error": {
+          "code": "password_locked",
+          "message": "密码错误次数过多，请 15 分钟后再试"
+        }
+      },
+      "status": 423
+    },
+    {
+      "body": {
+        "current": "correct horse battery",
+        "new": "another long one"
+      },
+      "method": "PUT",
+      "name": "patients have no password to change",
+      "path": "/auth/password",
+      "response": {
+        "error": {
+          "code": "forbidden",
+          "message": "这个账号没有网页密码，请联系管理员"
+        }
+      },
+      "status": 403
+    }
+  ],
+  "generated_by": "api/tests/webauth.rs"
+}

@@ -3,7 +3,7 @@
 use rusqlite::Connection;
 use std::path::Path;
 
-pub const SCHEMA_VERSION: i64 = 2;
+pub const SCHEMA_VERSION: i64 = 3;
 
 const SCHEMA: &str = r#"
 PRAGMA journal_mode = WAL;
@@ -285,6 +285,30 @@ CREATE TRIGGER IF NOT EXISTS epro_revisions_no_delete BEFORE DELETE ON epro_revi
 CREATE TRIGGER IF NOT EXISTS epro_participants_no_delete BEFORE DELETE ON epro_participants BEGIN SELECT RAISE(ABORT, 'participants are hidden or withdrawn, never deleted'); END;
 "#;
 
+/// Web sign-in (v3): scan-to-login tickets and staff passwords.
+const WEB_AUTH_SCHEMA: &str = r#"
+CREATE TABLE IF NOT EXISTS login_tickets (
+  id TEXT PRIMARY KEY,                     -- shown in the QR code
+  secret_hash TEXT NOT NULL,               -- only the browser that asked holds the secret
+  device TEXT NOT NULL DEFAULT '',         -- the browser, shown on the phone before confirming
+  created_at TEXT NOT NULL,
+  expires_at TEXT NOT NULL,
+  status TEXT NOT NULL CHECK (status IN ('waiting','scanned','approved','denied','used')),
+  account_id TEXT REFERENCES accounts(id), -- who scanned
+  decided_at TEXT
+);
+CREATE INDEX IF NOT EXISTS login_tickets_expiry ON login_tickets(expires_at);
+CREATE TABLE IF NOT EXISTS staff_passwords (
+  username TEXT PRIMARY KEY,
+  account_id TEXT NOT NULL UNIQUE REFERENCES accounts(id),
+  salt TEXT NOT NULL,
+  hash TEXT NOT NULL,
+  failures INTEGER NOT NULL DEFAULT 0,
+  locked_until TEXT,
+  updated_at TEXT NOT NULL
+);
+"#;
+
 /// v1 databases have a memberships CHECK without 'researcher'; SQLite cannot alter a
 /// CHECK, so the table is rebuilt once, keeping every row.
 const MEMBERSHIPS_V2: &str = r#"
@@ -326,6 +350,7 @@ fn migrate(conn: &Connection) -> rusqlite::Result<()> {
         tx.commit()?;
     }
     conn.execute_batch(EPRO_SCHEMA)?;
+    conn.execute_batch(WEB_AUTH_SCHEMA)?;
     conn.execute(
         "INSERT INTO meta(key, value) VALUES ('schema_version', ?1)
          ON CONFLICT(key) DO UPDATE SET value = excluded.value",

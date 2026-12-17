@@ -1,5 +1,5 @@
 use careconnect_api::core::{Clock, Core, Ids};
-use careconnect_api::http::{AppState, AuthConfig, WechatCreds, router};
+use careconnect_api::http::{AppState, AuthConfig, WechatCreds, router, router_with_web};
 use careconnect_api::{db, seed};
 use std::path::PathBuf;
 use std::process::ExitCode;
@@ -9,11 +9,14 @@ const USAGE: &str = "usage:
   careconnect-api seed-demo                  load the invented demo directory
   careconnect-api grant <account> <org|project> <scope_id> <org_admin|project_admin|staff|researcher>
   careconnect-api backup <file>              consistent copy of the database
+  careconnect-api set-password <account> <username>
+                                             web password for a staff account, read from stdin
 
 environment:
   DATA_DIR            database directory (default ./data)
   PORT                listen port (default 8790), bound to 127.0.0.1 unless BIND is set
   BIND                listen address (default 127.0.0.1)
+  WEB_DIR             serve the web portal (built web/dist) from this directory
   AUTH_DEV=1          enable POST /api/v1/auth/dev (never in production)
   WECHAT_APP_ID       mini-program AppID
   WECHAT_APP_SECRET   mini-program secret, injected by the secret manager
@@ -72,7 +75,11 @@ async fn main() -> ExitCode {
                 .await
                 .expect("bind");
             tracing::info!(addr = %listener.local_addr().expect("addr"), "careconnect-api listening");
-            axum::serve(listener, router(state))
+            let app = match std::env::var("WEB_DIR") {
+                Ok(dir) if !dir.is_empty() => router_with_web(state, &PathBuf::from(dir)),
+                _ => router(state),
+            };
+            axum::serve(listener, app)
                 .with_graceful_shutdown(async {
                     tokio::signal::ctrl_c().await.ok();
                 })
@@ -91,6 +98,25 @@ async fn main() -> ExitCode {
                 .expect("grant");
             println!("granted {role} on {kind} {scope} to {account}");
             ExitCode::SUCCESS
+        }
+        ["set-password", account, username] => {
+            // Read from stdin so the password never appears in shell history or ps.
+            let mut password = String::new();
+            if std::io::stdin().read_line(&mut password).is_err() {
+                eprintln!("could not read the password from stdin");
+                return ExitCode::from(2);
+            }
+            let password = password.trim_end_matches(['\r', '\n']);
+            match open_core().set_password("cli", account, username, password) {
+                Ok(()) => {
+                    println!("web password set for {username}");
+                    ExitCode::SUCCESS
+                }
+                Err(e) => {
+                    eprintln!("{}: {}", e.code, e.message);
+                    ExitCode::from(1)
+                }
+            }
         }
         ["backup", file] => {
             let core = open_core();
