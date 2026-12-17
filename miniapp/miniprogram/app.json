@@ -8,7 +8,8 @@
     "pages/review/review",
     "pages/epro/epro",
     "pages/cohort/cohort",
-    "pages/participant/participant"
+    "pages/participant/participant",
+    "pages/weblogin/weblogin"
   ],
   "window": {
     "navigationBarTitleText": "CareConnect 健康",

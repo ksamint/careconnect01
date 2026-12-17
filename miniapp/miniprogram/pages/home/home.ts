@@ -2,7 +2,7 @@
 // care teams (one or more service doctors) of every project they are recorded in.
 
 import { ApiFailure, api, ensureLogin, toast } from "../../lib/api"
-import { homeModel, themeStyle } from "../../lib/view"
+import { homeModel, scanTarget, themeStyle } from "../../lib/view"
 import type { HomeModel } from "../../lib/view"
 
 const LOGGABLE = [
@@ -103,12 +103,11 @@ Page({
     wx.scanCode({
       onlyFromCamera: false,
       success: r => {
-        // QR posters encode the mini-program page; a plain token link also works.
-        const path = r.path || r.result || ""
-        const m = /[?&](?:t|scene)=([^&]+)/.exec(path)
-        if (!m) return toast("这不是 CareConnect 邀请码")
-        const token = decodeURIComponent(m[1] ?? "").replace(/^t=/, "")
-        wx.navigateTo({ url: `/pages/invite/invite?t=${token}` })
+        // A web sign-in code, or an invitation poster (mini-program page or token link).
+        const target = scanTarget(r.result || "", r.path || "")
+        if (!target) return toast("这不是 CareConnect 的二维码")
+        if (target.kind === "login") wx.navigateTo({ url: `/pages/weblogin/weblogin?id=${target.id}` })
+        else wx.navigateTo({ url: `/pages/invite/invite?t=${target.token}` })
       },
     })
   },

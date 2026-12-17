@@ -28,6 +28,10 @@
         </view>
         <view wx:if="{{v.sub}}" class="sub">{{v.sub}}</view>
         <view wx:if="{{v.alert}}" class="chip tone-{{v.alertTone}}">{{v.alert}}</view>
+        <view wx:if="{{v.subId}}" class="row" style="margin-top:8rpx">
+          <button class="btn ghost small" data-id="{{v.subId}}" data-key="{{v.key}}" data-action="revise" bindtap="subAction">修订答案</button>
+          <button wx:if="{{v.canVerify}}" class="btn ghost small" data-id="{{v.subId}}" data-key="{{v.key}}" data-action="verify" bindtap="subAction">双人核对</button>
+        </view>
         <view wx:if="{{!v.subId && !withdrawn}}" class="row" style="margin-top:8rpx">
           <button wx:if="{{v.canEnter}}" class="btn small" data-key="{{v.key}}" bindtap="enter">代录纸质/电话</button>
           <button class="btn ghost small" data-key="{{v.key}}" bindtap="visitMenu">联系 / 缺失</button>
@@ -41,6 +45,7 @@
     </block>
 
     <button wx:if="{{!withdrawn}}" class="btn ghost small" style="margin-top:24rpx" bindtap="withdraw">退出研究</button>
+    <button wx:if="{{isAdmin}}" class="btn ghost small" style="margin-top:16rpx" bindtap="hide">从名单中隐藏</button>
     <view class="sub" style="margin-top:16rpx">修订答案、双人核对和研究配置需要签名密码，小程序里暂未开放，目前只能通过 API 完成。</view>
   </block>
 </view>

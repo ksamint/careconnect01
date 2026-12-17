@@ -84,6 +84,8 @@ export interface Diary {
   can_submit: boolean
 }
 
+export interface ReviseResult { revision_id: string; changes: { item: string; from: number | null; to: number | null }[] }
+export interface VerifyResult { verified: boolean; mismatches: string[] }
 export interface SubmitResult { submission: SubmissionBrief; duplicate: boolean; safety: string | null }
 export interface Draft { key: string; data: unknown; updated_at: string }
 
@@ -363,4 +365,65 @@ export function cohortItems(c: Cohort, ins: Instrument): CohortItem[] {
       line,
     }
   })
+}
+
+// ---- staff revisions and double entry ------------------------------------------
+
+/** "疼痛 7 → 5" lines for a saved revision. */
+export function changeLines(ins: Instrument, changes: ReviseResult["changes"]): string[] {
+  const label = (id: string) => ins.items.find(i => i.id === id)?.label.zh ?? id
+  const v = (x: number | null) => (x === null ? "未答" : String(x))
+  return changes.map(c => `${label(c.item)}：${v(c.from)} → ${v(c.to)}`)
+}
+
+/** Items where the second person's entry differs from the stored answers. */
+export function mismatchLines(ins: Instrument, ids: string[]): string[] {
+  return ids.map(id => ins.items.find(i => i.id === id)?.label.zh ?? id)
+}
+
+// ---- study settings (shared by the mini-program and the web console) ------------
+
+export interface ChecklistTick { by: string; at: string }
+export interface EproConfig {
+  study_code: string
+  instrument_version: string
+  instrument_language: string
+  instrument_licensed: boolean
+  alert_rule_version: string
+  consent_version: string
+  ethics_approval_no: string
+  ethics_approval_date: string
+  checklist: Record<string, ChecklistTick>
+  real_enrollment_enabled: boolean
+  real_enrollment_changed_by: string
+  real_enrollment_changed_at: string
+}
+export interface ConfigView { project_id: string; config: EproConfig; checklist_keys: string[]; missing_preconditions: string[]; can_edit: boolean }
+
+export const CHECKLIST_TEXT: Record<string, string> = {
+  license: "已取得 MDASI-C 使用授权",
+  itemText: "题目文字已换成授权版本并核对",
+  ethics: "伦理委员会已批准",
+  protocolV11: "研究方案 v1.1 已定稿",
+  consentForm: "知情同意书已定稿",
+  alertSop: "预警处理 SOP 已培训到位",
+  notDiagnostic: "已告知患者：本记录不用于诊断",
+  linkSecurity: "随访链接安全已评估",
+  serverSecurity: "服务器安全已评估",
+  withdrawalRule: "退出研究规则已确认",
+  piSignoff: "主要研究者（PI）已签字",
+}
+
+const CONFIG_FIELD_TEXT: Record<string, string> = {
+  instrument_licensed: "量表授权",
+  instrument_version: "量表版本（不能是占位版本）",
+  consent_version: "知情同意书版本",
+  ethics_approval_no: "伦理批件号",
+  ethics_approval_date: "伦理批准日期",
+}
+
+/** What still blocks real enrolment, in words. */
+export function preconditionText(key: string): string {
+  if (key.startsWith("checklist.")) return `清单：${CHECKLIST_TEXT[key.slice(10)] ?? key.slice(10)}`
+  return CONFIG_FIELD_TEXT[key] ?? key
 }

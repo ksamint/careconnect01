@@ -20,7 +20,7 @@ test("home opens on the person's own status, then care teams", () => {
   assert.deepEqual(m.readings.map(r => [r.name, r.value, r.text]), [["收缩压", "146 mmHg", "偏高"], ["体重", "58.3 kg", "已记录"]])
   assert.equal(m.care.length, 1)
   const card = m.care[0]!
-  assert.equal(card.place, "仁和医院 · 口腔科")
+  assert.equal(card.place, "冠美口腔 · 综合口腔")
   assert.equal(card.careLineLabel, "口腔")
   assert.deepEqual(card.doctors.map(d => [d.name, d.role, d.primary]), [["林知远", "医生", true], ["吴清", "口腔卫生士", false]])
   assert.match(m.themeStyle, /--accent:#5a1e35/)
@@ -73,7 +73,7 @@ test("review queue shows intake with template labels", () => {
 
 test("staff project list", () => {
   const list = staffProjects(data<ManagedProject[]>("org admin projects"))
-  assert.equal(list.length, 3)
+  assert.equal(list.length, 2)
   assert.ok(list.every(p => p.canQr && p.role === "机构管理员"))
   const doctor = staffProjects(data<ManagedProject[]>("staff projects (doctor)"))
   assert.deepEqual(doctor.map(p => [p.title, p.role, p.canQr]), [["口腔健康管理", "医护", false]])
@@ -87,4 +87,14 @@ test("themes match the portal personas", () => {
     assert.match(block, new RegExp(`--ink:${THEMES[t].ink}`), `${t} ink`)
   }
   assert.match(themeStyle("almanac"), /--fs:36rpx/)
+})
+
+test("scanning: web sign-in codes and invitation posters", async () => {
+  const { scanTarget, validPin } = await import("../miniprogram/lib/view.ts")
+  assert.deepEqual(scanTarget("careconnect:login:0123456789abcdef0123"), { kind: "login", id: "0123456789abcdef0123" })
+  assert.equal(scanTarget("careconnect:login:../../x"), null)
+  assert.deepEqual(scanTarget("", "pages/invite/invite?scene=t%3D00c0ffee00000000c3a1"), { kind: "invite", token: "00c0ffee00000000c3a1" })
+  assert.deepEqual(scanTarget("https://example.com/x?t=00c0ffee00000000c3a1"), { kind: "invite", token: "00c0ffee00000000c3a1" })
+  assert.equal(scanTarget("https://example.com/"), null)
+  assert.ok(validPin("246810") && !validPin("2468") && !validPin("abcdef"))
 })

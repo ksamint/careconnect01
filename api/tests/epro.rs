@@ -37,7 +37,7 @@ async fn enrol(
         .ok(
             &format!("card for {name}"),
             "POST",
-            "/projects/prj_rh_epro/invitations",
+            "/projects/prj_cyy_epro/invitations",
             Some(nurse),
             Some(json!({ "channel": "card", "invitee_name": name })),
         )
@@ -87,7 +87,7 @@ async fn epro_flow() {
     assert_eq!(ins["items"].as_array().unwrap().len(), 19);
 
     let nurse = c.login("nurse_xu").await;
-    let admin = c.login("admin_renhe").await;
+    let admin = c.login("admin_cyy").await;
     let research = c.login("research_c194").await;
 
     let staff = c
@@ -99,7 +99,7 @@ async fn epro_flow() {
             None,
         )
         .await;
-    assert_eq!(staff[0]["project"]["id"], "prj_rh_epro");
+    assert_eq!(staff[0]["project"]["id"], "prj_cyy_epro");
     assert_eq!(staff[0]["can_invite"], true);
     let rs = c
         .ok(
@@ -114,7 +114,7 @@ async fn epro_flow() {
     c.err(
         "researcher cannot invite",
         "POST",
-        "/projects/prj_rh_epro/invitations",
+        "/projects/prj_cyy_epro/invitations",
         Some(&research),
         Some(json!({ "channel": "card" })),
         403,
@@ -127,7 +127,7 @@ async fn epro_flow() {
         .ok(
             "card for 陈梅",
             "POST",
-            "/projects/prj_rh_epro/invitations",
+            "/projects/prj_cyy_epro/invitations",
             Some(&nurse),
             Some(json!({ "channel": "card", "invitee_name": "陈梅" })),
         )
@@ -187,7 +187,7 @@ async fn epro_flow() {
         )
         .await;
     let rec = approved["record"]["id"].as_str().unwrap().to_string();
-    assert_eq!(approved["record"]["record_no"], "RH-ZL-2026-0001");
+    assert_eq!(approved["record"]["record_no"], "CYY-ZL-2026-0001");
 
     // Enrolled as a demo participant: real enrolment is not open yet.
     let home = c
@@ -448,7 +448,7 @@ async fn epro_flow() {
         .ok(
             "cohort (nurse)",
             "GET",
-            "/epro/projects/prj_rh_epro/cohort",
+            "/epro/projects/prj_cyy_epro/cohort",
             Some(&nurse),
             None,
         )
@@ -460,7 +460,7 @@ async fn epro_flow() {
         .ok(
             "cohort (researcher)",
             "GET",
-            "/epro/projects/prj_rh_epro/cohort",
+            "/epro/projects/prj_cyy_epro/cohort",
             Some(&research),
             None,
         )
@@ -729,7 +729,7 @@ async fn epro_flow() {
         .ok(
             "cohort after handling",
             "GET",
-            "/epro/projects/prj_rh_epro/cohort",
+            "/epro/projects/prj_cyy_epro/cohort",
             Some(&nurse),
             None,
         )
@@ -804,7 +804,7 @@ async fn epro_flow() {
         .ok(
             "cohort without hidden (nurse)",
             "GET",
-            "/epro/projects/prj_rh_epro/cohort",
+            "/epro/projects/prj_cyy_epro/cohort",
             Some(&nurse),
             None,
         )
@@ -815,7 +815,7 @@ async fn epro_flow() {
         .ok(
             "cohort with hidden list (admin)",
             "GET",
-            "/epro/projects/prj_rh_epro/cohort",
+            "/epro/projects/prj_cyy_epro/cohort",
             Some(&admin),
             None,
         )
@@ -825,7 +825,7 @@ async fn epro_flow() {
         .ok(
             "export while hidden",
             "GET",
-            "/epro/projects/prj_rh_epro/export",
+            "/epro/projects/prj_cyy_epro/export",
             Some(&research),
             None,
         )
@@ -852,7 +852,7 @@ async fn epro_flow() {
     c.err(
         "nurse cannot change config",
         "PUT",
-        "/epro/projects/prj_rh_epro/config",
+        "/epro/projects/prj_cyy_epro/config",
         Some(&nurse),
         Some(json!({ "consent_version": "v1", "signature_pin": "246810" })),
         403,
@@ -862,7 +862,7 @@ async fn epro_flow() {
     c.err(
         "open real enrolment too early",
         "POST",
-        "/epro/projects/prj_rh_epro/real-enrollment",
+        "/epro/projects/prj_cyy_epro/real-enrollment",
         Some(&admin),
         Some(json!({ "enabled": true, "signature_pin": "975310" })),
         409,
@@ -872,7 +872,7 @@ async fn epro_flow() {
     c.ok(
         "admin updates config",
         "PUT",
-        "/epro/projects/prj_rh_epro/config",
+        "/epro/projects/prj_cyy_epro/config",
         Some(&admin),
         Some(json!({ "consent_version": "ICF v1.1 2026-11-20", "ethics_approval_no": "RH-IRB-2026-088", "ethics_approval_date": "2026-11-15", "instrument_version": "MDASI-C licensed v1", "instrument_licensed": true, "signature_pin": "975310" })),
     )
@@ -884,7 +884,7 @@ async fn epro_flow() {
             .ok(
                 &format!("tick {}", k.as_str().unwrap()),
                 "POST",
-                "/epro/projects/prj_rh_epro/checklist",
+                "/epro/projects/prj_cyy_epro/checklist",
                 Some(&admin),
                 Some(json!({ "key": k, "done": true })),
             )
@@ -895,7 +895,7 @@ async fn epro_flow() {
         .ok(
             "researcher reads config",
             "GET",
-            "/epro/projects/prj_rh_epro/config",
+            "/epro/projects/prj_cyy_epro/config",
             Some(&research),
             None,
         )
@@ -904,7 +904,7 @@ async fn epro_flow() {
     c.ok(
         "open real enrolment",
         "POST",
-        "/epro/projects/prj_rh_epro/real-enrollment",
+        "/epro/projects/prj_cyy_epro/real-enrollment",
         Some(&admin),
         Some(json!({ "enabled": true, "signature_pin": "975310" })),
     )
@@ -951,7 +951,7 @@ async fn epro_flow() {
         .ok(
             "export",
             "GET",
-            "/epro/projects/prj_rh_epro/export",
+            "/epro/projects/prj_cyy_epro/export",
             Some(&research),
             None,
         )
@@ -1018,10 +1018,10 @@ async fn submissions_and_revisions_are_immutable() {
         .execute_batch(
             "INSERT INTO accounts (id, login_key, display_name, created_at) VALUES ('a','k','n','t');
              INSERT INTO persons (id, account_id, relation, created_at) VALUES ('p','a','self','t');
-             INSERT INTO invitations (id, token_hash, project_id, channel, created_by, expires_at, created_at) VALUES ('i','h','prj_rh_epro','card','a','t','t');
-             INSERT INTO enrollment_requests (id, project_id, invitation_id, account_id, person_id, intake, status, created_at) VALUES ('q','prj_rh_epro','i','a','p','{}','approved','t');
-             INSERT INTO patient_records (id, project_id, person_id, record_no, request_id, intake, created_at) VALUES ('r','prj_rh_epro','p','X','q','{}','t');
-             INSERT INTO epro_participants (record_id, project_id, code, synthetic, consent_at, created_at) VALUES ('r','prj_rh_epro','DEMO-009',1,'t','t');
+             INSERT INTO invitations (id, token_hash, project_id, channel, created_by, expires_at, created_at) VALUES ('i','h','prj_cyy_epro','card','a','t','t');
+             INSERT INTO enrollment_requests (id, project_id, invitation_id, account_id, person_id, intake, status, created_at) VALUES ('q','prj_cyy_epro','i','a','p','{}','approved','t');
+             INSERT INTO patient_records (id, project_id, person_id, record_no, request_id, intake, created_at) VALUES ('r','prj_cyy_epro','p','X','q','{}','t');
+             INSERT INTO epro_participants (record_id, project_id, code, synthetic, consent_at, created_at) VALUES ('r','prj_cyy_epro','DEMO-009',1,'t','t');
              INSERT INTO epro_submissions (id, record_id, cycle_no, visit_label, completed_at, entered_at, entered_by, mode, filler, instrument_version, instrument_language, alert_rule_version, responses)
                VALUES ('s','r',1,'T0','t','t','a','paper','self','v','zh','a','{}');
              INSERT INTO epro_revisions (id, submission_id, responses, reason, edited_by, edited_at) VALUES ('v','s','{}','x','a','t');",

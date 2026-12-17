@@ -3,13 +3,13 @@
 // view-models the pages use (miniprogram/lib/view.ts and lib/epro.ts). Writes dist-preview/index.html.
 // The HTML approximates the WXML; the WeChat developer tools remain the reference.
 
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs"
+import { mkdirSync, readFileSync, writeFileSync, existsSync } from "node:fs"
 import {
   THEMES, THEME_ORDER, fieldRows, homeModel, reviewItem, staffProjects, themeStyle,
 } from "../miniprogram/lib/view.ts"
 import type { HomeModel } from "../miniprogram/lib/view.ts"
 import {
-  ALERT_TEXT, VISIT_STATUS_TEXT, answer, cohortItems, diaryModel, emptyResponses, itemScreen, reviewRows,
+  ALERT_TEXT, VISIT_STATUS_TEXT, answer, cohortItems, diaryModel, emptyResponses, itemScreen, mismatchLines, reviewRows,
 } from "../miniprogram/lib/epro.ts"
 import type { Cohort, Diary, Instrument, ParticipantDetail, RunnerState, SubmitResult } from "../miniprogram/lib/epro.ts"
 import type {
@@ -73,7 +73,7 @@ const s1 = phone("医护工作台", "companion", `
 <div class="h2">邀请卡（一人一卡，7 天有效）</div><div class="field"><small>受邀人称呼（可选）</small><div>王女士</div></div>
 <div class="banner"><b>${esc(card.share.title)}</b><small class="d">${esc(card.share.subtitle)} · 有效至 ${esc(card.expires_at.slice(0, 10))}</small>
 <span class="btn">发送给患者</span><span class="btn ghost sm">撤回这张卡</span></div></div>`,
-  "<b>1 · Colleague shares a card.</b> 林知远 is <i>staff</i> on 口腔健康管理. The card is single-use, valid 7 days, and names him as the inviting doctor.")
+  "<b>1 · Colleague shares a card.</b> 林知远 is <i>staff</i> on 冠美口腔 口腔健康管理. The card is single-use, valid 7 days, and names 林知远 as the inviting doctor.")
 
 const s2 = phone("微信", "bloom", `
 <div class="chat"><div class="msg"><span class="av">林</span><div class="mp"><small>CareConnect 健康</small><b>${esc(card.share.title)}</b><div class="mpimg">${esc(card.share.subtitle)}</div><small>小程序</small></div></div></div>`,
@@ -97,7 +97,7 @@ const s4 = phone("建档审核", "atelier", queue.map(r => {
   return `<div class="card"><div class="row sp"><b>${esc(it.person)}</b><small>${esc(it.since)}</small></div><small class="d">${esc(it.detail)}</small><small class="d">${esc(it.project)}</small><small class="d">${esc(it.inviter)}</small>
 ${it.intake.map(f => `<div class="field row sp"><small>${esc(f.label)}</small><span>${esc(f.value)}</span></div>`).join("")}
 <div class="row"><span class="btn sm">确认建档</span><span class="btn ghost sm">不通过</span></div></div>`
-}).join(""), "<b>4 · Project admin confirms.</b> Only an org or project admin can approve. Approval creates the record <code>RH-KQ-2026-0001</code> and sets the inviting doctor as 责任医生.")
+}).join(""), "<b>4 · Project admin confirms.</b> Only an org or project admin can approve. Approval creates the record <code>GM-KQ-2026-0001</code> and sets the inviting doctor as 责任医生.")
 
 const home = data<HomeView>("home after 建档")
 const homeShots = THEME_ORDER.map(t =>
@@ -156,11 +156,51 @@ ${c.visits.map(v => `<div class="field"><div class="row sp"><span><b>${v.label}<
 ${v.submission ? `<small class="d">${v.submission.mode === "electronic" ? "本人小程序" : "纸质代录"}${v.submission.revised ? " · 已修订" : ""}${v.submission.verified ? " · 已核对" : ""}</small>` : ""}</div>`).join("")}</div>`).join("")}`,
   "<b>6 · Participant.</b> Visits by cycle with how each was entered, revised or verified; staff can schedule cycles, enter paper forms, log contacts, mark visits missed and record alert actions.")
 
+// ---- this round: web sign-in, signature PIN, revise and double entry -------------
+
+const ticketView = (JSON.parse(read("../../api/tests/golden/webauth.json")) as { calls: { name: string; response: { data: unknown } }[] }).calls
+  .find(c => c.name === "app scans")!.response.data as { device: string; created_at: string }
+const webLoginShot = phone("网页登录", "companion", `<div class="card" style="text-align:center"><div style="font-size:44px">💻</div>
+<div class="h1">在电脑上登录 CareConnect？</div><small class="d">${esc(ticketView.device)} · ${esc(ticketView.created_at.slice(11, 16))} 发起</small>
+<div class="banner tone-warn" style="text-align:left">请确认是你本人刚刚在电脑上打开的登录页。如果是别人发来的二维码，请点「不是我」。</div>
+<div class="btn">确认登录（赵晴）</div><div class="btn ghost">不是我，取消</div></div>`,
+  "<b>Web sign-in.</b> The browser shows a QR code; scanning it here opens this page. The phone shows which browser asked, so a code someone else sends is easy to refuse. The browser gets a 12-hour session once.")
+const pinShot = phone("我的", "atelier", `<div class="h2">签名密码</div><div class="card"><small class="d">修订患者答案、修改研究设置、开启正式入组时需要再次输入。6 位数字，连续输错 5 次锁定 15 分钟。</small>
+<div class="field">当前签名密码（首次设置留空）<br><span class="ph">······</span></div><div class="field">新签名密码<br><span class="ph">······</span></div><div class="field">再输一次<br><span class="ph">······</span></div><div class="btn sm">保存签名密码</div></div>`,
+  "<b>Signature PIN</b> on 我的, for staff only.")
+const reviseRows = reviewRows(ins, { ...emptyResponses(ins), s1: 5, s2: 2, s3: 7 })
+const reviseShot = phone("修订 · DEMO-001", "companion", `<div class="h1">请核对</div><small class="d">第 1 周期 · T1 · 点一题修改</small>
+<div class="card">${reviseRows.slice(0, 6).map(r => `<div class="row sp field"><span>${esc(r.label)}</span><span>${esc(r.text)} ›</span></div>`).join("")}<small class="d">…</small></div>
+<div class="card"><div class="field">修订原因（记入审计）<br><span class="ph">对照纸质问卷，第 3 题录入错误</span></div><div class="field">签名密码<br><span class="ph">······</span></div></div><div class="btn">保存修订</div>`,
+  "<b>Revise.</b> Opens on the current answers; a reason and the signature PIN are required. The original is kept; each revision is a new row.")
+const verifyShot = phone("双人核对 · DEMO-001", "companion", `<div class="card"><div class="h1">核对不一致</div>
+<div class="banner tone-warn">以下 2 题与原录入不同，请对照纸质问卷后修订：</div><small class="d">${esc(mismatchLines(ins, ["s3", "s7"]).join("、"))}</small></div><div class="btn">完成</div>`,
+  "<b>Double entry.</b> A second person re-enters a paper or phone form blind; the person who entered or last revised it cannot verify it.")
+
+// Web portal screenshots, embedded when SCREENS_DIR points at web/scripts/screens.ts output.
+const screensDir = process.env.SCREENS_DIR
+const WEB_SHOTS: [string, string][] = [
+  ["01-login-scan", "Patient sign-in: scan with the mini-program. The code lives 2 minutes."],
+  ["03-patient-home", "Self first: own readings, then each project with its care team (朝阳医院本院 IVF and 冠美口腔 dental for the same person)."],
+  ["06-login-staff", "Staff sign-in: username and password set by an operator, or scan."],
+  ["07-console-gm", "冠美口腔 console: projects by org, with pending 建档 counts."],
+  ["08-queue", "建档 queue with the template's intake labels; approve with a responsible doctor."],
+  ["13-cohort", "朝阳医院常营院区 化疗随访: cohort, alerts first."],
+  ["14-participant", "Participant: visits per cycle, submissions and alerts."],
+  ["15-study-settings", "Study settings: what still blocks real enrolment, the go-live checklist, PIN-signed changes."],
+  ["16-console-cy", "朝阳医院本院 console: the IVF project."],
+  ["04-patient-home-phone", "The same home on a phone-width browser."],
+]
+const webShots = screensDir
+  ? WEB_SHOTS.filter(([n]) => existsSync(`${screensDir}/${n}.png`)).map(([n, cap]) =>
+      `<figure class="shot"><img alt="${esc(cap)}" src="data:image/png;base64,${readFileSync(`${screensDir}/${n}.png`).toString("base64")}"><figcaption>${esc(cap)}</figcaption></figure>`).join("")
+  : ""
+
 // ---- page -----------------------------------------------------------------
 
 const diagram = `<figure class="fig"><svg viewBox="0 0 1060 330" role="img" aria-label="Org enables templates; a department runs a project from a template with a care team; invitations lead to requests that an admin approves into patient records.">
 <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
-<g fill="none" stroke="currentColor" stroke-width="1.5"><rect x="20" y="30" width="180" height="64" rx="8"/><rect x="20" y="133" width="180" height="64" rx="8"/><rect x="300" y="30" width="180" height="64" rx="8"/><rect x="300" y="133" width="180" height="64" rx="8" class="hot"/><rect x="300" y="236" width="180" height="64" rx="8"/><rect x="580" y="133" width="180" height="64" rx="8"/><rect x="580" y="236" width="180" height="64" rx="8"/><rect x="860" y="133" width="180" height="64" rx="8"/><rect x="860" y="236" width="180" height="64" rx="8" class="hot"/><path d="M200 62H298" marker-end="url(#a)"/><path d="M200 165H298" marker-end="url(#a)"/><path d="M480 165H578" marker-end="url(#a)"/><path d="M760 165H858" marker-end="url(#a)"/><path d="M760 268H858" marker-end="url(#a)"/><path d="M110 94V131" marker-end="url(#a)"/><path d="M390 94V131" marker-end="url(#a)"/><path d="M390 236V199" marker-end="url(#a)"/><path d="M670 197V234" marker-end="url(#a)"/></g><g fill="currentColor" font-size="13" text-anchor="middle"><text x="110" y="58" font-weight="700">Org</text><text x="110" y="77">医院 · 诊所 · 学校 · 企业</text><text x="110" y="161" font-weight="700">Department 科室</text><text x="110" y="180">口腔科 · 全科 · 校医室</text><text x="390" y="58" font-weight="700">Template</text><text x="390" y="77">dental · general · ePRO …</text><text x="390" y="161" font-weight="700">Project</text><text x="390" y="180">+ care team (1..n doctors)</text><text x="390" y="264" font-weight="700">Membership</text><text x="390" y="283">admins · staff</text><text x="670" y="161" font-weight="700">Invitation</text><text x="670" y="180">QR poster · chat card</text><text x="670" y="264" font-weight="700">Request</text><text x="670" y="283">profile + intake, pending</text><text x="950" y="161" font-weight="700">Person</text><text x="950" y="180">self or family member</text><text x="950" y="264" font-weight="700">Patient record 建档</text><text x="950" y="283">RH-KQ-2026-0001</text><text x="250" y="54" font-size="12">enables</text><text x="250" y="157" font-size="12">runs</text><text x="530" y="157" font-size="12">invites to</text><text x="810" y="157" font-size="12">for</text><text x="810" y="260" font-size="12">approve</text><text x="420" y="118" font-size="12">from</text><text x="426" y="222" font-size="12">who may</text><text x="130" y="118" font-size="12">has</text></g></svg><figcaption>A project is one template run by one department, with its own care team. A patient record exists only after an org or project admin approves a request that came through an invitation.</figcaption></figure>`
+<g fill="none" stroke="currentColor" stroke-width="1.5"><rect x="20" y="30" width="180" height="64" rx="8"/><rect x="20" y="133" width="180" height="64" rx="8"/><rect x="300" y="30" width="180" height="64" rx="8"/><rect x="300" y="133" width="180" height="64" rx="8" class="hot"/><rect x="300" y="236" width="180" height="64" rx="8"/><rect x="580" y="133" width="180" height="64" rx="8"/><rect x="580" y="236" width="180" height="64" rx="8"/><rect x="860" y="133" width="180" height="64" rx="8"/><rect x="860" y="236" width="180" height="64" rx="8" class="hot"/><path d="M200 62H298" marker-end="url(#a)"/><path d="M200 165H298" marker-end="url(#a)"/><path d="M480 165H578" marker-end="url(#a)"/><path d="M760 165H858" marker-end="url(#a)"/><path d="M760 268H858" marker-end="url(#a)"/><path d="M110 94V131" marker-end="url(#a)"/><path d="M390 94V131" marker-end="url(#a)"/><path d="M390 236V199" marker-end="url(#a)"/><path d="M670 197V234" marker-end="url(#a)"/></g><g fill="currentColor" font-size="13" text-anchor="middle"><text x="110" y="58" font-weight="700">Org</text><text x="110" y="77">医院 · 诊所 · 学校 · 企业</text><text x="110" y="161" font-weight="700">Department 科室</text><text x="110" y="180">综合口腔 · 生殖医学中心 · 肿瘤内科</text><text x="390" y="58" font-weight="700">Template</text><text x="390" y="77">dental · IVF · ePRO …</text><text x="390" y="161" font-weight="700">Project</text><text x="390" y="180">+ care team (1..n doctors)</text><text x="390" y="264" font-weight="700">Membership</text><text x="390" y="283">admins · staff</text><text x="670" y="161" font-weight="700">Invitation</text><text x="670" y="180">QR poster · chat card</text><text x="670" y="264" font-weight="700">Request</text><text x="670" y="283">profile + intake, pending</text><text x="950" y="161" font-weight="700">Person</text><text x="950" y="180">self or family member</text><text x="950" y="264" font-weight="700">Patient record 建档</text><text x="950" y="283">GM-KQ-2026-0001</text><text x="250" y="54" font-size="12">enables</text><text x="250" y="157" font-size="12">runs</text><text x="530" y="157" font-size="12">invites to</text><text x="810" y="157" font-size="12">for</text><text x="810" y="260" font-size="12">approve</text><text x="420" y="118" font-size="12">from</text><text x="426" y="222" font-size="12">who may</text><text x="130" y="118" font-size="12">has</text></g></svg><figcaption>A project is one template run by one department, with its own care team. A patient record exists only after an org or project admin approves a request that came through an invitation.</figcaption></figure>`
 
 const rows = (r: string[][]) => r.map(c => `<tr>${c.map(x => `<td>${x}</td>`).join("")}</tr>`).join("")
 
@@ -213,14 +253,29 @@ table{border-collapse:collapse;width:100%;font-size:15px}td{border-top:1px solid
 .scroll{overflow-x:auto}
 ul{padding-left:20px}li{margin:4px 0}
 .note{font-size:13px;color:var(--sub)}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:22px}.shot{margin:0}.shot img{width:100%;height:auto;border:1px solid var(--rule);border-radius:10px;display:block}.shot figcaption{font-size:14px;color:var(--sub);margin-top:6px}
 @media(max-width:600px){table{font-size:13px}.stack tr:first-child{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--sub)}}
 </style></head><body><main>
-<h1>From invitation to 建档: CareConnect onboarding</h1>
+<h1>CareConnect: three organisations, an IVF template, and sign-in on the web</h1>
 <p class="lead">Any org (hospital, clinic, school or company) runs projects from templates in its departments, each with a care team. A colleague shares a card in WeChat, or an admin prints a QR poster. The invited person fills in their profile and the template's intake, and an org or project admin confirms. The patient record is then created. From then on the mini-program opens on that person's own health status, followed by the doctors of every project they belong to.</p>
-<div class="key"><div><b class="y">Rewritten</b>肿瘤症状记录: JS study server → Rust, H5 page → mini-program</div><div><b>Rust</b>API, storage and CLI in <code>api/</code></div><div><b>TypeScript</b>mini-program, 9 pages, no JS</div><div><b>5</b>templates: dental, general, oncology ePRO, school, workplace</div></div>
+<div class="key"><div><b class="y">3</b>orgs: 朝阳医院本院 (IVF), 朝阳医院常营院区 (化疗随访), 冠美口腔 (dental)</div><div><b>Web</b>patients scan to sign in; staff also by password</div><div><b>TypeScript</b>mini-program, 10 pages; web portal; no JS</div><div><b>6</b>templates, now with 辅助生殖 (IVF)</div></div>
+
+<h2>The three organisations</h2>
+<div class="scroll"><table class="stack">${rows([
+  ["Org", "Template", "Project", "Department", "Care team"],
+  ["朝阳医院本院", "ivf 辅助生殖", "试管婴儿全程随访", "生殖医学中心", "何蔚 (doctor) · 宋悦 (nurse) · 唐敏 (embryologist)"],
+  ["朝阳医院常营院区", "oncology_epro", "化疗随访 C-194", "肿瘤内科", "周岚 (doctor) · 许宁 (nurse); a researcher sees codes only"],
+  ["冠美口腔", "dental", "口腔健康管理 · 儿童口腔窝沟封闭", "综合口腔 · 儿童口腔", "林知远 · 吴清 · 高原"],
+])}</table></div>
+<p class="note">Organisation names are the real targets you named; every person, phone number and reading is invented. The IVF intake asks for the partner, years trying, referral reason, prior cycles, last period, and confirms both spouses' ID and marriage certificate will be shown at the first visit. Records are numbered per department: CY-SZ-2026-0001, CYY-ZL-2026-0001, GM-KQ-2026-0001.</p>
+
+${webShots ? `<h2>Web portal: user and admin sign-in</h2><p class="lead">Served by the Rust API on the same origin. Screens below are real browser screenshots against the API with invented patients.</p><div class="shots">${webShots}</div>` : ""}
+
+<h2>New in the mini-program</h2>
+<div class="strip">${[webLoginShot, pinShot, reviseShot, verifyShot].join("")}</div>
 
 <h2>The flow, screen by screen</h2>
-<p class="note">Every screen below is rendered from real responses of the Rust API (its end-to-end test), through the mini-program's own view-model code. The layout approximates WXML; the WeChat developer tools are the reference. Names and organisations are invented demo data.</p>
+<p class="note">Every screen below is rendered from real responses of the Rust API (its end-to-end test), through the mini-program's own view-model code. The layout approximates WXML; the WeChat developer tools are the reference. People are invented.</p>
 <div class="nav"><button id="p" aria-label="Previous screen">‹</button><button id="n" aria-label="Next screen">›</button></div>
 <div class="strip" id="s">${[s1, s2, s3, s4, before].join("")}</div>
 
@@ -245,6 +300,9 @@ ${diagram}
   ["Fill the symptom diary", "", "", "paper / phone entry", "", "✓ own record (or a family member's)"],
   ["Cohort list, export", "✓", "✓", "✓", "codes only, no names", ""],
   ["Revise answers (reason + signature PIN)", "✓", "✓", "✓", "", ""],
+  ["Double-entry verify a paper or phone form", "✓ (not own entry)", "✓ (not own entry)", "✓ (not own entry)", "", ""],
+  ["Sign in on the web by scanning", "✓", "✓", "✓", "✓", "✓"],
+  ["Sign in on the web by password", "✓ if set by operator", "✓ if set", "✓ if set", "✓ if set", ""],
   ["Hide a participant, open real enrolment", "✓ (PIN)", "✓ (PIN)", "", "", ""],
   ["Read or write a person", "owner account only", "", "", "", ""],
 ])}</table></div>
@@ -253,11 +311,13 @@ ${diagram}
 <div class="scroll"><table class="stack">${rows([
   ["Component", "Path", "Language", "State"],
   ["API: orgs, templates, invitations, 建档, home", "<code>api/</code>", "Rust (axum, SQLite)", "merged; clippy clean; tests pass"],
-  ["WeChat mini-program", "<code>miniapp/</code>", "TypeScript (strict)", "merged; not yet compiled in WeChat developer tools"],
+  ["WeChat mini-program", "<code>miniapp/</code>", "TypeScript (strict)", "10 pages; not yet compiled in WeChat developer tools"],
+  ["Web portal (users and admins)", "<code>web/</code>", "TypeScript (strict, Vite, no framework)", "this PR; served by the API with <code>WEB_DIR</code>"],
+  ["Web sign-in: tickets, passwords", "<code>api/src/webauth.rs</code>", "Rust", "this PR"],
   ["Template catalog", "<code>ontology/templates.json</code>", "JSON, shared", "merged"],
   ["Health portal", "<code>portal/</code>", "TypeScript", "unchanged; next: read /api/v1/home"],
   ["Oncology ePRO H5", "<code>h5/</code>", "TypeScript (React)", "becomes the oncology_epro client"],
-  ["Oncology ePRO (症状记录)", "<code>api/src/epro.rs</code>, <code>miniapp/…/epro</code>", "Rust + TypeScript", "this PR: port of <code>server/*.mjs</code> and the H5 page"],
+  ["Oncology ePRO (症状记录)", "<code>api/src/epro.rs</code>, <code>miniapp/…/epro</code>", "Rust + TypeScript", "merged; this PR adds revise, verify, PIN and hide screens"],
   ["Instrument (19 items, visits, alert rule)", "<code>ontology/instruments/mdasi_c.json</code>", "JSON, shared", "placeholder labels until the MDASI-C licence"],
 ])}</table></div>
 
@@ -271,11 +331,11 @@ ${diagram}
 
 <h2>Not done yet</h2>
 <ul>
-<li><b>WeChat.</b> Sign-in and the QR image need the real AppID and secret (from the secret manager) and a registered HTTPS domain. They are not tested against WeChat.</li>
-<li><b>ePRO screens still missing.</b> Revise, double-entry verify, the study configuration and checklist, and setting the signature PIN work in the API but have no mini-program screens yet. Reminders (subscribe messages) are not sent.</li>
-<li><b>Licensed wording.</b> Item labels are placeholders, not the licensed MDASI-C text, so real enrolment stays blocked until the licence is in place.</li>
-<li><b>Portal.</b> The portal does not read the API yet.</li>
-<li><b>Deploy.</b> Nothing is deployed, and there is no container for <code>api/</code>.</li>
+<li><b>WeChat.</b> Sign-in and the QR poster image need the real AppID and secret (from the secret manager) and a registered HTTPS domain. Not tested against WeChat or in the developer tools.</li>
+<li><b>Real hospital data.</b> The three organisations are seeded by name only. Departments, staff and their accounts must come from each organisation before anything real is entered, and any use with 朝阳医院 or 冠美口腔 needs their agreement.</li>
+<li><b>Licensed wording.</b> Item labels are placeholders until the MDASI-C licence; real enrolment stays blocked.</li>
+<li><b>Reminders.</b> Patients are not yet reminded when a visit is due.</li>
+<li><b>Deploy.</b> Nothing is deployed; there is no container for <code>api/</code> + <code>web/</code> yet.</li>
 </ul>
 </main>
 <script>{const s=document.getElementById("s"),w=()=>s.firstElementChild.getBoundingClientRect().width+20;document.getElementById("p").addEventListener("click",()=>s.scrollBy({left:-w(),behavior:"smooth"}));document.getElementById("n").addEventListener("click",()=>s.scrollBy({left:w(),behavior:"smooth"}));s.tabIndex=0;s.addEventListener("keydown",e=>{if(e.key==="ArrowRight")s.scrollBy({left:w()});if(e.key==="ArrowLeft")s.scrollBy({left:-w()})})}</script>

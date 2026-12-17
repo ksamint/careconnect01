@@ -58,7 +58,7 @@ export function check(value: unknown, shape: Shape, path = "$"): void {
 const I18N: Shape = { record: "string" }
 const ORG_KIND = { enum: ["hospital", "clinic", "school", "company"] } as const
 const THEME = { enum: ["companion", "atelier", "bloom", "almanac"] } as const
-const CARE_LINE = { enum: ["dental", "general", "oncology_epro"] } as const
+const CARE_LINE = { enum: ["dental", "general", "oncology_epro", "ivf"] } as const
 const RELATION = { enum: ["self", "child", "parent", "spouse", "other"] } as const
 const SEX = { enum: ["", "female", "male"] } as const
 const CHANNEL = { enum: ["qr", "card"] } as const
@@ -237,6 +237,14 @@ export const SHAPES = {
     },
   } as Shape,
   ok: { ok: "boolean" } as Shape,
+  ticket: { id: "string", secret: "string", qr: "string", expires_at: "string", poll_ms: "number" } as Shape,
+  ticketPoll: {
+    status: { enum: ["waiting", "scanned", "approved", "denied", "expired", "used"] },
+    session: { nullable: { token: "string", expires_at: "string", me: ME } },
+  } as Shape,
+  ticketView: {
+    id: "string", status: { enum: ["scanned", "approved", "denied"] }, device: "string", created_at: "string", expires_at: "string",
+  } as Shape,
   health: "any" as Shape,
   error: { error: { code: "string", message: "string" } } as Shape,
   ...EPRO_SHAPES,

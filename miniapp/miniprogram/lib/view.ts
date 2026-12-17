@@ -41,8 +41,8 @@ export function themeStyle(theme: Theme): string {
   ].join(";")
 }
 
-export const CARE_LINE_LABEL: Record<CareLine, string> = { dental: "口腔", general: "全身健康", oncology_epro: "肿瘤随访" }
-export const CARE_LINE_ICON: Record<CareLine, string> = { dental: "🦷", general: "❤️", oncology_epro: "🛡️" }
+export const CARE_LINE_LABEL: Record<CareLine, string> = { dental: "口腔", general: "全身健康", oncology_epro: "肿瘤随访", ivf: "辅助生殖" }
+export const CARE_LINE_ICON: Record<CareLine, string> = { dental: "🦷", general: "❤️", oncology_epro: "🛡️", ivf: "🌱" }
 
 const ROLE_LABEL: Record<string, string> = {
   doctor: "医生", hygienist: "口腔卫生士", nurse: "护士", coordinator: "协调员",
@@ -199,6 +199,26 @@ export function staffProjects(list: ManagedProject[]): { id: string; title: stri
     pending: m.pending_count,
   }))
 }
+
+// ---- scanning ------------------------------------------------------------------
+
+export type ScanTarget = { kind: "login"; id: string } | { kind: "invite"; token: string }
+
+/**
+ * What a scanned code means. The web portal's sign-in QR carries
+ * `careconnect:login:<20 hex>`; invitation posters carry a mini-program path with
+ * `t=` or `scene=t%3D`.
+ */
+export function scanTarget(result: string, path = ""): ScanTarget | null {
+  const login = /^careconnect:login:([0-9a-f]{20})$/.exec(result.trim())
+  if (login?.[1]) return { kind: "login", id: login[1] }
+  const m = /[?&](?:t|scene)=([^&]+)/.exec(path || result)
+  if (!m) return null
+  const token = decodeURIComponent(m[1] ?? "").replace(/^t=/, "")
+  return TOKEN.test(token) ? { kind: "invite", token } : null
+}
+
+export const validPin = (s: string): boolean => /^\d{6}$/.test(s)
 
 // ---- invitation entry ------------------------------------------------------
 

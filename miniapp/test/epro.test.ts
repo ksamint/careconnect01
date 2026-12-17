@@ -71,3 +71,12 @@ test("cohort: alerts first; researchers see codes only", () => {
   assert.equal(research[0]?.who, "DEMO-001")
   assert.equal(visitTitle(2, "T0", ins), "第 2 周期 · T0（输注前 1 天）")
 })
+
+test("revision and double-entry results read as item labels", async () => {
+  const { changeLines, mismatchLines, preconditionText } = await import("../miniprogram/lib/epro.ts")
+  const first = ins.items[0]!
+  assert.deepEqual(changeLines(ins, [{ item: first.id, from: 7, to: null }]), [`${first.label.zh}：7 → 未答`])
+  assert.deepEqual(mismatchLines(ins, [first.id, "zz"]), [first.label.zh, "zz"])
+  assert.equal(preconditionText("checklist.ethics"), "清单：伦理委员会已批准")
+  assert.equal(preconditionText("consent_version"), "知情同意书版本")
+})

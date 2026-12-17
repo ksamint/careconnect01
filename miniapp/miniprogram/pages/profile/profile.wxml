@@ -43,5 +43,16 @@
     <view class="card"><view wx:for="{{roles}}" wx:key="label" class="sub">{{item.label}}</view></view>
   </block>
 
+  <block wx:if="{{canSign}}">
+    <view class="h2">签名密码</view>
+    <view class="card">
+      <view class="sub">修订患者答案、修改研究设置、开启正式入组时需要再次输入。6 位数字，连续输错 5 次锁定 15 分钟。</view>
+      <view class="field"><view class="label">当前签名密码（首次设置留空）</view><input password type="number" maxlength="6" value="{{pin.current}}" data-key="current" bindinput="onPin" /></view>
+      <view class="field"><view class="label">新签名密码</view><input password type="number" maxlength="6" value="{{pin.next}}" data-key="next" bindinput="onPin" /></view>
+      <view class="field"><view class="label">再输一次</view><input password type="number" maxlength="6" value="{{pin.again}}" data-key="again" bindinput="onPin" /></view>
+      <button class="btn small" style="margin-top:20rpx" bindtap="savePin">保存签名密码</button>
+    </view>
+  </block>
+
   <button class="btn ghost" style="margin-top:40rpx" bindtap="signOut">退出登录</button>
 </view>

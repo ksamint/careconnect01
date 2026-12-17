@@ -20,8 +20,14 @@ pub struct Client {
 #[allow(clippy::new_without_default)]
 impl Client {
     pub fn new() -> Self {
+        Self::with(|_| {})
+    }
+
+    /// A client whose seeded core first goes through `setup` (operator commands).
+    pub fn with(setup: impl FnOnce(&Core)) -> Self {
         let core = Core::deterministic(db::open_memory().unwrap(), datetime!(2026-12-01 09:00 UTC));
         seed::seed_demo(&core).unwrap();
+        setup(&core);
         let app = router(AppState::new(
             core,
             AuthConfig {

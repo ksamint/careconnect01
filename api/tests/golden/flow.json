@@ -10,10 +10,12 @@
           "api_version": "1.0.0",
           "auth": {
             "dev": true,
+            "password": true,
+            "scan": true,
             "wechat": false
           },
           "ok": true,
-          "schema_version": "2",
+          "schema_version": "3",
           "templates_version": "0.1.0"
         }
       },
@@ -314,6 +316,205 @@
               ]
             },
             {
+              "care_line": "ivf",
+              "code": "ivf",
+              "department_hint": {
+                "en": "Reproductive medicine centre",
+                "zh": "生殖医学中心"
+              },
+              "intake": [
+                {
+                  "key": "partner_name",
+                  "kind": "text",
+                  "label": {
+                    "en": "Partner's name",
+                    "zh": "配偶姓名"
+                  },
+                  "required": true
+                },
+                {
+                  "key": "partner_phone",
+                  "kind": "phone",
+                  "label": {
+                    "en": "Partner's mobile",
+                    "zh": "配偶手机号"
+                  },
+                  "required": true
+                },
+                {
+                  "key": "years_trying",
+                  "kind": "select",
+                  "label": {
+                    "en": "Trying to conceive for",
+                    "zh": "备孕时间"
+                  },
+                  "options": [
+                    {
+                      "label": {
+                        "en": "Under 1 year",
+                        "zh": "不足 1 年"
+                      },
+                      "value": "lt1"
+                    },
+                    {
+                      "label": {
+                        "en": "1–2 years",
+                        "zh": "1–2 年"
+                      },
+                      "value": "1to2"
+                    },
+                    {
+                      "label": {
+                        "en": "2–5 years",
+                        "zh": "2–5 年"
+                      },
+                      "value": "2to5"
+                    },
+                    {
+                      "label": {
+                        "en": "Over 5 years",
+                        "zh": "5 年以上"
+                      },
+                      "value": "gt5"
+                    }
+                  ],
+                  "required": true
+                },
+                {
+                  "key": "referral_reason",
+                  "kind": "select",
+                  "label": {
+                    "en": "Reason for referral",
+                    "zh": "就诊原因"
+                  },
+                  "options": [
+                    {
+                      "label": {
+                        "en": "Tubal factor",
+                        "zh": "输卵管因素"
+                      },
+                      "value": "tubal"
+                    },
+                    {
+                      "label": {
+                        "en": "Ovulation disorder",
+                        "zh": "排卵障碍"
+                      },
+                      "value": "ovulation"
+                    },
+                    {
+                      "label": {
+                        "en": "Male factor",
+                        "zh": "男方因素"
+                      },
+                      "value": "male"
+                    },
+                    {
+                      "label": {
+                        "en": "Endometriosis",
+                        "zh": "子宫内膜异位症"
+                      },
+                      "value": "endometriosis"
+                    },
+                    {
+                      "label": {
+                        "en": "Unexplained",
+                        "zh": "原因不明"
+                      },
+                      "value": "unexplained"
+                    },
+                    {
+                      "label": {
+                        "en": "Other",
+                        "zh": "其他"
+                      },
+                      "value": "other"
+                    }
+                  ],
+                  "required": true
+                },
+                {
+                  "key": "prior_cycles",
+                  "kind": "select",
+                  "label": {
+                    "en": "Previous IVF cycles",
+                    "zh": "既往试管周期"
+                  },
+                  "options": [
+                    {
+                      "label": {
+                        "en": "None",
+                        "zh": "无"
+                      },
+                      "value": "0"
+                    },
+                    {
+                      "label": {
+                        "en": "1",
+                        "zh": "1 次"
+                      },
+                      "value": "1"
+                    },
+                    {
+                      "label": {
+                        "en": "2",
+                        "zh": "2 次"
+                      },
+                      "value": "2"
+                    },
+                    {
+                      "label": {
+                        "en": "3 or more",
+                        "zh": "3 次及以上"
+                      },
+                      "value": "3plus"
+                    }
+                  ],
+                  "required": true
+                },
+                {
+                  "key": "last_period",
+                  "kind": "date",
+                  "label": {
+                    "en": "Last menstrual period",
+                    "zh": "末次月经"
+                  },
+                  "required": false
+                },
+                {
+                  "key": "documents",
+                  "kind": "bool",
+                  "label": {
+                    "en": "Both partners' ID cards and marriage certificate ready for the first visit",
+                    "zh": "已备齐夫妻双方身份证和结婚证，初诊时出示原件"
+                  },
+                  "required": true
+                },
+                {
+                  "key": "consent",
+                  "kind": "bool",
+                  "label": {
+                    "en": "I agree that the centre collects and uses this information for follow-up",
+                    "zh": "同意生殖医学中心为随访收集和使用以上信息"
+                  },
+                  "required": true
+                }
+              ],
+              "names": {
+                "en": "Assisted reproduction (IVF)",
+                "zh": "辅助生殖（试管婴儿）"
+              },
+              "org_kinds": [
+                "hospital"
+              ],
+              "staff_roles": [
+                "doctor",
+                "nurse",
+                "embryologist",
+                "coordinator"
+              ]
+            },
+            {
               "care_line": "general",
               "code": "school_health",
               "department_hint": {
@@ -417,7 +618,7 @@
       "path": "/auth/dev",
       "response": {
         "data": {
-          "expires_at": "2026-12-31T09:00:25Z",
+          "expires_at": "2026-12-31T09:00:28Z",
           "me": {
             "account": {
               "display_name": "林知远",
@@ -442,11 +643,11 @@
             "profile_complete": false,
             "roles": [
               {
-                "org_id": "org_renhe",
-                "org_name": "仁和医院",
+                "org_id": "org_gm",
+                "org_name": "冠美口腔",
                 "project_name": "口腔健康管理",
                 "role": "staff",
-                "scope_id": "prj_rh_dental",
+                "scope_id": "prj_gm_dental",
                 "scope_kind": "project"
               }
             ],
@@ -477,15 +678,15 @@
             "can_invite_qr": false,
             "care_team": [
               {
-                "department": "口腔科",
+                "department": "综合口腔",
                 "id": "pr_lin",
                 "name": "林知远",
                 "role": "doctor",
-                "specialty": "儿童口腔、牙周",
+                "specialty": "牙周、修复",
                 "title": "主治医师"
               },
               {
-                "department": "口腔科",
+                "department": "综合口腔",
                 "id": "pr_wu",
                 "name": "吴清",
                 "role": "hygienist",
@@ -498,16 +699,16 @@
             "project": {
               "care_line": "dental",
               "department": {
-                "id": "dep_rh_kq",
-                "name": "口腔科"
+                "id": "dep_gm_kq",
+                "name": "综合口腔"
               },
-              "id": "prj_rh_dental",
+              "id": "prj_gm_dental",
               "name": "口腔健康管理",
               "org": {
-                "city": "上海",
-                "id": "org_renhe",
-                "kind": "hospital",
-                "name": "仁和医院"
+                "city": "北京",
+                "id": "org_gm",
+                "kind": "clinic",
+                "name": "冠美口腔"
               },
               "status": "active",
               "template_code": "dental",
@@ -524,7 +725,7 @@
       },
       "method": "POST",
       "name": "doctor cannot make a QR poster",
-      "path": "/projects/prj_rh_dental/invitations",
+      "path": "/projects/prj_gm_dental/invitations",
       "response": {
         "error": {
           "code": "forbidden",
@@ -539,7 +740,7 @@
       },
       "method": "POST",
       "name": "doctor cannot invite to another project",
-      "path": "/projects/prj_rh_gp/invitations",
+      "path": "/projects/prj_cy_ivf/invitations",
       "response": {
         "error": {
           "code": "forbidden",
@@ -555,17 +756,17 @@
       },
       "method": "POST",
       "name": "doctor shares a card",
-      "path": "/projects/prj_rh_dental/invitations",
+      "path": "/projects/prj_gm_dental/invitations",
       "response": {
         "data": {
           "channel": "card",
-          "expires_at": "2026-12-08T09:00:30Z",
+          "expires_at": "2026-12-08T09:00:33Z",
           "id": "inv_0004",
           "max_uses": 1,
           "share": {
             "path": "/pages/invite/invite?t=000000000002f1e7b9b3",
             "scene": "t=000000000002f1e7b9b3",
-            "subtitle": "仁和医院 · 口腔科",
+            "subtitle": "冠美口腔 · 综合口腔",
             "title": "王女士，林知远主治医师邀请您加入「口腔健康管理」"
           },
           "token": "000000000002f1e7b9b3"
@@ -644,11 +845,11 @@
           "inviter_name": "林知远主治医师",
           "mine": null,
           "practitioner": {
-            "department": "口腔科",
+            "department": "综合口腔",
             "id": "pr_lin",
             "name": "林知远",
             "role": "doctor",
-            "specialty": "儿童口腔、牙周",
+            "specialty": "牙周、修复",
             "title": "主治医师"
           },
           "profile_fields": [
@@ -708,16 +909,16 @@
           "project": {
             "care_line": "dental",
             "department": {
-              "id": "dep_rh_kq",
-              "name": "口腔科"
+              "id": "dep_gm_kq",
+              "name": "综合口腔"
             },
-            "id": "prj_rh_dental",
+            "id": "prj_gm_dental",
             "name": "口腔健康管理",
             "org": {
-              "city": "上海",
-              "id": "org_renhe",
-              "kind": "hospital",
-              "name": "仁和医院"
+              "city": "北京",
+              "id": "org_gm",
+              "kind": "clinic",
+              "name": "冠美口腔"
             },
             "status": "active",
             "template_code": "dental",
@@ -738,7 +939,7 @@
       "path": "/auth/dev",
       "response": {
         "data": {
-          "expires_at": "2026-12-31T09:00:35Z",
+          "expires_at": "2026-12-31T09:00:38Z",
           "me": {
             "account": {
               "display_name": "",
@@ -980,7 +1181,7 @@
       "response": {
         "data": {
           "channel": "card",
-          "created_at": "2026-12-01T09:00:51Z",
+          "created_at": "2026-12-01T09:00:54Z",
           "decided_at": null,
           "id": "req_0009",
           "intake": {
@@ -1000,16 +1201,16 @@
           "project": {
             "care_line": "dental",
             "department": {
-              "id": "dep_rh_kq",
-              "name": "口腔科"
+              "id": "dep_gm_kq",
+              "name": "综合口腔"
             },
-            "id": "prj_rh_dental",
+            "id": "prj_gm_dental",
             "name": "口腔健康管理",
             "org": {
-              "city": "上海",
-              "id": "org_renhe",
-              "kind": "hospital",
-              "name": "仁和医院"
+              "city": "北京",
+              "id": "org_gm",
+              "kind": "clinic",
+              "name": "冠美口腔"
             },
             "status": "active",
             "template_code": "dental",
@@ -1030,7 +1231,7 @@
       "path": "/auth/dev",
       "response": {
         "data": {
-          "expires_at": "2026-12-31T09:00:55Z",
+          "expires_at": "2026-12-31T09:00:58Z",
           "me": {
             "account": {
               "display_name": "",
@@ -1098,7 +1299,7 @@
           "pending": [
             {
               "channel": "card",
-              "created_at": "2026-12-01T09:00:51Z",
+              "created_at": "2026-12-01T09:00:54Z",
               "decided_at": null,
               "id": "req_0009",
               "intake": {
@@ -1118,16 +1319,16 @@
               "project": {
                 "care_line": "dental",
                 "department": {
-                  "id": "dep_rh_kq",
-                  "name": "口腔科"
+                  "id": "dep_gm_kq",
+                  "name": "综合口腔"
                 },
-                "id": "prj_rh_dental",
+                "id": "prj_gm_dental",
                 "name": "口腔健康管理",
                 "org": {
-                  "city": "上海",
-                  "id": "org_renhe",
-                  "kind": "hospital",
-                  "name": "仁和医院"
+                  "city": "北京",
+                  "id": "org_gm",
+                  "kind": "clinic",
+                  "name": "冠美口腔"
                 },
                 "status": "active",
                 "template_code": "dental",
@@ -1198,10 +1399,10 @@
       "path": "/auth/dev",
       "response": {
         "data": {
-          "expires_at": "2026-12-31T09:01:01Z",
+          "expires_at": "2026-12-31T09:01:04Z",
           "me": {
             "account": {
-              "display_name": "口腔科项目管理员",
+              "display_name": "口腔项目管理员",
               "id": "acc_pa_dental",
               "theme": "companion"
             },
@@ -1214,7 +1415,7 @@
               {
                 "birth_date": "",
                 "id": "per_pa_dental",
-                "name": "口腔科项目管理员",
+                "name": "口腔项目管理员",
                 "phone": "",
                 "relation": "self",
                 "sex": ""
@@ -1223,18 +1424,18 @@
             "profile_complete": false,
             "roles": [
               {
-                "org_id": "org_renhe",
-                "org_name": "仁和医院",
+                "org_id": "org_gm",
+                "org_name": "冠美口腔",
                 "project_name": "口腔健康管理",
                 "role": "project_admin",
-                "scope_id": "prj_rh_dental",
+                "scope_id": "prj_gm_dental",
                 "scope_kind": "project"
               }
             ],
             "self_person": {
               "birth_date": "",
               "id": "per_pa_dental",
-              "name": "口腔科项目管理员",
+              "name": "口腔项目管理员",
               "phone": "",
               "relation": "self",
               "sex": ""
@@ -1254,7 +1455,7 @@
         "data": [
           {
             "channel": "card",
-            "created_at": "2026-12-01T09:00:51Z",
+            "created_at": "2026-12-01T09:00:54Z",
             "decided_at": null,
             "id": "req_0009",
             "intake": {
@@ -1274,16 +1475,16 @@
             "project": {
               "care_line": "dental",
               "department": {
-                "id": "dep_rh_kq",
-                "name": "口腔科"
+                "id": "dep_gm_kq",
+                "name": "综合口腔"
               },
-              "id": "prj_rh_dental",
+              "id": "prj_gm_dental",
               "name": "口腔健康管理",
               "org": {
-                "city": "上海",
-                "id": "org_renhe",
-                "kind": "hospital",
-                "name": "仁和医院"
+                "city": "北京",
+                "id": "org_gm",
+                "kind": "clinic",
+                "name": "冠美口腔"
               },
               "status": "active",
               "template_code": "dental",
@@ -1304,8 +1505,8 @@
       "response": {
         "data": {
           "channel": "card",
-          "created_at": "2026-12-01T09:00:51Z",
-          "decided_at": "2026-12-01T09:01:04Z",
+          "created_at": "2026-12-01T09:00:54Z",
+          "decided_at": "2026-12-01T09:01:07Z",
           "id": "req_0009",
           "intake": {
             "allergies": "青霉素",
@@ -1324,28 +1525,28 @@
           "project": {
             "care_line": "dental",
             "department": {
-              "id": "dep_rh_kq",
-              "name": "口腔科"
+              "id": "dep_gm_kq",
+              "name": "综合口腔"
             },
-            "id": "prj_rh_dental",
+            "id": "prj_gm_dental",
             "name": "口腔健康管理",
             "org": {
-              "city": "上海",
-              "id": "org_renhe",
-              "kind": "hospital",
-              "name": "仁和医院"
+              "city": "北京",
+              "id": "org_gm",
+              "kind": "clinic",
+              "name": "冠美口腔"
             },
             "status": "active",
             "template_code": "dental",
             "template_name": "口腔健康管理"
           },
           "record": {
-            "created_at": "2026-12-01T09:01:04Z",
+            "created_at": "2026-12-01T09:01:07Z",
             "id": "rec_0016",
             "person_id": "per_0006",
             "primary_practitioner_id": "pr_lin",
-            "project_id": "prj_rh_dental",
-            "record_no": "RH-KQ-2026-0001",
+            "project_id": "prj_gm_dental",
+            "record_no": "GM-KQ-2026-0001",
             "status": "active"
           },
           "status": "approved"
@@ -1408,7 +1609,7 @@
       "path": "/persons/per_0006/observations",
       "response": {
         "data": {
-          "at": "2026-12-01T09:01:10Z",
+          "at": "2026-12-01T09:01:13Z",
           "code": "bp_sys",
           "name": "收缩压",
           "status": "high",
@@ -1428,7 +1629,7 @@
       "path": "/persons/per_0006/observations",
       "response": {
         "data": {
-          "at": "2026-12-01T09:01:12Z",
+          "at": "2026-12-01T09:01:15Z",
           "code": "weight",
           "name": "体重",
           "status": "unrated",
@@ -1466,15 +1667,15 @@
               "action": null,
               "care_team": [
                 {
-                  "department": "口腔科",
+                  "department": "综合口腔",
                   "id": "pr_lin",
                   "name": "林知远",
                   "role": "doctor",
-                  "specialty": "儿童口腔、牙周",
+                  "specialty": "牙周、修复",
                   "title": "主治医师"
                 },
                 {
-                  "department": "口腔科",
+                  "department": "综合口腔",
                   "id": "pr_wu",
                   "name": "吴清",
                   "role": "hygienist",
@@ -1485,28 +1686,28 @@
               "project": {
                 "care_line": "dental",
                 "department": {
-                  "id": "dep_rh_kq",
-                  "name": "口腔科"
+                  "id": "dep_gm_kq",
+                  "name": "综合口腔"
                 },
-                "id": "prj_rh_dental",
+                "id": "prj_gm_dental",
                 "name": "口腔健康管理",
                 "org": {
-                  "city": "上海",
-                  "id": "org_renhe",
-                  "kind": "hospital",
-                  "name": "仁和医院"
+                  "city": "北京",
+                  "id": "org_gm",
+                  "kind": "clinic",
+                  "name": "冠美口腔"
                 },
                 "status": "active",
                 "template_code": "dental",
                 "template_name": "口腔健康管理"
               },
               "record": {
-                "created_at": "2026-12-01T09:01:04Z",
+                "created_at": "2026-12-01T09:01:07Z",
                 "id": "rec_0016",
                 "person_id": "per_0006",
                 "primary_practitioner_id": "pr_lin",
-                "project_id": "prj_rh_dental",
-                "record_no": "RH-KQ-2026-0001",
+                "project_id": "prj_gm_dental",
+                "record_no": "GM-KQ-2026-0001",
                 "status": "active"
               }
             }
@@ -1537,7 +1738,7 @@
             "level": "watch",
             "readings": [
               {
-                "at": "2026-12-01T09:01:10Z",
+                "at": "2026-12-01T09:01:13Z",
                 "code": "bp_sys",
                 "name": "收缩压",
                 "status": "high",
@@ -1545,7 +1746,7 @@
                 "value": 146.0
               },
               {
-                "at": "2026-12-01T09:01:12Z",
+                "at": "2026-12-01T09:01:15Z",
                 "code": "weight",
                 "name": "体重",
                 "status": "unrated",
@@ -1578,18 +1779,18 @@
     },
     {
       "body": {
-        "code": "admin_renhe"
+        "code": "admin_gm"
       },
       "method": "POST",
-      "name": "login admin_renhe",
+      "name": "login admin_gm",
       "path": "/auth/dev",
       "response": {
         "data": {
-          "expires_at": "2026-12-31T09:01:17Z",
+          "expires_at": "2026-12-31T09:01:20Z",
           "me": {
             "account": {
-              "display_name": "仁和医院管理员",
-              "id": "acc_admin_renhe",
+              "display_name": "冠美口腔管理员",
+              "id": "acc_admin_gm",
               "theme": "companion"
             },
             "missing_fields": [
@@ -1600,8 +1801,8 @@
             "persons": [
               {
                 "birth_date": "",
-                "id": "per_admin_renhe",
-                "name": "仁和医院管理员",
+                "id": "per_admin_gm",
+                "name": "冠美口腔管理员",
                 "phone": "",
                 "relation": "self",
                 "sex": ""
@@ -1610,18 +1811,18 @@
             "profile_complete": false,
             "roles": [
               {
-                "org_id": "org_renhe",
-                "org_name": "仁和医院",
+                "org_id": "org_gm",
+                "org_name": "冠美口腔",
                 "project_name": null,
                 "role": "org_admin",
-                "scope_id": "org_renhe",
+                "scope_id": "org_gm",
                 "scope_kind": "org"
               }
             ],
             "self_person": {
               "birth_date": "",
-              "id": "per_admin_renhe",
-              "name": "仁和医院管理员",
+              "id": "per_admin_gm",
+              "name": "冠美口腔管理员",
               "phone": "",
               "relation": "self",
               "sex": ""
@@ -1645,15 +1846,15 @@
             "can_invite_qr": true,
             "care_team": [
               {
-                "department": "口腔科",
+                "department": "综合口腔",
                 "id": "pr_lin",
                 "name": "林知远",
                 "role": "doctor",
-                "specialty": "儿童口腔、牙周",
+                "specialty": "牙周、修复",
                 "title": "主治医师"
               },
               {
-                "department": "口腔科",
+                "department": "综合口腔",
                 "id": "pr_wu",
                 "name": "吴清",
                 "role": "hygienist",
@@ -1666,16 +1867,16 @@
             "project": {
               "care_line": "dental",
               "department": {
-                "id": "dep_rh_kq",
-                "name": "口腔科"
+                "id": "dep_gm_kq",
+                "name": "综合口腔"
               },
-              "id": "prj_rh_dental",
+              "id": "prj_gm_dental",
               "name": "口腔健康管理",
               "org": {
-                "city": "上海",
-                "id": "org_renhe",
-                "kind": "hospital",
-                "name": "仁和医院"
+                "city": "北京",
+                "id": "org_gm",
+                "kind": "clinic",
+                "name": "冠美口腔"
               },
               "status": "active",
               "template_code": "dental",
@@ -1688,76 +1889,33 @@
             "can_invite_qr": true,
             "care_team": [
               {
-                "department": "肿瘤科",
-                "id": "pr_zhou",
-                "name": "周岚",
+                "department": "儿童口腔",
+                "id": "pr_gao",
+                "name": "高原",
                 "role": "doctor",
-                "specialty": "肿瘤内科",
-                "title": "主任医师"
-              },
-              {
-                "department": "肿瘤科",
-                "id": "pr_xu",
-                "name": "许宁",
-                "role": "nurse",
-                "specialty": "化疗随访",
-                "title": "主管护师"
+                "specialty": "儿童口腔",
+                "title": "医师"
               }
             ],
             "my_role": "org_admin",
             "pending_count": 0,
             "project": {
-              "care_line": "oncology_epro",
+              "care_line": "dental",
               "department": {
-                "id": "dep_rh_zl",
-                "name": "肿瘤科"
+                "id": "dep_gm_et",
+                "name": "儿童口腔"
               },
-              "id": "prj_rh_epro",
-              "name": "化疗随访 C-194",
+              "id": "prj_gm_kids",
+              "name": "儿童口腔窝沟封闭",
               "org": {
-                "city": "上海",
-                "id": "org_renhe",
-                "kind": "hospital",
-                "name": "仁和医院"
+                "city": "北京",
+                "id": "org_gm",
+                "kind": "clinic",
+                "name": "冠美口腔"
               },
               "status": "active",
-              "template_code": "oncology_epro",
-              "template_name": "肿瘤随访 ePRO"
-            }
-          },
-          {
-            "can_approve": true,
-            "can_invite": true,
-            "can_invite_qr": true,
-            "care_team": [
-              {
-                "department": "全科医学科",
-                "id": "pr_he",
-                "name": "何蔚",
-                "role": "doctor",
-                "specialty": "全科医学、高血压",
-                "title": "副主任医师"
-              }
-            ],
-            "my_role": "org_admin",
-            "pending_count": 0,
-            "project": {
-              "care_line": "general",
-              "department": {
-                "id": "dep_rh_qk",
-                "name": "全科医学科"
-              },
-              "id": "prj_rh_gp",
-              "name": "家庭医生签约",
-              "org": {
-                "city": "上海",
-                "id": "org_renhe",
-                "kind": "hospital",
-                "name": "仁和医院"
-              },
-              "status": "active",
-              "template_code": "general",
-              "template_name": "家庭医生 · 全身健康"
+              "template_code": "dental",
+              "template_name": "口腔健康管理"
             }
           }
         ]
@@ -1770,18 +1928,18 @@
       },
       "method": "POST",
       "name": "org admin QR poster",
-      "path": "/projects/prj_rh_gp/invitations",
+      "path": "/projects/prj_gm_kids/invitations",
       "response": {
         "data": {
           "channel": "qr",
-          "expires_at": "2027-03-01T09:01:20Z",
+          "expires_at": "2027-03-01T09:01:23Z",
           "id": "inv_0022",
           "max_uses": null,
           "share": {
             "path": "/pages/invite/invite?t=000000000002f1e7b9c5",
             "scene": "t=000000000002f1e7b9c5",
-            "subtitle": "仁和医院 · 全科医学科",
-            "title": "仁和医院邀请您加入「家庭医生签约」"
+            "subtitle": "冠美口腔 · 儿童口腔",
+            "title": "冠美口腔邀请您加入「儿童口腔窝沟封闭」"
           },
           "token": "000000000002f1e7b9c5"
         }
@@ -1820,40 +1978,40 @@
           "channel": "qr",
           "intake": [
             {
-              "key": "conditions",
+              "key": "chief_concern",
               "kind": "select",
               "label": {
-                "en": "Long-term conditions",
-                "zh": "慢病情况"
+                "en": "Main concern",
+                "zh": "主要诉求"
               },
               "options": [
                 {
                   "label": {
-                    "en": "None",
-                    "zh": "无"
+                    "en": "Check-up",
+                    "zh": "定期检查"
                   },
-                  "value": "none"
+                  "value": "checkup"
                 },
                 {
                   "label": {
-                    "en": "Hypertension",
-                    "zh": "高血压"
+                    "en": "Pain or sensitivity",
+                    "zh": "牙痛 / 敏感"
                   },
-                  "value": "hypertension"
+                  "value": "pain"
                 },
                 {
                   "label": {
-                    "en": "Diabetes",
-                    "zh": "糖尿病"
+                    "en": "Orthodontics",
+                    "zh": "正畸咨询"
                   },
-                  "value": "diabetes"
+                  "value": "ortho"
                 },
                 {
                   "label": {
-                    "en": "Several",
-                    "zh": "多种慢病"
+                    "en": "Children's dental",
+                    "zh": "儿童口腔"
                   },
-                  "value": "multiple"
+                  "value": "child"
                 }
               ],
               "required": true
@@ -1866,10 +2024,19 @@
                 "zh": "过敏史"
               },
               "required": false
+            },
+            {
+              "key": "guardian_name",
+              "kind": "text",
+              "label": {
+                "en": "Guardian (minors)",
+                "zh": "监护人（未成年）"
+              },
+              "required": false
             }
           ],
           "invitee_name": "",
-          "inviter_name": "仁和医院管理员",
+          "inviter_name": "冠美口腔管理员",
           "mine": [
             {
               "person_id": "per_0006",
@@ -1940,22 +2107,22 @@
             }
           ],
           "project": {
-            "care_line": "general",
+            "care_line": "dental",
             "department": {
-              "id": "dep_rh_qk",
-              "name": "全科医学科"
+              "id": "dep_gm_et",
+              "name": "儿童口腔"
             },
-            "id": "prj_rh_gp",
-            "name": "家庭医生签约",
+            "id": "prj_gm_kids",
+            "name": "儿童口腔窝沟封闭",
             "org": {
-              "city": "上海",
-              "id": "org_renhe",
-              "kind": "hospital",
-              "name": "仁和医院"
+              "city": "北京",
+              "id": "org_gm",
+              "kind": "clinic",
+              "name": "冠美口腔"
             },
             "status": "active",
-            "template_code": "general",
-            "template_name": "家庭医生 · 全身健康"
+            "template_code": "dental",
+            "template_name": "口腔健康管理"
           },
           "reason": null,
           "valid": true
@@ -1966,7 +2133,8 @@
     {
       "body": {
         "intake": {
-          "conditions": "none"
+          "chief_concern": "child",
+          "guardian_name": "王丽"
         },
         "person_id": "per_0023"
       },
@@ -1976,13 +2144,14 @@
       "response": {
         "data": {
           "channel": "qr",
-          "created_at": "2026-12-01T09:01:30Z",
+          "created_at": "2026-12-01T09:01:33Z",
           "decided_at": null,
           "id": "req_0024",
           "intake": {
-            "conditions": "none"
+            "chief_concern": "child",
+            "guardian_name": "王丽"
           },
-          "inviter_name": "仁和医院管理员",
+          "inviter_name": "冠美口腔管理员",
           "note": "",
           "person": {
             "birth_date": "2017-09-01",
@@ -1993,22 +2162,22 @@
             "sex": "female"
           },
           "project": {
-            "care_line": "general",
+            "care_line": "dental",
             "department": {
-              "id": "dep_rh_qk",
-              "name": "全科医学科"
+              "id": "dep_gm_et",
+              "name": "儿童口腔"
             },
-            "id": "prj_rh_gp",
-            "name": "家庭医生签约",
+            "id": "prj_gm_kids",
+            "name": "儿童口腔窝沟封闭",
             "org": {
-              "city": "上海",
-              "id": "org_renhe",
-              "kind": "hospital",
-              "name": "仁和医院"
+              "city": "北京",
+              "id": "org_gm",
+              "kind": "clinic",
+              "name": "冠美口腔"
             },
             "status": "active",
-            "template_code": "general",
-            "template_name": "家庭医生 · 全身健康"
+            "template_code": "dental",
+            "template_name": "口腔健康管理"
           },
           "record": null,
           "status": "pending"
@@ -2033,7 +2202,7 @@
     },
     {
       "body": {
-        "reason": "请到全科门诊现场核验"
+        "reason": "请到儿童口腔门诊现场核验"
       },
       "method": "POST",
       "name": "reject",
@@ -2041,14 +2210,15 @@
       "response": {
         "data": {
           "channel": "qr",
-          "created_at": "2026-12-01T09:01:30Z",
-          "decided_at": "2026-12-01T09:01:34Z",
+          "created_at": "2026-12-01T09:01:33Z",
+          "decided_at": "2026-12-01T09:01:37Z",
           "id": "req_0024",
           "intake": {
-            "conditions": "none"
+            "chief_concern": "child",
+            "guardian_name": "王丽"
           },
-          "inviter_name": "仁和医院管理员",
-          "note": "请到全科门诊现场核验",
+          "inviter_name": "冠美口腔管理员",
+          "note": "请到儿童口腔门诊现场核验",
           "person": {
             "birth_date": "2017-09-01",
             "id": "per_0023",
@@ -2058,22 +2228,22 @@
             "sex": "female"
           },
           "project": {
-            "care_line": "general",
+            "care_line": "dental",
             "department": {
-              "id": "dep_rh_qk",
-              "name": "全科医学科"
+              "id": "dep_gm_et",
+              "name": "儿童口腔"
             },
-            "id": "prj_rh_gp",
-            "name": "家庭医生签约",
+            "id": "prj_gm_kids",
+            "name": "儿童口腔窝沟封闭",
             "org": {
-              "city": "上海",
-              "id": "org_renhe",
-              "kind": "hospital",
-              "name": "仁和医院"
+              "city": "北京",
+              "id": "org_gm",
+              "kind": "clinic",
+              "name": "冠美口腔"
             },
             "status": "active",
-            "template_code": "general",
-            "template_name": "家庭医生 · 全身健康"
+            "template_code": "dental",
+            "template_name": "口腔健康管理"
           },
           "record": null,
           "status": "rejected"
@@ -2084,7 +2254,8 @@
     {
       "body": {
         "intake": {
-          "conditions": "none"
+          "chief_concern": "child",
+          "guardian_name": "王丽"
         },
         "person_id": "per_0023"
       },
@@ -2094,13 +2265,14 @@
       "response": {
         "data": {
           "channel": "qr",
-          "created_at": "2026-12-01T09:01:38Z",
+          "created_at": "2026-12-01T09:01:41Z",
           "decided_at": null,
           "id": "req_0025",
           "intake": {
-            "conditions": "none"
+            "chief_concern": "child",
+            "guardian_name": "王丽"
           },
-          "inviter_name": "仁和医院管理员",
+          "inviter_name": "冠美口腔管理员",
           "note": "",
           "person": {
             "birth_date": "2017-09-01",
@@ -2111,22 +2283,22 @@
             "sex": "female"
           },
           "project": {
-            "care_line": "general",
+            "care_line": "dental",
             "department": {
-              "id": "dep_rh_qk",
-              "name": "全科医学科"
+              "id": "dep_gm_et",
+              "name": "儿童口腔"
             },
-            "id": "prj_rh_gp",
-            "name": "家庭医生签约",
+            "id": "prj_gm_kids",
+            "name": "儿童口腔窝沟封闭",
             "org": {
-              "city": "上海",
-              "id": "org_renhe",
-              "kind": "hospital",
-              "name": "仁和医院"
+              "city": "北京",
+              "id": "org_gm",
+              "kind": "clinic",
+              "name": "冠美口腔"
             },
             "status": "active",
-            "template_code": "general",
-            "template_name": "家庭医生 · 全身健康"
+            "template_code": "dental",
+            "template_name": "口腔健康管理"
           },
           "record": null,
           "status": "pending"
@@ -2136,18 +2308,18 @@
     },
     {
       "body": {
-        "code": "admin_mingde"
+        "code": "admin_cy"
       },
       "method": "POST",
-      "name": "login admin_mingde",
+      "name": "login admin_cy",
       "path": "/auth/dev",
       "response": {
         "data": {
-          "expires_at": "2026-12-31T09:01:40Z",
+          "expires_at": "2026-12-31T09:01:43Z",
           "me": {
             "account": {
-              "display_name": "明德学校管理员",
-              "id": "acc_admin_mingde",
+              "display_name": "本院管理员",
+              "id": "acc_admin_cy",
               "theme": "companion"
             },
             "missing_fields": [
@@ -2158,8 +2330,8 @@
             "persons": [
               {
                 "birth_date": "",
-                "id": "per_admin_mingde",
-                "name": "明德学校管理员",
+                "id": "per_admin_cy",
+                "name": "本院管理员",
                 "phone": "",
                 "relation": "self",
                 "sex": ""
@@ -2168,18 +2340,18 @@
             "profile_complete": false,
             "roles": [
               {
-                "org_id": "org_mingde",
-                "org_name": "明德实验学校",
+                "org_id": "org_cy",
+                "org_name": "朝阳医院本院",
                 "project_name": null,
                 "role": "org_admin",
-                "scope_id": "org_mingde",
+                "scope_id": "org_cy",
                 "scope_kind": "org"
               }
             ],
             "self_person": {
               "birth_date": "",
-              "id": "per_admin_mingde",
-              "name": "明德学校管理员",
+              "id": "per_admin_cy",
+              "name": "本院管理员",
               "phone": "",
               "relation": "self",
               "sex": ""
@@ -2193,7 +2365,7 @@
     {
       "body": null,
       "method": "POST",
-      "name": "school admin cannot approve hospital",
+      "name": "another org's admin cannot approve",
       "path": "/requests/req_0025/approve",
       "response": {
         "error": {
@@ -2205,7 +2377,7 @@
     },
     {
       "body": {
-        "practitioner_id": "pr_lin"
+        "practitioner_id": "pr_zhou"
       },
       "method": "POST",
       "name": "bad practitioner",
@@ -2220,7 +2392,7 @@
     },
     {
       "body": {
-        "practitioner_id": "pr_he"
+        "practitioner_id": "pr_gao"
       },
       "method": "POST",
       "name": "approve with doctor",
@@ -2228,13 +2400,14 @@
       "response": {
         "data": {
           "channel": "qr",
-          "created_at": "2026-12-01T09:01:38Z",
-          "decided_at": "2026-12-01T09:01:44Z",
+          "created_at": "2026-12-01T09:01:41Z",
+          "decided_at": "2026-12-01T09:01:47Z",
           "id": "req_0025",
           "intake": {
-            "conditions": "none"
+            "chief_concern": "child",
+            "guardian_name": "王丽"
           },
-          "inviter_name": "仁和医院管理员",
+          "inviter_name": "冠美口腔管理员",
           "note": "",
           "person": {
             "birth_date": "2017-09-01",
@@ -2245,30 +2418,30 @@
             "sex": "female"
           },
           "project": {
-            "care_line": "general",
+            "care_line": "dental",
             "department": {
-              "id": "dep_rh_qk",
-              "name": "全科医学科"
+              "id": "dep_gm_et",
+              "name": "儿童口腔"
             },
-            "id": "prj_rh_gp",
-            "name": "家庭医生签约",
+            "id": "prj_gm_kids",
+            "name": "儿童口腔窝沟封闭",
             "org": {
-              "city": "上海",
-              "id": "org_renhe",
-              "kind": "hospital",
-              "name": "仁和医院"
+              "city": "北京",
+              "id": "org_gm",
+              "kind": "clinic",
+              "name": "冠美口腔"
             },
             "status": "active",
-            "template_code": "general",
-            "template_name": "家庭医生 · 全身健康"
+            "template_code": "dental",
+            "template_name": "口腔健康管理"
           },
           "record": {
-            "created_at": "2026-12-01T09:01:44Z",
+            "created_at": "2026-12-01T09:01:47Z",
             "id": "rec_0028",
             "person_id": "per_0023",
-            "primary_practitioner_id": "pr_he",
-            "project_id": "prj_rh_gp",
-            "record_no": "RH-QK-2026-0001",
+            "primary_practitioner_id": "pr_gao",
+            "project_id": "prj_gm_kids",
+            "record_no": "GM-ET-2026-0001",
             "status": "active"
           },
           "status": "approved"
@@ -2288,39 +2461,39 @@
               "action": null,
               "care_team": [
                 {
-                  "department": "全科医学科",
-                  "id": "pr_he",
-                  "name": "何蔚",
+                  "department": "儿童口腔",
+                  "id": "pr_gao",
+                  "name": "高原",
                   "role": "doctor",
-                  "specialty": "全科医学、高血压",
-                  "title": "副主任医师"
+                  "specialty": "儿童口腔",
+                  "title": "医师"
                 }
               ],
               "project": {
-                "care_line": "general",
+                "care_line": "dental",
                 "department": {
-                  "id": "dep_rh_qk",
-                  "name": "全科医学科"
+                  "id": "dep_gm_et",
+                  "name": "儿童口腔"
                 },
-                "id": "prj_rh_gp",
-                "name": "家庭医生签约",
+                "id": "prj_gm_kids",
+                "name": "儿童口腔窝沟封闭",
                 "org": {
-                  "city": "上海",
-                  "id": "org_renhe",
-                  "kind": "hospital",
-                  "name": "仁和医院"
+                  "city": "北京",
+                  "id": "org_gm",
+                  "kind": "clinic",
+                  "name": "冠美口腔"
                 },
                 "status": "active",
-                "template_code": "general",
-                "template_name": "家庭医生 · 全身健康"
+                "template_code": "dental",
+                "template_name": "口腔健康管理"
               },
               "record": {
-                "created_at": "2026-12-01T09:01:44Z",
+                "created_at": "2026-12-01T09:01:47Z",
                 "id": "rec_0028",
                 "person_id": "per_0023",
-                "primary_practitioner_id": "pr_he",
-                "project_id": "prj_rh_gp",
-                "record_no": "RH-QK-2026-0001",
+                "primary_practitioner_id": "pr_gao",
+                "project_id": "prj_gm_kids",
+                "record_no": "GM-ET-2026-0001",
                 "status": "active"
               }
             }
@@ -2373,13 +2546,14 @@
         "data": [
           {
             "channel": "qr",
-            "created_at": "2026-12-01T09:01:38Z",
-            "decided_at": "2026-12-01T09:01:44Z",
+            "created_at": "2026-12-01T09:01:41Z",
+            "decided_at": "2026-12-01T09:01:47Z",
             "id": "req_0025",
             "intake": {
-              "conditions": "none"
+              "chief_concern": "child",
+              "guardian_name": "王丽"
             },
-            "inviter_name": "仁和医院管理员",
+            "inviter_name": "冠美口腔管理员",
             "note": "",
             "person": {
               "birth_date": "2017-09-01",
@@ -2390,44 +2564,45 @@
               "sex": "female"
             },
             "project": {
-              "care_line": "general",
+              "care_line": "dental",
               "department": {
-                "id": "dep_rh_qk",
-                "name": "全科医学科"
+                "id": "dep_gm_et",
+                "name": "儿童口腔"
               },
-              "id": "prj_rh_gp",
-              "name": "家庭医生签约",
+              "id": "prj_gm_kids",
+              "name": "儿童口腔窝沟封闭",
               "org": {
-                "city": "上海",
-                "id": "org_renhe",
-                "kind": "hospital",
-                "name": "仁和医院"
+                "city": "北京",
+                "id": "org_gm",
+                "kind": "clinic",
+                "name": "冠美口腔"
               },
               "status": "active",
-              "template_code": "general",
-              "template_name": "家庭医生 · 全身健康"
+              "template_code": "dental",
+              "template_name": "口腔健康管理"
             },
             "record": {
-              "created_at": "2026-12-01T09:01:44Z",
+              "created_at": "2026-12-01T09:01:47Z",
               "id": "rec_0028",
               "person_id": "per_0023",
-              "primary_practitioner_id": "pr_he",
-              "project_id": "prj_rh_gp",
-              "record_no": "RH-QK-2026-0001",
+              "primary_practitioner_id": "pr_gao",
+              "project_id": "prj_gm_kids",
+              "record_no": "GM-ET-2026-0001",
               "status": "active"
             },
             "status": "approved"
           },
           {
             "channel": "qr",
-            "created_at": "2026-12-01T09:01:30Z",
-            "decided_at": "2026-12-01T09:01:34Z",
+            "created_at": "2026-12-01T09:01:33Z",
+            "decided_at": "2026-12-01T09:01:37Z",
             "id": "req_0024",
             "intake": {
-              "conditions": "none"
+              "chief_concern": "child",
+              "guardian_name": "王丽"
             },
-            "inviter_name": "仁和医院管理员",
-            "note": "请到全科门诊现场核验",
+            "inviter_name": "冠美口腔管理员",
+            "note": "请到儿童口腔门诊现场核验",
             "person": {
               "birth_date": "2017-09-01",
               "id": "per_0023",
@@ -2437,30 +2612,30 @@
               "sex": "female"
             },
             "project": {
-              "care_line": "general",
+              "care_line": "dental",
               "department": {
-                "id": "dep_rh_qk",
-                "name": "全科医学科"
+                "id": "dep_gm_et",
+                "name": "儿童口腔"
               },
-              "id": "prj_rh_gp",
-              "name": "家庭医生签约",
+              "id": "prj_gm_kids",
+              "name": "儿童口腔窝沟封闭",
               "org": {
-                "city": "上海",
-                "id": "org_renhe",
-                "kind": "hospital",
-                "name": "仁和医院"
+                "city": "北京",
+                "id": "org_gm",
+                "kind": "clinic",
+                "name": "冠美口腔"
               },
               "status": "active",
-              "template_code": "general",
-              "template_name": "家庭医生 · 全身健康"
+              "template_code": "dental",
+              "template_name": "口腔健康管理"
             },
             "record": null,
             "status": "rejected"
           },
           {
             "channel": "card",
-            "created_at": "2026-12-01T09:00:51Z",
-            "decided_at": "2026-12-01T09:01:04Z",
+            "created_at": "2026-12-01T09:00:54Z",
+            "decided_at": "2026-12-01T09:01:07Z",
             "id": "req_0009",
             "intake": {
               "allergies": "青霉素",
@@ -2479,28 +2654,28 @@
             "project": {
               "care_line": "dental",
               "department": {
-                "id": "dep_rh_kq",
-                "name": "口腔科"
+                "id": "dep_gm_kq",
+                "name": "综合口腔"
               },
-              "id": "prj_rh_dental",
+              "id": "prj_gm_dental",
               "name": "口腔健康管理",
               "org": {
-                "city": "上海",
-                "id": "org_renhe",
-                "kind": "hospital",
-                "name": "仁和医院"
+                "city": "北京",
+                "id": "org_gm",
+                "kind": "clinic",
+                "name": "冠美口腔"
               },
               "status": "active",
               "template_code": "dental",
               "template_name": "口腔健康管理"
             },
             "record": {
-              "created_at": "2026-12-01T09:01:04Z",
+              "created_at": "2026-12-01T09:01:07Z",
               "id": "rec_0016",
               "person_id": "per_0006",
               "primary_practitioner_id": "pr_lin",
-              "project_id": "prj_rh_dental",
-              "record_no": "RH-KQ-2026-0001",
+              "project_id": "prj_gm_dental",
+              "record_no": "GM-KQ-2026-0001",
               "status": "active"
             },
             "status": "approved"
@@ -2513,42 +2688,38 @@
       "body": null,
       "method": "GET",
       "name": "directory",
-      "path": "/orgs/org_renhe/directory",
+      "path": "/orgs/org_gm/directory",
       "response": {
         "data": {
           "departments": [
             {
-              "id": "dep_rh_kq",
-              "name": "口腔科"
+              "id": "dep_gm_et",
+              "name": "儿童口腔"
             },
             {
-              "id": "dep_rh_qk",
-              "name": "全科医学科"
-            },
-            {
-              "id": "dep_rh_zl",
-              "name": "肿瘤科"
+              "id": "dep_gm_kq",
+              "name": "综合口腔"
             }
           ],
           "org": {
-            "city": "上海",
-            "id": "org_renhe",
-            "kind": "hospital",
-            "name": "仁和医院"
+            "city": "北京",
+            "id": "org_gm",
+            "kind": "clinic",
+            "name": "冠美口腔"
           },
           "projects": [
             {
               "care_team": [
                 {
-                  "department": "口腔科",
+                  "department": "综合口腔",
                   "id": "pr_lin",
                   "name": "林知远",
                   "role": "doctor",
-                  "specialty": "儿童口腔、牙周",
+                  "specialty": "牙周、修复",
                   "title": "主治医师"
                 },
                 {
-                  "department": "口腔科",
+                  "department": "综合口腔",
                   "id": "pr_wu",
                   "name": "吴清",
                   "role": "hygienist",
@@ -2559,16 +2730,16 @@
               "project": {
                 "care_line": "dental",
                 "department": {
-                  "id": "dep_rh_kq",
-                  "name": "口腔科"
+                  "id": "dep_gm_kq",
+                  "name": "综合口腔"
                 },
-                "id": "prj_rh_dental",
+                "id": "prj_gm_dental",
                 "name": "口腔健康管理",
                 "org": {
-                  "city": "上海",
-                  "id": "org_renhe",
-                  "kind": "hospital",
-                  "name": "仁和医院"
+                  "city": "北京",
+                  "id": "org_gm",
+                  "kind": "clinic",
+                  "name": "冠美口腔"
                 },
                 "status": "active",
                 "template_code": "dental",
@@ -2578,69 +2749,31 @@
             {
               "care_team": [
                 {
-                  "department": "肿瘤科",
-                  "id": "pr_zhou",
-                  "name": "周岚",
+                  "department": "儿童口腔",
+                  "id": "pr_gao",
+                  "name": "高原",
                   "role": "doctor",
-                  "specialty": "肿瘤内科",
-                  "title": "主任医师"
-                },
-                {
-                  "department": "肿瘤科",
-                  "id": "pr_xu",
-                  "name": "许宁",
-                  "role": "nurse",
-                  "specialty": "化疗随访",
-                  "title": "主管护师"
+                  "specialty": "儿童口腔",
+                  "title": "医师"
                 }
               ],
               "project": {
-                "care_line": "oncology_epro",
+                "care_line": "dental",
                 "department": {
-                  "id": "dep_rh_zl",
-                  "name": "肿瘤科"
+                  "id": "dep_gm_et",
+                  "name": "儿童口腔"
                 },
-                "id": "prj_rh_epro",
-                "name": "化疗随访 C-194",
+                "id": "prj_gm_kids",
+                "name": "儿童口腔窝沟封闭",
                 "org": {
-                  "city": "上海",
-                  "id": "org_renhe",
-                  "kind": "hospital",
-                  "name": "仁和医院"
+                  "city": "北京",
+                  "id": "org_gm",
+                  "kind": "clinic",
+                  "name": "冠美口腔"
                 },
                 "status": "active",
-                "template_code": "oncology_epro",
-                "template_name": "肿瘤随访 ePRO"
-              }
-            },
-            {
-              "care_team": [
-                {
-                  "department": "全科医学科",
-                  "id": "pr_he",
-                  "name": "何蔚",
-                  "role": "doctor",
-                  "specialty": "全科医学、高血压",
-                  "title": "副主任医师"
-                }
-              ],
-              "project": {
-                "care_line": "general",
-                "department": {
-                  "id": "dep_rh_qk",
-                  "name": "全科医学科"
-                },
-                "id": "prj_rh_gp",
-                "name": "家庭医生签约",
-                "org": {
-                  "city": "上海",
-                  "id": "org_renhe",
-                  "kind": "hospital",
-                  "name": "仁和医院"
-                },
-                "status": "active",
-                "template_code": "general",
-                "template_name": "家庭医生 · 全身健康"
+                "template_code": "dental",
+                "template_name": "口腔健康管理"
               }
             }
           ]
@@ -2711,6 +2844,760 @@
         }
       },
       "status": 401
+    },
+    {
+      "body": {
+        "code": "doctor_he"
+      },
+      "method": "POST",
+      "name": "login doctor_he",
+      "path": "/auth/dev",
+      "response": {
+        "data": {
+          "expires_at": "2026-12-31T09:01:52Z",
+          "me": {
+            "account": {
+              "display_name": "何蔚",
+              "id": "acc_doctor_he",
+              "theme": "companion"
+            },
+            "missing_fields": [
+              "sex",
+              "birth_date",
+              "phone"
+            ],
+            "persons": [
+              {
+                "birth_date": "",
+                "id": "per_doctor_he",
+                "name": "何蔚",
+                "phone": "",
+                "relation": "self",
+                "sex": ""
+              }
+            ],
+            "profile_complete": false,
+            "roles": [
+              {
+                "org_id": "org_cy",
+                "org_name": "朝阳医院本院",
+                "project_name": "试管婴儿全程随访",
+                "role": "staff",
+                "scope_id": "prj_cy_ivf",
+                "scope_kind": "project"
+              }
+            ],
+            "self_person": {
+              "birth_date": "",
+              "id": "per_doctor_he",
+              "name": "何蔚",
+              "phone": "",
+              "relation": "self",
+              "sex": ""
+            }
+          },
+          "token": "000000000002f1e7b9cd000000000002f1e7b9ce"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "channel": "card",
+        "invitee_name": "赵女士"
+      },
+      "method": "POST",
+      "name": "IVF doctor shares a card",
+      "path": "/projects/prj_cy_ivf/invitations",
+      "response": {
+        "data": {
+          "channel": "card",
+          "expires_at": "2026-12-08T09:01:54Z",
+          "id": "inv_0032",
+          "max_uses": 1,
+          "share": {
+            "path": "/pages/invite/invite?t=000000000002f1e7b9cf",
+            "scene": "t=000000000002f1e7b9cf",
+            "subtitle": "朝阳医院本院 · 生殖医学中心",
+            "title": "赵女士，何蔚副主任医师邀请您加入「试管婴儿全程随访」"
+          },
+          "token": "000000000002f1e7b9cf"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "code": "zhao"
+      },
+      "method": "POST",
+      "name": "login zhao",
+      "path": "/auth/dev",
+      "response": {
+        "data": {
+          "expires_at": "2026-12-31T09:01:58Z",
+          "me": {
+            "account": {
+              "display_name": "",
+              "id": "acc_0033",
+              "theme": "companion"
+            },
+            "missing_fields": [
+              "name",
+              "sex",
+              "birth_date",
+              "phone"
+            ],
+            "persons": [
+              {
+                "birth_date": "",
+                "id": "per_0034",
+                "name": "",
+                "phone": "",
+                "relation": "self",
+                "sex": ""
+              }
+            ],
+            "profile_complete": false,
+            "roles": [],
+            "self_person": {
+              "birth_date": "",
+              "id": "per_0034",
+              "name": "",
+              "phone": "",
+              "relation": "self",
+              "sex": ""
+            }
+          },
+          "token": "000000000002f1e7b9d3000000000002f1e7b9d4"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "birth_date": "1991-04-12",
+        "name": "赵晴",
+        "phone": "13600001234",
+        "sex": "female"
+      },
+      "method": "PUT",
+      "name": "IVF patient profile",
+      "path": "/me/profile",
+      "response": {
+        "data": {
+          "account": {
+            "display_name": "赵晴",
+            "id": "acc_0033",
+            "theme": "companion"
+          },
+          "missing_fields": [],
+          "persons": [
+            {
+              "birth_date": "1991-04-12",
+              "id": "per_0034",
+              "name": "赵晴",
+              "phone": "13600001234",
+              "relation": "self",
+              "sex": "female"
+            }
+          ],
+          "profile_complete": true,
+          "roles": [],
+          "self_person": {
+            "birth_date": "1991-04-12",
+            "id": "per_0034",
+            "name": "赵晴",
+            "phone": "13600001234",
+            "relation": "self",
+            "sex": "female"
+          }
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": null,
+      "method": "GET",
+      "name": "IVF invitation preview",
+      "path": "/invite/000000000002f1e7b9cf",
+      "response": {
+        "data": {
+          "channel": "card",
+          "intake": [
+            {
+              "key": "partner_name",
+              "kind": "text",
+              "label": {
+                "en": "Partner's name",
+                "zh": "配偶姓名"
+              },
+              "required": true
+            },
+            {
+              "key": "partner_phone",
+              "kind": "phone",
+              "label": {
+                "en": "Partner's mobile",
+                "zh": "配偶手机号"
+              },
+              "required": true
+            },
+            {
+              "key": "years_trying",
+              "kind": "select",
+              "label": {
+                "en": "Trying to conceive for",
+                "zh": "备孕时间"
+              },
+              "options": [
+                {
+                  "label": {
+                    "en": "Under 1 year",
+                    "zh": "不足 1 年"
+                  },
+                  "value": "lt1"
+                },
+                {
+                  "label": {
+                    "en": "1–2 years",
+                    "zh": "1–2 年"
+                  },
+                  "value": "1to2"
+                },
+                {
+                  "label": {
+                    "en": "2–5 years",
+                    "zh": "2–5 年"
+                  },
+                  "value": "2to5"
+                },
+                {
+                  "label": {
+                    "en": "Over 5 years",
+                    "zh": "5 年以上"
+                  },
+                  "value": "gt5"
+                }
+              ],
+              "required": true
+            },
+            {
+              "key": "referral_reason",
+              "kind": "select",
+              "label": {
+                "en": "Reason for referral",
+                "zh": "就诊原因"
+              },
+              "options": [
+                {
+                  "label": {
+                    "en": "Tubal factor",
+                    "zh": "输卵管因素"
+                  },
+                  "value": "tubal"
+                },
+                {
+                  "label": {
+                    "en": "Ovulation disorder",
+                    "zh": "排卵障碍"
+                  },
+                  "value": "ovulation"
+                },
+                {
+                  "label": {
+                    "en": "Male factor",
+                    "zh": "男方因素"
+                  },
+                  "value": "male"
+                },
+                {
+                  "label": {
+                    "en": "Endometriosis",
+                    "zh": "子宫内膜异位症"
+                  },
+                  "value": "endometriosis"
+                },
+                {
+                  "label": {
+                    "en": "Unexplained",
+                    "zh": "原因不明"
+                  },
+                  "value": "unexplained"
+                },
+                {
+                  "label": {
+                    "en": "Other",
+                    "zh": "其他"
+                  },
+                  "value": "other"
+                }
+              ],
+              "required": true
+            },
+            {
+              "key": "prior_cycles",
+              "kind": "select",
+              "label": {
+                "en": "Previous IVF cycles",
+                "zh": "既往试管周期"
+              },
+              "options": [
+                {
+                  "label": {
+                    "en": "None",
+                    "zh": "无"
+                  },
+                  "value": "0"
+                },
+                {
+                  "label": {
+                    "en": "1",
+                    "zh": "1 次"
+                  },
+                  "value": "1"
+                },
+                {
+                  "label": {
+                    "en": "2",
+                    "zh": "2 次"
+                  },
+                  "value": "2"
+                },
+                {
+                  "label": {
+                    "en": "3 or more",
+                    "zh": "3 次及以上"
+                  },
+                  "value": "3plus"
+                }
+              ],
+              "required": true
+            },
+            {
+              "key": "last_period",
+              "kind": "date",
+              "label": {
+                "en": "Last menstrual period",
+                "zh": "末次月经"
+              },
+              "required": false
+            },
+            {
+              "key": "documents",
+              "kind": "bool",
+              "label": {
+                "en": "Both partners' ID cards and marriage certificate ready for the first visit",
+                "zh": "已备齐夫妻双方身份证和结婚证，初诊时出示原件"
+              },
+              "required": true
+            },
+            {
+              "key": "consent",
+              "kind": "bool",
+              "label": {
+                "en": "I agree that the centre collects and uses this information for follow-up",
+                "zh": "同意生殖医学中心为随访收集和使用以上信息"
+              },
+              "required": true
+            }
+          ],
+          "invitee_name": "赵女士",
+          "inviter_name": "何蔚副主任医师",
+          "mine": [
+            {
+              "person_id": "per_0034",
+              "person_name": "赵晴",
+              "record": null,
+              "request": null
+            }
+          ],
+          "practitioner": {
+            "department": "生殖医学中心",
+            "id": "pr_he",
+            "name": "何蔚",
+            "role": "doctor",
+            "specialty": "辅助生殖、促排卵",
+            "title": "副主任医师"
+          },
+          "profile_fields": [
+            {
+              "key": "name",
+              "kind": "text",
+              "label": {
+                "en": "Name",
+                "zh": "姓名"
+              },
+              "required": true
+            },
+            {
+              "key": "sex",
+              "kind": "select",
+              "label": {
+                "en": "Sex",
+                "zh": "性别"
+              },
+              "options": [
+                {
+                  "label": {
+                    "en": "Female",
+                    "zh": "女"
+                  },
+                  "value": "female"
+                },
+                {
+                  "label": {
+                    "en": "Male",
+                    "zh": "男"
+                  },
+                  "value": "male"
+                }
+              ],
+              "required": true
+            },
+            {
+              "key": "birth_date",
+              "kind": "date",
+              "label": {
+                "en": "Date of birth",
+                "zh": "出生日期"
+              },
+              "required": true
+            },
+            {
+              "key": "phone",
+              "kind": "phone",
+              "label": {
+                "en": "Mobile",
+                "zh": "手机号"
+              },
+              "required": true
+            }
+          ],
+          "project": {
+            "care_line": "ivf",
+            "department": {
+              "id": "dep_cy_sz",
+              "name": "生殖医学中心"
+            },
+            "id": "prj_cy_ivf",
+            "name": "试管婴儿全程随访",
+            "org": {
+              "city": "北京",
+              "id": "org_cy",
+              "kind": "hospital",
+              "name": "朝阳医院本院"
+            },
+            "status": "active",
+            "template_code": "ivf",
+            "template_name": "辅助生殖（试管婴儿）"
+          },
+          "reason": null,
+          "valid": true
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "intake": {
+          "consent": "true",
+          "documents": "false",
+          "partner_name": "孙磊",
+          "partner_phone": "13600005678",
+          "prior_cycles": "0",
+          "referral_reason": "tubal",
+          "years_trying": "2to5"
+        }
+      },
+      "method": "POST",
+      "name": "IVF needs documents ready",
+      "path": "/invite/000000000002f1e7b9cf/accept",
+      "response": {
+        "error": {
+          "code": "bad_intake",
+          "message": "已备齐夫妻双方身份证和结婚证，初诊时出示原件填写有误"
+        }
+      },
+      "status": 400
+    },
+    {
+      "body": {
+        "intake": {
+          "consent": "true",
+          "documents": "true",
+          "partner_name": "孙磊",
+          "partner_phone": "13600005678",
+          "prior_cycles": "0",
+          "referral_reason": "tubal",
+          "years_trying": "2to5"
+        }
+      },
+      "method": "POST",
+      "name": "IVF request",
+      "path": "/invite/000000000002f1e7b9cf/accept",
+      "response": {
+        "data": {
+          "channel": "card",
+          "created_at": "2026-12-01T09:02:08Z",
+          "decided_at": null,
+          "id": "req_0037",
+          "intake": {
+            "consent": "true",
+            "documents": "true",
+            "partner_name": "孙磊",
+            "partner_phone": "13600005678",
+            "prior_cycles": "0",
+            "referral_reason": "tubal",
+            "years_trying": "2to5"
+          },
+          "inviter_name": "何蔚副主任医师",
+          "note": "",
+          "person": {
+            "birth_date": "1991-04-12",
+            "id": "per_0034",
+            "name": "赵晴",
+            "phone_masked": "136****1234",
+            "relation": "self",
+            "sex": "female"
+          },
+          "project": {
+            "care_line": "ivf",
+            "department": {
+              "id": "dep_cy_sz",
+              "name": "生殖医学中心"
+            },
+            "id": "prj_cy_ivf",
+            "name": "试管婴儿全程随访",
+            "org": {
+              "city": "北京",
+              "id": "org_cy",
+              "kind": "hospital",
+              "name": "朝阳医院本院"
+            },
+            "status": "active",
+            "template_code": "ivf",
+            "template_name": "辅助生殖（试管婴儿）"
+          },
+          "record": null,
+          "status": "pending"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "code": "admin_cy"
+      },
+      "method": "POST",
+      "name": "login admin_cy",
+      "path": "/auth/dev",
+      "response": {
+        "data": {
+          "expires_at": "2026-12-31T09:02:10Z",
+          "me": {
+            "account": {
+              "display_name": "本院管理员",
+              "id": "acc_admin_cy",
+              "theme": "companion"
+            },
+            "missing_fields": [
+              "sex",
+              "birth_date",
+              "phone"
+            ],
+            "persons": [
+              {
+                "birth_date": "",
+                "id": "per_admin_cy",
+                "name": "本院管理员",
+                "phone": "",
+                "relation": "self",
+                "sex": ""
+              }
+            ],
+            "profile_complete": false,
+            "roles": [
+              {
+                "org_id": "org_cy",
+                "org_name": "朝阳医院本院",
+                "project_name": null,
+                "role": "org_admin",
+                "scope_id": "org_cy",
+                "scope_kind": "org"
+              }
+            ],
+            "self_person": {
+              "birth_date": "",
+              "id": "per_admin_cy",
+              "name": "本院管理员",
+              "phone": "",
+              "relation": "self",
+              "sex": ""
+            }
+          },
+          "token": "000000000002f1e7b9d6000000000002f1e7b9d7"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": {},
+      "method": "POST",
+      "name": "IVF 建档",
+      "path": "/requests/req_0037/approve",
+      "response": {
+        "data": {
+          "channel": "card",
+          "created_at": "2026-12-01T09:02:08Z",
+          "decided_at": "2026-12-01T09:02:12Z",
+          "id": "req_0037",
+          "intake": {
+            "consent": "true",
+            "documents": "true",
+            "partner_name": "孙磊",
+            "partner_phone": "13600005678",
+            "prior_cycles": "0",
+            "referral_reason": "tubal",
+            "years_trying": "2to5"
+          },
+          "inviter_name": "何蔚副主任医师",
+          "note": "",
+          "person": {
+            "birth_date": "1991-04-12",
+            "id": "per_0034",
+            "name": "赵晴",
+            "phone_masked": "136****1234",
+            "relation": "self",
+            "sex": "female"
+          },
+          "project": {
+            "care_line": "ivf",
+            "department": {
+              "id": "dep_cy_sz",
+              "name": "生殖医学中心"
+            },
+            "id": "prj_cy_ivf",
+            "name": "试管婴儿全程随访",
+            "org": {
+              "city": "北京",
+              "id": "org_cy",
+              "kind": "hospital",
+              "name": "朝阳医院本院"
+            },
+            "status": "active",
+            "template_code": "ivf",
+            "template_name": "辅助生殖（试管婴儿）"
+          },
+          "record": {
+            "created_at": "2026-12-01T09:02:12Z",
+            "id": "rec_0040",
+            "person_id": "per_0034",
+            "primary_practitioner_id": "pr_he",
+            "project_id": "prj_cy_ivf",
+            "record_no": "CY-SZ-2026-0001",
+            "status": "active"
+          },
+          "status": "approved"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": null,
+      "method": "GET",
+      "name": "IVF home",
+      "path": "/home",
+      "response": {
+        "data": {
+          "care": [
+            {
+              "action": null,
+              "care_team": [
+                {
+                  "department": "生殖医学中心",
+                  "id": "pr_he",
+                  "name": "何蔚",
+                  "role": "doctor",
+                  "specialty": "辅助生殖、促排卵",
+                  "title": "副主任医师"
+                },
+                {
+                  "department": "生殖医学中心",
+                  "id": "pr_song",
+                  "name": "宋悦",
+                  "role": "nurse",
+                  "specialty": "试管婴儿随访",
+                  "title": "主管护师"
+                },
+                {
+                  "department": "生殖医学中心",
+                  "id": "pr_tang",
+                  "name": "唐敏",
+                  "role": "embryologist",
+                  "specialty": "胚胎实验室",
+                  "title": "胚胎师"
+                }
+              ],
+              "project": {
+                "care_line": "ivf",
+                "department": {
+                  "id": "dep_cy_sz",
+                  "name": "生殖医学中心"
+                },
+                "id": "prj_cy_ivf",
+                "name": "试管婴儿全程随访",
+                "org": {
+                  "city": "北京",
+                  "id": "org_cy",
+                  "kind": "hospital",
+                  "name": "朝阳医院本院"
+                },
+                "status": "active",
+                "template_code": "ivf",
+                "template_name": "辅助生殖（试管婴儿）"
+              },
+              "record": {
+                "created_at": "2026-12-01T09:02:12Z",
+                "id": "rec_0040",
+                "person_id": "per_0034",
+                "primary_practitioner_id": "pr_he",
+                "project_id": "prj_cy_ivf",
+                "record_no": "CY-SZ-2026-0001",
+                "status": "active"
+              }
+            }
+          ],
+          "is_staff": false,
+          "pending": [],
+          "person": {
+            "birth_date": "1991-04-12",
+            "id": "per_0034",
+            "name": "赵晴",
+            "phone": "13600001234",
+            "relation": "self",
+            "sex": "female"
+          },
+          "persons": [
+            {
+              "birth_date": "1991-04-12",
+              "id": "per_0034",
+              "name": "赵晴",
+              "phone_masked": "136****1234",
+              "relation": "self",
+              "sex": "female"
+            }
+          ],
+          "profile_complete": true,
+          "status": {
+            "headline": "还没有健康记录，先记一次血压或体重吧",
+            "level": "unknown",
+            "readings": []
+          },
+          "theme": "companion"
+        }
+      },
+      "status": 200
     }
   ],
   "generated_by": "api/tests/flow.rs"
