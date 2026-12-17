@@ -88,3 +88,13 @@ test("themes match the portal personas", () => {
   }
   assert.match(themeStyle("almanac"), /--fs:36rpx/)
 })
+
+test("scanning: web sign-in codes and invitation posters", async () => {
+  const { scanTarget, validPin } = await import("../miniprogram/lib/view.ts")
+  assert.deepEqual(scanTarget("careconnect:login:0123456789abcdef0123"), { kind: "login", id: "0123456789abcdef0123" })
+  assert.equal(scanTarget("careconnect:login:../../x"), null)
+  assert.deepEqual(scanTarget("", "pages/invite/invite?scene=t%3D00c0ffee00000000c3a1"), { kind: "invite", token: "00c0ffee00000000c3a1" })
+  assert.deepEqual(scanTarget("https://example.com/x?t=00c0ffee00000000c3a1"), { kind: "invite", token: "00c0ffee00000000c3a1" })
+  assert.equal(scanTarget("https://example.com/"), null)
+  assert.ok(validPin("246810") && !validPin("2468") && !validPin("abcdef"))
+})

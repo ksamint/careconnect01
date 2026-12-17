@@ -84,6 +84,8 @@ export interface Diary {
   can_submit: boolean
 }
 
+export interface ReviseResult { revision_id: string; changes: { item: string; from: number | null; to: number | null }[] }
+export interface VerifyResult { verified: boolean; mismatches: string[] }
 export interface SubmitResult { submission: SubmissionBrief; duplicate: boolean; safety: string | null }
 export interface Draft { key: string; data: unknown; updated_at: string }
 
@@ -363,6 +365,20 @@ export function cohortItems(c: Cohort, ins: Instrument): CohortItem[] {
       line,
     }
   })
+}
+
+// ---- staff revisions and double entry ------------------------------------------
+
+/** "疼痛 7 → 5" lines for a saved revision. */
+export function changeLines(ins: Instrument, changes: ReviseResult["changes"]): string[] {
+  const label = (id: string) => ins.items.find(i => i.id === id)?.label.zh ?? id
+  const v = (x: number | null) => (x === null ? "未答" : String(x))
+  return changes.map(c => `${label(c.item)}：${v(c.from)} → ${v(c.to)}`)
+}
+
+/** Items where the second person's entry differs from the stored answers. */
+export function mismatchLines(ins: Instrument, ids: string[]): string[] {
+  return ids.map(id => ins.items.find(i => i.id === id)?.label.zh ?? id)
 }
 
 // ---- study settings (shared by the mini-program and the web console) ------------

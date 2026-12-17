@@ -1,12 +1,15 @@
 // 症状记录 (oncology symptom self-report). Rewrite of the h5 study page
 // `/patient/assessment` (SurveyRunner): overview of due and past visits, then one
 // item per screen with 0–10 buttons, autosaved drafts, a review list and submit.
-// Staff open it with `staff=1&cycle=&visit=` to enter a paper or phone form.
+// Staff open it with `staff=1&cycle=&visit=` to enter a paper or phone form, with
+// `action=revise&submission=` to correct answers (prefilled; reason and signature
+// PIN), or `action=verify&submission=` for a second person's blind re-entry.
 
 import { ApiFailure, api, ensureLogin, epro, instrument, toast } from "../../lib/api"
 import { themeStyle } from "../../lib/view"
 import type { SubmitBody } from "../../lib/api"
-import { ALERT_TEXT, answer, diaryModel, emptyResponses, itemScreen, localAlert, restoreDraft, reviewRows, visitTitle } from "../../lib/epro"
+import { ALERT_TEXT, answer, changeLines, diaryModel, emptyResponses, itemScreen, localAlert, mismatchLines, restoreDraft, reviewRows, visitTitle } from "../../lib/epro"
+import { validPin } from "../../lib/view"
 import type { DiaryModel, Instrument, ItemScreen, RunnerState } from "../../lib/epro"
 
 type Mode = "overview" | "run" | "review" | "done"
@@ -35,10 +38,16 @@ Page({
     missing: 0,
     busy: false,
     result: null as { alert: string; tone: string; safety: string; answered: string } | null,
+    action: "" as "" | "revise" | "verify",
+    submission: "",
+    reason: "",
+    pin: "",
+    outcome: null as { title: string; tone: string; lines: string[] } | null,
   },
 
   onLoad(options: Record<string, string | undefined>) {
-    this.setData({ record: options.record ?? "", staff: options.staff === "1" })
+    const action = options.action === "revise" || options.action === "verify" ? options.action : ""
+    this.setData({ record: options.record ?? "", staff: options.staff === "1", action, submission: options.submission ?? "" })
     if (options.staff === "1" && options.cycle && options.visit) {
       this.pendingStaffTarget = { cycleNo: Number(options.cycle), label: options.visit }
     }
@@ -56,11 +65,14 @@ Page({
       const [i, diary, me] = await Promise.all([instrument(), epro.diary(this.data.record), api.me()])
       ins = i
       this.setData({ loading: false, error: "", model: diaryModel(diary, i), style: themeStyle(me.account.theme) })
-      wx.setNavigationBarTitle({ title: this.data.staff ? `代录 · ${diary.code}` : "症状记录" })
+      const verb = this.data.action === "revise" ? "修订" : this.data.action === "verify" ? "双人核对" : "代录"
+      wx.setNavigationBarTitle({ title: this.data.staff ? `${verb} · ${diary.code}` : "症状记录" })
       const t = this.pendingStaffTarget
       if (t) {
         this.pendingStaffTarget = null
-        await this.begin({ cycleNo: t.cycleNo, label: t.label, key: `${diary.record_id}:${t.cycleNo}:${t.label}`, title: visitTitle(t.cycleNo, t.label, i) })
+        const tt = { cycleNo: t.cycleNo, label: t.label, key: `${diary.record_id}:${t.cycleNo}:${t.label}`, title: visitTitle(t.cycleNo, t.label, i) }
+        if (this.data.action) await this.beginStaffAction(tt)
+        else await this.begin(tt)
       }
     } catch (e) {
       this.setData({ loading: false, error: e instanceof Error ? e.message : String(e) })
@@ -89,6 +101,55 @@ Page({
     this.show()
   },
 
+  /** Revise starts on the review list with the current answers; verify starts blank. No drafts. */
+  async beginStaffAction(t: Target) {
+    if (!ins) return
+    target = t
+    if (this.data.action === "revise") {
+      const d = await epro.detail(this.data.record)
+      const s = d.submissions.find(x => x.id === this.data.submission)
+      if (!s) {
+        this.setData({ error: "找不到这次提交" })
+        return
+      }
+      runner = { index: ins.items.length, responses: { ...s.responses }, startedAt: new Date().toISOString() }
+    } else {
+      runner = { index: 0, responses: emptyResponses(ins), startedAt: new Date().toISOString() }
+    }
+    this.show()
+  },
+
+  onField(e: WechatMiniprogram.Input) {
+    this.setData({ [String(e.currentTarget.dataset.key)]: e.detail.value })
+  },
+
+  async submitStaffAction() {
+    if (!ins || !runner || this.data.busy) return
+    const id = this.data.submission
+    if (this.data.action === "revise") {
+      if (!this.data.reason.trim()) return toast("请填写修订原因")
+      if (!validPin(this.data.pin)) return toast("请输入 6 位签名密码")
+    }
+    this.setData({ busy: true })
+    try {
+      let outcome: { title: string; tone: string; lines: string[] }
+      if (this.data.action === "revise") {
+        const r = await epro.revise(id, { responses: runner.responses, reason: this.data.reason.trim(), signature_pin: this.data.pin })
+        outcome = { title: r.changes.length ? "修订已保存" : "没有改动", tone: "good", lines: changeLines(ins, r.changes) }
+      } else {
+        const r = await epro.verify(id, runner.responses)
+        outcome = r.verified
+          ? { title: "核对一致", tone: "good", lines: ["两次录入完全一致，已标记为已核对。"] }
+          : { title: "核对不一致", tone: "bad", lines: [`以下 ${r.mismatches.length} 题与原录入不同，请对照纸质问卷后修订：`, ...mismatchLines(ins, r.mismatches)] }
+      }
+      runner = null
+      this.setData({ busy: false, pin: "", mode: "done", outcome })
+    } catch (e) {
+      this.setData({ busy: false, pin: "" })
+      toast(e)
+    }
+  },
+
   show() {
     if (!ins || !runner || !target) return
     const screen = itemScreen(ins, runner)
@@ -101,7 +162,7 @@ Page({
   },
 
   save() {
-    if (!runner || !target) return
+    if (!runner || !target || this.data.action) return
     epro.saveDraft(target.key, runner).catch(() => undefined)
   },
 
@@ -133,6 +194,10 @@ Page({
   },
 
   leave() {
+    if (this.data.action) {
+      wx.navigateBack()
+      return
+    }
     this.setData({ mode: "overview", screen: null })
     this.load()
   },
@@ -182,7 +247,7 @@ Page({
   },
 
   finish() {
-    this.setData({ mode: "overview", result: null })
+    this.setData({ mode: "overview", result: null, outcome: null })
     if (this.data.staff) wx.navigateBack()
     else this.load()
   },

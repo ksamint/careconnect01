@@ -5,10 +5,10 @@ import { SHAPES, check } from "./guards"
 import type { ShapeName } from "./guards"
 import type {
   AccountView, HomeView, InvitationCreated, InvitationPreview, ManagedProject, MeView, PersonView, Reading,
-  RequestView, Session, Templates, Theme,
+  RequestView, Session, Templates, Theme, TicketView,
 } from "./types"
 import type {
-  ActionType, Channel, Cohort, ContactView, Diary, Draft, Instrument, MissedView, ParticipantDetail, Responses, SubmitResult, ActionView,
+  ActionType, Channel, Cohort, ContactView, Diary, Draft, Instrument, MissedView, ParticipantDetail, Responses, ReviseResult, SubmitResult, ActionView, VerifyResult,
 } from "./epro"
 
 const SESSION_KEY = "careconnect:session"
@@ -151,6 +151,10 @@ export const api = {
   approve: (id: string, practitionerId?: string) =>
     request<RequestView>("POST", `/requests/${q(id)}/approve`, "request", practitionerId ? { practitioner_id: practitionerId } : {}),
   reject: (id: string, reason: string) => request<RequestView>("POST", `/requests/${q(id)}/reject`, "request", { reason }),
+  /** Web portal sign-in: the browser's QR code was scanned here. */
+  webScan: (id: string) => request<TicketView>("POST", `/auth/tickets/${q(id)}/scan`, "ticketView"),
+  webApprove: (id: string) => request<TicketView>("POST", `/auth/tickets/${q(id)}/approve`, "ticketView"),
+  webDeny: (id: string) => request<TicketView>("POST", `/auth/tickets/${q(id)}/deny`, "ticketView"),
 }
 
 let instrumentCache: Instrument | null = null
@@ -189,6 +193,12 @@ export const epro = {
     request<MissedView>("POST", `/epro/records/${q(record)}/missed`, "missed", body),
   action: (submission: string, body: { type: ActionType; notes: string; follow_up: boolean }) =>
     request<ActionView>("POST", `/epro/submissions/${q(submission)}/actions`, "action", body),
+  revise: (submission: string, body: { responses: Responses; reason: string; signature_pin: string }) =>
+    request<ReviseResult>("POST", `/epro/submissions/${q(submission)}/revise`, "revise", body),
+  verify: (submission: string, responses: Responses) =>
+    request<VerifyResult>("POST", `/epro/submissions/${q(submission)}/verify`, "verify", { responses }),
+  setPin: (current: string, next: string) => request<unknown>("PUT", "/epro/me/pin", "ok", { current_pin: current, new_pin: next }),
+  hide: (record: string, reason: string) => request<unknown>("POST", `/epro/records/${q(record)}/hide`, "hidden", { reason }),
 }
 
 /** Mini-program code image for a QR poster, written to a local file for preview, save or print. */

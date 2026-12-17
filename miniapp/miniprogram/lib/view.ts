@@ -200,6 +200,26 @@ export function staffProjects(list: ManagedProject[]): { id: string; title: stri
   }))
 }
 
+// ---- scanning ------------------------------------------------------------------
+
+export type ScanTarget = { kind: "login"; id: string } | { kind: "invite"; token: string }
+
+/**
+ * What a scanned code means. The web portal's sign-in QR carries
+ * `careconnect:login:<20 hex>`; invitation posters carry a mini-program path with
+ * `t=` or `scene=t%3D`.
+ */
+export function scanTarget(result: string, path = ""): ScanTarget | null {
+  const login = /^careconnect:login:([0-9a-f]{20})$/.exec(result.trim())
+  if (login?.[1]) return { kind: "login", id: login[1] }
+  const m = /[?&](?:t|scene)=([^&]+)/.exec(path || result)
+  if (!m) return null
+  const token = decodeURIComponent(m[1] ?? "").replace(/^t=/, "")
+  return TOKEN.test(token) ? { kind: "invite", token } : null
+}
+
+export const validPin = (s: string): boolean => /^\d{6}$/.test(s)
+
 // ---- invitation entry ------------------------------------------------------
 
 const TOKEN = /^[0-9a-f]{20}$/

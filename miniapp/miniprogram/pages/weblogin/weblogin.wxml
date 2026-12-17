@@ -1,0 +1,27 @@
+<view class="page" style="{{style}}">
+  <view wx:if="{{loading}}" class="empty">正在确认…</view>
+  <view wx:elif="{{error}}" class="card"><view>{{error}}</view><button class="btn small" bindtap="close">返回</button></view>
+
+  <block wx:elif="{{state === 'confirm'}}">
+    <view class="card center">
+      <view class="icon">💻</view>
+      <view class="h1">在电脑上登录 CareConnect？</view>
+      <view class="sub">{{device}} · {{asked}} 发起</view>
+      <view class="banner tone-warn">请确认是你本人刚刚在电脑上打开的登录页。如果是别人发来的二维码，请点「不是我」。</view>
+      <button class="btn" disabled="{{busy}}" bindtap="approve">确认登录（{{name}}）</button>
+      <button class="btn ghost" style="margin-top:16rpx" bindtap="deny">不是我，取消</button>
+    </view>
+  </block>
+
+  <view wx:elif="{{state === 'approved'}}" class="card center">
+    <view class="h1">已登录</view>
+    <view class="sub">请回到电脑继续。网页登录 12 小时后需要重新扫码。</view>
+    <button class="btn" bindtap="close">完成</button>
+  </view>
+
+  <view wx:else class="card center">
+    <view class="h1">已取消</view>
+    <view class="sub">电脑上的二维码已失效。</view>
+    <button class="btn ghost" bindtap="close">返回</button>
+  </view>
+</view>

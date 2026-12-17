@@ -53,8 +53,24 @@
         <text>{{item.label}}</text><text class="{{item.missing ? 'req' : ''}}">{{item.text}} ›</text>
       </view>
     </view>
-    <button class="btn" disabled="{{busy}}" bindtap="submit">{{staff ? '提交代录' : '提交'}}</button>
-    <button class="btn ghost small" style="margin-top:16rpx" bindtap="leave">稍后再填</button>
+    <block wx:if="{{action === 'revise'}}">
+      <view class="card">
+        <view class="field"><view class="label">修订原因（记入审计）</view><input value="{{reason}}" data-key="reason" bindinput="onField" placeholder="如：对照纸质问卷，第 3 题录入错误" /></view>
+        <view class="field"><view class="label">签名密码</view><input password type="number" maxlength="6" value="{{pin}}" data-key="pin" bindinput="onField" /></view>
+      </view>
+      <button class="btn" disabled="{{busy}}" bindtap="submitStaffAction">保存修订</button>
+    </block>
+    <button wx:elif="{{action === 'verify'}}" class="btn" disabled="{{busy}}" bindtap="submitStaffAction">提交核对</button>
+    <button wx:else class="btn" disabled="{{busy}}" bindtap="submit">{{staff ? '提交代录' : '提交'}}</button>
+    <button class="btn ghost small" style="margin-top:16rpx" bindtap="leave">{{action ? '放弃' : '稍后再填'}}</button>
+  </block>
+
+  <block wx:elif="{{mode === 'done' && outcome}}">
+    <view class="card">
+      <view class="h1">{{outcome.title}}</view>
+      <view wx:for="{{outcome.lines}}" wx:key="*this" class="{{index === 0 && outcome.tone === 'bad' ? 'banner tone-bad' : 'sub'}}">{{item}}</view>
+    </view>
+    <button class="btn" bindtap="finish">完成</button>
   </block>
 
   <block wx:elif="{{mode === 'done' && result}}">

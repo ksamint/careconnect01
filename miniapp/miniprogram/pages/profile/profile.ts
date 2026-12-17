@@ -1,7 +1,8 @@
 // Self profile, family members and theme.
 
 import { api, ensureLogin, logout, toast } from "../../lib/api"
-import { RELATION_LABEL, THEMES, THEME_ORDER, profileError, themeStyle } from "../../lib/view"
+import { RELATION_LABEL, THEMES, THEME_ORDER, profileError, themeStyle, validPin } from "../../lib/view"
+import { epro } from "../../lib/api"
 import type { Theme } from "../../lib/types"
 
 const today = () => new Date().toISOString().slice(0, 10)
@@ -20,6 +21,8 @@ Page({
     adding: false,
     draft: { relation: "child", name: "", sex: "", birth_date: "" },
     roles: [] as { label: string }[],
+    canSign: false,
+    pin: { current: "", next: "", again: "" },
   },
 
   onLoad(options: Record<string, string | undefined>) {
@@ -37,6 +40,7 @@ Page({
         theme: me.account.theme,
         profile: { name: p.name, sex: p.sex, birth_date: p.birth_date, phone: p.phone },
         family: me.persons.filter(x => x.relation !== "self").map(x => ({ id: x.id, name: x.name, relation: RELATION_LABEL[x.relation] ?? "" })),
+        canSign: me.roles.some(r => r.role !== "researcher"),
         roles: me.roles.map(r => ({ label: `${r.org_name}${r.project_name ? ` · ${r.project_name}` : ""}（${r.role === "org_admin" ? "机构管理员" : r.role === "project_admin" ? "项目管理员" : "医护"}）` })),
       })
     } catch (e) {
@@ -69,6 +73,24 @@ Page({
       this.setData({ theme, style: themeStyle(theme) })
     } catch (err) {
       toast(err)
+    }
+  },
+
+  onPin(e: WechatMiniprogram.Input) {
+    this.setData({ [`pin.${String(e.currentTarget.dataset.key)}`]: e.detail.value })
+  },
+
+  /** Signature PIN: re-entered for revisions, study settings and real enrolment. */
+  async savePin() {
+    const { current, next, again } = this.data.pin
+    if (!validPin(next)) return toast("签名密码须为 6 位数字")
+    if (next !== again) return toast("两次输入的新密码不一致")
+    try {
+      await epro.setPin(current, next)
+      this.setData({ pin: { current: "", next: "", again: "" } })
+      wx.showToast({ title: "签名密码已保存", icon: "success" })
+    } catch (e) {
+      toast(e)
     }
   },
 

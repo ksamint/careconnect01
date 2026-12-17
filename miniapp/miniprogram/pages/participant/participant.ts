@@ -1,8 +1,9 @@
 // 受试者详情 (staff): visits by cycle, answers with revisions and verification,
 // alerts to act on, contacts and missed visits. Actions here: schedule the next
 // cycle, enter a paper/phone form, log a contact, mark a visit missed, record
-// what was done about an alert, withdraw. Revise, double-entry verification and
-// study configuration need the signature PIN and stay on the API for now.
+// what was done about an alert, withdraw; revise answers (signature PIN), a second
+// person's blind re-entry of paper and phone forms, and (admins) hide from the list.
+// Study settings live in the web console.
 
 import { ensureLogin, epro, api, instrument, toast } from "../../lib/api"
 import { ACTION_TEXT, ALERT_TEXT, CHANNEL_TEXT, MODE_TEXT, VISIT_STATUS_TEXT, visitTitle } from "../../lib/epro"
@@ -37,7 +38,8 @@ Page({
     style: themeStyle("companion"),
     record: "",
     head: null as null | { name: string; code: string; recordNo: string; demo: boolean; status: string; consent: string; completeness: string },
-    cycles: [] as { no: number; date: string; rdi: string; visits: { key: string; label: string; status: string; tone: string; when: string; sub: string; alert: string; alertTone: string; subId: string; canEnter: boolean; contacts: number }[] }[],
+    cycles: [] as { no: number; date: string; rdi: string; visits: { key: string; label: string; status: string; tone: string; when: string; sub: string; alert: string; alertTone: string; subId: string; canEnter: boolean; canVerify: boolean; contacts: number }[] }[],
+    isAdmin: false,
     alerts: [] as { id: string; title: string; alert: string; tone: string; top: string }[],
     log: [] as { key: string; text: string; sub: string }[],
     withdrawn: false,
@@ -88,6 +90,7 @@ Page({
             alertTone: s ? ALERT_TEXT[s.alert].tone : "muted",
             subId: s?.id ?? "",
             canEnter: !s && v.status !== "upcoming" && d.diary.can_submit,
+            canVerify: !!s && s.mode !== "electronic" && !s.verified,
             contacts: v.contacts,
           }
         }),
@@ -125,7 +128,27 @@ Page({
       alerts,
       log,
       withdrawn: d.diary.status === "withdrawn",
+      isAdmin: d.my_role === "admin",
     })
+  },
+
+  /** Revise (prefilled, reason + PIN) or verify (blind re-entry) one submission. */
+  subAction(e: WechatMiniprogram.BaseEvent) {
+    const { id, key, action } = e.currentTarget.dataset as { id: string; key: string; action: "revise" | "verify" }
+    const [cycle, visit] = key.split(":")
+    wx.navigateTo({ url: `/pages/epro/epro?record=${this.data.record}&staff=1&action=${action}&submission=${id}&cycle=${cycle}&visit=${visit}` })
+  },
+
+  async hide() {
+    const reason = await ask("从随访名单中隐藏", "原因（记入审计，可在网页工作台恢复）")
+    if (!reason) return
+    try {
+      await epro.hide(this.data.record, reason)
+      wx.showToast({ title: "已隐藏", icon: "success" })
+      wx.navigateBack()
+    } catch (e) {
+      toast(e)
+    }
   },
 
   async addCycle() {
