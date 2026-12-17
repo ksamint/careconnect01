@@ -94,7 +94,9 @@ The page is styled with the account's theme. The four persona themes reuse the p
 
 | Component | Path | Language | Notes |
 |---|---|---|---|
-| API server: orgs, templates, invitations, 建档, home | `api/` | **Rust** (axum 0.8, rusqlite, SQLite WAL) | One binary: `serve`, `seed-demo`, `grant`, `backup` |
+| API server: orgs, templates, invitations, 建档, home | `api/` | **Rust** (axum 0.8, rusqlite, SQLite WAL) | One binary: `serve`, `seed-demo`, `grant`, `set-password`, `backup` |
+| Web sign-in | `api/src/webauth.rs` | **Rust** | Scan-to-sign-in tickets; staff passwords; see §8 |
+| Web portal (users and admins) | `web/` | **TypeScript (strict)**, Vite, no framework | Served by the API from `WEB_DIR` on the same origin; shares `miniapp/miniprogram/lib/{types,guards,view,epro}.ts` |
 | Template catalog | `ontology/templates.json` | JSON data | Compiled into the server; read by the TS clients |
 | WeChat mini-program | `miniapp/` | **TypeScript (strict)**, native WXML/WXSS | Compiled by the developer tools' TypeScript plugin; no `.js` in the source |
 | API contract | `api/src/model.rs` ↔ `miniapp/miniprogram/lib/types.ts` + `guards.ts` | Rust / TS | The golden file `api/tests/golden/flow.json` is replayed by the TS test |
@@ -183,7 +185,8 @@ It is not literally daily. Patients rate 19 items for the past 24 hours, on 0–
 
 ## 7. Not done yet
 
-- **ePRO screens.** Revise, double-entry verification, study configuration, the checklist and setting the signature PIN work in the API and are tested. They have no mini-program screens yet.
+- **ePRO screens.** Revise, double-entry verify, signature PIN and hide are in the mini-program. Study settings, the go-live checklist, real enrolment and restoring a hidden participant are in the web console only.
+- **Real organisations.** The demo seed names 朝阳医院本院, 朝阳医院常营院区 and 冠美口腔 with invented departments, staff and patients. Real departments, staff accounts and any live use need each organisation's agreement and data.
 - **ePRO reminders.** Visit reminders (WeChat subscribe messages) are not sent yet.
 - **Licensed wording.** The MDASI-C item wording needs the licence; until then real enrolment cannot be opened.
 - **Old H5.** The old H5 patient page and the `admin-hide-patients` server are not deleted. Retire them once the study team accepts the mini-program.
@@ -193,4 +196,25 @@ It is not literally daily. Patients rate 19 items for the past 24 hours, on 0–
 - **WeChat setup.** WeChat sign-in and the mini-program code image need the real AppID and secret, and the API domain registered as a legal request domain in the mini-program console. The developer tools project uses `touristappid` until then.
 - **Not covered by tests.** The WeChat calls (`jscode2session`, `getwxacodeunlimit`) are not exercised against WeChat in tests. Only the paths that refuse the call (unconfigured, forbidden, expired) are.
 - **Deploy.** Nothing is deployed yet. There is no container for `api/`, and it binds to `127.0.0.1` by default.
-- **Demo data.** All names and organisations in `seed-demo` are invented.
+- **Demo data.** Every person, phone number and reading in `seed-demo` and `web/scripts/demo.ts` is invented; only the three organisation names are real.
+
+## 8. Web portal and sign-in
+
+The web portal (`web/`) serves both patients and staff. After sign-in, everyone lands on **我的健康** (the same self-first home as the mini-program); people with an org or project role also get **机构工作台**.
+
+**Scan to sign in (everyone).**
+
+1. The browser calls `POST /auth/tickets` and gets `{id, secret, qr}`. It shows `qr` (`careconnect:login:<id>`) as a QR code and keeps `secret`.
+2. The person scans it in the mini-program. The 网页登录 page calls `POST /auth/tickets/{id}/scan` and shows which browser asked (for example "Windows · Chrome") and when.
+3. The person confirms (`/approve`) or refuses (`/deny`). Only the account that scanned may decide.
+4. The browser polls `POST /auth/tickets/{id}/poll {secret}` and, once approved, receives a 12-hour session, exactly once.
+
+A ticket lives two minutes. Only its secret's hash is stored. A ticket someone else sends is the known risk of QR sign-in: the confirmation page names the browser and says to refuse codes the person did not open themselves.
+
+**Password (staff only).** `careconnect-api set-password <account_id> <username>` reads the password from stdin (never an argument, never printed) and stores a PBKDF2-SHA256 hash (210,000 rounds). Only accounts with a membership can have one. Five wrong passwords lock the username for 15 minutes; an unknown username costs the same hashing time. Staff change their own password from 账号 in the portal.
+
+**Console.** Projects grouped by org; the 建档 queue with the template's intake labels, approve with a responsible doctor or reject with a reason; invitation cards and QR posters; care team. For oncology projects: the cohort (de-identified for researchers), participant view, and study settings with the checklist, PIN-signed changes and the real-enrolment switch.
+
+**Same contract.** The portal imports the mini-program's types, guards and view models, and checks every response against the same shapes. `api/tests/golden/webauth.json` is replayed by the mini-program's contract test.
+
+**Headers.** With `WEB_DIR` set the API adds a strict Content-Security-Policy, `nosniff` and `no-referrer`.

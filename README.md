@@ -8,7 +8,8 @@ Oncology clinical trial ePRO platform (Study C-194) — WeChat-ready H5 built on
 |------|-------------|
 | `api/` | Rust API: orgs, departments, project templates, invitations (QR / card), 建档, self-first home — see [docs/architecture.md](docs/architecture.md) |
 | `miniapp/` | WeChat mini-program, native WXML + strict TypeScript |
-| `ontology/templates.json` | Project templates (dental, general, oncology ePRO, school, workplace) shared by Rust and TS |
+| `web/` | Web portal (strict TypeScript): patients sign in by scanning with the mini-program, staff also by password; self-first home and admin console |
+| `ontology/templates.json` | Project templates (dental, general, oncology ePRO, IVF, school, workplace) shared by Rust and TS |
 | `ontology/instruments/mdasi_c.json` | Oncology symptom instrument (19 items, T0/T1/T2, alert rule) shared by Rust and TS |
 | `portal/` | CareConnect health portal (TypeScript), persona themes and care lines |
 | `h5/` | React + Vite H5 application (oncology ePRO, study C-194); its symptom page is rewritten in `miniapp/` on the Rust API |
@@ -22,6 +23,7 @@ Oncology clinical trial ePRO platform (Study C-194) — WeChat-ready H5 built on
 ```bash
 (cd api && cargo fmt --check && cargo clippy --all-targets -- -D warnings && cargo test)
 (cd miniapp && npm ci && npm run check)
+(cd web && npm ci && npm run check)
 (cd portal && npm ci && npm run check)
 ```
 
@@ -58,6 +60,17 @@ Default URL: **http://\<server-ip\>:8080/login**
 - Put a reverse proxy (Caddy/Nginx) in front for TLS and WeChat domain verification.
 - Image targets **`linux/amd64`** for standard AMD VPS/bare metal.
 
-## Authentication
+## Web portal
+
+```bash
+(cd web && npm ci && npm run build)
+DATA_DIR=./data ./api/target/release/careconnect-api seed-demo
+DATA_DIR=./data AUTH_DEV=1 WEB_DIR=$PWD/web/dist ./api/target/release/careconnect-api serve   # http://127.0.0.1:8790/
+node --experimental-strip-types web/scripts/demo.ts http://127.0.0.1:8790                      # invented patients
+```
+
+See [docs/architecture.md §8](docs/architecture.md) for scan-to-sign-in and staff passwords.
+
+## Authentication (old H5)
 
 Username/password login with coarse roles (`system_admin`, `org_admin`, `external_user`). Auth is abstracted in `h5/src/auth/` for future Logto SSO.

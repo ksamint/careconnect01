@@ -16,6 +16,7 @@ The design is in [`../docs/architecture.md`](../docs/architecture.md).
 cargo build --release
 DATA_DIR=./data ./target/release/careconnect-api seed-demo        # invented demo directory
 DATA_DIR=./data AUTH_DEV=1 ./target/release/careconnect-api serve  # http://127.0.0.1:8790/api/v1/health
+# with the web portal on the same origin: WEB_DIR=../web/dist
 ```
 
 The server binds to `127.0.0.1:8790` by default. Set `BIND` and `PORT` to change that.
@@ -31,7 +32,8 @@ WeChat sign-in and mini-program codes need these environment variables:
 Operations:
 
 ```bash
-careconnect-api grant <account_id> org org_renhe org_admin   # give someone admin rights
+careconnect-api grant <account_id> org org_gm org_admin      # give someone admin rights
+careconnect-api set-password <account_id> <username>         # web password for staff; reads stdin
 careconnect-api backup /path/to/backup.db                    # consistent online copy
 ```
 
@@ -41,6 +43,10 @@ careconnect-api backup /path/to/backup.db                    # consistent online
 |---|---|---|---|
 | GET | `/health`, `/templates` | anyone | Versions; template catalog |
 | POST | `/auth/wechat` `{code}` | anyone | `wx.login` code → session |
+| POST | `/auth/tickets` | anyone | Web sign-in ticket: `{id, secret, qr}`, 2 minutes |
+| POST | `/auth/tickets/{id}/poll` `{secret}` | the browser | `waiting` · `scanned` · `approved` (+ 12 h session, once) · `denied` · `expired` · `used` |
+| POST | `/auth/tickets/{id}/scan` · `approve` · `deny` | signed in (app) | Show the asking browser; confirm or refuse |
+| POST/PUT | `/auth/password` | anyone / signed in | Staff password sign-in (lockout); change own password |
 | GET/PUT | `/me`, `/me/profile`, `/me/theme` | signed in | Own profile, theme |
 | POST | `/me/persons` | signed in | Add a family member |
 | GET | `/home?person_id=` | signed in | Self-first status, care teams, pending |
