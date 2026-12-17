@@ -18,7 +18,7 @@ async fn onboarding_flow() {
     let health = c.ok("health", "GET", "/health", None, None).await;
     assert_eq!(health["auth"]["dev"], true);
     let tpl = c.ok("templates", "GET", "/templates", None, None).await;
-    assert_eq!(tpl["templates"].as_array().unwrap().len(), 5);
+    assert_eq!(tpl["templates"].as_array().unwrap().len(), 6);
 
     // A doctor on the dental project opens the mini-program and shares a card.
     let doctor = c.login("doctor_lin").await;
@@ -37,7 +37,7 @@ async fn onboarding_flow() {
     c.err(
         "doctor cannot make a QR poster",
         "POST",
-        "/projects/prj_rh_dental/invitations",
+        "/projects/prj_gm_dental/invitations",
         Some(&doctor),
         Some(json!({ "channel": "qr" })),
         403,
@@ -47,7 +47,7 @@ async fn onboarding_flow() {
     c.err(
         "doctor cannot invite to another project",
         "POST",
-        "/projects/prj_rh_gp/invitations",
+        "/projects/prj_cy_ivf/invitations",
         Some(&doctor),
         Some(json!({ "channel": "card" })),
         403,
@@ -58,7 +58,7 @@ async fn onboarding_flow() {
         .ok(
             "doctor shares a card",
             "POST",
-            "/projects/prj_rh_dental/invitations",
+            "/projects/prj_gm_dental/invitations",
             Some(&doctor),
             Some(json!({ "channel": "card", "invitee_name": "王女士" })),
         )
@@ -90,7 +90,7 @@ async fn onboarding_flow() {
         (Some(true), true)
     );
     assert_eq!(p["practitioner"]["name"], "林知远");
-    assert_eq!(p["project"]["department"]["name"], "口腔科");
+    assert_eq!(p["project"]["department"]["name"], "综合口腔");
     let wang = c.login("wang").await;
     let me = c
         .ok("me (new account)", "GET", "/me", Some(&wang), None)
@@ -207,7 +207,7 @@ async fn onboarding_flow() {
         )
         .await;
     assert_eq!(approved["status"], "approved");
-    assert_eq!(approved["record"]["record_no"], "RH-KQ-2026-0001");
+    assert_eq!(approved["record"]["record_no"], "GM-KQ-2026-0001");
     assert_eq!(approved["record"]["primary_practitioner_id"], "pr_lin");
     c.err(
         "approve twice",
@@ -272,7 +272,7 @@ async fn onboarding_flow() {
     assert_eq!(home["theme"], "atelier");
     assert_eq!(home["status"]["level"], "watch");
     assert_eq!(home["status"]["headline"], "1 项需要关注：收缩压偏高");
-    assert_eq!(home["care"][0]["record"]["record_no"], "RH-KQ-2026-0001");
+    assert_eq!(home["care"][0]["record"]["record_no"], "GM-KQ-2026-0001");
     assert_eq!(home["care"][0]["care_team"][0]["name"], "林知远");
     assert_eq!(home["care"][0]["care_team"].as_array().unwrap().len(), 2);
     assert_eq!(home["pending"].as_array().unwrap().len(), 0);
@@ -287,8 +287,8 @@ async fn onboarding_flow() {
     )
     .await;
 
-    // An org admin prints a QR poster for the GP project; a family member joins through it.
-    let admin = c.login("admin_renhe").await;
+    // An org admin prints a QR poster for the children's dental project; a family member joins through it.
+    let admin = c.login("admin_gm").await;
     let managed = c
         .ok(
             "org admin projects",
@@ -298,12 +298,12 @@ async fn onboarding_flow() {
             None,
         )
         .await;
-    assert_eq!(managed.as_array().unwrap().len(), 3);
+    assert_eq!(managed.as_array().unwrap().len(), 2);
     let qr = c
         .ok(
             "org admin QR poster",
             "POST",
-            "/projects/prj_rh_gp/invitations",
+            "/projects/prj_gm_kids/invitations",
             Some(&admin),
             Some(json!({ "channel": "qr" })),
         )
@@ -330,7 +330,7 @@ async fn onboarding_flow() {
             "POST",
             &format!("/invite/{qr_token}/accept"),
             Some(&wang),
-            Some(json!({ "person_id": child_id, "intake": { "conditions": "none" } })),
+            Some(json!({ "person_id": child_id, "intake": { "chief_concern": "child", "guardian_name": "王丽" } })),
         )
         .await;
     let r2_id = r2["id"].as_str().unwrap().to_string();
@@ -350,7 +350,7 @@ async fn onboarding_flow() {
             "POST",
             &format!("/requests/{r2_id}/reject"),
             Some(&admin),
-            Some(json!({ "reason": "请到全科门诊现场核验" })),
+            Some(json!({ "reason": "请到儿童口腔门诊现场核验" })),
         )
         .await;
     assert_eq!(rej["status"], "rejected");
@@ -360,16 +360,16 @@ async fn onboarding_flow() {
             "POST",
             &format!("/invite/{qr_token}/accept"),
             Some(&wang),
-            Some(json!({ "person_id": child_id, "intake": { "conditions": "none" } })),
+            Some(json!({ "person_id": child_id, "intake": { "chief_concern": "child", "guardian_name": "王丽" } })),
         )
         .await;
     let r3_id = r3["id"].as_str().unwrap().to_string();
-    let school = c.login("admin_mingde").await;
+    let other = c.login("admin_cy").await;
     c.err(
-        "school admin cannot approve hospital",
+        "another org's admin cannot approve",
         "POST",
         &format!("/requests/{r3_id}/approve"),
-        Some(&school),
+        Some(&other),
         None,
         403,
         "forbidden",
@@ -380,7 +380,7 @@ async fn onboarding_flow() {
         "POST",
         &format!("/requests/{r3_id}/approve"),
         Some(&admin),
-        Some(json!({ "practitioner_id": "pr_lin" })),
+        Some(json!({ "practitioner_id": "pr_zhou" })),
         400,
         "bad_practitioner",
     )
@@ -391,10 +391,10 @@ async fn onboarding_flow() {
             "POST",
             &format!("/requests/{r3_id}/approve"),
             Some(&admin),
-            Some(json!({ "practitioner_id": "pr_he" })),
+            Some(json!({ "practitioner_id": "pr_gao" })),
         )
         .await;
-    assert_eq!(a3["record"]["record_no"], "RH-QK-2026-0001");
+    assert_eq!(a3["record"]["record_no"], "GM-ET-2026-0001");
     let child_home = c
         .ok(
             "child home",
@@ -404,7 +404,7 @@ async fn onboarding_flow() {
             None,
         )
         .await;
-    assert_eq!(child_home["care"][0]["project"]["template_code"], "general");
+    assert_eq!(child_home["care"][0]["project"]["id"], "prj_gm_kids");
     let mine = c
         .ok("my requests", "GET", "/me/requests", Some(&wang), None)
         .await;
@@ -412,10 +412,10 @@ async fn onboarding_flow() {
 
     // Directory of an org: departments, projects and their doctors.
     let dir = c
-        .ok("directory", "GET", "/orgs/org_renhe/directory", None, None)
+        .ok("directory", "GET", "/orgs/org_gm/directory", None, None)
         .await;
-    assert_eq!(dir["departments"].as_array().unwrap().len(), 3);
-    assert_eq!(dir["projects"].as_array().unwrap().len(), 3);
+    assert_eq!(dir["departments"].as_array().unwrap().len(), 2);
+    assert_eq!(dir["projects"].as_array().unwrap().len(), 2);
 
     // Other people cannot see or touch what is not theirs.
     c.err("no token", "GET", "/home", None, None, 401, "unauthorized")
@@ -453,6 +453,78 @@ async fn onboarding_flow() {
     )
     .await;
 
+    // IVF at 朝阳医院本院: the couple's details and documents are part of the intake.
+    let he = c.login("doctor_he").await;
+    let ivf_card = c
+        .ok(
+            "IVF doctor shares a card",
+            "POST",
+            "/projects/prj_cy_ivf/invitations",
+            Some(&he),
+            Some(json!({ "channel": "card", "invitee_name": "赵女士" })),
+        )
+        .await;
+    let ivf_token = ivf_card["token"].as_str().unwrap().to_string();
+    let zhao = c.login("zhao").await;
+    c.ok(
+        "IVF patient profile",
+        "PUT",
+        "/me/profile",
+        Some(&zhao),
+        Some(json!({ "name": "赵晴", "sex": "female", "birth_date": "1991-04-12", "phone": "13600001234" })),
+    )
+    .await;
+    let ivf_preview = c
+        .ok(
+            "IVF invitation preview",
+            "GET",
+            &format!("/invite/{ivf_token}"),
+            Some(&zhao),
+            None,
+        )
+        .await;
+    assert_eq!(ivf_preview["project"]["care_line"], "ivf");
+    let ivf_intake = |documents: &str| {
+        json!({ "intake": {
+            "partner_name": "孙磊", "partner_phone": "13600005678", "years_trying": "2to5",
+            "referral_reason": "tubal", "prior_cycles": "0", "documents": documents, "consent": "true"
+        } })
+    };
+    c.err(
+        "IVF needs documents ready",
+        "POST",
+        &format!("/invite/{ivf_token}/accept"),
+        Some(&zhao),
+        Some(ivf_intake("false")),
+        400,
+        "bad_intake",
+    )
+    .await;
+    let ivf_req = c
+        .ok(
+            "IVF request",
+            "POST",
+            &format!("/invite/{ivf_token}/accept"),
+            Some(&zhao),
+            Some(ivf_intake("true")),
+        )
+        .await;
+    let ivf_req_id = ivf_req["id"].as_str().unwrap().to_string();
+    let cy = c.login("admin_cy").await;
+    let ivf_done = c
+        .ok(
+            "IVF 建档",
+            "POST",
+            &format!("/requests/{ivf_req_id}/approve"),
+            Some(&cy),
+            Some(json!({})),
+        )
+        .await;
+    assert_eq!(ivf_done["record"]["record_no"], "CY-SZ-2026-0001");
+    let ivf_home = c.ok("IVF home", "GET", "/home", Some(&zhao), None).await;
+    assert_eq!(ivf_home["care"][0]["project"]["template_code"], "ivf");
+    assert_eq!(ivf_home["care"][0]["care_team"][0]["name"], "何蔚");
+
     golden(&c, "flow.json", "api/tests/flow.rs");
 }
 
@@ -482,7 +554,7 @@ async fn expired_and_revoked_invitations() {
         .ok(
             "short card",
             "POST",
-            "/projects/prj_rh_dental/invitations",
+            "/projects/prj_gm_dental/invitations",
             Some(&pa),
             Some(json!({ "channel": "card", "ttl_hours": 1 })),
         )
@@ -523,7 +595,7 @@ async fn expired_and_revoked_invitations() {
     c.err(
         "bad channel",
         "POST",
-        "/projects/prj_rh_dental/invitations",
+        "/projects/prj_gm_dental/invitations",
         Some(&pa),
         Some(json!({ "channel": "sms" })),
         400,
@@ -533,7 +605,7 @@ async fn expired_and_revoked_invitations() {
     c.err(
         "bad ttl",
         "POST",
-        "/projects/prj_rh_dental/invitations",
+        "/projects/prj_gm_dental/invitations",
         Some(&pa),
         Some(json!({ "channel": "card", "ttl_hours": 100000 })),
         400,

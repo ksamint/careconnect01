@@ -6,7 +6,7 @@ import type { CareAction } from "./epro"
 export type I18n = Record<string, string>
 export type OrgKind = "hospital" | "clinic" | "school" | "company"
 export type Theme = "companion" | "atelier" | "bloom" | "almanac"
-export type CareLine = "dental" | "general" | "oncology_epro"
+export type CareLine = "dental" | "general" | "oncology_epro" | "ivf"
 export type Relation = "self" | "child" | "parent" | "spouse" | "other"
 export type Role = "org_admin" | "project_admin" | "staff" | "researcher"
 export type RequestStatus = "pending" | "approved" | "rejected" | "withdrawn"

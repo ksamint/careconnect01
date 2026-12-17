@@ -122,7 +122,9 @@ mod tests {
             for k in &tpl.org_kinds {
                 assert!(kinds.contains(&k.as_str()), "{} kind {k}", tpl.code);
             }
-            assert!(["dental", "general", "oncology_epro"].contains(&tpl.care_line.as_str()));
+            assert!(
+                ["dental", "general", "oncology_epro", "ivf"].contains(&tpl.care_line.as_str())
+            );
         }
         assert!(
             template("dental")

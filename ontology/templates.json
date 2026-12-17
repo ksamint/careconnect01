@@ -67,6 +67,41 @@
       ]
     },
     {
+      "code": "ivf",
+      "names": { "zh": "辅助生殖（试管婴儿）", "en": "Assisted reproduction (IVF)" },
+      "care_line": "ivf",
+      "org_kinds": ["hospital"],
+      "department_hint": { "zh": "生殖医学中心", "en": "Reproductive medicine centre" },
+      "staff_roles": ["doctor", "nurse", "embryologist", "coordinator"],
+      "intake": [
+        { "key": "partner_name", "label": { "zh": "配偶姓名", "en": "Partner's name" }, "kind": "text", "required": true },
+        { "key": "partner_phone", "label": { "zh": "配偶手机号", "en": "Partner's mobile" }, "kind": "phone", "required": true },
+        { "key": "years_trying", "label": { "zh": "备孕时间", "en": "Trying to conceive for" }, "kind": "select", "required": true, "options": [
+          { "value": "lt1", "label": { "zh": "不足 1 年", "en": "Under 1 year" } },
+          { "value": "1to2", "label": { "zh": "1–2 年", "en": "1–2 years" } },
+          { "value": "2to5", "label": { "zh": "2–5 年", "en": "2–5 years" } },
+          { "value": "gt5", "label": { "zh": "5 年以上", "en": "Over 5 years" } }
+        ] },
+        { "key": "referral_reason", "label": { "zh": "就诊原因", "en": "Reason for referral" }, "kind": "select", "required": true, "options": [
+          { "value": "tubal", "label": { "zh": "输卵管因素", "en": "Tubal factor" } },
+          { "value": "ovulation", "label": { "zh": "排卵障碍", "en": "Ovulation disorder" } },
+          { "value": "male", "label": { "zh": "男方因素", "en": "Male factor" } },
+          { "value": "endometriosis", "label": { "zh": "子宫内膜异位症", "en": "Endometriosis" } },
+          { "value": "unexplained", "label": { "zh": "原因不明", "en": "Unexplained" } },
+          { "value": "other", "label": { "zh": "其他", "en": "Other" } }
+        ] },
+        { "key": "prior_cycles", "label": { "zh": "既往试管周期", "en": "Previous IVF cycles" }, "kind": "select", "required": true, "options": [
+          { "value": "0", "label": { "zh": "无", "en": "None" } },
+          { "value": "1", "label": { "zh": "1 次", "en": "1" } },
+          { "value": "2", "label": { "zh": "2 次", "en": "2" } },
+          { "value": "3plus", "label": { "zh": "3 次及以上", "en": "3 or more" } }
+        ] },
+        { "key": "last_period", "label": { "zh": "末次月经", "en": "Last menstrual period" }, "kind": "date", "required": false },
+        { "key": "documents", "label": { "zh": "已备齐夫妻双方身份证和结婚证，初诊时出示原件", "en": "Both partners' ID cards and marriage certificate ready for the first visit" }, "kind": "bool", "required": true },
+        { "key": "consent", "label": { "zh": "同意生殖医学中心为随访收集和使用以上信息", "en": "I agree that the centre collects and uses this information for follow-up" }, "kind": "bool", "required": true }
+      ]
+    },
+    {
       "code": "school_health",
       "names": { "zh": "学生健康档案", "en": "Student health record" },
       "care_line": "general",

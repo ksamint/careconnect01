@@ -37,11 +37,11 @@ Account (WeChat sign-in; openid stored only as a hash)
 | `school_health` | general | school |
 | `workplace_health` | general | company |
 
-A hospital enables `dental` and runs it in 口腔科 as "口腔健康管理". A school enables `school_health` and `dental` for screening.
+The demo seed has three orgs: 朝阳医院本院 enables `ivf` and runs "试管婴儿全程随访" in 生殖医学中心; 朝阳医院常营院区 enables `oncology_epro` and runs "化疗随访 C-194" in 肿瘤内科; 冠美口腔 enables `dental` and runs "口腔健康管理" (综合口腔) and "儿童口腔窝沟封闭" (儿童口腔). A school enables `school_health` and `dental` for screening.
 
 **Project.** A project is one template run by one department of one org, with its own care team of one or more doctors, nurses, hygienists or coordinators. This is what the user sees as "the doctors of this 科室 at this hospital".
 
-**Patient record (建档).** A record exists only after an org or project admin approves a request. It gets a readable number `ORG-DEPT-YYYY-NNNN` (for example `RH-KQ-2026-0001`). The approver can also assign the responsible doctor (责任医生); otherwise the doctor who sent the invitation is used. Records are never deleted: a database trigger refuses it.
+**Patient record (建档).** A record exists only after an org or project admin approves a request. It gets a readable number `ORG-DEPT-YYYY-NNNN` (for example `GM-KQ-2026-0001`). The approver can also assign the responsible doctor (责任医生); otherwise the doctor who sent the invitation is used. Records are never deleted: a database trigger refuses it.
 
 ## 2. Onboarding flows
 
