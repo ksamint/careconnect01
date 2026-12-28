@@ -57,8 +57,10 @@ export async function clinicPage(p: ManagedProject, route: ClinicRoute, reload: 
       break
     }
     case "schedule": {
-      const [sched, month] = await Promise.all([api.schedule(p.project.id), api.calendar(p.project.id, route.month)])
-      body = schedulePanel(p, sched, month, reload)
+      const [sched, month, reminders, info] = await Promise.all([
+        api.schedule(p.project.id), api.calendar(p.project.id, route.month), api.reminders(p.project.id), api.server(),
+      ])
+      body = schedulePanel(p, sched, month, reminders, info, reload)
       break
     }
     case "patients": body = patientsPanel((await api.clinicPatients(p.project.id)).patients); break

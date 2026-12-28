@@ -271,7 +271,7 @@ Scheduling works the same for every template. A dental clinic has chairs, a psyc
 
 **Where people use it.** Admins: web 机构工作台 › 日历与资源 tab (`#/admin/clinic/<project>/schedule`). Patients: the mini-program 预约 page (from a care card on home) and the web page `#/book/<record>`. The next visit shows on home in both.
 
-**Not yet.** No reminders are sent before a visit; no waiting list; no recurring appointments (for example a weekly counselling series); public holidays are entered as closures by hand.
+**Not yet.** No waiting list; no recurring appointments (for example a weekly counselling series); public holidays are entered as closures by hand.
 
 ## 11. Design B (掌心陪伴) in the mini-program
 
@@ -281,3 +281,30 @@ The mini-program uses the warm, smiling design chosen on the review canvas. 小�
 - **Home.** Family members in their own colours; 小暖 with the person's status; a mood check-in kept on the phone only (low moods offer 联系医护, the worst adds 120 / 急诊); readings; 接下来 (due symptom checks, then visits); care cards with the next visit and 预约.
 - **Pages added.** 预约 (`pages/booking`) and 隐私与授权 (`pages/privacy`): per department what the care team can and cannot see, the recall and research consents (research off by default).
 - **Symptom record.** 小暖 reacts to each 0–10 score; a 7 or more says the nurse will be alerted. Submitting ends with a small celebration.
+
+## 12. 就诊前提醒 (reminders before a visit)
+
+Code: `api/src/reminders.rs` (Rust); the sender is `http::reminder_tick`, run by the server once a minute. Clients: the mini-program 预约 page asks for the WeChat subscription; web 机构工作台 › 日历与资源 shows settings and every reminder. Schema version 6.
+
+| Table | Holds |
+|---|---|
+| `remind_settings` | Per project: on/off, the time the day before (default 18:00), hours before on the day (default 2). No row = the defaults. |
+| `remind_queue` | One row per booked visit and kind (`day_before`, `hours_before`) with its due time and outcome: 待发送, 已发送, 未发送 (with the reason), 发送失败 (with WeChat's error code), 已取消. |
+| `remind_subscriptions` | WeChat one-time subscription credits per account, and the openid needed to send, kept only while credits remain. |
+
+**Planning.** Every booked future visit gets its rows, whoever booked it (patient or staff). A reminder whose moment has already passed when the visit is booked is not made. When a visit is cancelled or marked no-show, its waiting rows are cancelled. When an admin changes the settings, waiting rows are re-planned.
+
+**Consent.** A new consent kind `reminder` (接收就诊前提醒) is **on until the person turns it off** on 隐私与授权, because they booked the visit and expect it. Recall and research still need a yes first. Version-5 databases get the consents table rebuilt once to allow the new kind; rows are copied unchanged.
+
+**WeChat.** WeChat allows one subscription message per tap of 允许. The mini-program asks at the moment the person taps 确认预约 (WeChat requires the prompt to come from a tap), and if they allow it, sends a fresh `wx.login` code to `POST /reminders/subscribe`. The server exchanges the code for the openid and checks that it belongs to the signed-in account before storing it. Each sent message uses one credit; the openid is forgotten with the last credit. This is the one place the openid is stored rather than hashed, because a message can't be sent without it.
+
+**Configuration** (operator, through the secret manager for the secret): `WECHAT_APP_ID`, `WECHAT_APP_SECRET`, `WECHAT_REMINDER_TEMPLATE_ID` (a subscription-message template chosen in the WeChat admin console, with fields `thing1` 项目, `time2` 时间, `thing3` 地点, `thing4` 温馨提示), `REMINDER_TICK_SECONDS` (default 60; 0 turns the sender off). Without WeChat configured, due reminders are marked 未发送 · 微信订阅消息还没配置, so staff can see what would have gone out.
+
+| Route | Who |
+|---|---|
+| `GET /clinic/projects/{id}/reminders` | project staff: settings and the last and next 7 days of reminders |
+| `PUT /clinic/projects/{id}/reminders/settings` | org or project admin |
+| `POST /reminders/subscribe` | the signed-in person, after tapping 允许 |
+| `GET /booking/records/{id}` → `reminder` | the record's owner: when reminders go out, their consent, credits left |
+
+**Not yet.** Not tried against WeChat (needs the AppID, secret and a template). No SMS fallback. No long-term subscription: WeChat offers it only to some categories (for example public medical institutions), which would remove the one-message-per-tap limit.

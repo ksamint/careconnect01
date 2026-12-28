@@ -5,6 +5,7 @@ use crate::core::{Core, sha256};
 use crate::epro::{self, *};
 use crate::error::{ApiError, ApiResult};
 use crate::model::*;
+use crate::reminders::{ReminderBoard, ReminderSettings, Subscription};
 use crate::schedule::*;
 use axum::extract::{Path, Query, State};
 use axum::http::HeaderMap;
@@ -25,6 +26,9 @@ pub struct WechatCreds {
     pub env_version: String,
     /// Provisioned through the secret manager into the process environment; never in the repo.
     pub app_secret: String,
+    /// Subscription-message template for visit reminders (public; the mini-program needs it).
+    /// Its fields must be thing1 项目, time2 时间, thing3 地点, thing4 温馨提示.
+    pub reminder_template: Option<String>,
 }
 
 #[derive(Clone, Default)]
@@ -53,6 +57,10 @@ impl AppState {
     }
     fn core(&self) -> MutexGuard<'_, Core> {
         self.core.lock().unwrap_or_else(|e| e.into_inner())
+    }
+    /// Run something on the core between requests (operator commands, tests).
+    pub fn with_core<R>(&self, f: impl FnOnce(&Core) -> R) -> R {
+        f(&self.core())
     }
 }
 
@@ -138,6 +146,12 @@ pub fn router(state: AppState) -> Router {
         .route("/booking/records/{id}/slots", get(booking_slots))
         .route("/booking/records/{id}/appointments", post(booking_create))
         .route("/booking/appointments/{id}/cancel", post(booking_cancel))
+        .route("/clinic/projects/{id}/reminders", get(reminder_board))
+        .route(
+            "/clinic/projects/{id}/reminders/settings",
+            put(reminder_set_settings),
+        )
+        .route("/reminders/subscribe", post(reminder_subscribe))
         .route("/clinic/projects/{id}/day", get(clinic_day))
         .route("/clinic/projects/{id}/appointments", post(clinic_book))
         .route("/clinic/appointments/{id}/status", post(clinic_appt_status))
@@ -240,6 +254,10 @@ async fn health(State(s): State<AppState>) -> Reply<Value> {
         "schema_version": schema,
         "templates_version": crate::catalog::templates().version,
         "auth": { "wechat": s.auth.wechat.is_some(), "dev": s.auth.dev_login, "scan": true, "password": true },
+        "reminders": {
+            "wechat": s.auth.wechat.as_ref().is_some_and(|c| c.reminder_template.is_some()),
+            "template_id": s.auth.wechat.as_ref().and_then(|c| c.reminder_template.clone()),
+        },
     }))
 }
 
@@ -840,6 +858,157 @@ authed!(
 authed!(booking_view, booking_view, BookingView);
 authed!(booking_create, booking_create, BookBody, MyAppt);
 authed!(booking_cancel, booking_cancel, MyAppt);
+authed!(reminder_board, reminder_board, ReminderBoard);
+authed!(
+    reminder_set_settings,
+    reminder_set_settings,
+    ReminderSettings,
+    ReminderBoard
+);
+
+#[derive(Deserialize)]
+struct SubscribeBody {
+    /// A fresh wx.login code, so the server can send to this person. Required when WeChat is configured.
+    #[serde(default)]
+    code: Option<String>,
+}
+
+async fn wechat_openid(s: &AppState, creds: &WechatCreds, code: &str) -> ApiResult<String> {
+    if code.trim().is_empty() || code.len() > 128 {
+        return Err(ApiError::bad("bad_code", "微信未返回登录凭证"));
+    }
+    let res = s
+        .http
+        .get("https://api.weixin.qq.com/sns/jscode2session")
+        .query(&[
+            ("appid", creds.app_id.as_str()),
+            ("secret", creds.app_secret.as_str()),
+            ("js_code", code.trim()),
+            ("grant_type", "authorization_code"),
+        ])
+        .send()
+        .await
+        .map_err(|_| ApiError::new(502, "wechat_unreachable", "微信服务暂不可用，请重试"))?
+        .json::<Code2Session>()
+        .await
+        .map_err(|_| ApiError::new(502, "wechat_bad_reply", "微信服务暂不可用，请重试"))?;
+    match (res.openid, res.errcode) {
+        (Some(o), None | Some(0)) if !o.is_empty() => Ok(o),
+        _ => Err(ApiError::new(
+            401,
+            "wechat_rejected",
+            "微信验证失败，请重试",
+        )),
+    }
+}
+
+/// The person tapped 允许 on the subscription prompt: one more reminder may be sent.
+async fn reminder_subscribe(
+    State(s): State<AppState>,
+    headers: HeaderMap,
+    Json(b): Json<SubscribeBody>,
+) -> Reply<Subscription> {
+    let a = account(&s.core(), &headers)?;
+    let openid = match &s.auth.wechat {
+        Some(creds) => {
+            let code = b
+                .code
+                .as_deref()
+                .ok_or_else(|| ApiError::bad("bad_code", "微信未返回登录凭证"))?;
+            Some((creds.app_id.clone(), wechat_openid(&s, creds, code).await?))
+        }
+        // Without WeChat (development) the credit is recorded; reminders are then marked
+        // "微信订阅消息还没配置" when due, so the flow can be followed end to end.
+        None => None,
+    };
+    let core = s.core();
+    ok(core.reminder_subscribe(
+        &a,
+        openid.as_ref().map(|(app, o)| (app.as_str(), o.as_str())),
+    )?)
+}
+
+#[derive(Deserialize)]
+struct WxSendReply {
+    errcode: Option<i64>,
+}
+
+/// WeChat's own limits for subscription-message fields.
+fn wx_thing(s: &str) -> String {
+    s.chars().take(20).collect()
+}
+
+/// Send due reminders once. Called every minute by the server; returns how many rows it closed.
+pub async fn reminder_tick(s: &AppState) -> ApiResult<usize> {
+    let due = s.core().reminders_due(50)?;
+    let n = due.len();
+    for r in due {
+        let target = match (&s.auth.wechat, &r.openid) {
+            (Some(c), Some(o)) if r.credits > 0 => c
+                .reminder_template
+                .clone()
+                .map(|t| (c.clone(), t, o.clone())),
+            _ => None,
+        };
+        let (status, channel, reason) = match target {
+            Some((creds, template, openid)) => {
+                let body = json!({
+                    "touser": openid,
+                    "template_id": template,
+                    "page": format!("pages/booking/booking?record={}", r.record_id),
+                    "miniprogram_state": match creds.env_version.as_str() { "develop" => "developer", "trial" => "trial", _ => "formal" },
+                    "lang": "zh_CN",
+                    "data": {
+                        "thing1": { "value": wx_thing(&r.visit_kind) },
+                        "time2": { "value": r.starts_at.replace('T', " ") },
+                        "thing3": { "value": wx_thing(&r.place) },
+                        "thing4": { "value": wx_thing(&r.tip) },
+                    },
+                });
+                let sent = async {
+                    let token = wechat_access_token(s, &creds).await.ok()?;
+                    s.http
+                        .post("https://api.weixin.qq.com/cgi-bin/message/subscribe/send")
+                        .query(&[("access_token", token.as_str())])
+                        .json(&body)
+                        .send()
+                        .await
+                        .ok()?
+                        .json::<WxSendReply>()
+                        .await
+                        .ok()
+                }
+                .await;
+                match sent.map(|x| x.errcode.unwrap_or(0)) {
+                    Some(0) => ("sent", "wechat", String::new()),
+                    // 43101: the person has no subscription left on WeChat's side.
+                    Some(43101) => ("skipped", "wechat", "not_subscribed".into()),
+                    Some(code) => ("failed", "wechat", format!("wechat:{code}")),
+                    None => ("failed", "wechat", "wechat:unreachable".into()),
+                }
+            }
+            None => {
+                let configured = s
+                    .auth
+                    .wechat
+                    .as_ref()
+                    .is_some_and(|c| c.reminder_template.is_some());
+                (
+                    "skipped",
+                    "",
+                    if configured {
+                        "not_subscribed"
+                    } else {
+                        "wechat_unconfigured"
+                    }
+                    .into(),
+                )
+            }
+        };
+        s.core().reminder_result(&r.id, status, channel, &reason)?;
+    }
+    Ok(n)
+}
 
 async fn schedule_practitioner_hours(
     State(s): State<AppState>,

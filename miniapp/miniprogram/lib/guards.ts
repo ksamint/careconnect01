@@ -230,7 +230,7 @@ const CLINIC_PATIENT: Shape = {
   last_visit: { nullable: "string" }, next_visit: { nullable: "string" }, created_at: "string",
 }
 const LABELED: Shape = { value: "string", label: "string" }
-const CONSENT: Shape = { kind: { enum: ["recall", "research"] }, label: "string", granted: "boolean", at: { nullable: "string" } }
+const CONSENT: Shape = { kind: { enum: ["recall", "research", "reminder"] }, label: "string", granted: "boolean", at: { nullable: "string" } }
 const CHECK: Shape = { key: "string", label: "string", passed: "boolean", hits: { array: "string" } }
 const CONTENT: Shape = {
   id: "string", practitioner_id: "string", practitioner_name: "string", format: { enum: ["video_script", "article", "post"] },
@@ -321,7 +321,22 @@ export const CLINIC_SHAPES = {
     record_id: "string", record_no: "string", person_name: "string", project: PROJECT, services: { array: SERVICE },
     care_team: { array: S.practitioner }, primary_practitioner_id: { nullable: "string" }, upcoming: { array: MY_APPT }, past: { array: MY_APPT },
     rules: RULES,
+    reminder: { plan_text: "string", consent: "boolean", credits: "number" },
   } as Shape,
+  reminderBoard: {
+    project_id: "string",
+    settings: { enabled: "boolean", day_before_at: { nullable: "string" }, hours_before: { nullable: "number" } },
+    plan_text: "string",
+    rows: {
+      array: {
+        id: "string", appointment_id: "string", record_id: "string", patient_name: "string", starts_at: "string", visit_kind: "string",
+        kind: { enum: ["day_before", "hours_before"] }, kind_text: "string", due_at: "string",
+        status: { enum: ["queued", "sent", "skipped", "failed", "cancelled"] }, status_text: "string", reason: "string", reason_text: "string",
+      },
+    },
+    counts: { queued: "number", sent: "number", skipped: "number", failed: "number", cancelled: "number" },
+  } as Shape,
+  subscription: { credits: "number" } as Shape,
   slots: {
     record_id: "string", service: SERVICE, practitioner_id: { nullable: "string" },
     days: { array: { day: "string", weekday: "number", weekday_text: "string", closed: { nullable: "string" }, slots: { array: "string" } } },

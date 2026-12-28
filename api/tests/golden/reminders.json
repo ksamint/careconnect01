@@ -1,0 +1,1736 @@
+{
+  "calls": [
+    {
+      "body": {
+        "code": "admin_gm"
+      },
+      "method": "POST",
+      "name": "login admin_gm",
+      "path": "/auth/dev",
+      "response": {
+        "data": {
+          "expires_at": "2027-01-01T00:00:34Z",
+          "me": {
+            "account": {
+              "display_name": "冠美口腔管理员",
+              "id": "acc_admin_gm",
+              "theme": "companion"
+            },
+            "missing_fields": [
+              "sex",
+              "birth_date",
+              "phone"
+            ],
+            "persons": [
+              {
+                "birth_date": "",
+                "id": "per_admin_gm",
+                "name": "冠美口腔管理员",
+                "phone": "",
+                "relation": "self",
+                "sex": "",
+                "theme": ""
+              }
+            ],
+            "profile_complete": false,
+            "roles": [
+              {
+                "org_id": "org_gm",
+                "org_name": "冠美口腔",
+                "project_name": null,
+                "role": "org_admin",
+                "scope_id": "org_gm",
+                "scope_kind": "org"
+              }
+            ],
+            "self_person": {
+              "birth_date": "",
+              "id": "per_admin_gm",
+              "name": "冠美口腔管理员",
+              "phone": "",
+              "relation": "self",
+              "sex": "",
+              "theme": ""
+            }
+          },
+          "token": "000000000002f1e7b9b1000000000002f1e7b9b2"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "code": "doctor_lin"
+      },
+      "method": "POST",
+      "name": "login doctor_lin",
+      "path": "/auth/dev",
+      "response": {
+        "data": {
+          "expires_at": "2027-01-01T00:00:35Z",
+          "me": {
+            "account": {
+              "display_name": "林知远",
+              "id": "acc_doctor_lin",
+              "theme": "companion"
+            },
+            "missing_fields": [
+              "sex",
+              "birth_date",
+              "phone"
+            ],
+            "persons": [
+              {
+                "birth_date": "",
+                "id": "per_doctor_lin",
+                "name": "林知远",
+                "phone": "",
+                "relation": "self",
+                "sex": "",
+                "theme": ""
+              }
+            ],
+            "profile_complete": false,
+            "roles": [
+              {
+                "org_id": "org_gm",
+                "org_name": "冠美口腔",
+                "project_name": "口腔健康管理",
+                "role": "staff",
+                "scope_id": "prj_gm_dental",
+                "scope_kind": "project"
+              }
+            ],
+            "self_person": {
+              "birth_date": "",
+              "id": "per_doctor_lin",
+              "name": "林知远",
+              "phone": "",
+              "relation": "self",
+              "sex": "",
+              "theme": ""
+            }
+          },
+          "token": "000000000002f1e7b9b3000000000002f1e7b9b4"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "code": "patient_p01"
+      },
+      "method": "POST",
+      "name": "login patient_p01",
+      "path": "/auth/dev",
+      "response": {
+        "data": {
+          "expires_at": "2027-01-01T00:00:36Z",
+          "me": {
+            "account": {
+              "display_name": "陈安然",
+              "id": "acc_demo_p01",
+              "theme": "companion"
+            },
+            "missing_fields": [],
+            "persons": [
+              {
+                "birth_date": "1988-04-12",
+                "id": "per_demo_p01",
+                "name": "陈安然",
+                "phone": "13800000101",
+                "relation": "self",
+                "sex": "female",
+                "theme": ""
+              }
+            ],
+            "profile_complete": true,
+            "roles": [],
+            "self_person": {
+              "birth_date": "1988-04-12",
+              "id": "per_demo_p01",
+              "name": "陈安然",
+              "phone": "13800000101",
+              "relation": "self",
+              "sex": "female",
+              "theme": ""
+            }
+          },
+          "token": "000000000002f1e7b9b5000000000002f1e7b9b6"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "code": "someone_else"
+      },
+      "method": "POST",
+      "name": "login someone_else",
+      "path": "/auth/dev",
+      "response": {
+        "data": {
+          "expires_at": "2027-01-01T00:00:39Z",
+          "me": {
+            "account": {
+              "display_name": "",
+              "id": "acc_0007",
+              "theme": "peach"
+            },
+            "missing_fields": [
+              "name",
+              "sex",
+              "birth_date",
+              "phone"
+            ],
+            "persons": [
+              {
+                "birth_date": "",
+                "id": "per_0008",
+                "name": "",
+                "phone": "",
+                "relation": "self",
+                "sex": "",
+                "theme": ""
+              }
+            ],
+            "profile_complete": false,
+            "roles": [],
+            "self_person": {
+              "birth_date": "",
+              "id": "per_0008",
+              "name": "",
+              "phone": "",
+              "relation": "self",
+              "sex": "",
+              "theme": ""
+            }
+          },
+          "token": "000000000002f1e7b9b9000000000002f1e7b9ba"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": null,
+      "method": "GET",
+      "name": "health",
+      "path": "/health",
+      "response": {
+        "data": {
+          "api_version": "1.0.0",
+          "auth": {
+            "dev": true,
+            "password": true,
+            "scan": true,
+            "wechat": false
+          },
+          "ok": true,
+          "reminders": {
+            "template_id": null,
+            "wechat": false
+          },
+          "schema_version": "6",
+          "templates_version": "0.1.0"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": null,
+      "method": "GET",
+      "name": "patient booking page",
+      "path": "/booking/records/rec_demo_p01",
+      "response": {
+        "data": {
+          "care_team": [
+            {
+              "department": "综合口腔",
+              "id": "pr_lin",
+              "name": "林知远",
+              "role": "doctor",
+              "specialty": "牙周、修复",
+              "title": "主治医师"
+            },
+            {
+              "department": "综合口腔",
+              "id": "pr_wu",
+              "name": "吴清",
+              "role": "hygienist",
+              "specialty": "洁治与刷牙指导",
+              "title": "主管技师"
+            }
+          ],
+          "past": [
+            {
+              "can_cancel": false,
+              "ends_at": "2026-11-29T16:30",
+              "id": "apt_demo_020",
+              "kind": "咨询",
+              "minutes": 30,
+              "place": "冠美口腔 · 综合口腔",
+              "practitioner_name": "林知远",
+              "project_name": "口腔健康管理",
+              "record_id": "rec_demo_p01",
+              "resource": "椅位 1",
+              "source": "staff",
+              "starts_at": "2026-11-29T16:00",
+              "status": "cancelled"
+            },
+            {
+              "can_cancel": false,
+              "ends_at": "2026-11-26T10:30",
+              "id": "apt_demo_011",
+              "kind": "复查",
+              "minutes": 30,
+              "place": "冠美口腔 · 综合口腔",
+              "practitioner_name": "林知远",
+              "project_name": "口腔健康管理",
+              "record_id": "rec_demo_p01",
+              "resource": "椅位 2",
+              "source": "staff",
+              "starts_at": "2026-11-26T10:00",
+              "status": "done"
+            },
+            {
+              "can_cancel": false,
+              "ends_at": "2026-05-11T11:00",
+              "id": "apt_demo_000",
+              "kind": "洁牙",
+              "minutes": 60,
+              "place": "冠美口腔 · 综合口腔",
+              "practitioner_name": "吴清",
+              "project_name": "口腔健康管理",
+              "record_id": "rec_demo_p01",
+              "resource": "椅位 1",
+              "source": "staff",
+              "starts_at": "2026-05-11T10:00",
+              "status": "done"
+            }
+          ],
+          "person_name": "陈安然",
+          "primary_practitioner_id": "pr_lin",
+          "project": {
+            "care_line": "dental",
+            "department": {
+              "id": "dep_gm_kq",
+              "name": "综合口腔"
+            },
+            "id": "prj_gm_dental",
+            "name": "口腔健康管理",
+            "org": {
+              "city": "北京",
+              "id": "org_gm",
+              "kind": "clinic",
+              "name": "冠美口腔"
+            },
+            "status": "active",
+            "template_code": "dental",
+            "template_name": "口腔健康管理"
+          },
+          "record_id": "rec_demo_p01",
+          "record_no": "GM-KQ-DEMO-0001",
+          "reminder": {
+            "consent": true,
+            "credits": 0,
+            "plan_text": "就诊前一天 18:00、就诊前 2 小时提醒"
+          },
+          "rules": {
+            "cancel_minutes": 120,
+            "horizon_days": 14,
+            "lead_minutes": 120,
+            "max_upcoming": 3,
+            "slot_minutes": 30
+          },
+          "services": [
+            {
+              "active": true,
+              "id": "svc_0015",
+              "minutes": 30,
+              "name": "初诊检查",
+              "patient_bookable": true,
+              "resource_kind": "chair",
+              "sort": 1
+            },
+            {
+              "active": true,
+              "id": "svc_0016",
+              "minutes": 60,
+              "name": "洁牙",
+              "patient_bookable": true,
+              "resource_kind": "chair",
+              "sort": 2
+            },
+            {
+              "active": true,
+              "id": "svc_0018",
+              "minutes": 30,
+              "name": "正畸复诊",
+              "patient_bookable": true,
+              "resource_kind": "chair",
+              "sort": 4
+            },
+            {
+              "active": true,
+              "id": "svc_0019",
+              "minutes": 30,
+              "name": "种植复查",
+              "patient_bookable": true,
+              "resource_kind": "chair",
+              "sort": 5
+            },
+            {
+              "active": true,
+              "id": "svc_0020",
+              "minutes": 60,
+              "name": "牙周复查",
+              "patient_bookable": true,
+              "resource_kind": "chair",
+              "sort": 6
+            }
+          ],
+          "upcoming": []
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "service_id": "svc_0016",
+        "starts_at": "2026-12-04T09:00"
+      },
+      "method": "POST",
+      "name": "book 洁牙 on Friday at 9",
+      "path": "/booking/records/rec_demo_p01/appointments",
+      "response": {
+        "data": {
+          "can_cancel": true,
+          "ends_at": "2026-12-04T10:00",
+          "id": "apt_0021",
+          "kind": "洁牙",
+          "minutes": 60,
+          "place": "冠美口腔 · 综合口腔",
+          "practitioner_name": "林知远",
+          "project_name": "口腔健康管理",
+          "record_id": "rec_demo_p01",
+          "resource": "椅位 1",
+          "source": "patient",
+          "starts_at": "2026-12-04T09:00",
+          "status": "booked"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": null,
+      "method": "GET",
+      "name": "reminder board",
+      "path": "/clinic/projects/prj_gm_dental/reminders",
+      "response": {
+        "data": {
+          "counts": {
+            "cancelled": 0,
+            "failed": 0,
+            "queued": 7,
+            "sent": 0,
+            "skipped": 0
+          },
+          "plan_text": "就诊前一天 18:00、就诊前 2 小时提醒",
+          "project_id": "prj_gm_dental",
+          "rows": [
+            {
+              "appointment_id": "apt_demo_030",
+              "due_at": "2026-12-02T08:30",
+              "id": "rem_0022",
+              "kind": "hours_before",
+              "kind_text": "就诊当天",
+              "patient_name": "吴可欣",
+              "reason": "",
+              "reason_text": "",
+              "record_id": "rec_demo_p07",
+              "starts_at": "2026-12-02T10:30",
+              "status": "queued",
+              "status_text": "待发送",
+              "visit_kind": "咨询"
+            },
+            {
+              "appointment_id": "apt_demo_031",
+              "due_at": "2026-12-02T12:00",
+              "id": "rem_0023",
+              "kind": "hours_before",
+              "kind_text": "就诊当天",
+              "patient_name": "李子墨",
+              "reason": "",
+              "reason_text": "",
+              "record_id": "rec_demo_p02",
+              "starts_at": "2026-12-02T14:00",
+              "status": "queued",
+              "status_text": "待发送",
+              "visit_kind": "补牙"
+            },
+            {
+              "appointment_id": "apt_demo_032",
+              "due_at": "2026-12-02T13:00",
+              "id": "rem_0024",
+              "kind": "hours_before",
+              "kind_text": "就诊当天",
+              "patient_name": "冯静怡",
+              "reason": "",
+              "reason_text": "",
+              "record_id": "rec_demo_p09",
+              "starts_at": "2026-12-02T15:00",
+              "status": "queued",
+              "status_text": "待发送",
+              "visit_kind": "牙周复查"
+            },
+            {
+              "appointment_id": "apt_demo_033",
+              "due_at": "2026-12-02T18:00",
+              "id": "rem_0025",
+              "kind": "day_before",
+              "kind_text": "就诊前一天",
+              "patient_name": "郑浩然",
+              "reason": "",
+              "reason_text": "",
+              "record_id": "rec_demo_p08",
+              "starts_at": "2026-12-03T09:00",
+              "status": "queued",
+              "status_text": "待发送",
+              "visit_kind": "咨询"
+            },
+            {
+              "appointment_id": "apt_demo_033",
+              "due_at": "2026-12-03T07:00",
+              "id": "rem_0026",
+              "kind": "hours_before",
+              "kind_text": "就诊当天",
+              "patient_name": "郑浩然",
+              "reason": "",
+              "reason_text": "",
+              "record_id": "rec_demo_p08",
+              "starts_at": "2026-12-03T09:00",
+              "status": "queued",
+              "status_text": "待发送",
+              "visit_kind": "咨询"
+            },
+            {
+              "appointment_id": "apt_0021",
+              "due_at": "2026-12-03T18:00",
+              "id": "rem_0027",
+              "kind": "day_before",
+              "kind_text": "就诊前一天",
+              "patient_name": "陈安然",
+              "reason": "",
+              "reason_text": "",
+              "record_id": "rec_demo_p01",
+              "starts_at": "2026-12-04T09:00",
+              "status": "queued",
+              "status_text": "待发送",
+              "visit_kind": "洁牙"
+            },
+            {
+              "appointment_id": "apt_0021",
+              "due_at": "2026-12-04T07:00",
+              "id": "rem_0028",
+              "kind": "hours_before",
+              "kind_text": "就诊当天",
+              "patient_name": "陈安然",
+              "reason": "",
+              "reason_text": "",
+              "record_id": "rec_demo_p01",
+              "starts_at": "2026-12-04T09:00",
+              "status": "queued",
+              "status_text": "待发送",
+              "visit_kind": "洁牙"
+            }
+          ],
+          "settings": {
+            "day_before_at": "18:00",
+            "enabled": true,
+            "hours_before": 2
+          }
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": null,
+      "method": "GET",
+      "name": "outsiders cannot see reminders",
+      "path": "/clinic/projects/prj_gm_dental/reminders",
+      "response": {
+        "error": {
+          "code": "forbidden",
+          "message": "只有本科室的医护或管理员可以使用工作台"
+        }
+      },
+      "status": 403
+    },
+    {
+      "body": {
+        "day_before_at": "19:00",
+        "enabled": true,
+        "hours_before": 3
+      },
+      "method": "PUT",
+      "name": "a doctor cannot change reminder settings",
+      "path": "/clinic/projects/prj_gm_dental/reminders/settings",
+      "response": {
+        "error": {
+          "code": "forbidden",
+          "message": "只有机构或科室管理员可以操作"
+        }
+      },
+      "status": 403
+    },
+    {
+      "body": {
+        "day_before_at": "25:00",
+        "enabled": true,
+        "hours_before": 3
+      },
+      "method": "PUT",
+      "name": "bad reminder time",
+      "path": "/clinic/projects/prj_gm_dental/reminders/settings",
+      "response": {
+        "error": {
+          "code": "bad_time",
+          "message": "提醒时间应为 HH:MM，如 18:00"
+        }
+      },
+      "status": 400
+    },
+    {
+      "body": {
+        "day_before_at": "19:00",
+        "enabled": true,
+        "hours_before": 30
+      },
+      "method": "PUT",
+      "name": "too many hours before",
+      "path": "/clinic/projects/prj_gm_dental/reminders/settings",
+      "response": {
+        "error": {
+          "code": "bad_hours",
+          "message": "当天提醒应在就诊前 1 到 24 小时"
+        }
+      },
+      "status": 400
+    },
+    {
+      "body": {
+        "day_before_at": "19:00",
+        "enabled": true,
+        "hours_before": 3
+      },
+      "method": "PUT",
+      "name": "remind at 19:00 the day before and 3 hours before",
+      "path": "/clinic/projects/prj_gm_dental/reminders/settings",
+      "response": {
+        "data": {
+          "counts": {
+            "cancelled": 0,
+            "failed": 0,
+            "queued": 6,
+            "sent": 0,
+            "skipped": 0
+          },
+          "plan_text": "就诊前一天 19:00、就诊前 3 小时提醒",
+          "project_id": "prj_gm_dental",
+          "rows": [
+            {
+              "appointment_id": "apt_demo_031",
+              "due_at": "2026-12-02T11:00",
+              "id": "rem_0029",
+              "kind": "hours_before",
+              "kind_text": "就诊当天",
+              "patient_name": "李子墨",
+              "reason": "",
+              "reason_text": "",
+              "record_id": "rec_demo_p02",
+              "starts_at": "2026-12-02T14:00",
+              "status": "queued",
+              "status_text": "待发送",
+              "visit_kind": "补牙"
+            },
+            {
+              "appointment_id": "apt_demo_032",
+              "due_at": "2026-12-02T12:00",
+              "id": "rem_0030",
+              "kind": "hours_before",
+              "kind_text": "就诊当天",
+              "patient_name": "冯静怡",
+              "reason": "",
+              "reason_text": "",
+              "record_id": "rec_demo_p09",
+              "starts_at": "2026-12-02T15:00",
+              "status": "queued",
+              "status_text": "待发送",
+              "visit_kind": "牙周复查"
+            },
+            {
+              "appointment_id": "apt_demo_033",
+              "due_at": "2026-12-02T19:00",
+              "id": "rem_0031",
+              "kind": "day_before",
+              "kind_text": "就诊前一天",
+              "patient_name": "郑浩然",
+              "reason": "",
+              "reason_text": "",
+              "record_id": "rec_demo_p08",
+              "starts_at": "2026-12-03T09:00",
+              "status": "queued",
+              "status_text": "待发送",
+              "visit_kind": "咨询"
+            },
+            {
+              "appointment_id": "apt_demo_033",
+              "due_at": "2026-12-03T06:00",
+              "id": "rem_0032",
+              "kind": "hours_before",
+              "kind_text": "就诊当天",
+              "patient_name": "郑浩然",
+              "reason": "",
+              "reason_text": "",
+              "record_id": "rec_demo_p08",
+              "starts_at": "2026-12-03T09:00",
+              "status": "queued",
+              "status_text": "待发送",
+              "visit_kind": "咨询"
+            },
+            {
+              "appointment_id": "apt_0021",
+              "due_at": "2026-12-03T19:00",
+              "id": "rem_0033",
+              "kind": "day_before",
+              "kind_text": "就诊前一天",
+              "patient_name": "陈安然",
+              "reason": "",
+              "reason_text": "",
+              "record_id": "rec_demo_p01",
+              "starts_at": "2026-12-04T09:00",
+              "status": "queued",
+              "status_text": "待发送",
+              "visit_kind": "洁牙"
+            },
+            {
+              "appointment_id": "apt_0021",
+              "due_at": "2026-12-04T06:00",
+              "id": "rem_0034",
+              "kind": "hours_before",
+              "kind_text": "就诊当天",
+              "patient_name": "陈安然",
+              "reason": "",
+              "reason_text": "",
+              "record_id": "rec_demo_p01",
+              "starts_at": "2026-12-04T09:00",
+              "status": "queued",
+              "status_text": "待发送",
+              "visit_kind": "洁牙"
+            }
+          ],
+          "settings": {
+            "day_before_at": "19:00",
+            "enabled": true,
+            "hours_before": 3
+          }
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": {},
+      "method": "POST",
+      "name": "subscribe to a reminder",
+      "path": "/reminders/subscribe",
+      "response": {
+        "data": {
+          "credits": 1
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": null,
+      "method": "GET",
+      "name": "after the day-before tick",
+      "path": "/clinic/projects/prj_gm_dental/reminders",
+      "response": {
+        "data": {
+          "counts": {
+            "cancelled": 0,
+            "failed": 0,
+            "queued": 1,
+            "sent": 0,
+            "skipped": 5
+          },
+          "plan_text": "就诊前一天 19:00、就诊前 3 小时提醒",
+          "project_id": "prj_gm_dental",
+          "rows": [
+            {
+              "appointment_id": "apt_demo_031",
+              "due_at": "2026-12-02T11:00",
+              "id": "rem_0029",
+              "kind": "hours_before",
+              "kind_text": "就诊当天",
+              "patient_name": "李子墨",
+              "reason": "too_late",
+              "reason_text": "发送时已过就诊时间",
+              "record_id": "rec_demo_p02",
+              "starts_at": "2026-12-02T14:00",
+              "status": "skipped",
+              "status_text": "未发送",
+              "visit_kind": "补牙"
+            },
+            {
+              "appointment_id": "apt_demo_032",
+              "due_at": "2026-12-02T12:00",
+              "id": "rem_0030",
+              "kind": "hours_before",
+              "kind_text": "就诊当天",
+              "patient_name": "冯静怡",
+              "reason": "too_late",
+              "reason_text": "发送时已过就诊时间",
+              "record_id": "rec_demo_p09",
+              "starts_at": "2026-12-02T15:00",
+              "status": "skipped",
+              "status_text": "未发送",
+              "visit_kind": "牙周复查"
+            },
+            {
+              "appointment_id": "apt_demo_033",
+              "due_at": "2026-12-02T19:00",
+              "id": "rem_0031",
+              "kind": "day_before",
+              "kind_text": "就诊前一天",
+              "patient_name": "郑浩然",
+              "reason": "too_late",
+              "reason_text": "发送时已过就诊时间",
+              "record_id": "rec_demo_p08",
+              "starts_at": "2026-12-03T09:00",
+              "status": "skipped",
+              "status_text": "未发送",
+              "visit_kind": "咨询"
+            },
+            {
+              "appointment_id": "apt_demo_033",
+              "due_at": "2026-12-03T06:00",
+              "id": "rem_0032",
+              "kind": "hours_before",
+              "kind_text": "就诊当天",
+              "patient_name": "郑浩然",
+              "reason": "too_late",
+              "reason_text": "发送时已过就诊时间",
+              "record_id": "rec_demo_p08",
+              "starts_at": "2026-12-03T09:00",
+              "status": "skipped",
+              "status_text": "未发送",
+              "visit_kind": "咨询"
+            },
+            {
+              "appointment_id": "apt_0021",
+              "due_at": "2026-12-03T19:00",
+              "id": "rem_0033",
+              "kind": "day_before",
+              "kind_text": "就诊前一天",
+              "patient_name": "陈安然",
+              "reason": "wechat_unconfigured",
+              "reason_text": "微信订阅消息还没配置",
+              "record_id": "rec_demo_p01",
+              "starts_at": "2026-12-04T09:00",
+              "status": "skipped",
+              "status_text": "未发送",
+              "visit_kind": "洁牙"
+            },
+            {
+              "appointment_id": "apt_0021",
+              "due_at": "2026-12-04T06:00",
+              "id": "rem_0034",
+              "kind": "hours_before",
+              "kind_text": "就诊当天",
+              "patient_name": "陈安然",
+              "reason": "",
+              "reason_text": "",
+              "record_id": "rec_demo_p01",
+              "starts_at": "2026-12-04T09:00",
+              "status": "queued",
+              "status_text": "待发送",
+              "visit_kind": "洁牙"
+            }
+          ],
+          "settings": {
+            "day_before_at": "19:00",
+            "enabled": true,
+            "hours_before": 3
+          }
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "granted": false,
+        "kind": "reminder"
+      },
+      "method": "PUT",
+      "name": "turn off visit reminders",
+      "path": "/clinic/records/rec_demo_p01/consents",
+      "response": {
+        "data": [
+          {
+            "at": "2026-02-25",
+            "granted": true,
+            "kind": "recall",
+            "label": "接收回访与复查提醒"
+          },
+          {
+            "at": null,
+            "granted": false,
+            "kind": "research",
+            "label": "以编号用于研究"
+          },
+          {
+            "at": "2026-12-03",
+            "granted": false,
+            "kind": "reminder",
+            "label": "接收就诊前提醒"
+          }
+        ]
+      },
+      "status": 200
+    },
+    {
+      "body": null,
+      "method": "GET",
+      "name": "after the on-the-day tick",
+      "path": "/clinic/projects/prj_gm_dental/reminders",
+      "response": {
+        "data": {
+          "counts": {
+            "cancelled": 0,
+            "failed": 0,
+            "queued": 0,
+            "sent": 0,
+            "skipped": 6
+          },
+          "plan_text": "就诊前一天 19:00、就诊前 3 小时提醒",
+          "project_id": "prj_gm_dental",
+          "rows": [
+            {
+              "appointment_id": "apt_demo_031",
+              "due_at": "2026-12-02T11:00",
+              "id": "rem_0029",
+              "kind": "hours_before",
+              "kind_text": "就诊当天",
+              "patient_name": "李子墨",
+              "reason": "too_late",
+              "reason_text": "发送时已过就诊时间",
+              "record_id": "rec_demo_p02",
+              "starts_at": "2026-12-02T14:00",
+              "status": "skipped",
+              "status_text": "未发送",
+              "visit_kind": "补牙"
+            },
+            {
+              "appointment_id": "apt_demo_032",
+              "due_at": "2026-12-02T12:00",
+              "id": "rem_0030",
+              "kind": "hours_before",
+              "kind_text": "就诊当天",
+              "patient_name": "冯静怡",
+              "reason": "too_late",
+              "reason_text": "发送时已过就诊时间",
+              "record_id": "rec_demo_p09",
+              "starts_at": "2026-12-02T15:00",
+              "status": "skipped",
+              "status_text": "未发送",
+              "visit_kind": "牙周复查"
+            },
+            {
+              "appointment_id": "apt_demo_033",
+              "due_at": "2026-12-02T19:00",
+              "id": "rem_0031",
+              "kind": "day_before",
+              "kind_text": "就诊前一天",
+              "patient_name": "郑浩然",
+              "reason": "too_late",
+              "reason_text": "发送时已过就诊时间",
+              "record_id": "rec_demo_p08",
+              "starts_at": "2026-12-03T09:00",
+              "status": "skipped",
+              "status_text": "未发送",
+              "visit_kind": "咨询"
+            },
+            {
+              "appointment_id": "apt_demo_033",
+              "due_at": "2026-12-03T06:00",
+              "id": "rem_0032",
+              "kind": "hours_before",
+              "kind_text": "就诊当天",
+              "patient_name": "郑浩然",
+              "reason": "too_late",
+              "reason_text": "发送时已过就诊时间",
+              "record_id": "rec_demo_p08",
+              "starts_at": "2026-12-03T09:00",
+              "status": "skipped",
+              "status_text": "未发送",
+              "visit_kind": "咨询"
+            },
+            {
+              "appointment_id": "apt_0021",
+              "due_at": "2026-12-03T19:00",
+              "id": "rem_0033",
+              "kind": "day_before",
+              "kind_text": "就诊前一天",
+              "patient_name": "陈安然",
+              "reason": "wechat_unconfigured",
+              "reason_text": "微信订阅消息还没配置",
+              "record_id": "rec_demo_p01",
+              "starts_at": "2026-12-04T09:00",
+              "status": "skipped",
+              "status_text": "未发送",
+              "visit_kind": "洁牙"
+            },
+            {
+              "appointment_id": "apt_0021",
+              "due_at": "2026-12-04T06:00",
+              "id": "rem_0034",
+              "kind": "hours_before",
+              "kind_text": "就诊当天",
+              "patient_name": "陈安然",
+              "reason": "consent_off",
+              "reason_text": "患者关闭了就诊前提醒",
+              "record_id": "rec_demo_p01",
+              "starts_at": "2026-12-04T09:00",
+              "status": "skipped",
+              "status_text": "未发送",
+              "visit_kind": "洁牙"
+            }
+          ],
+          "settings": {
+            "day_before_at": "19:00",
+            "enabled": true,
+            "hours_before": 3
+          }
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "service_id": "svc_0016",
+        "starts_at": "2026-12-09T10:00"
+      },
+      "method": "POST",
+      "name": "book 洁牙 next Wednesday",
+      "path": "/booking/records/rec_demo_p01/appointments",
+      "response": {
+        "data": {
+          "can_cancel": true,
+          "ends_at": "2026-12-09T11:00",
+          "id": "apt_0037",
+          "kind": "洁牙",
+          "minutes": 60,
+          "place": "冠美口腔 · 综合口腔",
+          "practitioner_name": "林知远",
+          "project_name": "口腔健康管理",
+          "record_id": "rec_demo_p01",
+          "resource": "椅位 1",
+          "source": "patient",
+          "starts_at": "2026-12-09T10:00",
+          "status": "booked"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": null,
+      "method": "GET",
+      "name": "the next visit is planned",
+      "path": "/clinic/projects/prj_gm_dental/reminders",
+      "response": {
+        "data": {
+          "counts": {
+            "cancelled": 0,
+            "failed": 0,
+            "queued": 2,
+            "sent": 0,
+            "skipped": 6
+          },
+          "plan_text": "就诊前一天 19:00、就诊前 3 小时提醒",
+          "project_id": "prj_gm_dental",
+          "rows": [
+            {
+              "appointment_id": "apt_demo_031",
+              "due_at": "2026-12-02T11:00",
+              "id": "rem_0029",
+              "kind": "hours_before",
+              "kind_text": "就诊当天",
+              "patient_name": "李子墨",
+              "reason": "too_late",
+              "reason_text": "发送时已过就诊时间",
+              "record_id": "rec_demo_p02",
+              "starts_at": "2026-12-02T14:00",
+              "status": "skipped",
+              "status_text": "未发送",
+              "visit_kind": "补牙"
+            },
+            {
+              "appointment_id": "apt_demo_032",
+              "due_at": "2026-12-02T12:00",
+              "id": "rem_0030",
+              "kind": "hours_before",
+              "kind_text": "就诊当天",
+              "patient_name": "冯静怡",
+              "reason": "too_late",
+              "reason_text": "发送时已过就诊时间",
+              "record_id": "rec_demo_p09",
+              "starts_at": "2026-12-02T15:00",
+              "status": "skipped",
+              "status_text": "未发送",
+              "visit_kind": "牙周复查"
+            },
+            {
+              "appointment_id": "apt_demo_033",
+              "due_at": "2026-12-02T19:00",
+              "id": "rem_0031",
+              "kind": "day_before",
+              "kind_text": "就诊前一天",
+              "patient_name": "郑浩然",
+              "reason": "too_late",
+              "reason_text": "发送时已过就诊时间",
+              "record_id": "rec_demo_p08",
+              "starts_at": "2026-12-03T09:00",
+              "status": "skipped",
+              "status_text": "未发送",
+              "visit_kind": "咨询"
+            },
+            {
+              "appointment_id": "apt_demo_033",
+              "due_at": "2026-12-03T06:00",
+              "id": "rem_0032",
+              "kind": "hours_before",
+              "kind_text": "就诊当天",
+              "patient_name": "郑浩然",
+              "reason": "too_late",
+              "reason_text": "发送时已过就诊时间",
+              "record_id": "rec_demo_p08",
+              "starts_at": "2026-12-03T09:00",
+              "status": "skipped",
+              "status_text": "未发送",
+              "visit_kind": "咨询"
+            },
+            {
+              "appointment_id": "apt_0021",
+              "due_at": "2026-12-03T19:00",
+              "id": "rem_0033",
+              "kind": "day_before",
+              "kind_text": "就诊前一天",
+              "patient_name": "陈安然",
+              "reason": "wechat_unconfigured",
+              "reason_text": "微信订阅消息还没配置",
+              "record_id": "rec_demo_p01",
+              "starts_at": "2026-12-04T09:00",
+              "status": "skipped",
+              "status_text": "未发送",
+              "visit_kind": "洁牙"
+            },
+            {
+              "appointment_id": "apt_0021",
+              "due_at": "2026-12-04T06:00",
+              "id": "rem_0034",
+              "kind": "hours_before",
+              "kind_text": "就诊当天",
+              "patient_name": "陈安然",
+              "reason": "consent_off",
+              "reason_text": "患者关闭了就诊前提醒",
+              "record_id": "rec_demo_p01",
+              "starts_at": "2026-12-04T09:00",
+              "status": "skipped",
+              "status_text": "未发送",
+              "visit_kind": "洁牙"
+            },
+            {
+              "appointment_id": "apt_0037",
+              "due_at": "2026-12-08T19:00",
+              "id": "rem_0038",
+              "kind": "day_before",
+              "kind_text": "就诊前一天",
+              "patient_name": "陈安然",
+              "reason": "",
+              "reason_text": "",
+              "record_id": "rec_demo_p01",
+              "starts_at": "2026-12-09T10:00",
+              "status": "queued",
+              "status_text": "待发送",
+              "visit_kind": "洁牙"
+            },
+            {
+              "appointment_id": "apt_0037",
+              "due_at": "2026-12-09T07:00",
+              "id": "rem_0039",
+              "kind": "hours_before",
+              "kind_text": "就诊当天",
+              "patient_name": "陈安然",
+              "reason": "",
+              "reason_text": "",
+              "record_id": "rec_demo_p01",
+              "starts_at": "2026-12-09T10:00",
+              "status": "queued",
+              "status_text": "待发送",
+              "visit_kind": "洁牙"
+            }
+          ],
+          "settings": {
+            "day_before_at": "19:00",
+            "enabled": true,
+            "hours_before": 3
+          }
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": null,
+      "method": "POST",
+      "name": "cancel it",
+      "path": "/booking/appointments/apt_0037/cancel",
+      "response": {
+        "data": {
+          "can_cancel": false,
+          "ends_at": "2026-12-09T11:00",
+          "id": "apt_0037",
+          "kind": "洁牙",
+          "minutes": 60,
+          "place": "冠美口腔 · 综合口腔",
+          "practitioner_name": "林知远",
+          "project_name": "口腔健康管理",
+          "record_id": "rec_demo_p01",
+          "resource": "椅位 1",
+          "source": "patient",
+          "starts_at": "2026-12-09T10:00",
+          "status": "cancelled"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": null,
+      "method": "GET",
+      "name": "after the cancellation",
+      "path": "/clinic/projects/prj_gm_dental/reminders",
+      "response": {
+        "data": {
+          "counts": {
+            "cancelled": 2,
+            "failed": 0,
+            "queued": 0,
+            "sent": 0,
+            "skipped": 6
+          },
+          "plan_text": "就诊前一天 19:00、就诊前 3 小时提醒",
+          "project_id": "prj_gm_dental",
+          "rows": [
+            {
+              "appointment_id": "apt_demo_031",
+              "due_at": "2026-12-02T11:00",
+              "id": "rem_0029",
+              "kind": "hours_before",
+              "kind_text": "就诊当天",
+              "patient_name": "李子墨",
+              "reason": "too_late",
+              "reason_text": "发送时已过就诊时间",
+              "record_id": "rec_demo_p02",
+              "starts_at": "2026-12-02T14:00",
+              "status": "skipped",
+              "status_text": "未发送",
+              "visit_kind": "补牙"
+            },
+            {
+              "appointment_id": "apt_demo_032",
+              "due_at": "2026-12-02T12:00",
+              "id": "rem_0030",
+              "kind": "hours_before",
+              "kind_text": "就诊当天",
+              "patient_name": "冯静怡",
+              "reason": "too_late",
+              "reason_text": "发送时已过就诊时间",
+              "record_id": "rec_demo_p09",
+              "starts_at": "2026-12-02T15:00",
+              "status": "skipped",
+              "status_text": "未发送",
+              "visit_kind": "牙周复查"
+            },
+            {
+              "appointment_id": "apt_demo_033",
+              "due_at": "2026-12-02T19:00",
+              "id": "rem_0031",
+              "kind": "day_before",
+              "kind_text": "就诊前一天",
+              "patient_name": "郑浩然",
+              "reason": "too_late",
+              "reason_text": "发送时已过就诊时间",
+              "record_id": "rec_demo_p08",
+              "starts_at": "2026-12-03T09:00",
+              "status": "skipped",
+              "status_text": "未发送",
+              "visit_kind": "咨询"
+            },
+            {
+              "appointment_id": "apt_demo_033",
+              "due_at": "2026-12-03T06:00",
+              "id": "rem_0032",
+              "kind": "hours_before",
+              "kind_text": "就诊当天",
+              "patient_name": "郑浩然",
+              "reason": "too_late",
+              "reason_text": "发送时已过就诊时间",
+              "record_id": "rec_demo_p08",
+              "starts_at": "2026-12-03T09:00",
+              "status": "skipped",
+              "status_text": "未发送",
+              "visit_kind": "咨询"
+            },
+            {
+              "appointment_id": "apt_0021",
+              "due_at": "2026-12-03T19:00",
+              "id": "rem_0033",
+              "kind": "day_before",
+              "kind_text": "就诊前一天",
+              "patient_name": "陈安然",
+              "reason": "wechat_unconfigured",
+              "reason_text": "微信订阅消息还没配置",
+              "record_id": "rec_demo_p01",
+              "starts_at": "2026-12-04T09:00",
+              "status": "skipped",
+              "status_text": "未发送",
+              "visit_kind": "洁牙"
+            },
+            {
+              "appointment_id": "apt_0021",
+              "due_at": "2026-12-04T06:00",
+              "id": "rem_0034",
+              "kind": "hours_before",
+              "kind_text": "就诊当天",
+              "patient_name": "陈安然",
+              "reason": "consent_off",
+              "reason_text": "患者关闭了就诊前提醒",
+              "record_id": "rec_demo_p01",
+              "starts_at": "2026-12-04T09:00",
+              "status": "skipped",
+              "status_text": "未发送",
+              "visit_kind": "洁牙"
+            },
+            {
+              "appointment_id": "apt_0037",
+              "due_at": "2026-12-08T19:00",
+              "id": "rem_0038",
+              "kind": "day_before",
+              "kind_text": "就诊前一天",
+              "patient_name": "陈安然",
+              "reason": "appointment_cancelled",
+              "reason_text": "预约已取消或改期",
+              "record_id": "rec_demo_p01",
+              "starts_at": "2026-12-09T10:00",
+              "status": "cancelled",
+              "status_text": "已取消",
+              "visit_kind": "洁牙"
+            },
+            {
+              "appointment_id": "apt_0037",
+              "due_at": "2026-12-09T07:00",
+              "id": "rem_0039",
+              "kind": "hours_before",
+              "kind_text": "就诊当天",
+              "patient_name": "陈安然",
+              "reason": "appointment_cancelled",
+              "reason_text": "预约已取消或改期",
+              "record_id": "rec_demo_p01",
+              "starts_at": "2026-12-09T10:00",
+              "status": "cancelled",
+              "status_text": "已取消",
+              "visit_kind": "洁牙"
+            }
+          ],
+          "settings": {
+            "day_before_at": "19:00",
+            "enabled": true,
+            "hours_before": 3
+          }
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "service_id": "svc_0016",
+        "starts_at": "2026-12-10T10:00"
+      },
+      "method": "POST",
+      "name": "book 洁牙 next Thursday",
+      "path": "/booking/records/rec_demo_p01/appointments",
+      "response": {
+        "data": {
+          "can_cancel": true,
+          "ends_at": "2026-12-10T11:00",
+          "id": "apt_0040",
+          "kind": "洁牙",
+          "minutes": 60,
+          "place": "冠美口腔 · 综合口腔",
+          "practitioner_name": "林知远",
+          "project_name": "口腔健康管理",
+          "record_id": "rec_demo_p01",
+          "resource": "椅位 1",
+          "source": "patient",
+          "starts_at": "2026-12-10T10:00",
+          "status": "booked"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": null,
+      "method": "GET",
+      "name": "third visit planned",
+      "path": "/clinic/projects/prj_gm_dental/reminders",
+      "response": {
+        "data": {
+          "counts": {
+            "cancelled": 2,
+            "failed": 0,
+            "queued": 2,
+            "sent": 0,
+            "skipped": 6
+          },
+          "plan_text": "就诊前一天 19:00、就诊前 3 小时提醒",
+          "project_id": "prj_gm_dental",
+          "rows": [
+            {
+              "appointment_id": "apt_demo_031",
+              "due_at": "2026-12-02T11:00",
+              "id": "rem_0029",
+              "kind": "hours_before",
+              "kind_text": "就诊当天",
+              "patient_name": "李子墨",
+              "reason": "too_late",
+              "reason_text": "发送时已过就诊时间",
+              "record_id": "rec_demo_p02",
+              "starts_at": "2026-12-02T14:00",
+              "status": "skipped",
+              "status_text": "未发送",
+              "visit_kind": "补牙"
+            },
+            {
+              "appointment_id": "apt_demo_032",
+              "due_at": "2026-12-02T12:00",
+              "id": "rem_0030",
+              "kind": "hours_before",
+              "kind_text": "就诊当天",
+              "patient_name": "冯静怡",
+              "reason": "too_late",
+              "reason_text": "发送时已过就诊时间",
+              "record_id": "rec_demo_p09",
+              "starts_at": "2026-12-02T15:00",
+              "status": "skipped",
+              "status_text": "未发送",
+              "visit_kind": "牙周复查"
+            },
+            {
+              "appointment_id": "apt_demo_033",
+              "due_at": "2026-12-02T19:00",
+              "id": "rem_0031",
+              "kind": "day_before",
+              "kind_text": "就诊前一天",
+              "patient_name": "郑浩然",
+              "reason": "too_late",
+              "reason_text": "发送时已过就诊时间",
+              "record_id": "rec_demo_p08",
+              "starts_at": "2026-12-03T09:00",
+              "status": "skipped",
+              "status_text": "未发送",
+              "visit_kind": "咨询"
+            },
+            {
+              "appointment_id": "apt_demo_033",
+              "due_at": "2026-12-03T06:00",
+              "id": "rem_0032",
+              "kind": "hours_before",
+              "kind_text": "就诊当天",
+              "patient_name": "郑浩然",
+              "reason": "too_late",
+              "reason_text": "发送时已过就诊时间",
+              "record_id": "rec_demo_p08",
+              "starts_at": "2026-12-03T09:00",
+              "status": "skipped",
+              "status_text": "未发送",
+              "visit_kind": "咨询"
+            },
+            {
+              "appointment_id": "apt_0021",
+              "due_at": "2026-12-03T19:00",
+              "id": "rem_0033",
+              "kind": "day_before",
+              "kind_text": "就诊前一天",
+              "patient_name": "陈安然",
+              "reason": "wechat_unconfigured",
+              "reason_text": "微信订阅消息还没配置",
+              "record_id": "rec_demo_p01",
+              "starts_at": "2026-12-04T09:00",
+              "status": "skipped",
+              "status_text": "未发送",
+              "visit_kind": "洁牙"
+            },
+            {
+              "appointment_id": "apt_0021",
+              "due_at": "2026-12-04T06:00",
+              "id": "rem_0034",
+              "kind": "hours_before",
+              "kind_text": "就诊当天",
+              "patient_name": "陈安然",
+              "reason": "consent_off",
+              "reason_text": "患者关闭了就诊前提醒",
+              "record_id": "rec_demo_p01",
+              "starts_at": "2026-12-04T09:00",
+              "status": "skipped",
+              "status_text": "未发送",
+              "visit_kind": "洁牙"
+            },
+            {
+              "appointment_id": "apt_0037",
+              "due_at": "2026-12-08T19:00",
+              "id": "rem_0038",
+              "kind": "day_before",
+              "kind_text": "就诊前一天",
+              "patient_name": "陈安然",
+              "reason": "appointment_cancelled",
+              "reason_text": "预约已取消或改期",
+              "record_id": "rec_demo_p01",
+              "starts_at": "2026-12-09T10:00",
+              "status": "cancelled",
+              "status_text": "已取消",
+              "visit_kind": "洁牙"
+            },
+            {
+              "appointment_id": "apt_0037",
+              "due_at": "2026-12-09T07:00",
+              "id": "rem_0039",
+              "kind": "hours_before",
+              "kind_text": "就诊当天",
+              "patient_name": "陈安然",
+              "reason": "appointment_cancelled",
+              "reason_text": "预约已取消或改期",
+              "record_id": "rec_demo_p01",
+              "starts_at": "2026-12-09T10:00",
+              "status": "cancelled",
+              "status_text": "已取消",
+              "visit_kind": "洁牙"
+            },
+            {
+              "appointment_id": "apt_0040",
+              "due_at": "2026-12-09T19:00",
+              "id": "rem_0041",
+              "kind": "day_before",
+              "kind_text": "就诊前一天",
+              "patient_name": "陈安然",
+              "reason": "",
+              "reason_text": "",
+              "record_id": "rec_demo_p01",
+              "starts_at": "2026-12-10T10:00",
+              "status": "queued",
+              "status_text": "待发送",
+              "visit_kind": "洁牙"
+            },
+            {
+              "appointment_id": "apt_0040",
+              "due_at": "2026-12-10T07:00",
+              "id": "rem_0042",
+              "kind": "hours_before",
+              "kind_text": "就诊当天",
+              "patient_name": "陈安然",
+              "reason": "",
+              "reason_text": "",
+              "record_id": "rec_demo_p01",
+              "starts_at": "2026-12-10T10:00",
+              "status": "queued",
+              "status_text": "待发送",
+              "visit_kind": "洁牙"
+            }
+          ],
+          "settings": {
+            "day_before_at": "19:00",
+            "enabled": true,
+            "hours_before": 3
+          }
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "day_before_at": "19:00",
+        "enabled": false,
+        "hours_before": 3
+      },
+      "method": "PUT",
+      "name": "turn reminders off",
+      "path": "/clinic/projects/prj_gm_dental/reminders/settings",
+      "response": {
+        "data": {
+          "counts": {
+            "cancelled": 2,
+            "failed": 0,
+            "queued": 0,
+            "sent": 1,
+            "skipped": 6
+          },
+          "plan_text": "不发送就诊前提醒",
+          "project_id": "prj_gm_dental",
+          "rows": [
+            {
+              "appointment_id": "apt_demo_031",
+              "due_at": "2026-12-02T11:00",
+              "id": "rem_0029",
+              "kind": "hours_before",
+              "kind_text": "就诊当天",
+              "patient_name": "李子墨",
+              "reason": "too_late",
+              "reason_text": "发送时已过就诊时间",
+              "record_id": "rec_demo_p02",
+              "starts_at": "2026-12-02T14:00",
+              "status": "skipped",
+              "status_text": "未发送",
+              "visit_kind": "补牙"
+            },
+            {
+              "appointment_id": "apt_demo_032",
+              "due_at": "2026-12-02T12:00",
+              "id": "rem_0030",
+              "kind": "hours_before",
+              "kind_text": "就诊当天",
+              "patient_name": "冯静怡",
+              "reason": "too_late",
+              "reason_text": "发送时已过就诊时间",
+              "record_id": "rec_demo_p09",
+              "starts_at": "2026-12-02T15:00",
+              "status": "skipped",
+              "status_text": "未发送",
+              "visit_kind": "牙周复查"
+            },
+            {
+              "appointment_id": "apt_demo_033",
+              "due_at": "2026-12-02T19:00",
+              "id": "rem_0031",
+              "kind": "day_before",
+              "kind_text": "就诊前一天",
+              "patient_name": "郑浩然",
+              "reason": "too_late",
+              "reason_text": "发送时已过就诊时间",
+              "record_id": "rec_demo_p08",
+              "starts_at": "2026-12-03T09:00",
+              "status": "skipped",
+              "status_text": "未发送",
+              "visit_kind": "咨询"
+            },
+            {
+              "appointment_id": "apt_demo_033",
+              "due_at": "2026-12-03T06:00",
+              "id": "rem_0032",
+              "kind": "hours_before",
+              "kind_text": "就诊当天",
+              "patient_name": "郑浩然",
+              "reason": "too_late",
+              "reason_text": "发送时已过就诊时间",
+              "record_id": "rec_demo_p08",
+              "starts_at": "2026-12-03T09:00",
+              "status": "skipped",
+              "status_text": "未发送",
+              "visit_kind": "咨询"
+            },
+            {
+              "appointment_id": "apt_0021",
+              "due_at": "2026-12-03T19:00",
+              "id": "rem_0033",
+              "kind": "day_before",
+              "kind_text": "就诊前一天",
+              "patient_name": "陈安然",
+              "reason": "wechat_unconfigured",
+              "reason_text": "微信订阅消息还没配置",
+              "record_id": "rec_demo_p01",
+              "starts_at": "2026-12-04T09:00",
+              "status": "skipped",
+              "status_text": "未发送",
+              "visit_kind": "洁牙"
+            },
+            {
+              "appointment_id": "apt_0021",
+              "due_at": "2026-12-04T06:00",
+              "id": "rem_0034",
+              "kind": "hours_before",
+              "kind_text": "就诊当天",
+              "patient_name": "陈安然",
+              "reason": "consent_off",
+              "reason_text": "患者关闭了就诊前提醒",
+              "record_id": "rec_demo_p01",
+              "starts_at": "2026-12-04T09:00",
+              "status": "skipped",
+              "status_text": "未发送",
+              "visit_kind": "洁牙"
+            },
+            {
+              "appointment_id": "apt_0037",
+              "due_at": "2026-12-08T19:00",
+              "id": "rem_0038",
+              "kind": "day_before",
+              "kind_text": "就诊前一天",
+              "patient_name": "陈安然",
+              "reason": "appointment_cancelled",
+              "reason_text": "预约已取消或改期",
+              "record_id": "rec_demo_p01",
+              "starts_at": "2026-12-09T10:00",
+              "status": "cancelled",
+              "status_text": "已取消",
+              "visit_kind": "洁牙"
+            },
+            {
+              "appointment_id": "apt_0037",
+              "due_at": "2026-12-09T07:00",
+              "id": "rem_0039",
+              "kind": "hours_before",
+              "kind_text": "就诊当天",
+              "patient_name": "陈安然",
+              "reason": "appointment_cancelled",
+              "reason_text": "预约已取消或改期",
+              "record_id": "rec_demo_p01",
+              "starts_at": "2026-12-09T10:00",
+              "status": "cancelled",
+              "status_text": "已取消",
+              "visit_kind": "洁牙"
+            },
+            {
+              "appointment_id": "apt_0040",
+              "due_at": "2026-12-09T19:00",
+              "id": "rem_0041",
+              "kind": "day_before",
+              "kind_text": "就诊前一天",
+              "patient_name": "陈安然",
+              "reason": "",
+              "reason_text": "",
+              "record_id": "rec_demo_p01",
+              "starts_at": "2026-12-10T10:00",
+              "status": "sent",
+              "status_text": "已发送",
+              "visit_kind": "洁牙"
+            }
+          ],
+          "settings": {
+            "day_before_at": "19:00",
+            "enabled": false,
+            "hours_before": 3
+          }
+        }
+      },
+      "status": 200
+    }
+  ],
+  "generated_by": "cargo test --test reminders"
+}

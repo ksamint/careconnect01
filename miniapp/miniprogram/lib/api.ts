@@ -10,7 +10,7 @@ import type {
 import type {
   ActionType, Channel, Cohort, ContactView, Diary, Draft, Instrument, MissedView, ParticipantDetail, Responses, ReviseResult, SubmitResult, ActionView, VerifyResult,
 } from "./epro"
-import type { BookingView, MyAppt, SlotsView } from "./booking"
+import type { BookingView, MyAppt, ServerInfo, SlotsView, Subscription } from "./booking"
 import type { ConsentView } from "./clinic"
 
 const SESSION_KEY = "careconnect:session"
@@ -263,4 +263,29 @@ export const booking = {
   book: (record: string, body: { service_id: string; starts_at: string; practitioner_id?: string; note?: string }) =>
     request<MyAppt>("POST", `/booking/records/${q(record)}/appointments`, "myAppt", body),
   cancel: (id: string) => request<MyAppt>("POST", `/booking/appointments/${q(id)}/cancel`, "myAppt"),
+}
+
+let serverInfo: Promise<ServerInfo> | null = null
+/** What the server offers (cached for the session): e.g. whether WeChat reminders are set up. */
+export function server(): Promise<ServerInfo> {
+  serverInfo ??= request<ServerInfo>("GET", "/health", "health", undefined, false).catch(e => {
+    serverInfo = null
+    throw e
+  })
+  return serverInfo
+}
+
+/** A fresh wx.login code (not a sign-in): lets the server check whose WeChat this is. */
+export function wxCode(): Promise<string> {
+  return new Promise((resolve, reject) => {
+    wx.login({
+      success: r => (r.code ? resolve(r.code) : reject(new ApiFailure(0, "wx_login", "微信未返回登录凭证"))),
+      fail: () => reject(new ApiFailure(0, "wx_login", "微信登录失败，请重试")),
+    })
+  })
+}
+
+/** 就诊前提醒: record one WeChat subscription (the person tapped 允许). */
+export const reminders = {
+  subscribe: (code?: string) => request<Subscription>("POST", "/reminders/subscribe", "subscription", code ? { code } : {}),
 }

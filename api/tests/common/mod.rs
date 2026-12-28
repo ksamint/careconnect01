@@ -14,6 +14,7 @@ use tower::ServiceExt;
 
 pub struct Client {
     pub app: Router,
+    pub state: AppState,
     pub log: Vec<Value>,
 }
 
@@ -28,15 +29,17 @@ impl Client {
         let core = Core::deterministic(db::open_memory().unwrap(), datetime!(2026-12-01 09:00 UTC));
         seed::seed_demo(&core).unwrap();
         setup(&core);
-        let app = router(AppState::new(
+        let state = AppState::new(
             core,
             AuthConfig {
                 dev_login: true,
                 wechat: None,
             },
-        ));
+        );
+        let app = router(state.clone());
         Self {
             app,
+            state,
             log: Vec::new(),
         }
     }

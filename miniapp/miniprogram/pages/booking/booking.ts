@@ -2,8 +2,8 @@
 // from the department's opening hours, closures, chairs/rooms/devices and the doctor's own
 // hours (api/src/schedule.rs); the server checks everything again when booking.
 
-import { ApiFailure, booking, ensureLogin, toast } from "../../lib/api"
-import { partsOfDay } from "../../lib/booking"
+import { ApiFailure, booking, ensureLogin, reminders, server, toast, wxCode } from "../../lib/api"
+import { partsOfDay, reminderLine } from "../../lib/booking"
 import type { BookingView, MyAppt, SlotsView } from "../../lib/booking"
 import { mascotUri } from "../../lib/mascot"
 import { mascotColors, themeStyle, visitItem } from "../../lib/view"
@@ -47,7 +47,10 @@ Page({
     busy: false,
     leadHours: 2,
     cancelHours: 2,
-    done: null as { when: string; kind: string; who: string; place: string } | null,
+    done: null as { when: string; kind: string; who: string; place: string; reminder: string } | null,
+    /** WeChat subscription-message template for reminders, when the server has one. */
+    templateId: "",
+    reminderText: "",
   },
 
   onLoad(q: Record<string, string | undefined>) {
@@ -67,8 +70,9 @@ Page({
   async load(): Promise<void> {
     try {
       await ensureLogin()
-      const view = await booking.view(this.data.record)
+      const [view, info] = await Promise.all([booking.view(this.data.record), server().catch(() => null)])
       const today = localToday()
+      const templateId = info?.reminders.template_id ?? ""
       this.setData({
         loading: false,
         error: "",
@@ -78,6 +82,8 @@ Page({
         past: view.past.map(a => ({ id: a.id, when: visitItem(a, today).when, kind: a.kind, statusText: STATUS_TEXT[a.status] })),
         leadHours: Math.round(view.rules.lead_minutes / 60),
         cancelHours: Math.round(view.rules.cancel_minutes / 60),
+        templateId,
+        reminderText: reminderLine(view.reminder, Boolean(templateId)),
       })
       if (!this.data.service && view.services[0]) this.choose(view.services[0].id, this.data.doctor)
     } catch (e) {
@@ -136,9 +142,24 @@ Page({
     this.setData({ note: e.detail.value })
   },
 
+  /** Ask for one reminder message. Must start inside the tap, before any await (WeChat's rule). */
+  askReminder(): Promise<boolean> {
+    const id = this.data.templateId
+    const r = this.data.view?.reminder
+    if (!id || !r || !r.consent || r.plan_text === "不发送就诊前提醒") return Promise.resolve(false)
+    return new Promise(resolve => {
+      wx.requestSubscribeMessage({
+        tmplIds: [id],
+        success: res => resolve((res as Record<string, string>)[id] === "accept"),
+        fail: () => resolve(false),
+      })
+    })
+  },
+
   async book(): Promise<void> {
     const d = this.data.days[this.data.dayIndex]
     if (!d || !this.data.time || this.data.busy) return
+    const asked = this.askReminder()
     this.setData({ busy: true })
     try {
       const a = await booking.book(this.data.record, {
@@ -148,7 +169,17 @@ Page({
         ...(this.data.note.trim() ? { note: this.data.note.trim() } : {}),
       })
       const v = visitItem(a, localToday())
-      this.setData({ busy: false, note: "", done: { when: `${v.away} · ${v.when}`, kind: a.kind, who: v.who, place: a.place } })
+      let reminder = this.data.reminderText
+      if (await asked) {
+        try {
+          const sub = await reminders.subscribe(await wxCode())
+          const r = this.data.view?.reminder
+          if (r) reminder = reminderLine({ ...r, credits: sub.credits }, true)
+        } catch {
+          reminder = "提醒订阅没有成功，请记好就诊时间。"
+        }
+      }
+      this.setData({ busy: false, note: "", done: { when: `${v.away} · ${v.when}`, kind: a.kind, who: v.who, place: a.place, reminder } })
       wx.vibrateShort?.({ type: "light" })
     } catch (e) {
       this.setData({ busy: false })

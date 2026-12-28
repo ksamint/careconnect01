@@ -2646,6 +2646,11 @@
           },
           "record_id": "rec_demo_p01",
           "record_no": "GM-KQ-DEMO-0001",
+          "reminder": {
+            "consent": true,
+            "credits": 0,
+            "plan_text": "就诊前一天 18:00、就诊前 2 小时提醒"
+          },
           "rules": {
             "cancel_minutes": 120,
             "horizon_days": 14,

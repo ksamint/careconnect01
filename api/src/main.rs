@@ -57,6 +57,9 @@ async fn main() -> ExitCode {
                         app_secret,
                         env_version: std::env::var("WECHAT_ENV_VERSION")
                             .unwrap_or_else(|_| "release".into()),
+                        reminder_template: std::env::var("WECHAT_REMINDER_TEMPLATE_ID")
+                            .ok()
+                            .filter(|t| !t.is_empty()),
                     })
                 }
                 _ => None,
@@ -69,6 +72,25 @@ async fn main() -> ExitCode {
                 tracing::warn!("AUTH_DEV=1: development sign-in is enabled");
             }
             let state = AppState::new(open_core(), auth);
+            // 就诊前提醒: plan and send due reminders once a minute (REMINDER_TICK_SECONDS to change, 0 to stop).
+            let tick = std::env::var("REMINDER_TICK_SECONDS")
+                .ok()
+                .and_then(|v| v.parse::<u64>().ok())
+                .unwrap_or(60);
+            if tick > 0 {
+                let st = state.clone();
+                tokio::spawn(async move {
+                    let mut every = tokio::time::interval(std::time::Duration::from_secs(tick));
+                    loop {
+                        every.tick().await;
+                        match careconnect_api::http::reminder_tick(&st).await {
+                            Ok(0) => {}
+                            Ok(n) => tracing::info!(reminders = n, "reminders handled"),
+                            Err(e) => tracing::warn!(error = %e.message, "reminder tick failed"),
+                        }
+                    }
+                });
+            }
             let bind = std::env::var("BIND").unwrap_or_else(|_| "127.0.0.1".into());
             let port = std::env::var("PORT").unwrap_or_else(|_| "8790".into());
             let listener = tokio::net::TcpListener::bind(format!("{bind}:{port}"))

@@ -10,6 +10,7 @@ import type { Theme } from "../../lib/types"
 const HINT: Record<ConsentView["kind"], string> = {
   recall: "到期复查、补位等提醒；关掉后科室不会主动联系你做回访",
   research: "去掉姓名、电话后用于科室的研究；默认关闭，随时可以关掉",
+  reminder: "就诊前一天和就诊当天提醒你别忘了；关掉后这个科室的预约不再提醒",
 }
 
 interface Unit {

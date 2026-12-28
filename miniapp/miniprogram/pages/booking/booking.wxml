@@ -79,6 +79,7 @@
       </view>
     </block>
 
+    <view wx:if="{{reminderText}}" class="remind small">⏰ {{reminderText}}</view>
     <view class="sub small rules">至少提前 {{leadHours}} 小时预约，可约 {{view.rules.horizon_days}} 天以内，同时最多 {{view.rules.max_upcoming}} 个待就诊。就诊前 {{cancelHours}} 小时以上可以在线取消。</view>
 
     <view wx:if="{{past.length}}" class="h2">最近就诊</view>
@@ -95,6 +96,7 @@
       <view class="visit-t">{{done.when}}</view>
       <view class="sub">{{done.kind}}{{done.who ? ' · ' + done.who : ''}}</view>
       <view class="sub small">{{done.place}}</view>
+      <view wx:if="{{done.reminder}}" class="remind small">⏰ {{done.reminder}}</view>
       <button class="btn" bindtap="closeDone">好的</button>
     </view>
   </view>

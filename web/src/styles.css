@@ -248,3 +248,4 @@ html.ws-mode {
 .chip.slot { font-variant-numeric: tabular-nums; }
 td.actions { text-align: right; white-space: nowrap; }
 td.actions .chip + .chip { margin-left: 6px; }
+.remind { background: #FFF3D1; color: #6B4A00; border-radius: 10px; padding: .5em .8em; }

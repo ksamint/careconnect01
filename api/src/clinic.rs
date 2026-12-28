@@ -58,6 +58,7 @@ const FORMATS: &[(&str, &str)] = &[
 const CONSENTS: &[(&str, &str)] = &[
     ("recall", "接收回访与复查提醒"),
     ("research", "以编号用于研究"),
+    ("reminder", "接收就诊前提醒"),
 ];
 
 pub const SCHEMA: &str = r#"
@@ -69,7 +70,7 @@ CREATE TABLE IF NOT EXISTS clinic_settings (
 -- Consents the patient gives per record; staff can read them, only the patient changes them.
 CREATE TABLE IF NOT EXISTS clinic_consents (
   record_id TEXT NOT NULL REFERENCES patient_records(id),
-  kind TEXT NOT NULL CHECK (kind IN ('recall','research')),
+  kind TEXT NOT NULL CHECK (kind IN ('recall','research','reminder')),
   granted INTEGER NOT NULL CHECK (granted IN (0,1)),
   at TEXT NOT NULL,
   by_account TEXT NOT NULL REFERENCES accounts(id),
@@ -933,7 +934,8 @@ impl Core {
                 Ok(ConsentView {
                     kind: (*k).into(),
                     label: (*l).into(),
-                    granted: c.as_ref().map(|c| c.0).unwrap_or(false),
+                    // Visit reminders are on until turned off; the others need a yes first.
+                    granted: c.as_ref().map(|c| c.0).unwrap_or(*k == "reminder"),
                     at: c.map(|c| stamp_day(&c.1)),
                 })
             })
