@@ -4,10 +4,11 @@ import { landing, needsStaff, parseRoute, qrPath, routeHash, secondsLeft, ticket
 import type { MeView } from "../../miniapp/miniprogram/lib/types.ts"
 
 test("routes round-trip and reject odd ids", () => {
-  for (const hash of ["#/login/user", "#/login/staff", "#/home", "#/home?person=per_1", "#/admin", "#/admin/projects/prj_gm_dental/invite", "#/admin/epro/prj_cyy_epro/settings", "#/admin/records/rec_0001", "#/admin/clinic/prj_gm_dental/today", "#/admin/clinic/prj_gm_dental/appointments?day=2026-12-02", "#/admin/clinic/prj_gm_dental/growth?month=2026-11", "#/admin/patients/rec_demo_p01", "#/account"]) {
+  for (const hash of ["#/login/user", "#/login/staff", "#/home", "#/home?person=per_1", "#/admin", "#/admin/projects/prj_gm_dental/invite", "#/admin/epro/prj_cyy_epro/settings", "#/admin/records/rec_0001", "#/admin/clinic/prj_gm_dental/today", "#/admin/clinic/prj_gm_dental/appointments?day=2026-12-02", "#/admin/clinic/prj_gm_dental/growth?month=2026-11", "#/admin/patients/rec_demo_p01", "#/admin/clinic/prj_gm_dental/schedule?month=2026-12", "#/book/rec_demo_p01", "#/account"]) {
     assert.equal(routeHash(parseRoute(hash)), hash, hash)
   }
   assert.deepEqual(parseRoute(""), { page: "home", person: null })
+  assert.deepEqual(parseRoute("#/book/../x"), { page: "home", person: null })
   assert.deepEqual(parseRoute("#/admin/projects/../x"), { page: "admin" })
   assert.deepEqual(parseRoute("#/home?person=<script>"), { page: "home", person: null })
   assert.ok(needsStaff(parseRoute("#/admin/epro/prj_cyy_epro/cohort")))
@@ -18,7 +19,7 @@ test("routes round-trip and reject odd ids", () => {
 
 const me = (roles: number): MeView => ({
   account: { id: "acc_1", display_name: "", theme: "companion" },
-  self_person: { id: "per_1", relation: "self", name: "赵晴", sex: "female", birth_date: "1991-04-12", phone: "13600001234" },
+  self_person: { id: "per_1", relation: "self", name: "赵晴", sex: "female", birth_date: "1991-04-12", phone: "13600001234", theme: "" },
   persons: [], profile_complete: true, missing_fields: [],
   roles: Array.from({ length: roles }, () => ({ scope_kind: "org" as const, scope_id: "org_gm", role: "org_admin" as const, org_id: "org_gm", org_name: "冠美口腔", project_name: null })),
 })

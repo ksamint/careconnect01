@@ -1,7 +1,8 @@
 // Self profile, family members and theme.
 
 import { api, ensureLogin, logout, toast } from "../../lib/api"
-import { RELATION_LABEL, THEMES, THEME_ORDER, profileError, themeStyle, validPin } from "../../lib/view"
+import { RELATION_LABEL, THEMES, THEME_ORDER, WARM_THEMES, mascotColors, profileError, themeStyle, validPin } from "../../lib/view"
+import { accessoryFor, mascotUri } from "../../lib/mascot"
 import { epro } from "../../lib/api"
 import type { Theme } from "../../lib/types"
 
@@ -11,9 +12,15 @@ const RELATIONS = ["child", "parent", "spouse", "other"]
 
 Page({
   data: {
-    style: themeStyle("companion"),
-    theme: "companion" as Theme,
-    themes: THEME_ORDER.map(t => ({ id: t, label: THEMES[t].label, color: THEMES[t].accent })),
+    style: themeStyle("peach"),
+    theme: "peach" as Theme,
+    classic: THEME_ORDER.filter(t => !WARM_THEMES.includes(t)).map(t => ({ id: t, label: THEMES[t].label, accent: THEMES[t].accent })),
+    warm: [] as { id: Theme; label: string; hint: string; bg: string; ink: string; sub: string; accent: string; mascot: string }[],
+    members: [] as { id: string; name: string; relation: string; theme: Theme | "" }[],
+    selfId: "",
+    target: "",
+    /** The chosen member's own theme ("" = follows the account's). */
+    current: "" as Theme | "",
     sexLabels: SEXES.map(s => s.label),
     relationLabels: RELATIONS.map(r => RELATION_LABEL[r]),
     profile: { name: "", sex: "", birth_date: "", phone: "" },
@@ -35,6 +42,13 @@ Page({
       await ensureLogin()
       const me = await api.me()
       const p = me.self_person
+      const members = [
+        { id: p.id, name: "我", relation: "self", theme: me.account.theme as Theme | "" },
+        ...me.persons.filter(x => x.relation !== "self").map(x => ({ id: x.id, name: x.name || RELATION_LABEL[x.relation] || "", relation: x.relation as string, theme: x.theme })),
+      ]
+      const target = members.some(m => m.id === this.data.target) ? this.data.target : p.id
+      this.setData({ members, selfId: p.id, target })
+      this.paintThemes()
       this.setData({
         style: themeStyle(me.account.theme),
         theme: me.account.theme,
@@ -66,11 +80,39 @@ Page({
     }
   },
 
+  /** Theme cards wear the chosen member's 小暖 (glasses for parents, a cap for children). */
+  paintThemes() {
+    const m = this.data.members.find(x => x.id === this.data.target)
+    const acc = accessoryFor(m?.relation ?? "self")
+    this.setData({
+      current: m?.theme ?? "",
+      warm: WARM_THEMES.map(t => ({
+        id: t, label: THEMES[t].label, hint: THEMES[t].hint, bg: THEMES[t].bodySoft, ink: THEMES[t].ink, sub: THEMES[t].sub,
+        accent: THEMES[t].accent, mascot: mascotUri(mascotColors(t), "happy", acc),
+      })),
+    })
+  },
+
+  pickTarget(e: WechatMiniprogram.BaseEvent) {
+    this.setData({ target: String(e.currentTarget.dataset.id ?? "") })
+    this.paintThemes()
+  },
+
   async pickTheme(e: WechatMiniprogram.BaseEvent) {
-    const theme = String(e.currentTarget.dataset.id) as Theme
+    const theme = String(e.currentTarget.dataset.id ?? "") as Theme | ""
+    const self = this.data.target === this.data.selfId
     try {
-      await api.setTheme(theme)
-      this.setData({ theme, style: themeStyle(theme) })
+      // My theme is the account's: it also applies to family members without their own.
+      if (self && theme) await api.setTheme(theme)
+      else await api.setPersonTheme(this.data.target, theme)
+      const members = this.data.members.map(m => (m.id === this.data.target ? { ...m, theme } : m))
+      this.setData({ members })
+      if (self && theme) {
+        this.setData({ theme, style: themeStyle(theme) })
+        wx.setStorageSync("careconnect:theme", theme)
+      }
+      this.paintThemes()
+      wx.showToast({ title: "已换好", icon: "success" })
     } catch (err) {
       toast(err)
     }

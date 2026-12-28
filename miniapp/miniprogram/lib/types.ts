@@ -5,7 +5,8 @@ import type { CareAction } from "./epro"
 
 export type I18n = Record<string, string>
 export type OrgKind = "hospital" | "clinic" | "school" | "company"
-export type Theme = "companion" | "atelier" | "bloom" | "almanac"
+/** Portal persona themes, then the warm companion themes of design B. */
+export type Theme = "companion" | "atelier" | "bloom" | "almanac" | "peach" | "sky" | "honey" | "dawn"
 export type CareLine = "dental" | "general" | "oncology_epro" | "ivf" | "tcm" | "mental" | "neuro"
 export type Relation = "self" | "child" | "parent" | "spouse" | "other"
 export type Role = "org_admin" | "project_admin" | "staff" | "researcher"
@@ -41,8 +42,8 @@ export interface Templates {
 }
 
 export interface AccountView { id: string; display_name: string; theme: Theme }
-export interface PersonView { id: string; relation: Relation; name: string; sex: "" | "female" | "male"; birth_date: string; phone: string }
-export interface PersonBrief { id: string; relation: Relation; name: string; sex: "" | "female" | "male"; birth_date: string; phone_masked: string }
+export interface PersonView { id: string; relation: Relation; name: string; sex: "" | "female" | "male"; birth_date: string; phone: string; theme: Theme | "" }
+export interface PersonBrief { id: string; relation: Relation; name: string; sex: "" | "female" | "male"; birth_date: string; phone_masked: string; theme: Theme | "" }
 export interface RoleView { scope_kind: "org" | "project"; scope_id: string; role: Role; org_id: string; org_name: string; project_name: string | null }
 
 export interface MeView {
@@ -126,7 +127,13 @@ export interface InvitationPreview {
 
 export interface Reading { code: string; name: string; unit: string; value: number; at: string; status: ReadingStatus }
 export interface HealthStatus { level: HealthLevel; headline: string; readings: Reading[] }
-export interface CareEntry { record: RecordView; action: CareAction | null; project: ProjectView; care_team: PractitionerView[] }
+export interface CareEntry {
+  record: RecordView
+  action: CareAction | null
+  next_appointment: import("./booking.ts").MyAppt | null
+  project: ProjectView
+  care_team: PractitionerView[]
+}
 
 export interface HomeView {
   person: PersonView

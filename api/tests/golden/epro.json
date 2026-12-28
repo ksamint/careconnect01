@@ -633,7 +633,7 @@
             "account": {
               "display_name": "",
               "id": "acc_0009",
-              "theme": "companion"
+              "theme": "peach"
             },
             "missing_fields": [
               "name",
@@ -684,7 +684,7 @@
           "account": {
             "display_name": "陈梅",
             "id": "acc_0009",
-            "theme": "companion"
+            "theme": "peach"
           },
           "missing_fields": [],
           "persons": [
@@ -957,7 +957,7 @@
             "level": "unknown",
             "readings": []
           },
-          "theme": "companion"
+          "theme": "peach"
         }
       },
       "status": 200
@@ -1265,7 +1265,7 @@
             "level": "unknown",
             "readings": []
           },
-          "theme": "companion"
+          "theme": "peach"
         }
       },
       "status": 200
@@ -1797,7 +1797,7 @@
             "account": {
               "display_name": "",
               "id": "acc_0019",
-              "theme": "companion"
+              "theme": "peach"
             },
             "missing_fields": [
               "name",
@@ -1848,7 +1848,7 @@
           "account": {
             "display_name": "王芳",
             "id": "acc_0019",
-            "theme": "companion"
+            "theme": "peach"
           },
           "missing_fields": [],
           "persons": [
@@ -3804,7 +3804,7 @@
             "level": "unknown",
             "readings": []
           },
-          "theme": "companion"
+          "theme": "peach"
         }
       },
       "status": 200
@@ -5170,7 +5170,7 @@
             "account": {
               "display_name": "",
               "id": "acc_0035",
-              "theme": "companion"
+              "theme": "peach"
             },
             "missing_fields": [
               "name",
@@ -5221,7 +5221,7 @@
           "account": {
             "display_name": "李娟",
             "id": "acc_0035",
-            "theme": "companion"
+            "theme": "peach"
           },
           "missing_fields": [],
           "persons": [
@@ -5965,7 +5965,7 @@
             "level": "unknown",
             "readings": []
           },
-          "theme": "companion"
+          "theme": "peach"
         }
       },
       "status": 200

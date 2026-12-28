@@ -6,7 +6,9 @@
 // PIN), or `action=verify&submission=` for a second person's blind re-entry.
 
 import { ApiFailure, api, ensureLogin, epro, instrument, toast } from "../../lib/api"
-import { themeStyle } from "../../lib/view"
+import { mascotColors, themeStyle } from "../../lib/view"
+import { faceForScore, mascotUri, scoreLine } from "../../lib/mascot"
+import type { Theme } from "../../lib/types"
 import type { SubmitBody } from "../../lib/api"
 import { ALERT_TEXT, answer, changeLines, diaryModel, emptyResponses, itemScreen, localAlert, mismatchLines, restoreDraft, reviewRows, visitTitle } from "../../lib/epro"
 import { validPin } from "../../lib/view"
@@ -27,12 +29,16 @@ Page({
   data: {
     loading: true,
     error: "",
-    style: themeStyle("companion"),
+    style: themeStyle("peach"),
     mode: "overview" as Mode,
     record: "",
     staff: false,
     model: null as DiaryModel | null,
     screen: null as ItemScreen | null,
+    theme: "peach" as Theme,
+    /** 小暖 reacts to the score being chosen (patients only, not staff entering a form). */
+    mascot: "",
+    mascotLine: "",
     title: "",
     review: [] as ReturnType<typeof reviewRows>,
     missing: 0,
@@ -64,7 +70,8 @@ Page({
       await ensureLogin()
       const [i, diary, me] = await Promise.all([instrument(), epro.diary(this.data.record), api.me()])
       ins = i
-      this.setData({ loading: false, error: "", model: diaryModel(diary, i), style: themeStyle(me.account.theme) })
+      const theme = ((wx.getStorageSync("careconnect:theme") as Theme) || me.account.theme) as Theme
+      this.setData({ loading: false, error: "", model: diaryModel(diary, i), style: themeStyle(theme), theme })
       const verb = this.data.action === "revise" ? "修订" : this.data.action === "verify" ? "双人核对" : "代录"
       wx.setNavigationBarTitle({ title: this.data.staff ? `${verb} · ${diary.code}` : "症状记录" })
       const t = this.pendingStaffTarget
@@ -154,7 +161,12 @@ Page({
     if (!ins || !runner || !target) return
     const screen = itemScreen(ins, runner)
     if (screen) {
-      this.setData({ mode: "run", screen, title: target.title })
+      const chosen = screen.buttons.find(b => b.selected)?.value ?? null
+      this.setData({
+        mode: "run", screen, title: target.title,
+        mascot: mascotUri(mascotColors(this.data.theme), faceForScore(chosen)),
+        mascotLine: scoreLine(chosen),
+      })
       return
     }
     const review = reviewRows(ins, runner.responses)
@@ -229,6 +241,10 @@ Page({
         mode: "done",
         busy: false,
         result: { alert: a.text, tone: a.tone, safety: res.safety ?? "", answered: `已答 ${res.submission.answered}/${ins.items.length} 项` },
+        mascot: mascotUri(mascotColors(this.data.theme), res.submission.alert === "high" ? "worried" : res.submission.alert === "medium" ? "care" : "wow", res.submission.alert === "none" ? "heart" : ""),
+        mascotLine: res.submission.alert === "high"
+          ? "谢谢你告诉我们。护士已经收到提醒，会尽快联系你。"
+          : res.submission.alert === "medium" ? "记下来了，医护复诊时会看到。" : "完成啦！坚持记录，医生能更好地照顾你。",
       })
       runner = null
     } catch (e) {

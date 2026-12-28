@@ -8,6 +8,11 @@ import {
   THEMES, THEME_ORDER, fieldRows, homeModel, reviewItem, staffProjects, themeStyle,
 } from "../miniprogram/lib/view.ts"
 import type { HomeModel } from "../miniprogram/lib/view.ts"
+import { WARM_THEMES, mascotColors, tokens } from "../miniprogram/lib/view.ts"
+import { MOODS, accessoryFor, mascotUri } from "../miniprogram/lib/mascot.ts"
+import type { Accessory, Face } from "../miniprogram/lib/mascot.ts"
+import { daysAway, partsOfDay, whenText } from "../miniprogram/lib/booking.ts"
+import type { BookingView, SlotsView } from "../miniprogram/lib/booking.ts"
 import {
   ALERT_TEXT, VISIT_STATUS_TEXT, answer, cohortItems, diaryModel, emptyResponses, itemScreen, mismatchLines, reviewRows,
 } from "../miniprogram/lib/epro.ts"
@@ -107,6 +112,78 @@ const before = phone("我的健康", "companion", homeBody(homeModel(data<HomeVi
   "<b>Before confirmation.</b> Home already opens on the person; the request waits under the care section.")
 const child = phone("我的健康", "companion", homeBody(homeModel({ ...data<HomeView>("child home"), theme: "companion" }, 18)),
   "<b>Family.</b> A child enrolled through the GP project's QR poster; the switcher changes whose health opens first.")
+
+// ---- design B (掌心陪伴): 小暖, warm themes per person, booking, privacy ------------------
+
+const schedCalls = (JSON.parse(read("../../api/tests/golden/schedule.json")) as { calls: { name: string; response: { data: unknown } }[] }).calls
+const schedData = <T>(name: string): T => {
+  const c = schedCalls.find(x => x.name === name)
+  if (!c) throw new Error(`schedule golden call missing: ${name}`)
+  return c.response.data as T
+}
+const xiao = (theme: Theme, face: Face, acc: Accessory = "", cls = "mascot") =>
+  `<img class="${cls}" alt="小暖" src="${mascotUri(mascotColors(theme), face, acc)}">`
+const B_TODAY = "2026-12-02"
+
+function homeB(m: HomeModel, mood: string | null, acc: Accessory): string {
+  const pickedMood = MOODS.find(x => x.key === mood)
+  return `<div class="b">
+${m.persons.length > 1 ? `<div class="fam">${m.persons.map(p => `<span class="mem ${p.active ? "on" : ""}"><i style="background:${p.bg};color:${p.fg}">${esc(p.initial)}</i>${esc(p.name)}</span>`).join("")}</div>` : ""}
+<div class="hero"><div class="row sp"><span><small>${esc(m.greeting)}，</small><div class="h1">${esc(m.name)}</div></span><span class="me">我的</span></div>
+<div class="row">${xiao(m.theme, pickedMood?.face ?? m.face, acc)}<div class="bubble">${chip(m.level.label, m.level.tone)}<div>${esc(pickedMood?.reply ?? m.headline)}</div></div></div></div>
+<div class="card"><div class="row sp"><b>今天感觉怎么样？</b><small>只保存在这台手机上</small></div>
+<div class="moods">${MOODS.map(x => `<span class="mood ${x.key === mood ? "on" : ""}"><em>${x.emoji}</em>${esc(x.label)}</span>`).join("")}</div>
+${pickedMood?.reach ? `<div class="row"><span class="btn grow">联系医护</span><span class="btn ghost grow">记一下症状</span></div>` : ""}</div>
+<div class="card"><div class="row sp"><b>健康状态</b><small class="link">记一笔 ＋</small></div>
+${m.readings.length ? `<div class="readings">${m.readings.map(r => `<span class="reading tone-${r.tone}"><small>${esc(r.name)}</small><b>${esc(r.value)}</b><small>${esc(r.text)}</small></span>`).join("")}</div>` : `<small class="d">还没有记录。量一次血压、体重或睡眠，小暖帮你记着。</small>`}</div>
+${m.todo.length ? `<div class="h2">接下来</div>${m.todo.map(t => `<div class="todo tone-${t.tone}"><span class="ti">${t.icon}</span><span class="grow"><b>${esc(t.title)}</b><small class="d">${esc(t.sub)}</small></span>›</div>`).join("")}` : ""}
+<div class="h2 row sp">我的医护团队 <small>扫码加入 ›</small></div>
+${m.care.map(c => `<div class="card"><div class="row sp"><span class="ci">${c.icon}</span><span class="grow"><b>${esc(c.title)}</b><small class="d">${esc(c.place)}</small></span>${chip(c.careLineLabel)}</div>
+<div class="row team"><span class="stk">${c.doctors.slice(0, 4).map(d => `<i class="${d.primary ? "pri" : ""}">${esc(d.name[0])}</i>`).join("")}</span><small>${c.doctors.filter(d => d.primary).map(d => `责任医生 ${esc(d.name)} · `).join("")}${c.doctors.length} 位医护</small></div>
+${c.next ? `<div class="next">📅 ${esc(c.next.away)} ${esc(c.next.when)} · ${esc(c.next.kind)}${c.next.who ? ` · ${esc(c.next.who)}` : ""}</div>` : ""}
+<div class="row"><span class="btn sm">预约</span><span class="btn ghost sm">档案与团队</span></div></div>`).join("")}
+<div class="card row">${xiao(m.theme, "calm", "shield", "mascot tiny")}<span class="grow"><b>隐私与授权</b><small class="d">谁能看到你的健康信息，由你决定</small></span>›</div></div>`
+}
+
+const homeP01 = schedData<HomeView>("patient home")
+const bHome = phone("我的健康", "peach", homeB(homeModel({ ...homeP01, theme: "peach" }, 9, B_TODAY), null, ""),
+  "<b>B · Home.</b> 小暖 speaks the person's own status first; the to-do and the dental card carry the visit she booked herself (后天 · 洁牙).")
+const bMood = phone("我的健康", "peach", homeB(homeModel({ ...homeP01, theme: "peach" }, 9, B_TODAY), "low", ""),
+  "<b>B · Mood.</b> “不太好” turns 小暖 worried and offers 联系医护. The mood stays on the phone only; nothing is sent.")
+const mumHome = { ...homeP01, theme: "honey" as const, person: { ...homeP01.person, name: "王秀兰", relation: "parent" as const } }
+const bMum = phone("我的健康", "honey", homeB(homeModel(mumHome, 9, B_TODAY), null, "glasses"),
+  "<b>B · Per-person theme.</b> Mum's profile opens in 大字蜂蜜: larger type, honey colours, 小暖 with glasses.")
+const kidHome = { ...homeP01, theme: "sky" as const, person: { ...homeP01.person, name: "小满", relation: "child" as const } }
+const bKid = phone("我的健康", "sky", homeB(homeModel(kidHome, 18, B_TODAY), "great", "cap"),
+  "<b>B · Child.</b> 童趣天蓝 with a cap. Switching family member switches the whole look.")
+
+const bv = schedData<BookingView>("patient booking page")
+const slots = schedData<SlotsView>("free times for 洁牙")
+const bBook = phone("预约", "peach", `<div class="b">
+<div class="hero"><div class="row">${xiao("peach", "happy", "", "mascot small")}<div><div class="h1" style="font-size:1.25em">约个时间</div><small>${esc(bv.project.org.name)} · ${esc(bv.project.name)}</small></div></div></div>
+<div class="h2">做什么</div><div class="row wrap">${bv.services.map(x => `<span class="pill ${x.id === slots.service.id ? "on" : ""}">${esc(x.name)} · ${x.minutes}分</span>`).join("")}</div>
+<div class="h2">找哪位</div><div class="row wrap"><span class="pill on">都可以</span>${bv.care_team.map(d => `<span class="pill">${esc(d.name)}${d.id === bv.primary_practitioner_id ? " ★" : ""}</span>`).join("")}</div>
+<div class="h2">哪天</div><div class="days">${slots.days.slice(0, 6).map((d, i) => `<span class="day ${i === 2 ? "on" : ""} ${d.slots.length ? "" : "off"}"><small>${esc(d.weekday_text)}</small><b>${Number(d.day.slice(8))}</b><small>${d.closed ? "休" : d.slots.length ? `${d.slots.length}个` : "满"}</small></span>`).join("")}</div>
+${partsOfDay(slots.days.filter(d => d.slots.length)[1]?.slots ?? []).map(p => `<div class="h2" style="margin-top:8px">${p.label}</div><div class="row wrap">${p.slots.map((t, i) => `<span class="pill t ${p.label === "上午" && i === 0 ? "on" : ""}">${t}</span>`).join("")}</div>`).join("")}
+<span class="btn">确认预约</span><small class="d" style="margin-top:6px">至少提前 ${bv.rules.lead_minutes / 60} 小时 · ${bv.rules.horizon_days} 天内 · 最多 ${bv.rules.max_upcoming} 个待就诊</small></div>`,
+  "<b>B · Booking.</b> Service → doctor (optional) → day strip → morning/afternoon times. Every rule is the API's: lead time, 14-day horizon, three upcoming, closed days.")
+const booked = schedData<{ starts_at: string; kind: string; practitioner_name: string | null; resource: string }>("book 洁牙 on Friday at 9")
+const bDone = phone("预约", "peach", `<div class="b done"><div class="confetti">${Array.from({ length: 18 }, (_, i) => `<i style="left:${(i * 37) % 100}%;top:${(i * 23) % 26}%;background:${["#F08A5D", "#FFC857", "#7BC8A4", "#7AB8F5"][i % 4]}"></i>`).join("")}</div>
+${xiao("peach", "wow", "heart", "mascot big")}<div class="h1">约好啦！</div>
+<div class="card"><b>${esc(whenText(booked.starts_at))}</b><small class="d">${esc(daysAway(booked.starts_at, B_TODAY))} · ${esc(booked.kind)} · ${esc(booked.resource)}${booked.practitioner_name ? ` · ${esc(booked.practitioner_name)}` : ""}</small></div>
+<small class="d">就诊前 2 小时以上可以在线取消。</small><span class="btn">好的</span></div>`,
+  "<b>B · Booked.</b> A small celebration, then the visit shows on home and on the department's day view.")
+const bPrivacy = phone("隐私与授权", "peach", `<div class="b">
+<div class="hero"><div class="row">${xiao("peach", "calm", "shield", "mascot small")}<div class="bubble">你的健康信息只用于你的诊疗。哪个科室能看到什么，由你决定。</div></div></div>
+<div class="card"><b>小暖的承诺</b>${["只用于你的诊疗：不卖给任何人，也不用于广告", "按科室分开：一个科室看不到你在其他科室的资料", "敏感信息遮挡：手机号在医护列表中只显示部分数字", "每次修改都有记录：谁在什么时候改了什么，都会留痕"].map(t => `<small class="d">✓ ${t}</small>`).join("")}</div>
+<div class="card"><div class="row sp"><b>冠美口腔 · 口腔健康管理</b>${chip("已建档", "good")}</div>
+<div class="cols"><span><small>他们能看到</small><small class="d">档案、预约、口腔检查与治疗记录</small></span><span><small>看不到</small><small class="d">其他科室的记录、没在这个科室建档的家人</small></span></div>
+<div class="row sp sw"><small>复查与回访提醒</small><i class="tg on"></i></div><div class="row sp sw"><small>匿名数据用于研究</small><i class="tg"></i></div></div></div>`,
+  "<b>B · Privacy.</b> Per department: what the care team can and cannot see, recall and research switches (research is off by default), both stored as consents through the API.")
+const bThemes = phone("我的主题", "peach", `<div class="b"><div class="h2">为每位家人选一个主题</div>
+<div class="grid2">${WARM_THEMES.map(t => `<span class="tcard ${t === "peach" ? "on" : ""}" style="background:${tokens(t).bg};color:${tokens(t).ink}">${xiao(t, "happy", accessoryFor(t === "honey" ? "parent" : t === "sky" ? "child" : "self"), "mascot small")}<b>${esc(THEMES[t].label)}</b></span>`).join("")}</div>
+<small class="d">也可以“跟随我的主题”，或选经典主题：雅致、童趣、轻盈、长辈大字。</small></div>`,
+  "<b>B · Theme per profile.</b> Each family member keeps their own theme; 小暖 wears that member's accessory.")
 
 // ---- oncology ePRO (症状记录) ------------------------------------------------
 
@@ -248,6 +325,27 @@ code{font-size:13px;overflow-wrap:anywhere}
 .phone .empty{color:var(--sub);text-align:center}
 .chat{background:#ededed;margin:-10px -12px;min-height:600px;padding:14px 10px}.msg{display:flex;gap:8px}
 .mp{background:#fff;border-radius:6px;padding:10px;width:220px;color:#111;display:flex;flex-direction:column;gap:6px}.mp small{color:#888}.mpimg{height:110px;background:#e4f7ee;border-radius:4px;display:grid;place-items:center;color:#13865a;font-size:13px;text-align:center;padding:8px}
+.phone .b{display:flex;flex-direction:column;gap:2px}
+.phone .b .hero{background:var(--card);border-radius:22px;padding:12px;margin-bottom:10px;box-shadow:0 4px 14px rgb(0 0 0 / .06)}
+.phone .b img.mascot{width:76px;height:76px;flex:none;border:0;border-radius:0;display:block}.phone .b.done .btn{align-self:stretch}.phone .b img.mascot.small{width:52px;height:52px}.phone .b img.mascot.tiny{width:36px;height:36px}.phone .b img.mascot.big{width:120px;height:120px;align-self:center}
+.phone .b .bubble{background:var(--soft);border-radius:16px 16px 16px 4px;padding:8px 10px;font-size:.92em;flex:1}
+.phone .b .me{border:1px solid var(--line);border-radius:99px;padding:2px 10px;font-size:.8em}
+.phone .b .card{border-radius:20px}
+.phone .b .fam{display:flex;gap:10px;margin-bottom:8px}.phone .b .mem{display:flex;flex-direction:column;align-items:center;font-size:.72em;opacity:.6}.phone .b .mem.on{opacity:1;font-weight:700}
+.phone .b .mem i{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:1.2em}
+.phone .b .moods{display:flex;justify-content:space-between;margin:8px 0 2px}.phone .b .mood{display:flex;flex-direction:column;align-items:center;font-size:.72em;padding:4px;border-radius:12px}
+.phone .b .mood em{font-style:normal;font-size:1.9em}.phone .b .mood.on{background:var(--soft);font-weight:700}
+.phone .b .readings{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}.phone .b .reading{display:flex;flex-direction:column;background:var(--soft);border-radius:12px;padding:6px 8px}.phone .b .reading b{font-size:1.15em}
+.phone .b .todo{display:flex;gap:8px;align-items:center;background:var(--card);border-radius:16px;padding:9px 10px;margin-bottom:6px;border:1px solid var(--line)}.phone .b .ti{font-size:1.4em}
+.phone .b .ci{font-size:1.5em}.phone .b .team{margin:8px 0 4px}.phone .b .stk{display:flex}.phone .b .stk i{width:24px;height:24px;border-radius:50%;background:var(--soft);border:2px solid var(--card);margin-left:-6px;display:grid;place-items:center;font-style:normal;font-size:.7em;font-weight:700}.phone .b .stk i:first-child{margin-left:0}.phone .b .stk i.pri{background:var(--accent);color:var(--on-accent)}
+.phone .b .next{background:#FFF3D1;color:#7A5300;border-radius:12px;padding:6px 9px;font-weight:700;font-size:.85em;margin:4px 0}
+.phone .b .link{color:var(--accent);font-weight:700}
+.phone .b .pill{display:inline-block;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:4px 11px;font-size:.82em;margin:2px 0}.phone .b .pill.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}.phone .b .pill.t{font-variant-numeric:tabular-nums}
+.phone .b .days{display:flex;gap:5px}.phone .b .day{flex:1;display:flex;flex-direction:column;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:5px 0;font-size:.85em}.phone .b .day.on{background:var(--accent);color:var(--on-accent)}.phone .b .day.on small{color:inherit}.phone .b .day.off{opacity:.45}
+.phone .b.done{align-items:center;text-align:center;position:relative;padding-top:20px}.phone .b .confetti{position:absolute;inset:0;pointer-events:none}.phone .b .confetti i{position:absolute;width:8px;height:12px;border-radius:2px;transform:rotate(25deg)}
+.phone .b .cols{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.phone .b .cols span{background:var(--soft);border-radius:12px;padding:6px 8px}
+.phone .b .sw{padding:6px 0;border-top:1px solid var(--line)}.phone .b .tg{width:34px;height:20px;border-radius:99px;background:#ccc;position:relative}.phone .b .tg::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff}.phone .b .tg.on{background:var(--accent)}.phone .b .tg.on::after{left:16px}
+.phone .b .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.phone .b .tcard{display:flex;flex-direction:column;align-items:center;gap:4px;border-radius:18px;padding:10px;border:2px solid transparent}.phone .b .tcard.on{border-color:var(--accent)}
 .fig{margin:10px 0}.fig svg{width:100%;max-width:960px;height:auto;display:block;color:var(--ink)}.fig .hot{stroke:#c99a00;stroke-width:2.5}.fig figcaption{color:var(--sub);font-size:14px}
 table{border-collapse:collapse;width:100%;font-size:15px}td{border-top:1px solid var(--rule);padding:8px 10px 8px 0;vertical-align:top}tr:first-child td{font-weight:700;border-top:2px solid var(--ink)}
 .scroll{overflow-x:auto}
@@ -270,6 +368,10 @@ ul{padding-left:20px}li{margin:4px 0}
 <p class="note">Organisation names are the real targets you named; every person, phone number and reading is invented. The IVF intake asks for the partner, years trying, referral reason, prior cycles, last period, and confirms both spouses' ID and marriage certificate will be shown at the first visit. Records are numbered per department: CY-SZ-2026-0001, CYY-ZL-2026-0001, GM-KQ-2026-0001.</p>
 
 ${webShots ? `<h2>Web portal: user and admin sign-in</h2><p class="lead">Served by the Rust API on the same origin. Screens below are real browser screenshots against the API with invented patients.</p><div class="shots">${webShots}</div>` : ""}
+
+<h2>Design B in the mini-program: 小暖, a theme per person, booking and privacy</h2>
+<p class="lead">Rendered from the Rust API's recorded responses (api/tests/golden/schedule.json) through the mini-program's own view-models.</p>
+<div class="strip">${[bHome, bMood, bBook, bDone, bPrivacy, bThemes, bMum, bKid].join("")}</div>
 
 <h2>New in the mini-program</h2>
 <div class="strip">${[webLoginShot, pinShot, reviseShot, verifyShot].join("")}</div>

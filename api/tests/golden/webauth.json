@@ -73,7 +73,7 @@
             "account": {
               "display_name": "",
               "id": "acc_0002",
-              "theme": "companion"
+              "theme": "peach"
             },
             "missing_fields": [
               "name",
@@ -154,7 +154,7 @@
             "account": {
               "display_name": "",
               "id": "acc_0011",
-              "theme": "companion"
+              "theme": "peach"
             },
             "missing_fields": [
               "name",
@@ -234,7 +234,7 @@
               "account": {
                 "display_name": "",
                 "id": "acc_0002",
-                "theme": "companion"
+                "theme": "peach"
               },
               "missing_fields": [
                 "name",
@@ -297,7 +297,7 @@
           "account": {
             "display_name": "",
             "id": "acc_0002",
-            "theme": "companion"
+            "theme": "peach"
           },
           "missing_fields": [
             "name",

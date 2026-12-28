@@ -12,12 +12,13 @@ export type Route =
   | { page: "participant"; id: string }
   | { page: "clinic"; id: string; tab: ClinicTab; day: string | null; month: string | null }
   | { page: "clinicRecord"; id: string }
+  | { page: "book"; record: string }
   | { page: "account" }
 
-export const CLINIC_TABS = ["today", "appointments", "patients", "content", "recall", "growth"] as const
+export const CLINIC_TABS = ["today", "appointments", "schedule", "patients", "content", "recall", "growth"] as const
 export type ClinicTab = (typeof CLINIC_TABS)[number]
 export const CLINIC_TAB_TEXT: Record<ClinicTab, string> = {
-  today: "今日日报", appointments: "预约", patients: "患者档案", content: "医生 IP · 内容", recall: "私域复购", growth: "增长管理",
+  today: "今日日报", appointments: "预约", schedule: "日历与资源", patients: "患者档案", content: "医生 IP · 内容", recall: "私域复购", growth: "增长管理",
 }
 const MONTH = /^\d{4}-(0[1-9]|1[0-2])$/
 
@@ -34,6 +35,8 @@ export function parseRoute(hash: string): Route {
       return { page: "login", mode: parts[1] === "staff" ? "staff" : "user" }
     case "account":
       return { page: "account" }
+    case "book":
+      return parts[1] && ID.test(parts[1]) ? { page: "book", record: parts[1] } : { page: "home", person: null }
     case "admin":
       if (parts[1] === "projects" && id) {
         const tab = parts[3] === "invite" || parts[3] === "team" ? parts[3] : "queue"
@@ -72,6 +75,7 @@ export function routeHash(r: Route): string {
       return `#/admin/clinic/${r.id}/${r.tab}${qs ? `?${qs}` : ""}`
     }
     case "clinicRecord": return `#/admin/patients/${r.id}`
+    case "book": return `#/book/${r.record}`
     case "account": return "#/account"
   }
 }

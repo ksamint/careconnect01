@@ -5,6 +5,7 @@ import { clinicPage, clinicRecordPage } from "./clinic.ts"
 import { dialog, h, mount, toast } from "./dom.ts"
 import { applyTheme, homePage } from "./home.ts"
 import { loginPage } from "./login.ts"
+import { bookPage } from "./schedule.ts"
 import { landing, needsStaff, parseRoute, routeHash, staffSummary } from "./model.ts"
 import type { Health } from "./api.ts"
 import type { MeView } from "../../miniapp/miniprogram/lib/types.ts"
@@ -61,7 +62,7 @@ async function render(): Promise<void> {
   current?.dispatchEvent(new Event("detach"))
   health ??= await api.health().catch(() => null)
   if (route.page === "login" || !session()) {
-    applyTheme("companion")
+    applyTheme("peach")
     const mode = route.page === "login" ? route.mode : needsStaff(route) ? "staff" : "user"
     current = loginPage(mode, health, (s, m) => {
       location.hash = routeHash(landing(s.me, m))
@@ -93,6 +94,7 @@ async function render(): Promise<void> {
           break
         }
         case "clinicRecord": page = await clinicRecordPage(route.id, reload); break
+        case "book": page = bookPage(await api.booking(route.record), reload); break
       }
     }
     if (route.page !== "home") applyTheme(me.account.theme)

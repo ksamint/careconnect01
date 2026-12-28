@@ -1397,7 +1397,7 @@
             "account": {
               "display_name": "",
               "id": "acc_0005",
-              "theme": "companion"
+              "theme": "peach"
             },
             "missing_fields": [
               "name",
@@ -1443,7 +1443,7 @@
           "account": {
             "display_name": "",
             "id": "acc_0005",
-            "theme": "companion"
+            "theme": "peach"
           },
           "missing_fields": [
             "name",
@@ -1513,7 +1513,7 @@
             "level": "unknown",
             "readings": []
           },
-          "theme": "companion"
+          "theme": "peach"
         }
       },
       "status": 200
@@ -1568,7 +1568,7 @@
           "account": {
             "display_name": "王丽",
             "id": "acc_0005",
-            "theme": "companion"
+            "theme": "peach"
           },
           "missing_fields": [],
           "persons": [
@@ -1698,7 +1698,7 @@
             "account": {
               "display_name": "",
               "id": "acc_0010",
-              "theme": "companion"
+              "theme": "peach"
             },
             "missing_fields": [
               "name",
@@ -1829,7 +1829,7 @@
             "level": "unknown",
             "readings": []
           },
-          "theme": "companion"
+          "theme": "peach"
         }
       },
       "status": 200
@@ -3433,7 +3433,7 @@
             "account": {
               "display_name": "",
               "id": "acc_0033",
-              "theme": "companion"
+              "theme": "peach"
             },
             "missing_fields": [
               "name",
@@ -3484,7 +3484,7 @@
           "account": {
             "display_name": "赵晴",
             "id": "acc_0033",
-            "theme": "companion"
+            "theme": "peach"
           },
           "missing_fields": [],
           "persons": [
@@ -4099,7 +4099,7 @@
             "level": "unknown",
             "readings": []
           },
-          "theme": "companion"
+          "theme": "peach"
         }
       },
       "status": 200

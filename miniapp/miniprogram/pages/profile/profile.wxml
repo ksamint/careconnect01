@@ -31,10 +31,22 @@
     </block>
   </view>
 
-  <view class="h2">主题</view>
-  <view class="row wrap">
-    <view wx:for="{{themes}}" wx:key="id" class="chip {{theme === item.id ? 'tone-good' : ''}}" data-id="{{item.id}}" bindtap="pickTheme">
-      <text style="color:{{item.color}}">●</text> {{item.label}}
+  <view class="h2">主题 <text class="more">每位家人可以不一样</text></view>
+  <scroll-view scroll-x class="who" enhanced show-scrollbar="{{false}}">
+    <view wx:for="{{members}}" wx:key="id" class="who-i {{target === item.id ? 'on' : ''}}" data-id="{{item.id}}" bindtap="pickTarget">{{item.name}}</view>
+  </scroll-view>
+  <view class="themes">
+    <view wx:for="{{warm}}" wx:key="id" class="theme-card {{current === item.id ? 'on' : ''}}" style="background:{{item.bg}};color:{{item.ink}}" data-id="{{item.id}}" bindtap="pickTheme">
+      <image class="theme-m" src="{{item.mascot}}" />
+      <view class="theme-l">{{item.label}}</view>
+      <view class="theme-h" style="color:{{item.sub}}">{{item.hint}}</view>
+      <view class="theme-dot" style="background:{{item.accent}}"></view>
+    </view>
+  </view>
+  <view class="row wrap" style="margin-top:12rpx">
+    <view wx:if="{{target !== selfId}}" class="chip {{current === '' ? 'tone-good' : ''}}" data-id="" bindtap="pickTheme">跟随我的主题</view>
+    <view wx:for="{{classic}}" wx:key="id" class="chip {{current === item.id ? 'tone-good' : ''}}" data-id="{{item.id}}" bindtap="pickTheme">
+      <text style="color:{{item.accent}}">●</text> {{item.label}}
     </view>
   </view>
 

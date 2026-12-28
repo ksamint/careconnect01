@@ -7,7 +7,7 @@ import type { ReviewItem } from "../../lib/view"
 import type { ManagedProject, RequestView } from "../../lib/types"
 
 Page({
-  data: { style: themeStyle("companion"), items: [] as ReviewItem[], loaded: false },
+  data: { style: themeStyle("peach"), items: [] as ReviewItem[], loaded: false },
 
   requests: [] as RequestView[],
   managed: [] as ManagedProject[],

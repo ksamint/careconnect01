@@ -3,10 +3,12 @@
 import { api } from "./api.ts"
 import { h, toast } from "./dom.ts"
 import { THEMES, THEME_ORDER, homeModel } from "../../miniapp/miniprogram/lib/view.ts"
+import { mascotUri } from "../../miniapp/miniprogram/lib/mascot.ts"
+import { mascotColors } from "../../miniapp/miniprogram/lib/view.ts"
 import type { HomeView, Theme } from "../../miniapp/miniprogram/lib/types.ts"
 
 export function applyTheme(theme: Theme): void {
-  const t = THEMES[theme] ?? THEMES.companion
+  const t = THEMES[theme] ?? THEMES.peach
   const s = document.documentElement.style
   s.setProperty("--bg", t.bg)
   s.setProperty("--card", t.card)
@@ -16,6 +18,8 @@ export function applyTheme(theme: Theme): void {
   s.setProperty("--accent", t.accent)
   s.setProperty("--on-accent", t.onAccent)
   s.setProperty("--soft", t.soft)
+  s.setProperty("--body", t.body)
+  s.setProperty("--body-soft", t.bodySoft)
   s.setProperty("--r", `${t.radius}px`)
   s.setProperty("--rbtn", `${t.buttonRadius}px`)
   s.setProperty("--fs", `${Math.round(t.font / 1.875)}px`)
@@ -24,7 +28,9 @@ export function applyTheme(theme: Theme): void {
 
 export function homePage(home: HomeView, reload: () => void): HTMLElement {
   applyTheme(home.theme)
-  const m = homeModel(home, new Date().getHours())
+  const d = new Date()
+  const today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`
+  const m = homeModel(home, d.getHours(), today)
   const themeSwitch = h("div", { class: "themes", role: "radiogroup", "aria-label": "主题" },
     THEME_ORDER.map(t => h("button", {
       class: `chip ${t === home.theme ? "on" : ""}`, role: "radio", "aria-checked": t === home.theme ? "true" : "false",
@@ -34,7 +40,9 @@ export function homePage(home: HomeView, reload: () => void): HTMLElement {
   return h("main", { class: "page home" },
     h("section", { class: "hero card" },
       h("div", { class: "row between" },
-        h("div", null, h("p", { class: "muted" }, m.greeting), h("h1", null, m.name)),
+        h("div", { class: "row" },
+          h("img", { class: "mascot", src: mascotUri(mascotColors(home.theme), m.face), alt: "小暖", width: 88, height: 88 }),
+          h("div", null, h("p", { class: "muted" }, m.greeting), h("h1", null, m.name))),
         themeSwitch,
       ),
       m.persons.length > 1
@@ -65,6 +73,8 @@ export function homePage(home: HomeView, reload: () => void): HTMLElement {
         c.action
           ? h("p", { class: `notice tone-${c.action.tone}` }, c.action.label, c.action.open ? " · 请在小程序中填写" : "")
           : null,
+        c.next ? h("p", { class: "next-visit" }, `📅 ${c.next.away} ${c.next.when} · ${c.next.kind}${c.next.who ? ` · ${c.next.who}` : ""}`) : null,
+        h("a", { class: "btn small", href: `#/book/${encodeURIComponent(c.recordId)}` }, c.next ? "改约或再约" : "预约"),
         h("ul", { class: "doctors" }, c.doctors.map(d => h("li", null,
           h("span", { class: "avatar", "aria-hidden": "true" }, d.name.slice(0, 1)),
           h("span", null, h("strong", null, d.name), " ", h("span", { class: "muted" }, [d.title, d.specialty].filter(Boolean).join(" · "))),

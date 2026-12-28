@@ -1,0 +1,44 @@
+<view class="page b" style="{{style}}">
+  <view class="hero-p">
+    <image class="mascot small" src="{{mascot}}" />
+    <view class="h3 c">你的健康信息，由你决定给谁看</view>
+    <view class="sub small c">每个科室只能看到你加入的那个项目里的资料。</view>
+  </view>
+
+  <view class="card promise">
+    <view wx:for="{{promises}}" wx:key="t" class="row pr">
+      <view class="pr-i">{{item.i}}</view>
+      <view class="grow">
+        <view class="pr-t">{{item.t}}</view>
+        <view class="sub small">{{item.d}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{loading}}" class="empty">正在读取…</view>
+  <view wx:elif="{{!units.length}}" class="card empty">还没有加入任何科室，暂时没有人能看到你的健康信息。</view>
+
+  <view wx:for="{{units}}" wx:key="recordId" wx:for-item="u" class="card">
+    <view class="row">
+      <view class="unit-i">{{u.icon}}</view>
+      <view class="grow">
+        <view class="pr-t">{{u.title}}</view>
+        <view class="sub small">{{u.place}} · 档案号 {{u.recordNo}}</view>
+      </view>
+    </view>
+    <view class="sees">
+      <view class="see ok"><view class="see-h">他们能看到</view><view class="small">你的基本资料、建档时填写的信息、在这个科室的就诊和记录</view></view>
+      <view class="see no"><view class="see-h">看不到</view><view class="small">你在其他科室的资料、你记录的心情、没在这个科室建档的家人</view></view>
+    </view>
+    <view wx:for="{{u.consents}}" wx:key="kind" class="row sp toggle-row">
+      <view class="grow">
+        <view class="pr-t">{{item.label}}</view>
+        <view class="sub small">{{item.hint}}{{item.at ? ' · ' + item.at : ''}}</view>
+      </view>
+      <switch checked="{{item.granted}}" color="{{okColor}}" data-record="{{u.recordId}}" data-kind="{{item.kind}}" bindchange="toggle" />
+    </view>
+    <view class="sub small team">服务团队：{{u.team}}</view>
+  </view>
+
+  <view class="sub small foot">想导出或删除你的资料，或者对授权有疑问，请联系科室；我们会在核实身份后处理。</view>
+</view>

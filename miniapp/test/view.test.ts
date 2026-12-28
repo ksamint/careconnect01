@@ -2,7 +2,7 @@ import { test } from "node:test"
 import assert from "node:assert/strict"
 import { readFileSync } from "node:fs"
 import {
-  THEMES, THEME_ORDER, homeModel, intakeError, inviteToken, profileError, reviewItem, staffProjects, themeStyle,
+  THEMES, THEME_ORDER, WARM_THEMES, homeModel, intakeError, inviteToken, profileError, reviewItem, staffProjects, themeStyle,
 } from "../miniprogram/lib/view.ts"
 import type { HomeView, ManagedProject, RequestView, Templates } from "../miniprogram/lib/types.ts"
 
@@ -81,7 +81,7 @@ test("staff project list", () => {
 
 test("themes match the portal personas", () => {
   const css = readFileSync(new URL("../../portal/src/styles.css", import.meta.url), "utf8")
-  for (const t of THEME_ORDER) {
+  for (const t of THEME_ORDER.filter(x => !WARM_THEMES.includes(x))) {
     const block = new RegExp(`\\[data-theme=${t}\\]\\{([^}]*)\\}`).exec(css)?.[1] ?? ""
     assert.match(block, new RegExp(`--bg:${THEMES[t].bg}`), `${t} background`)
     assert.match(block, new RegExp(`--ink:${THEMES[t].ink}`), `${t} ink`)

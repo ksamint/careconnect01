@@ -10,7 +10,7 @@ type StaffProject = ReturnType<typeof staffProjects>[number]
 
 Page({
   data: {
-    style: themeStyle("companion"),
+    style: themeStyle("peach"),
     projects: [] as StaffProject[],
     pendingTotal: 0,
     canApprove: false,

@@ -1,1 +1,6 @@
 .notice-urgent { background: #fff1d6; color: #6b3d00; border: 1rpx solid #f1c27a; line-height: 1.6; }
+
+.gcard { background: var(--card); border-radius: calc(var(--r) * 1.2); padding: 28rpx; margin-bottom: 20rpx; box-shadow: 0 16rpx 44rpx -30rpx rgba(120, 60, 40, 0.6); border-top: 14rpx solid var(--body); }
+.gcard-top { text-align: center; margin-bottom: 16rpx; }
+.gcard-to { font-weight: 800; font-size: calc(var(--fs) * 1.1); }
+.gcard-msg { margin-top: 10rpx; line-height: 1.6; }

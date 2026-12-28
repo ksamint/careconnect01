@@ -5,7 +5,7 @@ import { homeModel, themeStyle } from "../../lib/view"
 import type { CareCard } from "../../lib/view"
 
 Page({
-  data: { style: themeStyle("companion"), card: null as CareCard | null, missing: false },
+  data: { style: themeStyle("peach"), card: null as CareCard | null, missing: false },
 
   async onLoad(options: Record<string, string | undefined>) {
     try {

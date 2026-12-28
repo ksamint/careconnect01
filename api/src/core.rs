@@ -161,7 +161,8 @@ impl Core {
                 let id = self.new_id("acc");
                 let now = self.stamp();
                 self.conn.execute(
-                    "INSERT INTO accounts (id, login_key, display_name, created_at) VALUES (?1,?2,?3,?4)",
+                    // New accounts start in the warm 暖桃 theme of the mini-program (design B).
+                    "INSERT INTO accounts (id, login_key, display_name, theme, created_at) VALUES (?1,?2,?3,'peach',?4)",
                     params![id, login_key, default_name, now],
                 )?;
                 self.conn.execute(

@@ -9,7 +9,9 @@
     "pages/epro/epro",
     "pages/cohort/cohort",
     "pages/participant/participant",
-    "pages/weblogin/weblogin"
+    "pages/weblogin/weblogin",
+    "pages/booking/booking",
+    "pages/privacy/privacy"
   ],
   "window": {
     "navigationBarTitleText": "CareConnect 健康",

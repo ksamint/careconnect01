@@ -1,0 +1,11 @@
+
+.who { white-space: nowrap; margin-bottom: 16rpx; }
+.who-i { display: inline-block; padding: 10rpx 26rpx; border-radius: 999rpx; background: var(--card); margin-right: 12rpx; font-weight: 700; color: var(--sub); }
+.who-i.on { background: var(--accent); color: var(--on-accent); }
+.themes { display: flex; flex-wrap: wrap; gap: 18rpx; }
+.theme-card { position: relative; flex: 1 1 40%; border-radius: 36rpx; padding: 22rpx; box-shadow: 0 12rpx 36rpx -28rpx rgba(120, 60, 40, 0.6); border: 4rpx solid transparent; }
+.theme-card.on { border-color: var(--accent); }
+.theme-m { width: 110rpx; height: 110rpx; }
+.theme-l { font-weight: 800; margin-top: 6rpx; }
+.theme-h { font-size: calc(var(--fs) * 0.75); line-height: 1.4; margin-top: 4rpx; }
+.theme-dot { position: absolute; top: 22rpx; right: 22rpx; width: 28rpx; height: 28rpx; border-radius: 50%; }

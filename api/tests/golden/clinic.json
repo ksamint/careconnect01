@@ -1083,7 +1083,7 @@
             "account": {
               "display_name": "",
               "id": "acc_0020",
-              "theme": "companion"
+              "theme": "peach"
             },
             "missing_fields": [
               "name",
@@ -1134,7 +1134,7 @@
           "account": {
             "display_name": "林小满",
             "id": "acc_0020",
-            "theme": "companion"
+            "theme": "peach"
           },
           "missing_fields": [],
           "persons": [
