@@ -97,3 +97,13 @@ test("booking helpers", () => {
   assert.equal(lines[6]?.text, "休息")
   assert.equal(load({ day: "", weekday: 1, closed: null, capacity_minutes: 0, booked_minutes: 30, counts: { booked: 1, arrived: 0, done: 0, no_show: 0, cancelled: 0 } }), 0)
 })
+
+test("reminder line says what will happen, or why not", async () => {
+  const { reminderLine } = await import("../miniprogram/lib/booking.ts")
+  const r = { plan_text: "就诊前一天 18:00、就诊前 2 小时提醒", consent: true, credits: 0 }
+  assert.equal(reminderLine(r, true), "预约时点「允许」，小暖就会在就诊前一天 18:00、就诊前 2 小时通过微信提醒你。")
+  assert.equal(reminderLine({ ...r, credits: 1 }, true), "小暖会在就诊前一天 18:00、就诊前 2 小时通过微信提醒你（还可提醒 1 次）。")
+  assert.equal(reminderLine(r, false), "科室会在就诊前一天 18:00、就诊前 2 小时提醒；微信消息还没开通，请记好时间。")
+  assert.equal(reminderLine({ ...r, consent: false }, true), "你关闭了就诊前提醒，可以在「隐私与授权」里打开。")
+  assert.equal(reminderLine({ ...r, plan_text: "不发送就诊前提醒" }, true), "这个科室暂不发送就诊前提醒。")
+})

@@ -94,7 +94,11 @@ async function render(): Promise<void> {
           break
         }
         case "clinicRecord": page = await clinicRecordPage(route.id, reload); break
-        case "book": page = bookPage(await api.booking(route.record), reload); break
+        case "book": {
+          const [v, info] = await Promise.all([api.booking(route.record), api.server()])
+          page = bookPage(v, info.reminders.wechat, reload)
+          break
+        }
       }
     }
     if (route.page !== "home") applyTheme(me.account.theme)

@@ -2,7 +2,7 @@
 // (miniapp/miniprogram/lib/guards.ts), the same shapes the mini-program uses.
 
 import { SHAPES, check } from "../../miniapp/miniprogram/lib/guards.ts"
-import type { BookingView, ClosureRow, HoursRow, MonthView, MyAppt, ScheduleView, SlotsView } from "../../miniapp/miniprogram/lib/booking.ts"
+import type { BookingView, ClosureRow, HoursRow, MonthView, MyAppt, ReminderBoard, ReminderSettings, ScheduleView, ServerInfo, SlotsView } from "../../miniapp/miniprogram/lib/booking.ts"
 import type { ShapeName } from "../../miniapp/miniprogram/lib/guards.ts"
 import type {
   AccountView, HomeView, InvitationCreated, LoginTicket, ManagedProject, MeView, RequestView, Session, Templates, Theme, TicketPoll,
@@ -163,6 +163,11 @@ export const api = {
     request<MonthView>("GET", `/clinic/projects/${q(project)}/calendar${month ? `?month=${q(month)}` : ""}`, "calendar"),
   // Patient self-booking
   booking: (record: string) => request<BookingView>("GET", `/booking/records/${q(record)}`, "booking"),
+  // 就诊前提醒
+  reminders: (project: string) => request<ReminderBoard>("GET", `/clinic/projects/${q(project)}/reminders`, "reminderBoard"),
+  setReminders: (project: string, s: ReminderSettings) =>
+    request<ReminderBoard>("PUT", `/clinic/projects/${q(project)}/reminders/settings`, "reminderBoard", s),
+  server: () => request<ServerInfo>("GET", "/health", "health"),
   slots: (record: string, service: string, practitioner: string | null, days: number) =>
     request<SlotsView>("GET", `/booking/records/${q(record)}/slots?service=${q(service)}${practitioner ? `&practitioner=${q(practitioner)}` : ""}&days=${days}`, "slots"),
   bookSelf: (record: string, body: { service_id: string; starts_at: string; practitioner_id?: string; note?: string }) =>

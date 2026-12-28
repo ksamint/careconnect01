@@ -280,6 +280,8 @@ pub struct BookingView {
     pub upcoming: Vec<MyAppt>,
     pub past: Vec<MyAppt>,
     pub rules: BookingRules,
+    /// When reminders go out, whether this person wants them, and WeChat credits left.
+    pub reminder: crate::reminders::PatientReminder,
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -1377,6 +1379,7 @@ impl Core {
             upcoming,
             past,
             rules: rules(),
+            reminder: self.patient_reminder(account, &project_id, record_id)?,
             project,
         })
     }

@@ -260,7 +260,8 @@ async fn department_workspace() {
             .as_array()
             .unwrap()
             .iter()
-            .all(|x| x["granted"] == false)
+            // Recall and research need a yes first; visit reminders are on until turned off.
+            .all(|x| x["granted"] == (x["kind"] == "reminder"))
     );
     c.err(
         "staff cannot consent for the patient",

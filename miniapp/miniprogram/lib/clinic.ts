@@ -64,7 +64,7 @@ export interface DayView {
   care_team: PractitionerView[]
 }
 
-export interface ConsentView { kind: "recall" | "research"; label: string; granted: boolean; at: string | null }
+export interface ConsentView { kind: "recall" | "research" | "reminder"; label: string; granted: boolean; at: string | null }
 
 export interface RecallStatus {
   rule_id: string

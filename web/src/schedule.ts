@@ -6,8 +6,8 @@ import { ApiFailure, api } from "./api.ts"
 import { dialog, h, toast } from "./dom.ts"
 import { routeHash } from "./model.ts"
 import type { Route } from "./model.ts"
-import { WEEKDAYS, daysAway, hoursLines, load, parseWindows, partsOfDay, whenText } from "../../miniapp/miniprogram/lib/booking.ts"
-import type { BookingView, ClosureRow, HoursRow, MonthView, ScheduleView, SlotsView } from "../../miniapp/miniprogram/lib/booking.ts"
+import { WEEKDAYS, daysAway, hoursLines, load, parseWindows, partsOfDay, reminderLine, whenText } from "../../miniapp/miniprogram/lib/booking.ts"
+import type { BookingView, ClosureRow, HoursRow, MonthView, ReminderBoard, ScheduleView, ServerInfo, SlotsView } from "../../miniapp/miniprogram/lib/booking.ts"
 import { APPT_STATUS_TEXT, shiftMonth } from "../../miniapp/miniprogram/lib/clinic.ts"
 import type { ManagedProject } from "../../miniapp/miniprogram/lib/types.ts"
 
@@ -203,11 +203,48 @@ function practitionersCard(p: ManagedProject, s: ScheduleView, reload: () => voi
   )
 }
 
-export function schedulePanel(p: ManagedProject, s: ScheduleView, m: MonthView, reload: () => void): HTMLElement {
+const STATUS_TONE: Record<string, string> = { queued: "", sent: "tone-good", skipped: "tone-warn", failed: "tone-bad", cancelled: "tone-muted" }
+
+function remindersCard(p: ManagedProject, b: ReminderBoard, info: ServerInfo, reload: () => void): HTMLElement {
+  const admin = isAdmin(p.my_role)
+  const s = b.settings
+  const edit = async () => {
+    const r = await dialog("就诊前提醒", [
+      { name: "enabled", label: "是否提醒", value: s.enabled ? "1" : "0", options: [{ value: "1", label: "提醒" }, { value: "0", label: "不提醒" }] },
+      { name: "day_before_at", label: "就诊前一天几点提醒（留空 = 不提醒）", value: s.day_before_at ?? "", hint: "如 18:00" },
+      { name: "hours_before", label: "就诊当天提前几小时（1–24，留空 = 不提醒）", type: "number", value: s.hours_before === null ? "" : String(s.hours_before) },
+    ], "保存")
+    if (!r) return
+    await run(() => api.setReminders(p.project.id, {
+      enabled: r.enabled === "1",
+      day_before_at: r.day_before_at?.trim() ? r.day_before_at.trim() : null,
+      hours_before: r.hours_before?.trim() ? Number(r.hours_before) : null,
+    }), "提醒设置已保存", reload)
+  }
+  const c = b.counts
+  return h("section", { class: "card ws-card" },
+    h("div", { class: "row between" },
+      h("h2", null, "就诊前提醒"),
+      admin ? h("button", { class: "btn ghost small", on: { click: () => void edit() } }, "设置") : null),
+    h("p", null, h("strong", null, b.plan_text), h("span", { class: "muted small" }, info.reminders.wechat ? " · 通过微信订阅消息发送" : " · 微信订阅消息还没配置，到点会记为“未发送”")),
+    h("p", { class: "muted small" }, `前后 7 天：待发送 ${c.queued} · 已发送 ${c.sent} · 未发送 ${c.skipped} · 失败 ${c.failed} · 已取消 ${c.cancelled}`),
+    b.rows.length === 0 ? h("p", { class: "muted" }, "前后 7 天没有需要提醒的预约。") : h("table", { class: "table" },
+      h("thead", null, h("tr", null, ["提醒时间", "患者", "就诊", "类型", "状态"].map(t => h("th", null, t)))),
+      h("tbody", null, b.rows.slice(0, 40).map(x => h("tr", null,
+        h("td", null, whenText(x.due_at)), h("td", null, x.patient_name), h("td", null, `${whenText(x.starts_at)} · ${x.visit_kind}`), h("td", null, x.kind_text),
+        h("td", null, h("span", { class: `pill ${STATUS_TONE[x.status] ?? ""}`, title: x.reason_text }, x.status_text), x.reason_text ? h("div", { class: "muted small" }, x.reason_text) : null),
+      ))),
+    ),
+    h("p", { class: "muted small" }, "患者在小程序预约时点「允许」，每次允许可发一条微信提醒；患者可以在「隐私与授权」里关闭提醒。"),
+  )
+}
+
+export function schedulePanel(p: ManagedProject, s: ScheduleView, m: MonthView, reminders: ReminderBoard, info: ServerInfo, reload: () => void): HTMLElement {
   const r = s.rules
   return h("div", { class: "stack" },
     h("div", { class: "grid two" }, monthCalendar(p, m), h("div", { class: "stack" }, hoursCard(p, s, reload), closuresCard(p, s, reload))),
     h("div", { class: "grid two" }, resourcesCard(p, s, reload), servicesCard(p, s, reload)),
+    remindersCard(p, reminders, info, reload),
     practitionersCard(p, s, reload),
     h("p", { class: "muted small" }, `患者自助预约规则：提前 ${r.lead_minutes / 60} 小时以上、${r.horizon_days} 天以内，同时最多 ${r.max_upcoming} 个待就诊；就诊前 ${r.cancel_minutes / 60} 小时以上可在线取消。时间按 ${r.slot_minutes} 分钟一格。`),
   )
@@ -221,7 +258,7 @@ const localToday = () => {
   return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`
 }
 
-export function bookPage(v: BookingView, reload: () => void): HTMLElement {
+export function bookPage(v: BookingView, wechat: boolean, reload: () => void): HTMLElement {
   const today = localToday()
   let service = v.services[0]?.id ?? ""
   let doctor = ""
@@ -296,6 +333,7 @@ export function bookPage(v: BookingView, reload: () => void): HTMLElement {
           : h("span", { class: "muted small" }, `就诊前 ${v.rules.cancel_minutes / 60} 小时内请电话联系科室`),
       ))),
     ) : null,
+    h("p", { class: "remind" }, `⏰ ${reminderLine(v.reminder, wechat)}${wechat && v.reminder.consent && v.reminder.credits === 0 ? "（订阅请在小程序里预约）" : ""}`),
     v.services.length === 0
       ? h("p", { class: "card muted" }, "这个科室暂时不开放在线预约，请联系医护为你安排。")
       : [h("h2", null, "1. 选择项目"), serviceRow, h("h2", null, "2. 医生（可不选）"), doctorRow, h("h2", null, "3. 选一个时间"), slotsBox],

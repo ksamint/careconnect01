@@ -15,7 +15,11 @@
             "wechat": false
           },
           "ok": true,
-          "schema_version": "5",
+          "reminders": {
+            "template_id": null,
+            "wechat": false
+          },
+          "schema_version": "6",
           "templates_version": "0.1.0"
         }
       },

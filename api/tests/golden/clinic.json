@@ -474,6 +474,12 @@
               "granted": false,
               "kind": "research",
               "label": "以编号用于研究"
+            },
+            {
+              "at": null,
+              "granted": true,
+              "kind": "reminder",
+              "label": "接收就诊前提醒"
             }
           ],
           "intake": [
@@ -1291,6 +1297,12 @@
             "granted": false,
             "kind": "research",
             "label": "以编号用于研究"
+          },
+          {
+            "at": null,
+            "granted": true,
+            "kind": "reminder",
+            "label": "接收就诊前提醒"
           }
         ]
       },
@@ -1333,6 +1345,12 @@
             "granted": false,
             "kind": "research",
             "label": "以编号用于研究"
+          },
+          {
+            "at": null,
+            "granted": true,
+            "kind": "reminder",
+            "label": "接收就诊前提醒"
           }
         ]
       },

@@ -74,6 +74,46 @@ export interface BookingView {
   upcoming: MyAppt[]
   past: MyAppt[]
   rules: BookingRules
+  reminder: PatientReminder
+}
+
+/** 就诊前提醒 (api/src/reminders.rs). */
+export interface PatientReminder { plan_text: string; consent: boolean; credits: number }
+export interface ReminderSettings { enabled: boolean; day_before_at: string | null; hours_before: number | null }
+export type ReminderStatus = "queued" | "sent" | "skipped" | "failed" | "cancelled"
+export interface ReminderRow {
+  id: string
+  appointment_id: string
+  record_id: string
+  patient_name: string
+  starts_at: string
+  visit_kind: string
+  kind: "day_before" | "hours_before"
+  kind_text: string
+  due_at: string
+  status: ReminderStatus
+  status_text: string
+  reason: string
+  reason_text: string
+}
+export interface ReminderBoard {
+  project_id: string
+  settings: ReminderSettings
+  plan_text: string
+  rows: ReminderRow[]
+  counts: Record<Exclude<ReminderStatus, never>, number>
+}
+export interface Subscription { credits: number }
+/** The parts of GET /health the clients use. */
+export interface ServerInfo { reminders: { wechat: boolean; template_id: string | null } }
+
+/** Text for the reminder line under a booking: what will happen, or why nothing will. */
+export function reminderLine(r: PatientReminder, wechat: boolean): string {
+  if (r.plan_text === "不发送就诊前提醒") return "这个科室暂不发送就诊前提醒。"
+  if (!r.consent) return "你关闭了就诊前提醒，可以在「隐私与授权」里打开。"
+  if (!wechat) return `科室会在${r.plan_text.replace(/提醒$/, "")}提醒；微信消息还没开通，请记好时间。`
+  if (r.credits > 0) return `小暖会在${r.plan_text.replace(/提醒$/, "")}通过微信提醒你（还可提醒 ${r.credits} 次）。`
+  return `预约时点「允许」，小暖就会在${r.plan_text.replace(/提醒$/, "")}通过微信提醒你。`
 }
 
 export interface SlotDay { day: string; weekday: number; weekday_text: string; closed: string | null; slots: string[] }
