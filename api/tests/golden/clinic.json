@@ -1,0 +1,2732 @@
+{
+  "calls": [
+    {
+      "body": {
+        "code": "admin_gm"
+      },
+      "method": "POST",
+      "name": "login admin_gm",
+      "path": "/auth/dev",
+      "response": {
+        "data": {
+          "expires_at": "2027-01-01T00:00:34Z",
+          "me": {
+            "account": {
+              "display_name": "冠美口腔管理员",
+              "id": "acc_admin_gm",
+              "theme": "companion"
+            },
+            "missing_fields": [
+              "sex",
+              "birth_date",
+              "phone"
+            ],
+            "persons": [
+              {
+                "birth_date": "",
+                "id": "per_admin_gm",
+                "name": "冠美口腔管理员",
+                "phone": "",
+                "relation": "self",
+                "sex": ""
+              }
+            ],
+            "profile_complete": false,
+            "roles": [
+              {
+                "org_id": "org_gm",
+                "org_name": "冠美口腔",
+                "project_name": null,
+                "role": "org_admin",
+                "scope_id": "org_gm",
+                "scope_kind": "org"
+              }
+            ],
+            "self_person": {
+              "birth_date": "",
+              "id": "per_admin_gm",
+              "name": "冠美口腔管理员",
+              "phone": "",
+              "relation": "self",
+              "sex": ""
+            }
+          },
+          "token": "000000000002f1e7b9b1000000000002f1e7b9b2"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "code": "doctor_lin"
+      },
+      "method": "POST",
+      "name": "login doctor_lin",
+      "path": "/auth/dev",
+      "response": {
+        "data": {
+          "expires_at": "2027-01-01T00:00:35Z",
+          "me": {
+            "account": {
+              "display_name": "林知远",
+              "id": "acc_doctor_lin",
+              "theme": "companion"
+            },
+            "missing_fields": [
+              "sex",
+              "birth_date",
+              "phone"
+            ],
+            "persons": [
+              {
+                "birth_date": "",
+                "id": "per_doctor_lin",
+                "name": "林知远",
+                "phone": "",
+                "relation": "self",
+                "sex": ""
+              }
+            ],
+            "profile_complete": false,
+            "roles": [
+              {
+                "org_id": "org_gm",
+                "org_name": "冠美口腔",
+                "project_name": "口腔健康管理",
+                "role": "staff",
+                "scope_id": "prj_gm_dental",
+                "scope_kind": "project"
+              }
+            ],
+            "self_person": {
+              "birth_date": "",
+              "id": "per_doctor_lin",
+              "name": "林知远",
+              "phone": "",
+              "relation": "self",
+              "sex": ""
+            }
+          },
+          "token": "000000000002f1e7b9b3000000000002f1e7b9b4"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "code": "nurse_xu"
+      },
+      "method": "POST",
+      "name": "login nurse_xu",
+      "path": "/auth/dev",
+      "response": {
+        "data": {
+          "expires_at": "2027-01-01T00:00:36Z",
+          "me": {
+            "account": {
+              "display_name": "许宁",
+              "id": "acc_nurse_xu",
+              "theme": "companion"
+            },
+            "missing_fields": [
+              "sex",
+              "birth_date",
+              "phone"
+            ],
+            "persons": [
+              {
+                "birth_date": "",
+                "id": "per_nurse_xu",
+                "name": "许宁",
+                "phone": "",
+                "relation": "self",
+                "sex": ""
+              }
+            ],
+            "profile_complete": false,
+            "roles": [
+              {
+                "org_id": "org_cyy",
+                "org_name": "朝阳医院常营院区",
+                "project_name": "化疗随访 C-194",
+                "role": "staff",
+                "scope_id": "prj_cyy_epro",
+                "scope_kind": "project"
+              }
+            ],
+            "self_person": {
+              "birth_date": "",
+              "id": "per_nurse_xu",
+              "name": "许宁",
+              "phone": "",
+              "relation": "self",
+              "sex": ""
+            }
+          },
+          "token": "000000000002f1e7b9b5000000000002f1e7b9b6"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": null,
+      "method": "GET",
+      "name": "another department's nurse",
+      "path": "/clinic/projects/prj_gm_dental/patients",
+      "response": {
+        "error": {
+          "code": "forbidden",
+          "message": "只有本科室的医护或管理员可以使用工作台"
+        }
+      },
+      "status": 403
+    },
+    {
+      "body": null,
+      "method": "GET",
+      "name": "no session",
+      "path": "/clinic/projects/prj_gm_dental/day",
+      "response": {
+        "error": {
+          "code": "unauthorized",
+          "message": "请先登录"
+        }
+      },
+      "status": 401
+    },
+    {
+      "body": null,
+      "method": "GET",
+      "name": "patient list",
+      "path": "/clinic/projects/prj_gm_dental/patients",
+      "response": {
+        "data": {
+          "patients": [
+            {
+              "age": 38,
+              "channel": "referral",
+              "channel_label": "老客转介",
+              "created_at": "2026-02-25",
+              "last_visit": "2026-11-26",
+              "name": "陈安然",
+              "next_visit": null,
+              "phone_masked": "138****0101",
+              "primary_practitioner": "林知远",
+              "recall_consent": true,
+              "record_id": "rec_demo_p01",
+              "record_no": "GM-KQ-DEMO-0001",
+              "sex": "female"
+            },
+            {
+              "age": 47,
+              "channel": "dianping",
+              "channel_label": "大众点评",
+              "created_at": "2026-03-06",
+              "last_visit": "2026-11-27",
+              "name": "李子墨",
+              "next_visit": "2026-12-02T14:00",
+              "phone_masked": "138****0102",
+              "primary_practitioner": "林知远",
+              "recall_consent": true,
+              "record_id": "rec_demo_p02",
+              "record_no": "GM-KQ-DEMO-0002",
+              "sex": "male"
+            },
+            {
+              "age": 33,
+              "channel": "xiaohongshu",
+              "channel_label": "小红书",
+              "created_at": "2026-03-15",
+              "last_visit": "2026-12-02",
+              "name": "王思雨",
+              "next_visit": null,
+              "phone_masked": "138****0103",
+              "primary_practitioner": "林知远",
+              "recall_consent": true,
+              "record_id": "rec_demo_p03",
+              "record_no": "GM-KQ-DEMO-0003",
+              "sex": "female"
+            },
+            {
+              "age": 41,
+              "channel": "wechat_channels",
+              "channel_label": "视频号",
+              "created_at": "2026-03-24",
+              "last_visit": "2026-04-16",
+              "name": "赵一鸣",
+              "next_visit": null,
+              "phone_masked": "138****0104",
+              "primary_practitioner": "林知远",
+              "recall_consent": false,
+              "record_id": "rec_demo_p04",
+              "record_no": "GM-KQ-DEMO-0004",
+              "sex": "male"
+            },
+            {
+              "age": 36,
+              "channel": "referral",
+              "channel_label": "老客转介",
+              "created_at": "2026-04-02",
+              "last_visit": "2026-11-30",
+              "name": "孙晓晴",
+              "next_visit": null,
+              "phone_masked": "138****0105",
+              "primary_practitioner": "林知远",
+              "recall_consent": true,
+              "record_id": "rec_demo_p05",
+              "record_no": "GM-KQ-DEMO-0005",
+              "sex": "female"
+            },
+            {
+              "age": 54,
+              "channel": "card",
+              "channel_label": "医生邀请卡",
+              "created_at": "2026-04-11",
+              "last_visit": "2026-12-02",
+              "name": "周致远",
+              "next_visit": null,
+              "phone_masked": "138****0106",
+              "primary_practitioner": "林知远",
+              "recall_consent": true,
+              "record_id": "rec_demo_p06",
+              "record_no": "GM-KQ-DEMO-0006",
+              "sex": "male"
+            },
+            {
+              "age": 28,
+              "channel": "douyin",
+              "channel_label": "抖音",
+              "created_at": "2026-04-20",
+              "last_visit": "2026-12-01",
+              "name": "吴可欣",
+              "next_visit": "2026-12-02T10:30",
+              "phone_masked": "138****0107",
+              "primary_practitioner": "林知远",
+              "recall_consent": false,
+              "record_id": "rec_demo_p07",
+              "record_no": "GM-KQ-DEMO-0007",
+              "sex": "female"
+            },
+            {
+              "age": 44,
+              "channel": "dianping",
+              "channel_label": "大众点评",
+              "created_at": "2026-04-29",
+              "last_visit": "2026-11-30",
+              "name": "郑浩然",
+              "next_visit": "2026-12-03T09:00",
+              "phone_masked": "138****0108",
+              "primary_practitioner": "林知远",
+              "recall_consent": true,
+              "record_id": "rec_demo_p08",
+              "record_no": "GM-KQ-DEMO-0008",
+              "sex": "male"
+            },
+            {
+              "age": 50,
+              "channel": "qr",
+              "channel_label": "二维码海报",
+              "created_at": "2026-05-08",
+              "last_visit": "2026-12-01",
+              "name": "冯静怡",
+              "next_visit": "2026-12-02T15:00",
+              "phone_masked": "138****0109",
+              "primary_practitioner": "林知远",
+              "recall_consent": true,
+              "record_id": "rec_demo_p09",
+              "record_no": "GM-KQ-DEMO-0009",
+              "sex": "female"
+            },
+            {
+              "age": 25,
+              "channel": "xiaohongshu",
+              "channel_label": "小红书",
+              "created_at": "2026-05-17",
+              "last_visit": "2026-11-28",
+              "name": "何明轩",
+              "next_visit": null,
+              "phone_masked": "138****0110",
+              "primary_practitioner": "林知远",
+              "recall_consent": false,
+              "record_id": "rec_demo_p10",
+              "record_no": "GM-KQ-DEMO-0010",
+              "sex": "male"
+            }
+          ],
+          "project": {
+            "care_line": "dental",
+            "department": {
+              "id": "dep_gm_kq",
+              "name": "综合口腔"
+            },
+            "id": "prj_gm_dental",
+            "name": "口腔健康管理",
+            "org": {
+              "city": "北京",
+              "id": "org_gm",
+              "kind": "clinic",
+              "name": "冠美口腔"
+            },
+            "status": "active",
+            "template_code": "dental",
+            "template_name": "口腔健康管理"
+          }
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": null,
+      "method": "GET",
+      "name": "one patient record",
+      "path": "/clinic/records/rec_demo_p01",
+      "response": {
+        "data": {
+          "appointments": [
+            {
+              "chair": "椅位 1",
+              "ends_at": "2026-11-29T16:30",
+              "id": "apt_demo_020",
+              "kind": "咨询",
+              "minutes": 30,
+              "note": "",
+              "patient_name": "陈安然",
+              "practitioner_id": "pr_lin",
+              "practitioner_name": "林知远",
+              "record_id": "rec_demo_p01",
+              "record_no": "GM-KQ-DEMO-0001",
+              "source": "staff",
+              "starts_at": "2026-11-29T16:00",
+              "status": "cancelled"
+            },
+            {
+              "chair": "椅位 2",
+              "ends_at": "2026-11-26T10:30",
+              "id": "apt_demo_011",
+              "kind": "复查",
+              "minutes": 30,
+              "note": "",
+              "patient_name": "陈安然",
+              "practitioner_id": "pr_lin",
+              "practitioner_name": "林知远",
+              "record_id": "rec_demo_p01",
+              "record_no": "GM-KQ-DEMO-0001",
+              "source": "staff",
+              "starts_at": "2026-11-26T10:00",
+              "status": "done"
+            },
+            {
+              "chair": "椅位 1",
+              "ends_at": "2026-05-11T11:00",
+              "id": "apt_demo_000",
+              "kind": "洁牙",
+              "minutes": 60,
+              "note": "",
+              "patient_name": "陈安然",
+              "practitioner_id": "pr_wu",
+              "practitioner_name": "吴清",
+              "record_id": "rec_demo_p01",
+              "record_no": "GM-KQ-DEMO-0001",
+              "source": "staff",
+              "starts_at": "2026-05-11T10:00",
+              "status": "done"
+            }
+          ],
+          "care_team": [
+            {
+              "department": "综合口腔",
+              "id": "pr_lin",
+              "name": "林知远",
+              "role": "doctor",
+              "specialty": "牙周、修复",
+              "title": "主治医师"
+            },
+            {
+              "department": "综合口腔",
+              "id": "pr_wu",
+              "name": "吴清",
+              "role": "hygienist",
+              "specialty": "洁治与刷牙指导",
+              "title": "主管技师"
+            }
+          ],
+          "consents": [
+            {
+              "at": "2026-02-25",
+              "granted": true,
+              "kind": "recall",
+              "label": "接收回访与复查提醒"
+            },
+            {
+              "at": null,
+              "granted": false,
+              "kind": "research",
+              "label": "以编号用于研究"
+            }
+          ],
+          "intake": [
+            {
+              "key": "chief_concern",
+              "label": "主要诉求",
+              "value": "定期检查"
+            },
+            {
+              "key": "allergies",
+              "label": "过敏史",
+              "value": "无"
+            }
+          ],
+          "patient": {
+            "age": 38,
+            "channel": "referral",
+            "channel_label": "老客转介",
+            "created_at": "2026-02-25",
+            "last_visit": "2026-11-26",
+            "name": "陈安然",
+            "next_visit": null,
+            "phone_masked": "138****0101",
+            "primary_practitioner": "林知远",
+            "recall_consent": true,
+            "record_id": "rec_demo_p01",
+            "record_no": "GM-KQ-DEMO-0001",
+            "sex": "female"
+          },
+          "project": {
+            "care_line": "dental",
+            "department": {
+              "id": "dep_gm_kq",
+              "name": "综合口腔"
+            },
+            "id": "prj_gm_dental",
+            "name": "口腔健康管理",
+            "org": {
+              "city": "北京",
+              "id": "org_gm",
+              "kind": "clinic",
+              "name": "冠美口腔"
+            },
+            "status": "active",
+            "template_code": "dental",
+            "template_name": "口腔健康管理"
+          },
+          "recall": [
+            {
+              "contacted_at": null,
+              "due": false,
+              "due_at": null,
+              "interval_days": 90,
+              "kind": "牙周复查",
+              "last_at": null,
+              "name": "牙周复查到期",
+              "rule_id": "rr_gm_perio"
+            },
+            {
+              "contacted_at": null,
+              "due": true,
+              "due_at": "2026-11-07",
+              "interval_days": 180,
+              "kind": "洁牙",
+              "last_at": "2026-05-11",
+              "name": "洁牙到期",
+              "rule_id": "rr_gm_clean"
+            }
+          ]
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": null,
+      "method": "GET",
+      "name": "today's schedule",
+      "path": "/clinic/projects/prj_gm_dental/day",
+      "response": {
+        "data": {
+          "appointments": [
+            {
+              "chair": "椅位 1",
+              "ends_at": "2026-12-02T10:00",
+              "id": "apt_demo_028",
+              "kind": "复查",
+              "minutes": 60,
+              "note": "",
+              "patient_name": "王思雨",
+              "practitioner_id": "pr_lin",
+              "practitioner_name": "林知远",
+              "record_id": "rec_demo_p03",
+              "record_no": "GM-KQ-DEMO-0003",
+              "source": "staff",
+              "starts_at": "2026-12-02T09:00",
+              "status": "done"
+            },
+            {
+              "chair": "椅位 2",
+              "ends_at": "2026-12-02T11:00",
+              "id": "apt_demo_029",
+              "kind": "根管治疗",
+              "minutes": 90,
+              "note": "",
+              "patient_name": "周致远",
+              "practitioner_id": "pr_lin",
+              "practitioner_name": "林知远",
+              "record_id": "rec_demo_p06",
+              "record_no": "GM-KQ-DEMO-0006",
+              "source": "staff",
+              "starts_at": "2026-12-02T09:30",
+              "status": "arrived"
+            },
+            {
+              "chair": "椅位 1",
+              "ends_at": "2026-12-02T11:00",
+              "id": "apt_demo_030",
+              "kind": "咨询",
+              "minutes": 30,
+              "note": "",
+              "patient_name": "吴可欣",
+              "practitioner_id": "pr_lin",
+              "practitioner_name": "林知远",
+              "record_id": "rec_demo_p07",
+              "record_no": "GM-KQ-DEMO-0007",
+              "source": "staff",
+              "starts_at": "2026-12-02T10:30",
+              "status": "booked"
+            },
+            {
+              "chair": "椅位 3",
+              "ends_at": "2026-12-02T15:00",
+              "id": "apt_demo_031",
+              "kind": "补牙",
+              "minutes": 60,
+              "note": "",
+              "patient_name": "李子墨",
+              "practitioner_id": "pr_lin",
+              "practitioner_name": "林知远",
+              "record_id": "rec_demo_p02",
+              "record_no": "GM-KQ-DEMO-0002",
+              "source": "staff",
+              "starts_at": "2026-12-02T14:00",
+              "status": "booked"
+            },
+            {
+              "chair": "椅位 2",
+              "ends_at": "2026-12-02T15:30",
+              "id": "apt_demo_032",
+              "kind": "牙周复查",
+              "minutes": 30,
+              "note": "",
+              "patient_name": "冯静怡",
+              "practitioner_id": "pr_lin",
+              "practitioner_name": "林知远",
+              "record_id": "rec_demo_p09",
+              "record_no": "GM-KQ-DEMO-0009",
+              "source": "staff",
+              "starts_at": "2026-12-02T15:00",
+              "status": "booked"
+            }
+          ],
+          "care_team": [
+            {
+              "department": "综合口腔",
+              "id": "pr_lin",
+              "name": "林知远",
+              "role": "doctor",
+              "specialty": "牙周、修复",
+              "title": "主治医师"
+            },
+            {
+              "department": "综合口腔",
+              "id": "pr_wu",
+              "name": "吴清",
+              "role": "hygienist",
+              "specialty": "洁治与刷牙指导",
+              "title": "主管技师"
+            }
+          ],
+          "chairs": [
+            "椅位 1",
+            "椅位 2",
+            "椅位 3",
+            "椅位 4"
+          ],
+          "counts": {
+            "arrived": 1,
+            "booked": 3,
+            "cancelled": 0,
+            "done": 1,
+            "no_show": 0
+          },
+          "day": "2026-12-02",
+          "gaps": [
+            {
+              "chair": "椅位 1",
+              "ends_at": "2026-12-02T10:30",
+              "minutes": 30,
+              "starts_at": "2026-12-02T10:00"
+            },
+            {
+              "chair": "椅位 1",
+              "ends_at": "2026-12-02T12:00",
+              "minutes": 60,
+              "starts_at": "2026-12-02T11:00"
+            },
+            {
+              "chair": "椅位 1",
+              "ends_at": "2026-12-02T17:00",
+              "minutes": 180,
+              "starts_at": "2026-12-02T14:00"
+            },
+            {
+              "chair": "椅位 2",
+              "ends_at": "2026-12-02T09:30",
+              "minutes": 30,
+              "starts_at": "2026-12-02T09:00"
+            },
+            {
+              "chair": "椅位 2",
+              "ends_at": "2026-12-02T12:00",
+              "minutes": 60,
+              "starts_at": "2026-12-02T11:00"
+            },
+            {
+              "chair": "椅位 2",
+              "ends_at": "2026-12-02T15:00",
+              "minutes": 60,
+              "starts_at": "2026-12-02T14:00"
+            },
+            {
+              "chair": "椅位 2",
+              "ends_at": "2026-12-02T17:00",
+              "minutes": 90,
+              "starts_at": "2026-12-02T15:30"
+            },
+            {
+              "chair": "椅位 3",
+              "ends_at": "2026-12-02T12:00",
+              "minutes": 180,
+              "starts_at": "2026-12-02T09:00"
+            },
+            {
+              "chair": "椅位 3",
+              "ends_at": "2026-12-02T17:00",
+              "minutes": 120,
+              "starts_at": "2026-12-02T15:00"
+            },
+            {
+              "chair": "椅位 4",
+              "ends_at": "2026-12-02T12:00",
+              "minutes": 180,
+              "starts_at": "2026-12-02T09:00"
+            },
+            {
+              "chair": "椅位 4",
+              "ends_at": "2026-12-02T17:00",
+              "minutes": 180,
+              "starts_at": "2026-12-02T14:00"
+            }
+          ],
+          "hours": [
+            [
+              "09:00",
+              "12:00"
+            ],
+            [
+              "14:00",
+              "17:00"
+            ]
+          ],
+          "project_id": "prj_gm_dental",
+          "suggestions": [
+            {
+              "chair": "椅位 1",
+              "kind": "洁牙",
+              "minutes": 60,
+              "patient_name": "郑浩然",
+              "reason": "洁牙超期 80 天 · 本人同意接收回访",
+              "record_id": "rec_demo_p08",
+              "starts_at": "2026-12-02T11:00"
+            },
+            {
+              "chair": "椅位 1",
+              "kind": "洁牙",
+              "minutes": 60,
+              "patient_name": "陈安然",
+              "reason": "洁牙超期 25 天 · 本人同意接收回访",
+              "record_id": "rec_demo_p01",
+              "starts_at": "2026-12-02T14:00"
+            },
+            {
+              "chair": "椅位 2",
+              "kind": "洁牙",
+              "minutes": 60,
+              "patient_name": "李子墨",
+              "reason": "洁牙超期 16 天 · 本人同意接收回访",
+              "record_id": "rec_demo_p02",
+              "starts_at": "2026-12-02T11:00"
+            },
+            {
+              "chair": "椅位 2",
+              "kind": "洁牙",
+              "minutes": 60,
+              "patient_name": "王思雨",
+              "reason": "洁牙超期 8 天 · 本人同意接收回访",
+              "record_id": "rec_demo_p03",
+              "starts_at": "2026-12-02T14:00"
+            },
+            {
+              "chair": "椅位 2",
+              "kind": "牙周复查",
+              "minutes": 60,
+              "patient_name": "周致远",
+              "reason": "牙周复查超期 8 天 · 本人同意接收回访",
+              "record_id": "rec_demo_p06",
+              "starts_at": "2026-12-02T15:30"
+            },
+            {
+              "chair": "椅位 3",
+              "kind": "洁牙",
+              "minutes": 60,
+              "patient_name": "孙晓晴",
+              "reason": "洁牙超期 3 天 · 本人同意接收回访",
+              "record_id": "rec_demo_p05",
+              "starts_at": "2026-12-02T09:00"
+            }
+          ],
+          "today": "2026-12-02"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "chair": "椅位 1",
+        "kind": "洁牙",
+        "minutes": 60,
+        "practitioner_id": "pr_wu",
+        "record_id": "rec_demo_p08",
+        "source": "ai_gap",
+        "starts_at": "2026-12-02T11:00"
+      },
+      "method": "POST",
+      "name": "book a suggested gap",
+      "path": "/clinic/projects/prj_gm_dental/appointments",
+      "response": {
+        "data": {
+          "chair": "椅位 1",
+          "ends_at": "2026-12-02T12:00",
+          "id": "apt_0007",
+          "kind": "洁牙",
+          "minutes": 60,
+          "note": "",
+          "patient_name": "郑浩然",
+          "practitioner_id": "pr_wu",
+          "practitioner_name": "吴清",
+          "record_id": "rec_demo_p08",
+          "record_no": "GM-KQ-DEMO-0008",
+          "source": "ai_gap",
+          "starts_at": "2026-12-02T11:00",
+          "status": "booked"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "chair": "椅位 1",
+        "kind": "咨询",
+        "minutes": 30,
+        "record_id": "rec_demo_p05",
+        "starts_at": "2026-12-02T11:00"
+      },
+      "method": "POST",
+      "name": "same chair, overlapping time",
+      "path": "/clinic/projects/prj_gm_dental/appointments",
+      "response": {
+        "error": {
+          "code": "slot_taken",
+          "message": "该时段已有预约"
+        }
+      },
+      "status": 409
+    },
+    {
+      "body": {
+        "chair": "椅位 4",
+        "kind": "咨询",
+        "minutes": 30,
+        "record_id": "rec_nope",
+        "starts_at": "2026-12-02T16:00"
+      },
+      "method": "POST",
+      "name": "a record from another project",
+      "path": "/clinic/projects/prj_gm_dental/appointments",
+      "response": {
+        "error": {
+          "code": "not_found",
+          "message": "档案不存在"
+        }
+      },
+      "status": 404
+    },
+    {
+      "body": {
+        "chair": "椅位 9",
+        "kind": "咨询",
+        "minutes": 30,
+        "record_id": "rec_demo_p05",
+        "starts_at": "2026-12-02T16:00"
+      },
+      "method": "POST",
+      "name": "unknown chair",
+      "path": "/clinic/projects/prj_gm_dental/appointments",
+      "response": {
+        "error": {
+          "code": "bad_chair",
+          "message": "没有这个椅位或诊室"
+        }
+      },
+      "status": 400
+    },
+    {
+      "body": {
+        "status": "arrived"
+      },
+      "method": "POST",
+      "name": "patient arrives",
+      "path": "/clinic/appointments/apt_0007/status",
+      "response": {
+        "data": {
+          "chair": "椅位 1",
+          "ends_at": "2026-12-02T12:00",
+          "id": "apt_0007",
+          "kind": "洁牙",
+          "minutes": 60,
+          "note": "",
+          "patient_name": "郑浩然",
+          "practitioner_id": "pr_wu",
+          "practitioner_name": "吴清",
+          "record_id": "rec_demo_p08",
+          "record_no": "GM-KQ-DEMO-0008",
+          "source": "ai_gap",
+          "starts_at": "2026-12-02T11:00",
+          "status": "arrived"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "status": "done"
+      },
+      "method": "POST",
+      "name": "visit done",
+      "path": "/clinic/appointments/apt_0007/status",
+      "response": {
+        "data": {
+          "chair": "椅位 1",
+          "ends_at": "2026-12-02T12:00",
+          "id": "apt_0007",
+          "kind": "洁牙",
+          "minutes": 60,
+          "note": "",
+          "patient_name": "郑浩然",
+          "practitioner_id": "pr_wu",
+          "practitioner_name": "吴清",
+          "record_id": "rec_demo_p08",
+          "record_no": "GM-KQ-DEMO-0008",
+          "source": "ai_gap",
+          "starts_at": "2026-12-02T11:00",
+          "status": "done"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "status": "booked"
+      },
+      "method": "POST",
+      "name": "a finished visit cannot be reopened",
+      "path": "/clinic/appointments/apt_0007/status",
+      "response": {
+        "error": {
+          "code": "bad_transition",
+          "message": "预约当前为「done」，不能改为「booked」"
+        }
+      },
+      "status": 409
+    },
+    {
+      "body": {
+        "channel": "card",
+        "invitee_name": "新患者"
+      },
+      "method": "POST",
+      "name": "doctor's invitation card",
+      "path": "/projects/prj_gm_dental/invitations",
+      "response": {
+        "data": {
+          "channel": "card",
+          "expires_at": "2026-12-09T00:01:00Z",
+          "id": "inv_0009",
+          "max_uses": 1,
+          "share": {
+            "path": "/pages/invite/invite?t=000000000002f1e7b9b8",
+            "scene": "t=000000000002f1e7b9b8",
+            "subtitle": "冠美口腔 · 综合口腔",
+            "title": "新患者，林知远主治医师邀请您加入「口腔健康管理」"
+          },
+          "token": "000000000002f1e7b9b8"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "channel": "xiaohongshu",
+        "content_id": "cnt_demo_0"
+      },
+      "method": "PUT",
+      "name": "tag where the card was shared",
+      "path": "/clinic/invitations/inv_0009/source",
+      "response": {
+        "data": {
+          "ok": true
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "code": "new_patient"
+      },
+      "method": "POST",
+      "name": "login new_patient",
+      "path": "/auth/dev",
+      "response": {
+        "data": {
+          "expires_at": "2027-01-01T00:01:06Z",
+          "me": {
+            "account": {
+              "display_name": "",
+              "id": "acc_0010",
+              "theme": "companion"
+            },
+            "missing_fields": [
+              "name",
+              "sex",
+              "birth_date",
+              "phone"
+            ],
+            "persons": [
+              {
+                "birth_date": "",
+                "id": "per_0011",
+                "name": "",
+                "phone": "",
+                "relation": "self",
+                "sex": ""
+              }
+            ],
+            "profile_complete": false,
+            "roles": [],
+            "self_person": {
+              "birth_date": "",
+              "id": "per_0011",
+              "name": "",
+              "phone": "",
+              "relation": "self",
+              "sex": ""
+            }
+          },
+          "token": "000000000002f1e7b9bc000000000002f1e7b9bd"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "birth_date": "1995-07-08",
+        "name": "林小满",
+        "phone": "13900001111",
+        "sex": "female"
+      },
+      "method": "PUT",
+      "name": "new patient's profile",
+      "path": "/me/profile",
+      "response": {
+        "data": {
+          "account": {
+            "display_name": "林小满",
+            "id": "acc_0010",
+            "theme": "companion"
+          },
+          "missing_fields": [],
+          "persons": [
+            {
+              "birth_date": "1995-07-08",
+              "id": "per_0011",
+              "name": "林小满",
+              "phone": "13900001111",
+              "relation": "self",
+              "sex": "female"
+            }
+          ],
+          "profile_complete": true,
+          "roles": [],
+          "self_person": {
+            "birth_date": "1995-07-08",
+            "id": "per_0011",
+            "name": "林小满",
+            "phone": "13900001111",
+            "relation": "self",
+            "sex": "female"
+          }
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "intake": {
+          "chief_concern": "pain"
+        }
+      },
+      "method": "POST",
+      "name": "new patient asks to join",
+      "path": "/invite/000000000002f1e7b9b8/accept",
+      "response": {
+        "data": {
+          "channel": "card",
+          "created_at": "2026-12-02T00:01:12Z",
+          "decided_at": null,
+          "id": "req_0014",
+          "intake": {
+            "chief_concern": "pain"
+          },
+          "inviter_name": "林知远主治医师",
+          "note": "",
+          "person": {
+            "birth_date": "1995-07-08",
+            "id": "per_0011",
+            "name": "林小满",
+            "phone_masked": "139****1111",
+            "relation": "self",
+            "sex": "female"
+          },
+          "project": {
+            "care_line": "dental",
+            "department": {
+              "id": "dep_gm_kq",
+              "name": "综合口腔"
+            },
+            "id": "prj_gm_dental",
+            "name": "口腔健康管理",
+            "org": {
+              "city": "北京",
+              "id": "org_gm",
+              "kind": "clinic",
+              "name": "冠美口腔"
+            },
+            "status": "active",
+            "template_code": "dental",
+            "template_name": "口腔健康管理"
+          },
+          "record": null,
+          "status": "pending"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": {},
+      "method": "POST",
+      "name": "admin confirms 建档",
+      "path": "/requests/req_0014/approve",
+      "response": {
+        "data": {
+          "channel": "card",
+          "created_at": "2026-12-02T00:01:12Z",
+          "decided_at": "2026-12-02T00:01:15Z",
+          "id": "req_0014",
+          "intake": {
+            "chief_concern": "pain"
+          },
+          "inviter_name": "林知远主治医师",
+          "note": "",
+          "person": {
+            "birth_date": "1995-07-08",
+            "id": "per_0011",
+            "name": "林小满",
+            "phone_masked": "139****1111",
+            "relation": "self",
+            "sex": "female"
+          },
+          "project": {
+            "care_line": "dental",
+            "department": {
+              "id": "dep_gm_kq",
+              "name": "综合口腔"
+            },
+            "id": "prj_gm_dental",
+            "name": "口腔健康管理",
+            "org": {
+              "city": "北京",
+              "id": "org_gm",
+              "kind": "clinic",
+              "name": "冠美口腔"
+            },
+            "status": "active",
+            "template_code": "dental",
+            "template_name": "口腔健康管理"
+          },
+          "record": {
+            "created_at": "2026-12-02T00:01:15Z",
+            "id": "rec_0015",
+            "person_id": "per_0011",
+            "primary_practitioner_id": "pr_lin",
+            "project_id": "prj_gm_dental",
+            "record_no": "GM-KQ-2026-0011",
+            "status": "active"
+          },
+          "status": "approved"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": null,
+      "method": "GET",
+      "name": "patient sees their consents",
+      "path": "/clinic/records/rec_0015/consents",
+      "response": {
+        "data": [
+          {
+            "at": null,
+            "granted": false,
+            "kind": "recall",
+            "label": "接收回访与复查提醒"
+          },
+          {
+            "at": null,
+            "granted": false,
+            "kind": "research",
+            "label": "以编号用于研究"
+          }
+        ]
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "granted": true,
+        "kind": "recall"
+      },
+      "method": "PUT",
+      "name": "staff cannot consent for the patient",
+      "path": "/clinic/records/rec_0015/consents",
+      "response": {
+        "error": {
+          "code": "forbidden",
+          "message": "授权只能由本人或代管家人修改"
+        }
+      },
+      "status": 403
+    },
+    {
+      "body": {
+        "granted": true,
+        "kind": "recall"
+      },
+      "method": "PUT",
+      "name": "patient agrees to recall reminders",
+      "path": "/clinic/records/rec_0015/consents",
+      "response": {
+        "data": [
+          {
+            "at": "2026-12-02",
+            "granted": true,
+            "kind": "recall",
+            "label": "接收回访与复查提醒"
+          },
+          {
+            "at": null,
+            "granted": false,
+            "kind": "research",
+            "label": "以编号用于研究"
+          }
+        ]
+      },
+      "status": 200
+    },
+    {
+      "body": null,
+      "method": "GET",
+      "name": "a patient cannot open the workspace",
+      "path": "/clinic/records/rec_0015",
+      "response": {
+        "error": {
+          "code": "forbidden",
+          "message": "只有本科室的医护或管理员可以使用工作台"
+        }
+      },
+      "status": 403
+    },
+    {
+      "body": null,
+      "method": "GET",
+      "name": "report preview",
+      "path": "/clinic/projects/prj_gm_dental/report",
+      "response": {
+        "data": {
+          "can_sign": false,
+          "day": "2026-12-02",
+          "generated_at": null,
+          "generator": "template",
+          "id": null,
+          "items": [
+            {
+              "link": "appointments",
+              "text": "昨日预约 4 人，到诊 3 人，爽约 1 人，建议今天电话回访。",
+              "tone": "alert"
+            },
+            {
+              "link": "appointments",
+              "text": "4 个椅位还有 10 段空档，共 18 小时 30 分，最早 09:00；5 位到期且同意回访的患者可以补位。",
+              "tone": "action"
+            },
+            {
+              "link": "recall",
+              "text": "洁牙到期 5 人，其中 4 人同意接收回访，建议今天发起。",
+              "tone": "action"
+            },
+            {
+              "link": "recall",
+              "text": "牙周复查到期 2 人，其中 1 人同意接收回访，建议今天发起。",
+              "tone": "action"
+            },
+            {
+              "link": "content",
+              "text": "1 篇医生内容草稿待医生本人补全并签发。",
+              "tone": "info"
+            }
+          ],
+          "project_id": "prj_gm_dental",
+          "signed_at": null,
+          "signed_by": null,
+          "stats": {
+            "arrived": 3,
+            "booked": 6,
+            "gap_slots": 37,
+            "new_records": 1,
+            "recall_due": 7
+          },
+          "status": "preview",
+          "week": [
+            {
+              "arrived": 3,
+              "day": "2026-11-26"
+            },
+            {
+              "arrived": 1,
+              "day": "2026-11-27"
+            },
+            {
+              "arrived": 4,
+              "day": "2026-11-28"
+            },
+            {
+              "arrived": 1,
+              "day": "2026-11-29"
+            },
+            {
+              "arrived": 2,
+              "day": "2026-11-30"
+            },
+            {
+              "arrived": 3,
+              "day": "2026-12-01"
+            },
+            {
+              "arrived": 3,
+              "day": "2026-12-02"
+            }
+          ]
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": {},
+      "method": "POST",
+      "name": "doctor generates the draft",
+      "path": "/clinic/projects/prj_gm_dental/report/generate",
+      "response": {
+        "data": {
+          "can_sign": false,
+          "day": "2026-12-02",
+          "generated_at": "2026-12-02T00:02:07Z",
+          "generator": "template",
+          "id": "rpt_0016",
+          "items": [
+            {
+              "link": "appointments",
+              "text": "昨日预约 4 人，到诊 3 人，爽约 1 人，建议今天电话回访。",
+              "tone": "alert"
+            },
+            {
+              "link": "appointments",
+              "text": "4 个椅位还有 10 段空档，共 18 小时 30 分，最早 09:00；5 位到期且同意回访的患者可以补位。",
+              "tone": "action"
+            },
+            {
+              "link": "recall",
+              "text": "洁牙到期 5 人，其中 4 人同意接收回访，建议今天发起。",
+              "tone": "action"
+            },
+            {
+              "link": "recall",
+              "text": "牙周复查到期 2 人，其中 1 人同意接收回访，建议今天发起。",
+              "tone": "action"
+            },
+            {
+              "link": "content",
+              "text": "1 篇医生内容草稿待医生本人补全并签发。",
+              "tone": "info"
+            }
+          ],
+          "project_id": "prj_gm_dental",
+          "signed_at": null,
+          "signed_by": null,
+          "stats": {
+            "arrived": 3,
+            "booked": 6,
+            "gap_slots": 37,
+            "new_records": 1,
+            "recall_due": 7
+          },
+          "status": "draft",
+          "week": [
+            {
+              "arrived": 3,
+              "day": "2026-11-26"
+            },
+            {
+              "arrived": 1,
+              "day": "2026-11-27"
+            },
+            {
+              "arrived": 4,
+              "day": "2026-11-28"
+            },
+            {
+              "arrived": 1,
+              "day": "2026-11-29"
+            },
+            {
+              "arrived": 2,
+              "day": "2026-11-30"
+            },
+            {
+              "arrived": 3,
+              "day": "2026-12-01"
+            },
+            {
+              "arrived": 3,
+              "day": "2026-12-02"
+            }
+          ]
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": {},
+      "method": "POST",
+      "name": "doctor cannot sign the report",
+      "path": "/clinic/projects/prj_gm_dental/report/sign",
+      "response": {
+        "error": {
+          "code": "forbidden",
+          "message": "只有机构或科室管理员可以操作"
+        }
+      },
+      "status": 403
+    },
+    {
+      "body": {},
+      "method": "POST",
+      "name": "admin signs the report",
+      "path": "/clinic/projects/prj_gm_dental/report/sign",
+      "response": {
+        "data": {
+          "can_sign": false,
+          "day": "2026-12-02",
+          "generated_at": "2026-12-02T00:02:07Z",
+          "generator": "template",
+          "id": "rpt_0016",
+          "items": [
+            {
+              "link": "appointments",
+              "text": "昨日预约 4 人，到诊 3 人，爽约 1 人，建议今天电话回访。",
+              "tone": "alert"
+            },
+            {
+              "link": "appointments",
+              "text": "4 个椅位还有 10 段空档，共 18 小时 30 分，最早 09:00；5 位到期且同意回访的患者可以补位。",
+              "tone": "action"
+            },
+            {
+              "link": "recall",
+              "text": "洁牙到期 5 人，其中 4 人同意接收回访，建议今天发起。",
+              "tone": "action"
+            },
+            {
+              "link": "recall",
+              "text": "牙周复查到期 2 人，其中 1 人同意接收回访，建议今天发起。",
+              "tone": "action"
+            },
+            {
+              "link": "content",
+              "text": "1 篇医生内容草稿待医生本人补全并签发。",
+              "tone": "info"
+            }
+          ],
+          "project_id": "prj_gm_dental",
+          "signed_at": "2026-12-02T00:02:13Z",
+          "signed_by": "冠美口腔管理员",
+          "stats": {
+            "arrived": 3,
+            "booked": 6,
+            "gap_slots": 37,
+            "new_records": 1,
+            "recall_due": 7
+          },
+          "status": "signed",
+          "week": [
+            {
+              "arrived": 3,
+              "day": "2026-11-26"
+            },
+            {
+              "arrived": 1,
+              "day": "2026-11-27"
+            },
+            {
+              "arrived": 4,
+              "day": "2026-11-28"
+            },
+            {
+              "arrived": 1,
+              "day": "2026-11-29"
+            },
+            {
+              "arrived": 2,
+              "day": "2026-11-30"
+            },
+            {
+              "arrived": 3,
+              "day": "2026-12-01"
+            },
+            {
+              "arrived": 3,
+              "day": "2026-12-02"
+            }
+          ]
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": {},
+      "method": "POST",
+      "name": "a signed report is final",
+      "path": "/clinic/projects/prj_gm_dental/report/generate",
+      "response": {
+        "error": {
+          "code": "report_signed",
+          "message": "日报已签发，不能重新生成"
+        }
+      },
+      "status": 409
+    },
+    {
+      "body": null,
+      "method": "GET",
+      "name": "bad day",
+      "path": "/clinic/projects/prj_gm_dental/report?day=12-02",
+      "response": {
+        "error": {
+          "code": "bad_day",
+          "message": "日期格式应为 YYYY-MM-DD"
+        }
+      },
+      "status": 400
+    },
+    {
+      "body": null,
+      "method": "GET",
+      "name": "content board",
+      "path": "/clinic/projects/prj_gm_dental/content",
+      "response": {
+        "data": {
+          "channels": [
+            {
+              "label": "老客转介",
+              "value": "referral"
+            },
+            {
+              "label": "视频号",
+              "value": "wechat_channels"
+            },
+            {
+              "label": "小红书",
+              "value": "xiaohongshu"
+            },
+            {
+              "label": "大众点评",
+              "value": "dianping"
+            },
+            {
+              "label": "抖音",
+              "value": "douyin"
+            },
+            {
+              "label": "公众号",
+              "value": "official"
+            }
+          ],
+          "formats": [
+            {
+              "label": "短视频脚本",
+              "value": "video_script"
+            },
+            {
+              "label": "图文科普",
+              "value": "article"
+            },
+            {
+              "label": "朋友圈",
+              "value": "post"
+            }
+          ],
+          "items": [
+            {
+              "body": "标题：种植牙前要做哪些检查\n\n一、为什么会有这个问题\n（医生补充：原因与常见误区）\n\n二、怎么做更合适\n（医生补充：日常做法与就诊时机）\n\n三、什么时候要尽快来\n出现持续疼痛、出血、肿胀，或原有情况明显加重时，请尽快预约复诊。\n\n作者：林知远主治医师（牙周、修复）",
+              "can_sign": false,
+              "channels": [],
+              "checks": [
+                {
+                  "hits": [],
+                  "key": "ad_words",
+                  "label": "医疗广告用语",
+                  "passed": true
+                },
+                {
+                  "hits": [],
+                  "key": "outcome",
+                  "label": "无疗效承诺与前后对比",
+                  "passed": true
+                },
+                {
+                  "hits": [],
+                  "key": "patient_image",
+                  "label": "未使用患者形象",
+                  "passed": true
+                },
+                {
+                  "hits": [
+                    "还有 2 处待补充"
+                  ],
+                  "key": "complete",
+                  "label": "医生已补全专业内容",
+                  "passed": false
+                }
+              ],
+              "created_at": "2026-11-30",
+              "format": "article",
+              "format_label": "图文科普",
+              "generator": "template",
+              "id": "cnt_demo_1",
+              "inquiries": 0,
+              "practitioner_id": "pr_lin",
+              "practitioner_name": "林知远",
+              "scheduled_for": "",
+              "signed_at": null,
+              "status": "draft",
+              "topic": "种植牙前要做哪些检查",
+              "updated_at": "2026-11-30"
+            },
+            {
+              "body": "【开场 0–5 秒】洗牙会不会让牙缝变大？门诊里很多人问过我。\n【讲解 5–35 秒】牙缝本来就在，只是被牙石填住了。洗掉牙石、牙龈消肿后，会感觉缝变明显，这是牙龈恢复健康的过程。\n【提醒 35–50 秒】如果持续疼痛、出血或明显不适，请及时联系我们，不要自行处理。\n【结尾 50–60 秒】我是林知远主治医师，主要做牙周、修复，每一步都给你讲清楚。",
+              "can_sign": false,
+              "channels": [
+                "wechat_channels",
+                "xiaohongshu"
+              ],
+              "checks": [
+                {
+                  "hits": [],
+                  "key": "ad_words",
+                  "label": "医疗广告用语",
+                  "passed": true
+                },
+                {
+                  "hits": [],
+                  "key": "outcome",
+                  "label": "无疗效承诺与前后对比",
+                  "passed": true
+                },
+                {
+                  "hits": [],
+                  "key": "patient_image",
+                  "label": "未使用患者形象",
+                  "passed": true
+                },
+                {
+                  "hits": [],
+                  "key": "complete",
+                  "label": "医生已补全专业内容",
+                  "passed": true
+                }
+              ],
+              "created_at": "2026-11-20",
+              "format": "video_script",
+              "format_label": "短视频脚本",
+              "generator": "template",
+              "id": "cnt_demo_0",
+              "inquiries": 1,
+              "practitioner_id": "pr_lin",
+              "practitioner_name": "林知远",
+              "scheduled_for": "",
+              "signed_at": "2026-11-21",
+              "status": "signed",
+              "topic": "洗牙会不会让牙缝变大？",
+              "updated_at": "2026-11-20"
+            }
+          ],
+          "practitioners": [
+            {
+              "department": "综合口腔",
+              "id": "pr_lin",
+              "name": "林知远",
+              "role": "doctor",
+              "specialty": "牙周、修复",
+              "title": "主治医师"
+            },
+            {
+              "department": "综合口腔",
+              "id": "pr_wu",
+              "name": "吴清",
+              "role": "hygienist",
+              "specialty": "洁治与刷牙指导",
+              "title": "主管技师"
+            }
+          ],
+          "project_id": "prj_gm_dental"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "format": "video_script",
+        "practitioner_id": "pr_lin",
+        "topic": "冷热敏感怎么办"
+      },
+      "method": "POST",
+      "name": "admin drafts a script for 林医生",
+      "path": "/clinic/projects/prj_gm_dental/content",
+      "response": {
+        "data": {
+          "body": "【开场 0–5 秒】冷热敏感怎么办？门诊里很多人问过我。\n【讲解 5–35 秒】（医生补充：用两三句话讲清楚原因和常见做法）\n【提醒 35–50 秒】如果持续疼痛、出血或明显不适，请及时联系我们，不要自行处理。\n【结尾 50–60 秒】我是林知远主治医师，主要做牙周、修复，每一步都给你讲清楚。",
+          "can_sign": false,
+          "channels": [],
+          "checks": [
+            {
+              "hits": [],
+              "key": "ad_words",
+              "label": "医疗广告用语",
+              "passed": true
+            },
+            {
+              "hits": [],
+              "key": "outcome",
+              "label": "无疗效承诺与前后对比",
+              "passed": true
+            },
+            {
+              "hits": [],
+              "key": "patient_image",
+              "label": "未使用患者形象",
+              "passed": true
+            },
+            {
+              "hits": [
+                "还有 1 处待补充"
+              ],
+              "key": "complete",
+              "label": "医生已补全专业内容",
+              "passed": false
+            }
+          ],
+          "created_at": "2026-12-02",
+          "format": "video_script",
+          "format_label": "短视频脚本",
+          "generator": "template",
+          "id": "cnt_0017",
+          "inquiries": 0,
+          "practitioner_id": "pr_lin",
+          "practitioner_name": "林知远",
+          "scheduled_for": "",
+          "signed_at": null,
+          "status": "draft",
+          "topic": "冷热敏感怎么办",
+          "updated_at": "2026-12-02"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "body": "冷热敏感？脱敏治疗无痛，保证根治！"
+      },
+      "method": "PUT",
+      "name": "an edit with advertising words",
+      "path": "/clinic/content/cnt_0017",
+      "response": {
+        "data": {
+          "body": "冷热敏感？脱敏治疗无痛，保证根治！",
+          "can_sign": false,
+          "channels": [],
+          "checks": [
+            {
+              "hits": [
+                "根治",
+                "保证",
+                "无痛"
+              ],
+              "key": "ad_words",
+              "label": "医疗广告用语",
+              "passed": false
+            },
+            {
+              "hits": [],
+              "key": "outcome",
+              "label": "无疗效承诺与前后对比",
+              "passed": true
+            },
+            {
+              "hits": [],
+              "key": "patient_image",
+              "label": "未使用患者形象",
+              "passed": true
+            },
+            {
+              "hits": [],
+              "key": "complete",
+              "label": "医生已补全专业内容",
+              "passed": true
+            }
+          ],
+          "created_at": "2026-12-02",
+          "format": "video_script",
+          "format_label": "短视频脚本",
+          "generator": "template",
+          "id": "cnt_0017",
+          "inquiries": 0,
+          "practitioner_id": "pr_lin",
+          "practitioner_name": "林知远",
+          "scheduled_for": "",
+          "signed_at": null,
+          "status": "draft",
+          "topic": "冷热敏感怎么办",
+          "updated_at": "2026-12-02"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": null,
+      "method": "POST",
+      "name": "the doctor cannot sign a failing draft",
+      "path": "/clinic/content/cnt_0017/sign",
+      "response": {
+        "error": {
+          "code": "compliance_failed",
+          "message": "未通过「医疗广告用语」：根治、保证、无痛"
+        }
+      },
+      "status": 409
+    },
+    {
+      "body": {
+        "body": "冷热敏感多半是牙本质暴露。用软毛牙刷、换用抗敏感牙膏，两周不缓解就来复查。我是林知远。",
+        "channels": [
+          "wechat_channels"
+        ],
+        "scheduled_for": "2026-12-05"
+      },
+      "method": "PUT",
+      "name": "the doctor rewrites it",
+      "path": "/clinic/content/cnt_0017",
+      "response": {
+        "data": {
+          "body": "冷热敏感多半是牙本质暴露。用软毛牙刷、换用抗敏感牙膏，两周不缓解就来复查。我是林知远。",
+          "can_sign": true,
+          "channels": [
+            "wechat_channels"
+          ],
+          "checks": [
+            {
+              "hits": [],
+              "key": "ad_words",
+              "label": "医疗广告用语",
+              "passed": true
+            },
+            {
+              "hits": [],
+              "key": "outcome",
+              "label": "无疗效承诺与前后对比",
+              "passed": true
+            },
+            {
+              "hits": [],
+              "key": "patient_image",
+              "label": "未使用患者形象",
+              "passed": true
+            },
+            {
+              "hits": [],
+              "key": "complete",
+              "label": "医生已补全专业内容",
+              "passed": true
+            }
+          ],
+          "created_at": "2026-12-02",
+          "format": "video_script",
+          "format_label": "短视频脚本",
+          "generator": "template",
+          "id": "cnt_0017",
+          "inquiries": 0,
+          "practitioner_id": "pr_lin",
+          "practitioner_name": "林知远",
+          "scheduled_for": "2026-12-05",
+          "signed_at": null,
+          "status": "draft",
+          "topic": "冷热敏感怎么办",
+          "updated_at": "2026-12-02"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": null,
+      "method": "POST",
+      "name": "admin cannot sign for the doctor",
+      "path": "/clinic/content/cnt_0017/sign",
+      "response": {
+        "error": {
+          "code": "forbidden",
+          "message": "内容只能由署名医生本人签发"
+        }
+      },
+      "status": 403
+    },
+    {
+      "body": null,
+      "method": "POST",
+      "name": "the doctor signs",
+      "path": "/clinic/content/cnt_0017/sign",
+      "response": {
+        "data": {
+          "body": "冷热敏感多半是牙本质暴露。用软毛牙刷、换用抗敏感牙膏，两周不缓解就来复查。我是林知远。",
+          "can_sign": false,
+          "channels": [
+            "wechat_channels"
+          ],
+          "checks": [
+            {
+              "hits": [],
+              "key": "ad_words",
+              "label": "医疗广告用语",
+              "passed": true
+            },
+            {
+              "hits": [],
+              "key": "outcome",
+              "label": "无疗效承诺与前后对比",
+              "passed": true
+            },
+            {
+              "hits": [],
+              "key": "patient_image",
+              "label": "未使用患者形象",
+              "passed": true
+            },
+            {
+              "hits": [],
+              "key": "complete",
+              "label": "医生已补全专业内容",
+              "passed": true
+            }
+          ],
+          "created_at": "2026-12-02",
+          "format": "video_script",
+          "format_label": "短视频脚本",
+          "generator": "template",
+          "id": "cnt_0017",
+          "inquiries": 0,
+          "practitioner_id": "pr_lin",
+          "practitioner_name": "林知远",
+          "scheduled_for": "2026-12-05",
+          "signed_at": "2026-12-02",
+          "status": "signed",
+          "topic": "冷热敏感怎么办",
+          "updated_at": "2026-12-02"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "body": "改一下"
+      },
+      "method": "PUT",
+      "name": "signed text is final",
+      "path": "/clinic/content/cnt_0017",
+      "response": {
+        "error": {
+          "code": "content_signed",
+          "message": "已签发的内容不能修改正文"
+        }
+      },
+      "status": 409
+    },
+    {
+      "body": null,
+      "method": "GET",
+      "name": "recall board",
+      "path": "/clinic/projects/prj_gm_dental/recall",
+      "response": {
+        "data": {
+          "channels": [
+            {
+              "label": "企业微信一对一",
+              "value": "wecom"
+            },
+            {
+              "label": "小程序服务通知",
+              "value": "mini_notice"
+            },
+            {
+              "label": "短信",
+              "value": "sms"
+            }
+          ],
+          "delivery": "发送通道尚未接入：消息已排队，接入企业微信或小程序服务通知后才会发出。",
+          "due": [
+            {
+              "authorized": true,
+              "contacted_at": null,
+              "due_at": "2026-11-07",
+              "last_at": "2026-05-11",
+              "overdue_days": 25,
+              "patient_name": "陈安然",
+              "record_id": "rec_demo_p01",
+              "record_no": "GM-KQ-DEMO-0001",
+              "rule_id": "rr_gm_clean",
+              "rule_name": "洁牙到期"
+            },
+            {
+              "authorized": true,
+              "contacted_at": null,
+              "due_at": "2026-11-16",
+              "last_at": "2026-05-20",
+              "overdue_days": 16,
+              "patient_name": "李子墨",
+              "record_id": "rec_demo_p02",
+              "record_no": "GM-KQ-DEMO-0002",
+              "rule_id": "rr_gm_clean",
+              "rule_name": "洁牙到期"
+            },
+            {
+              "authorized": true,
+              "contacted_at": null,
+              "due_at": "2026-11-24",
+              "last_at": "2026-05-28",
+              "overdue_days": 8,
+              "patient_name": "王思雨",
+              "record_id": "rec_demo_p03",
+              "record_no": "GM-KQ-DEMO-0003",
+              "rule_id": "rr_gm_clean",
+              "rule_name": "洁牙到期"
+            },
+            {
+              "authorized": false,
+              "contacted_at": null,
+              "due_at": "2026-10-13",
+              "last_at": "2026-04-16",
+              "overdue_days": 50,
+              "patient_name": "赵一鸣",
+              "record_id": "rec_demo_p04",
+              "record_no": "GM-KQ-DEMO-0004",
+              "rule_id": "rr_gm_clean",
+              "rule_name": "洁牙到期"
+            },
+            {
+              "authorized": true,
+              "contacted_at": null,
+              "due_at": "2026-11-29",
+              "last_at": "2026-06-02",
+              "overdue_days": 3,
+              "patient_name": "孙晓晴",
+              "record_id": "rec_demo_p05",
+              "record_no": "GM-KQ-DEMO-0005",
+              "rule_id": "rr_gm_clean",
+              "rule_name": "洁牙到期"
+            },
+            {
+              "authorized": true,
+              "contacted_at": null,
+              "due_at": "2026-11-24",
+              "last_at": "2026-08-26",
+              "overdue_days": 8,
+              "patient_name": "周致远",
+              "record_id": "rec_demo_p06",
+              "record_no": "GM-KQ-DEMO-0006",
+              "rule_id": "rr_gm_perio",
+              "rule_name": "牙周复查到期"
+            },
+            {
+              "authorized": false,
+              "contacted_at": null,
+              "due_at": "2026-11-27",
+              "last_at": "2026-08-29",
+              "overdue_days": 5,
+              "patient_name": "何明轩",
+              "record_id": "rec_demo_p10",
+              "record_no": "GM-KQ-DEMO-0010",
+              "rule_id": "rr_gm_perio",
+              "rule_name": "牙周复查到期"
+            }
+          ],
+          "project_id": "prj_gm_dental",
+          "rules": [
+            {
+              "authorized": 1,
+              "booked": 0,
+              "contacted": 0,
+              "due": 2,
+              "id": "rr_gm_perio",
+              "interval_days": 90,
+              "kind": "牙周复查",
+              "name": "牙周复查到期"
+            },
+            {
+              "authorized": 4,
+              "booked": 0,
+              "contacted": 0,
+              "due": 5,
+              "id": "rr_gm_clean",
+              "interval_days": 180,
+              "kind": "洁牙",
+              "name": "洁牙到期"
+            }
+          ]
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "channel": "wecom",
+        "rule_id": "rr_gm_clean"
+      },
+      "method": "POST",
+      "name": "queue cleaning reminders",
+      "path": "/clinic/projects/prj_gm_dental/recall/send",
+      "response": {
+        "data": {
+          "delivery": "发送通道尚未接入：消息已排队，接入企业微信或小程序服务通知后才会发出。",
+          "preview": "陈安然您好，这里是综合口腔。您上次洁牙是 2026-05-11，已经到了洁牙的时间。需要的话可以在小程序里选一个方便的时间，我们为您预留。回复“退订”可不再接收此类提醒。",
+          "queued": 4,
+          "skipped_contacted": 0,
+          "skipped_unauthorized": 1
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "channel": "wecom",
+        "rule_id": "rr_gm_clean"
+      },
+      "method": "POST",
+      "name": "queue them again",
+      "path": "/clinic/projects/prj_gm_dental/recall/send",
+      "response": {
+        "data": {
+          "delivery": "发送通道尚未接入：消息已排队，接入企业微信或小程序服务通知后才会发出。",
+          "preview": "",
+          "queued": 0,
+          "skipped_contacted": 4,
+          "skipped_unauthorized": 1
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": null,
+      "method": "GET",
+      "name": "growth this month",
+      "path": "/clinic/projects/prj_gm_dental/growth",
+      "response": {
+        "data": {
+          "can_edit": false,
+          "channels": [
+            {
+              "arrivals": 0,
+              "bookings": 0,
+              "channel": "referral",
+              "impressions": 0,
+              "inquiries": 0,
+              "inquiries_counted": true,
+              "label": "老客转介",
+              "repeat": 0
+            },
+            {
+              "arrivals": 0,
+              "bookings": 0,
+              "channel": "wechat_channels",
+              "impressions": 18400,
+              "inquiries": 46,
+              "inquiries_counted": false,
+              "label": "视频号",
+              "repeat": 0
+            },
+            {
+              "arrivals": 1,
+              "bookings": 2,
+              "channel": "xiaohongshu",
+              "impressions": 12900,
+              "inquiries": 38,
+              "inquiries_counted": false,
+              "label": "小红书",
+              "repeat": 1
+            },
+            {
+              "arrivals": 1,
+              "bookings": 3,
+              "channel": "dianping",
+              "impressions": 6200,
+              "inquiries": 29,
+              "inquiries_counted": false,
+              "label": "大众点评",
+              "repeat": 1
+            },
+            {
+              "arrivals": 1,
+              "bookings": 2,
+              "channel": "douyin",
+              "impressions": 9800,
+              "inquiries": 17,
+              "inquiries_counted": false,
+              "label": "抖音",
+              "repeat": 1
+            },
+            {
+              "arrivals": 0,
+              "bookings": 0,
+              "channel": "official",
+              "impressions": 0,
+              "inquiries": 0,
+              "inquiries_counted": true,
+              "label": "公众号",
+              "repeat": 0
+            },
+            {
+              "arrivals": 2,
+              "bookings": 2,
+              "channel": "card",
+              "impressions": 0,
+              "inquiries": 0,
+              "inquiries_counted": true,
+              "label": "医生邀请卡",
+              "repeat": 2
+            },
+            {
+              "arrivals": 1,
+              "bookings": 2,
+              "channel": "qr",
+              "impressions": 0,
+              "inquiries": 0,
+              "inquiries_counted": true,
+              "label": "二维码海报",
+              "repeat": 1
+            }
+          ],
+          "funnel": {
+            "arrivals": 6,
+            "bookings": 11,
+            "impressions": 47300,
+            "inquiries": 130,
+            "repeat": 6
+          },
+          "month": "2026-12",
+          "project_id": "prj_gm_dental"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "channel": "douyin",
+        "impressions": 1,
+        "inquiries": 0,
+        "month": "2026-12"
+      },
+      "method": "PUT",
+      "name": "doctor cannot enter channel figures",
+      "path": "/clinic/projects/prj_gm_dental/growth",
+      "response": {
+        "error": {
+          "code": "forbidden",
+          "message": "只有机构或科室管理员可以操作"
+        }
+      },
+      "status": 403
+    },
+    {
+      "body": {
+        "channel": "douyin",
+        "impressions": 11000,
+        "inquiries": 21,
+        "month": "2026-12"
+      },
+      "method": "PUT",
+      "name": "admin enters 抖音 figures",
+      "path": "/clinic/projects/prj_gm_dental/growth",
+      "response": {
+        "data": {
+          "can_edit": true,
+          "channels": [
+            {
+              "arrivals": 0,
+              "bookings": 0,
+              "channel": "referral",
+              "impressions": 0,
+              "inquiries": 0,
+              "inquiries_counted": true,
+              "label": "老客转介",
+              "repeat": 0
+            },
+            {
+              "arrivals": 0,
+              "bookings": 0,
+              "channel": "wechat_channels",
+              "impressions": 18400,
+              "inquiries": 46,
+              "inquiries_counted": false,
+              "label": "视频号",
+              "repeat": 0
+            },
+            {
+              "arrivals": 1,
+              "bookings": 2,
+              "channel": "xiaohongshu",
+              "impressions": 12900,
+              "inquiries": 38,
+              "inquiries_counted": false,
+              "label": "小红书",
+              "repeat": 1
+            },
+            {
+              "arrivals": 1,
+              "bookings": 3,
+              "channel": "dianping",
+              "impressions": 6200,
+              "inquiries": 29,
+              "inquiries_counted": false,
+              "label": "大众点评",
+              "repeat": 1
+            },
+            {
+              "arrivals": 1,
+              "bookings": 2,
+              "channel": "douyin",
+              "impressions": 11000,
+              "inquiries": 21,
+              "inquiries_counted": false,
+              "label": "抖音",
+              "repeat": 1
+            },
+            {
+              "arrivals": 0,
+              "bookings": 0,
+              "channel": "official",
+              "impressions": 0,
+              "inquiries": 0,
+              "inquiries_counted": true,
+              "label": "公众号",
+              "repeat": 0
+            },
+            {
+              "arrivals": 2,
+              "bookings": 2,
+              "channel": "card",
+              "impressions": 0,
+              "inquiries": 0,
+              "inquiries_counted": true,
+              "label": "医生邀请卡",
+              "repeat": 2
+            },
+            {
+              "arrivals": 1,
+              "bookings": 2,
+              "channel": "qr",
+              "impressions": 0,
+              "inquiries": 0,
+              "inquiries_counted": true,
+              "label": "二维码海报",
+              "repeat": 1
+            }
+          ],
+          "funnel": {
+            "arrivals": 6,
+            "bookings": 11,
+            "impressions": 48500,
+            "inquiries": 134,
+            "repeat": 6
+          },
+          "month": "2026-12",
+          "project_id": "prj_gm_dental"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": null,
+      "method": "GET",
+      "name": "last month",
+      "path": "/clinic/projects/prj_gm_dental/growth?month=2026-11",
+      "response": {
+        "data": {
+          "can_edit": true,
+          "channels": [
+            {
+              "arrivals": 3,
+              "bookings": 3,
+              "channel": "referral",
+              "impressions": 0,
+              "inquiries": 0,
+              "inquiries_counted": true,
+              "label": "老客转介",
+              "repeat": 3
+            },
+            {
+              "arrivals": 0,
+              "bookings": 1,
+              "channel": "wechat_channels",
+              "impressions": 0,
+              "inquiries": 0,
+              "inquiries_counted": true,
+              "label": "视频号",
+              "repeat": 0
+            },
+            {
+              "arrivals": 3,
+              "bookings": 3,
+              "channel": "xiaohongshu",
+              "impressions": 0,
+              "inquiries": 0,
+              "inquiries_counted": true,
+              "label": "小红书",
+              "repeat": 3
+            },
+            {
+              "arrivals": 3,
+              "bookings": 3,
+              "channel": "dianping",
+              "impressions": 0,
+              "inquiries": 0,
+              "inquiries_counted": true,
+              "label": "大众点评",
+              "repeat": 3
+            },
+            {
+              "arrivals": 1,
+              "bookings": 1,
+              "channel": "douyin",
+              "impressions": 0,
+              "inquiries": 0,
+              "inquiries_counted": true,
+              "label": "抖音",
+              "repeat": 1
+            },
+            {
+              "arrivals": 0,
+              "bookings": 0,
+              "channel": "official",
+              "impressions": 0,
+              "inquiries": 0,
+              "inquiries_counted": true,
+              "label": "公众号",
+              "repeat": 0
+            },
+            {
+              "arrivals": 1,
+              "bookings": 1,
+              "channel": "card",
+              "impressions": 0,
+              "inquiries": 0,
+              "inquiries_counted": true,
+              "label": "医生邀请卡",
+              "repeat": 1
+            },
+            {
+              "arrivals": 1,
+              "bookings": 1,
+              "channel": "qr",
+              "impressions": 0,
+              "inquiries": 0,
+              "inquiries_counted": true,
+              "label": "二维码海报",
+              "repeat": 1
+            }
+          ],
+          "funnel": {
+            "arrivals": 12,
+            "bookings": 13,
+            "impressions": 0,
+            "inquiries": 0,
+            "repeat": 12
+          },
+          "month": "2026-11",
+          "project_id": "prj_gm_dental"
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "chairs": [
+          "椅位 1"
+        ]
+      },
+      "method": "PUT",
+      "name": "doctor cannot change chairs",
+      "path": "/clinic/projects/prj_gm_dental/settings",
+      "response": {
+        "error": {
+          "code": "forbidden",
+          "message": "只有机构或科室管理员可以操作"
+        }
+      },
+      "status": 403
+    },
+    {
+      "body": {
+        "chairs": [
+          "椅位 1",
+          "椅位 2",
+          "椅位 3",
+          "椅位 4",
+          "椅位 5"
+        ]
+      },
+      "method": "PUT",
+      "name": "admin adds a chair",
+      "path": "/clinic/projects/prj_gm_dental/settings",
+      "response": {
+        "data": {
+          "ok": true
+        }
+      },
+      "status": 200
+    },
+    {
+      "body": null,
+      "method": "GET",
+      "name": "tomorrow with five chairs",
+      "path": "/clinic/projects/prj_gm_dental/day?day=2026-12-03",
+      "response": {
+        "data": {
+          "appointments": [
+            {
+              "chair": "椅位 1",
+              "ends_at": "2026-12-03T10:00",
+              "id": "apt_demo_033",
+              "kind": "咨询",
+              "minutes": 60,
+              "note": "",
+              "patient_name": "郑浩然",
+              "practitioner_id": "pr_lin",
+              "practitioner_name": "林知远",
+              "record_id": "rec_demo_p08",
+              "record_no": "GM-KQ-DEMO-0008",
+              "source": "staff",
+              "starts_at": "2026-12-03T09:00",
+              "status": "booked"
+            }
+          ],
+          "care_team": [
+            {
+              "department": "综合口腔",
+              "id": "pr_lin",
+              "name": "林知远",
+              "role": "doctor",
+              "specialty": "牙周、修复",
+              "title": "主治医师"
+            },
+            {
+              "department": "综合口腔",
+              "id": "pr_wu",
+              "name": "吴清",
+              "role": "hygienist",
+              "specialty": "洁治与刷牙指导",
+              "title": "主管技师"
+            }
+          ],
+          "chairs": [
+            "椅位 1",
+            "椅位 2",
+            "椅位 3",
+            "椅位 4",
+            "椅位 5"
+          ],
+          "counts": {
+            "arrived": 0,
+            "booked": 1,
+            "cancelled": 0,
+            "done": 0,
+            "no_show": 0
+          },
+          "day": "2026-12-03",
+          "gaps": [
+            {
+              "chair": "椅位 1",
+              "ends_at": "2026-12-03T12:00",
+              "minutes": 120,
+              "starts_at": "2026-12-03T10:00"
+            },
+            {
+              "chair": "椅位 1",
+              "ends_at": "2026-12-03T17:00",
+              "minutes": 180,
+              "starts_at": "2026-12-03T14:00"
+            },
+            {
+              "chair": "椅位 2",
+              "ends_at": "2026-12-03T12:00",
+              "minutes": 180,
+              "starts_at": "2026-12-03T09:00"
+            },
+            {
+              "chair": "椅位 2",
+              "ends_at": "2026-12-03T17:00",
+              "minutes": 180,
+              "starts_at": "2026-12-03T14:00"
+            },
+            {
+              "chair": "椅位 3",
+              "ends_at": "2026-12-03T12:00",
+              "minutes": 180,
+              "starts_at": "2026-12-03T09:00"
+            },
+            {
+              "chair": "椅位 3",
+              "ends_at": "2026-12-03T17:00",
+              "minutes": 180,
+              "starts_at": "2026-12-03T14:00"
+            },
+            {
+              "chair": "椅位 4",
+              "ends_at": "2026-12-03T12:00",
+              "minutes": 180,
+              "starts_at": "2026-12-03T09:00"
+            },
+            {
+              "chair": "椅位 4",
+              "ends_at": "2026-12-03T17:00",
+              "minutes": 180,
+              "starts_at": "2026-12-03T14:00"
+            },
+            {
+              "chair": "椅位 5",
+              "ends_at": "2026-12-03T12:00",
+              "minutes": 180,
+              "starts_at": "2026-12-03T09:00"
+            },
+            {
+              "chair": "椅位 5",
+              "ends_at": "2026-12-03T17:00",
+              "minutes": 180,
+              "starts_at": "2026-12-03T14:00"
+            }
+          ],
+          "hours": [
+            [
+              "09:00",
+              "12:00"
+            ],
+            [
+              "14:00",
+              "17:00"
+            ]
+          ],
+          "project_id": "prj_gm_dental",
+          "suggestions": [
+            {
+              "chair": "椅位 1",
+              "kind": "洁牙",
+              "minutes": 60,
+              "patient_name": "陈安然",
+              "reason": "洁牙超期 25 天 · 本人同意接收回访",
+              "record_id": "rec_demo_p01",
+              "starts_at": "2026-12-03T10:00"
+            },
+            {
+              "chair": "椅位 1",
+              "kind": "洁牙",
+              "minutes": 60,
+              "patient_name": "李子墨",
+              "reason": "洁牙超期 16 天 · 本人同意接收回访",
+              "record_id": "rec_demo_p02",
+              "starts_at": "2026-12-03T14:00"
+            },
+            {
+              "chair": "椅位 2",
+              "kind": "洁牙",
+              "minutes": 60,
+              "patient_name": "王思雨",
+              "reason": "洁牙超期 8 天 · 本人同意接收回访",
+              "record_id": "rec_demo_p03",
+              "starts_at": "2026-12-03T09:00"
+            },
+            {
+              "chair": "椅位 2",
+              "kind": "牙周复查",
+              "minutes": 60,
+              "patient_name": "周致远",
+              "reason": "牙周复查超期 8 天 · 本人同意接收回访",
+              "record_id": "rec_demo_p06",
+              "starts_at": "2026-12-03T14:00"
+            },
+            {
+              "chair": "椅位 3",
+              "kind": "洁牙",
+              "minutes": 60,
+              "patient_name": "孙晓晴",
+              "reason": "洁牙超期 3 天 · 本人同意接收回访",
+              "record_id": "rec_demo_p05",
+              "starts_at": "2026-12-03T09:00"
+            }
+          ],
+          "today": "2026-12-02"
+        }
+      },
+      "status": 200
+    }
+  ],
+  "generated_by": "cargo test --test clinic (api/tests/clinic.rs)"
+}

@@ -1,6 +1,7 @@
 import "./styles.css"
 import { ApiFailure, api, session } from "./api.ts"
 import { adminPage, eproPage, participantPage, projectPage } from "./admin.ts"
+import { clinicPage, clinicRecordPage } from "./clinic.ts"
 import { dialog, h, mount, toast } from "./dom.ts"
 import { applyTheme, homePage } from "./home.ts"
 import { loginPage } from "./login.ts"
@@ -86,9 +87,16 @@ async function render(): Promise<void> {
         }
         case "epro": page = await eproPage(route.id, route.tab, reload); break
         case "participant": page = await participantPage(route.id, reload); break
+        case "clinic": {
+          const p = (await api.projects()).find(x => x.project.id === route.id && x.my_role !== "researcher")
+          page = p ? await clinicPage(p, route, reload) : h("main", { class: "page" }, h("p", { class: "card" }, "没有这个科室工作台的权限。"))
+          break
+        }
+        case "clinicRecord": page = await clinicRecordPage(route.id, reload); break
       }
     }
     if (route.page !== "home") applyTheme(me.account.theme)
+    document.documentElement.classList.toggle("ws-mode", route.page === "clinic" || route.page === "clinicRecord")
     current = shell(me, page)
     mount(root, current)
   } catch (e) {

@@ -1,5 +1,5 @@
 // Replays every response the Rust API produced in its end-to-end test
-// tests (api/tests/golden/flow.json, epro.json and webauth.json) through the TS response shapes.
+// tests (api/tests/golden/flow.json, epro.json, webauth.json and clinic.json) through the TS response shapes.
 
 import { test } from "node:test"
 import assert from "node:assert/strict"
@@ -12,6 +12,7 @@ const load = (f: string) => JSON.parse(readFileSync(new URL(`../../api/tests/gol
 const golden = load("flow.json")
 const eproGolden = load("epro.json")
 const webGolden = load("webauth.json")
+const clinicGolden = load("clinic.json")
 
 const ROUTES: [string, RegExp, ShapeName][] = [
   ["GET", /^\/health$/, "health"],
@@ -58,6 +59,25 @@ const ROUTES: [string, RegExp, ShapeName][] = [
   ["GET", /^\/epro\/projects\/[^/]+\/config$/, "config"],
   ["PUT", /^\/epro\/projects\/[^/]+\/config$/, "config"],
   ["POST", /^\/epro\/projects\/[^/]+\/(checklist|real-enrollment)$/, "config"],
+  ["GET", /^\/clinic\/projects\/[^/]+\/patients$/, "clinicPatients"],
+  ["PUT", /^\/clinic\/projects\/[^/]+\/settings$/, "ok"],
+  ["GET", /^\/clinic\/projects\/[^/]+\/day(\?day=[\d-]+)?$/, "clinicDay"],
+  ["POST", /^\/clinic\/projects\/[^/]+\/appointments$/, "clinicAppt"],
+  ["POST", /^\/clinic\/appointments\/[^/]+\/status$/, "clinicAppt"],
+  ["GET", /^\/clinic\/records\/[^/]+$/, "clinicRecord"],
+  ["GET", /^\/clinic\/records\/[^/]+\/consents$/, "clinicConsents"],
+  ["PUT", /^\/clinic\/records\/[^/]+\/consents$/, "clinicConsents"],
+  ["GET", /^\/clinic\/projects\/[^/]+\/report(\?day=[\d-]+)?$/, "clinicReport"],
+  ["POST", /^\/clinic\/projects\/[^/]+\/report\/(generate|sign)$/, "clinicReport"],
+  ["GET", /^\/clinic\/projects\/[^/]+\/content$/, "clinicContentBoard"],
+  ["POST", /^\/clinic\/projects\/[^/]+\/content$/, "clinicContent"],
+  ["PUT", /^\/clinic\/content\/[^/]+$/, "clinicContent"],
+  ["POST", /^\/clinic\/content\/[^/]+\/sign$/, "clinicContent"],
+  ["GET", /^\/clinic\/projects\/[^/]+\/recall$/, "clinicRecall"],
+  ["POST", /^\/clinic\/projects\/[^/]+\/recall\/send$/, "clinicRecallSend"],
+  ["GET", /^\/clinic\/projects\/[^/]+\/growth(\?month=[\d-]+)?$/, "clinicGrowth"],
+  ["PUT", /^\/clinic\/projects\/[^/]+\/growth$/, "clinicGrowth"],
+  ["PUT", /^\/clinic\/invitations\/[^/]+\/source$/, "ok"],
 ]
 
 test("golden file covers the onboarding flow", () => {
@@ -68,7 +88,7 @@ test("golden file covers the onboarding flow", () => {
 
 test("every response matches the TS contract", () => {
   const seen = new Set<ShapeName>()
-  for (const call of [...golden.calls, ...eproGolden.calls, ...webGolden.calls]) {
+  for (const call of [...golden.calls, ...eproGolden.calls, ...webGolden.calls, ...clinicGolden.calls]) {
     if (call.status !== 200) {
       check(call.response, SHAPES.error, `${call.name} (error)`)
       continue
@@ -78,7 +98,7 @@ test("every response matches the TS contract", () => {
     check(call.response.data, SHAPES[route[2]], call.name)
     seen.add(route[2])
   }
-  for (const shape of ["session", "home", "preview", "request", "invitation", "managed", "directory", "instrument", "diary", "submit", "draft", "cohort", "detail", "contact", "missed", "action", "revise", "verify", "config", "export", "hidden", "ticket", "ticketPoll", "ticketView"] as ShapeName[]) assert.ok(seen.has(shape), shape)
+  for (const shape of ["session", "home", "preview", "request", "invitation", "managed", "directory", "instrument", "diary", "submit", "draft", "cohort", "detail", "contact", "missed", "action", "revise", "verify", "config", "export", "hidden", "ticket", "ticketPoll", "ticketView", "clinicPatients", "clinicRecord", "clinicConsents", "clinicDay", "clinicAppt", "clinicReport", "clinicContentBoard", "clinicContent", "clinicRecall", "clinicRecallSend", "clinicGrowth"] as ShapeName[]) assert.ok(seen.has(shape), shape)
 })
 
 test("unknown fields are reported", () => {

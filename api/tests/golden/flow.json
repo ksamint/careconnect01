@@ -15,7 +15,7 @@
             "wechat": false
           },
           "ok": true,
-          "schema_version": "3",
+          "schema_version": "4",
           "templates_version": "0.1.0"
         }
       },
@@ -602,6 +602,456 @@
                 "nurse",
                 "coordinator"
               ]
+            },
+            {
+              "care_line": "tcm",
+              "code": "tcm",
+              "department_hint": {
+                "en": "TCM department",
+                "zh": "中医科"
+              },
+              "intake": [
+                {
+                  "key": "concern",
+                  "kind": "select",
+                  "label": {
+                    "en": "Main concern",
+                    "zh": "主要想调理"
+                  },
+                  "options": [
+                    {
+                      "label": {
+                        "en": "Sleep",
+                        "zh": "睡眠"
+                      },
+                      "value": "sleep"
+                    },
+                    {
+                      "label": {
+                        "en": "Digestion",
+                        "zh": "脾胃 / 消化"
+                      },
+                      "value": "digestion"
+                    },
+                    {
+                      "label": {
+                        "en": "Neck, back or joint pain",
+                        "zh": "颈肩腰腿痛"
+                      },
+                      "value": "pain"
+                    },
+                    {
+                      "label": {
+                        "en": "Menstrual care",
+                        "zh": "月经 / 妇科调理"
+                      },
+                      "value": "gyn"
+                    },
+                    {
+                      "label": {
+                        "en": "Fatigue",
+                        "zh": "乏力 / 亚健康"
+                      },
+                      "value": "fatigue"
+                    },
+                    {
+                      "label": {
+                        "en": "Other",
+                        "zh": "其他"
+                      },
+                      "value": "other"
+                    }
+                  ],
+                  "required": true
+                },
+                {
+                  "key": "current_meds",
+                  "kind": "text",
+                  "label": {
+                    "en": "Current medicines or herbs",
+                    "zh": "正在服用的药物或中药"
+                  },
+                  "required": false
+                },
+                {
+                  "key": "allergies",
+                  "kind": "text",
+                  "label": {
+                    "en": "Allergies",
+                    "zh": "过敏史"
+                  },
+                  "required": false
+                }
+              ],
+              "names": {
+                "en": "Traditional Chinese medicine care",
+                "zh": "中医调理"
+              },
+              "org_kinds": [
+                "hospital",
+                "clinic"
+              ],
+              "staff_roles": [
+                "doctor",
+                "nurse",
+                "pharmacist",
+                "coordinator"
+              ]
+            },
+            {
+              "care_line": "mental",
+              "code": "psychology",
+              "department_hint": {
+                "en": "Psychology or counselling centre",
+                "zh": "心理科 / 心理咨询中心"
+              },
+              "intake": [
+                {
+                  "key": "concern",
+                  "kind": "select",
+                  "label": {
+                    "en": "What you would like to talk about",
+                    "zh": "想聊的方向"
+                  },
+                  "options": [
+                    {
+                      "label": {
+                        "en": "Low mood",
+                        "zh": "情绪低落"
+                      },
+                      "value": "mood"
+                    },
+                    {
+                      "label": {
+                        "en": "Anxiety",
+                        "zh": "焦虑紧张"
+                      },
+                      "value": "anxiety"
+                    },
+                    {
+                      "label": {
+                        "en": "Sleep",
+                        "zh": "睡眠"
+                      },
+                      "value": "sleep"
+                    },
+                    {
+                      "label": {
+                        "en": "Study or work stress",
+                        "zh": "学习 / 工作压力"
+                      },
+                      "value": "stress"
+                    },
+                    {
+                      "label": {
+                        "en": "Relationships and family",
+                        "zh": "人际与家庭"
+                      },
+                      "value": "relationships"
+                    },
+                    {
+                      "label": {
+                        "en": "Other",
+                        "zh": "其他"
+                      },
+                      "value": "other"
+                    }
+                  ],
+                  "required": true
+                },
+                {
+                  "key": "prior_help",
+                  "kind": "select",
+                  "label": {
+                    "en": "Earlier help",
+                    "zh": "之前是否寻求过帮助"
+                  },
+                  "options": [
+                    {
+                      "label": {
+                        "en": "None",
+                        "zh": "没有"
+                      },
+                      "value": "none"
+                    },
+                    {
+                      "label": {
+                        "en": "Counselling",
+                        "zh": "做过心理咨询"
+                      },
+                      "value": "counselling"
+                    },
+                    {
+                      "label": {
+                        "en": "Hospital treatment",
+                        "zh": "正在或曾在医院治疗"
+                      },
+                      "value": "treatment"
+                    }
+                  ],
+                  "required": true
+                },
+                {
+                  "key": "consent",
+                  "kind": "bool",
+                  "label": {
+                    "en": "I agree that the team keeps this for appointments and follow-up; sessions are confidential",
+                    "zh": "同意心理咨询团队为预约和随访保存以上信息；咨询内容按保密原则处理"
+                  },
+                  "required": true
+                }
+              ],
+              "names": {
+                "en": "Counselling",
+                "zh": "心理咨询"
+              },
+              "notice": {
+                "en": "If you are thinking of harming yourself or others, call the 12356 mental health line or 120 now, or go to the nearest emergency department. Online enrolment is not an emergency service.",
+                "zh": "如果你现在有伤害自己或他人的想法，请立即拨打 12356 心理援助热线、120，或直接去最近医院的急诊。线上建档不能代替急诊。"
+              },
+              "org_kinds": [
+                "hospital",
+                "clinic",
+                "school",
+                "company"
+              ],
+              "staff_roles": [
+                "counsellor",
+                "doctor",
+                "coordinator"
+              ]
+            },
+            {
+              "care_line": "neuro",
+              "code": "neurology",
+              "department_hint": {
+                "en": "Neurology",
+                "zh": "神经内科"
+              },
+              "intake": [
+                {
+                  "key": "concern",
+                  "kind": "select",
+                  "label": {
+                    "en": "Reason for care",
+                    "zh": "就诊原因"
+                  },
+                  "options": [
+                    {
+                      "label": {
+                        "en": "Headache",
+                        "zh": "头痛"
+                      },
+                      "value": "headache"
+                    },
+                    {
+                      "label": {
+                        "en": "Dizziness",
+                        "zh": "头晕 / 眩晕"
+                      },
+                      "value": "dizziness"
+                    },
+                    {
+                      "label": {
+                        "en": "After a stroke",
+                        "zh": "脑卒中后随访"
+                      },
+                      "value": "stroke"
+                    },
+                    {
+                      "label": {
+                        "en": "Epilepsy",
+                        "zh": "癫痫"
+                      },
+                      "value": "epilepsy"
+                    },
+                    {
+                      "label": {
+                        "en": "Parkinson's disease",
+                        "zh": "帕金森病"
+                      },
+                      "value": "parkinson"
+                    },
+                    {
+                      "label": {
+                        "en": "Memory problems",
+                        "zh": "记忆减退"
+                      },
+                      "value": "memory"
+                    },
+                    {
+                      "label": {
+                        "en": "Other",
+                        "zh": "其他"
+                      },
+                      "value": "other"
+                    }
+                  ],
+                  "required": true
+                },
+                {
+                  "key": "current_meds",
+                  "kind": "text",
+                  "label": {
+                    "en": "Current medicines",
+                    "zh": "正在服用的药物"
+                  },
+                  "required": false
+                },
+                {
+                  "key": "caregiver_name",
+                  "kind": "text",
+                  "label": {
+                    "en": "Family carer's name",
+                    "zh": "照护家属姓名"
+                  },
+                  "required": false
+                },
+                {
+                  "key": "allergies",
+                  "kind": "text",
+                  "label": {
+                    "en": "Allergies",
+                    "zh": "过敏史"
+                  },
+                  "required": false
+                }
+              ],
+              "names": {
+                "en": "Neurology follow-up",
+                "zh": "神经内科随访"
+              },
+              "org_kinds": [
+                "hospital"
+              ],
+              "staff_roles": [
+                "doctor",
+                "nurse",
+                "coordinator"
+              ]
+            },
+            {
+              "care_line": "mental",
+              "code": "psychiatry",
+              "department_hint": {
+                "en": "Psychiatry",
+                "zh": "精神科 / 精神心理科"
+              },
+              "intake": [
+                {
+                  "key": "concern",
+                  "kind": "select",
+                  "label": {
+                    "en": "Reason for care",
+                    "zh": "就诊原因"
+                  },
+                  "options": [
+                    {
+                      "label": {
+                        "en": "Low mood or depression",
+                        "zh": "情绪低落 / 抑郁"
+                      },
+                      "value": "depression"
+                    },
+                    {
+                      "label": {
+                        "en": "Anxiety",
+                        "zh": "焦虑"
+                      },
+                      "value": "anxiety"
+                    },
+                    {
+                      "label": {
+                        "en": "Insomnia",
+                        "zh": "失眠"
+                      },
+                      "value": "sleep"
+                    },
+                    {
+                      "label": {
+                        "en": "Mood swings",
+                        "zh": "情绪起伏大"
+                      },
+                      "value": "bipolar"
+                    },
+                    {
+                      "label": {
+                        "en": "Other",
+                        "zh": "其他"
+                      },
+                      "value": "other"
+                    }
+                  ],
+                  "required": true
+                },
+                {
+                  "key": "treatment",
+                  "kind": "select",
+                  "label": {
+                    "en": "Current medicines",
+                    "zh": "目前用药情况"
+                  },
+                  "options": [
+                    {
+                      "label": {
+                        "en": "None",
+                        "zh": "未用药"
+                      },
+                      "value": "none"
+                    },
+                    {
+                      "label": {
+                        "en": "Taking medicines",
+                        "zh": "正在服药"
+                      },
+                      "value": "taking"
+                    },
+                    {
+                      "label": {
+                        "en": "Stopped",
+                        "zh": "曾经服药，已停"
+                      },
+                      "value": "stopped"
+                    }
+                  ],
+                  "required": true
+                },
+                {
+                  "key": "guardian_name",
+                  "kind": "text",
+                  "label": {
+                    "en": "Guardian or emergency contact",
+                    "zh": "监护人或紧急联系人"
+                  },
+                  "required": false
+                },
+                {
+                  "key": "consent",
+                  "kind": "bool",
+                  "label": {
+                    "en": "I agree that the psychiatry team keeps this for follow-up; only this department's staff can see it",
+                    "zh": "同意精神科团队为随访保存以上信息，仅本科室医护可见"
+                  },
+                  "required": true
+                }
+              ],
+              "names": {
+                "en": "Psychiatry follow-up",
+                "zh": "精神科随访"
+              },
+              "notice": {
+                "en": "If you are thinking of harming yourself or others, call the 12356 mental health line or 120 now, or go to the nearest emergency department. Online enrolment is not an emergency service.",
+                "zh": "如果你现在有伤害自己或他人的想法，请立即拨打 12356 心理援助热线、120，或直接去最近医院的急诊。线上建档不能代替急诊。"
+              },
+              "org_kinds": [
+                "hospital"
+              ],
+              "staff_roles": [
+                "doctor",
+                "nurse",
+                "counsellor",
+                "coordinator"
+              ]
             }
           ],
           "version": "0.1.0"
@@ -844,6 +1294,7 @@
           "invitee_name": "王女士",
           "inviter_name": "林知远主治医师",
           "mine": null,
+          "notice": "",
           "practitioner": {
             "department": "综合口腔",
             "id": "pr_lin",
@@ -2051,6 +2502,7 @@
               "request": null
             }
           ],
+          "notice": "",
           "practitioner": null,
           "profile_fields": [
             {
@@ -3212,6 +3664,7 @@
               "request": null
             }
           ],
+          "notice": "",
           "practitioner": {
             "department": "生殖医学中心",
             "id": "pr_he",

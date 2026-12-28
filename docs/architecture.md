@@ -96,6 +96,7 @@ The page is styled with the account's theme. The four persona themes reuse the p
 |---|---|---|---|
 | API server: orgs, templates, invitations, 建档, home | `api/` | **Rust** (axum 0.8, rusqlite, SQLite WAL) | One binary: `serve`, `seed-demo`, `grant`, `set-password`, `backup` |
 | Web sign-in | `api/src/webauth.rs` | **Rust** | Scan-to-sign-in tickets; staff passwords; see §8 |
+| 科室工作台 (department workspace) | `api/src/clinic.rs`; `web/src/clinic.ts`; `miniapp/miniprogram/lib/clinic.ts` | **Rust** + **TypeScript** | Daily report, appointments, patient records, doctor content, recall, growth; see §9 |
 | Web portal (users and admins) | `web/` | **TypeScript (strict)**, Vite, no framework | Served by the API from `WEB_DIR` on the same origin; shares `miniapp/miniprogram/lib/{types,guards,view,epro}.ts` |
 | Template catalog | `ontology/templates.json` | JSON data | Compiled into the server; read by the TS clients |
 | WeChat mini-program | `miniapp/` | **TypeScript (strict)**, native WXML/WXSS | Compiled by the developer tools' TypeScript plugin; no `.js` in the source |
@@ -218,3 +219,26 @@ A ticket lives two minutes. Only its secret's hash is stored. A ticket someone e
 **Same contract.** The portal imports the mini-program's types, guards and view models, and checks every response against the same shapes. `api/tests/golden/webauth.json` is replayed by the mini-program's contract test.
 
 **Headers.** With `WEB_DIR` set the API adds a strict Content-Security-Policy, `nosniff` and `no-referrer`.
+
+## 9. 科室工作台 (department workspace)
+
+The workspace is for an invited hospital department or clinic team, not for a whole hospital. Everything is scoped to one project (项目单元) and needs a project role other than `researcher`. Web route: `#/admin/clinic/<project>/<tab>`; API: `/api/v1/clinic/*`; schema version 4 (`clinic_*` tables).
+
+| Tab | What it does | Who signs |
+|---|---|---|
+| 今日日报 | Today's bookings, arrivals, new records, recall due, free chair time, yesterday's no-shows, 7-day arrivals; each item links to the tab that handles it | A preview is computed live; any staff member saves a draft; an org or project admin signs it, after which it cannot change |
+| 预约 | Day view per chair or room, working hours and lunch break, free gaps, status moves (签到 / 完成 / 爽约 / 取消), double-booking refused | — |
+| AI 补位 | Gaps of 60 minutes or more paired with patients whose recall is overdue **and** who agreed to recall reminders; staff confirm each booking | — |
+| 患者档案 | Records with masked phone numbers, source channel, recall consent, last and next visit; one page per record with intake (labelled from the template), consents, recall plan and visit history | Consents are changed only by the patient (or the family member who manages the profile) |
+| 医生 IP · 内容 | Drafts of a video script, article or post in the doctor's name, rule-based compliance checks (advertising words, outcome promises and before/after, patient images, unfinished parts), channels and date, enquiries attributed to the post | Only the named doctor signs, and only when every check passes |
+| 私域复购 | Recall rules (e.g. cleaning every 180 days), who is due, who consented, queued messages, bookings after recall | Messages are queued, not sent: no WeCom, service-notice or SMS channel is connected yet |
+| 增长管理 | Monthly funnel (曝光 → 咨询 → 预约 → 到诊 → 复购到诊) and per-channel table; impressions and enquiries entered by an admin from each platform's back office; bookings and arrivals from the department's own visits; an invitation card can be tagged with the platform it was shared on | Admins enter channel figures |
+
+**Drafts say who wrote them.** Reports and content carry `generator: "template"`: deterministic text from the department's own data. A language-model drafter can replace it behind the same field; until then nothing claims to be written by a model, and nothing is final until a person signs.
+
+**Times.** Appointment times are stored as Beijing wall-clock time (`YYYY-MM-DDTHH:MM`); audit and creation stamps stay in UTC.
+
+**Demo.** `careconnect-api seed-demo` also loads ten invented patients, their visits, two recall rules, two pieces of content and this month's channel figures into 冠美口腔 · 综合口腔 (`prj_gm_dental`). Their logins start with `demo:`, which no sign-in path accepts, and their record numbers with `GM-KQ-DEMO-`.
+
+**Templates added with it.** 中医调理 (`tcm`), 心理咨询 (`psychology`), 神经内科随访 (`neurology`) and 精神科随访 (`psychiatry`), with departments 中医科, 心理科, 神经内科 and 精神心理科 under 朝阳医院本院 in the demo directory. The two mental-health templates carry a `notice` that the mini-program shows before sign-up: where to get urgent help (12356 心理援助热线, 120, the nearest emergency department), because online enrolment is not an emergency service.
+

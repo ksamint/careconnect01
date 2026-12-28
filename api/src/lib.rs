@@ -10,10 +10,15 @@
 //! `epro` is the oncology symptom self-report (肿瘤症状记录) of the
 //! `oncology_epro` template: the Rust port of the earlier JavaScript study server.
 //!
+//! `clinic` is the invited department's workspace (科室工作台): daily report,
+//! appointments with gap filling, patient records, doctor content with compliance
+//! checks, recall with consent, and growth by channel.
+//!
 //! `webauth` signs people in to the web portal: patients scan a QR code with the
 //! mini-program and confirm; staff may also use a username and password.
 
 pub mod catalog;
+pub mod clinic;
 pub mod core;
 pub mod db;
 pub mod epro;

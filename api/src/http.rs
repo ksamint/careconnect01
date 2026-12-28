@@ -1,5 +1,6 @@
 //! HTTP surface: `/api/v1/*`, JSON in, `{ "data": … }` or `{ "error": … }` out.
 
+use crate::clinic::*;
 use crate::core::{Core, sha256};
 use crate::epro::{self, *};
 use crate::error::{ApiError, ApiResult};
@@ -110,6 +111,42 @@ pub fn router(state: AppState) -> Router {
         .route("/requests/{id}/approve", post(approve))
         .route("/requests/{id}/reject", post(reject))
         .route("/requests/{id}/withdraw", post(withdraw))
+        // 科室工作台 (department workspace) -----------------------------------
+        .route("/clinic/projects/{id}/patients", get(clinic_patients))
+        .route("/clinic/projects/{id}/settings", put(clinic_settings))
+        .route("/clinic/projects/{id}/day", get(clinic_day))
+        .route("/clinic/projects/{id}/appointments", post(clinic_book))
+        .route("/clinic/appointments/{id}/status", post(clinic_appt_status))
+        .route("/clinic/records/{id}", get(clinic_record))
+        .route(
+            "/clinic/records/{id}/consents",
+            get(clinic_consents).put(clinic_set_consent),
+        )
+        .route("/clinic/projects/{id}/report", get(clinic_report))
+        .route(
+            "/clinic/projects/{id}/report/generate",
+            post(clinic_report_generate),
+        )
+        .route(
+            "/clinic/projects/{id}/report/sign",
+            post(clinic_report_sign),
+        )
+        .route(
+            "/clinic/projects/{id}/content",
+            get(clinic_content).post(clinic_content_draft),
+        )
+        .route("/clinic/content/{id}", put(clinic_content_edit))
+        .route("/clinic/content/{id}/sign", post(clinic_content_sign))
+        .route("/clinic/projects/{id}/recall", get(clinic_recall))
+        .route(
+            "/clinic/projects/{id}/recall/send",
+            post(clinic_recall_send),
+        )
+        .route(
+            "/clinic/projects/{id}/growth",
+            get(clinic_growth).put(clinic_growth_stats),
+        )
+        .route("/clinic/invitations/{id}/source", put(clinic_source))
         // Oncology ePRO (症状记录) ------------------------------------------
         .route("/epro/instrument", get(epro_instrument))
         .route("/epro/me/pin", put(epro_pin))
@@ -724,4 +761,127 @@ async fn draft_delete(
     let core = s.core();
     let a = account(&core, &headers)?;
     ok(core.draft_delete(&a, &key)?)
+}
+
+// ---- 科室工作台 ----------------------------------------------------------------
+
+#[derive(Deserialize)]
+struct DayQuery {
+    day: Option<String>,
+}
+
+#[derive(Deserialize)]
+struct DayBody {
+    day: Option<String>,
+}
+
+#[derive(Deserialize)]
+struct MonthQuery {
+    month: Option<String>,
+}
+
+authed!(clinic_patients, clinic_patients, PatientList);
+authed!(clinic_settings, clinic_update_settings, SettingsBody, Value);
+authed!(clinic_book, clinic_book, ApptBody, ApptView);
+authed!(
+    clinic_appt_status,
+    clinic_appt_status,
+    ApptStatusBody,
+    ApptView
+);
+authed!(clinic_record, clinic_record, ClinicRecord);
+authed!(clinic_consents, clinic_consents, Vec<ConsentView>);
+authed!(
+    clinic_set_consent,
+    clinic_set_consent,
+    ConsentBody,
+    Vec<ConsentView>
+);
+authed!(clinic_content, clinic_content, ContentBoard);
+authed!(
+    clinic_content_draft,
+    clinic_content_draft,
+    DraftBody,
+    ContentView
+);
+authed!(
+    clinic_content_edit,
+    clinic_content_edit,
+    ContentEdit,
+    ContentView
+);
+authed!(clinic_content_sign, clinic_content_sign, ContentView);
+authed!(clinic_recall, clinic_recall, RecallBoard);
+authed!(
+    clinic_recall_send,
+    clinic_recall_send,
+    RecallSendBody,
+    RecallSendResult
+);
+authed!(
+    clinic_growth_stats,
+    clinic_growth_stats,
+    StatsBody,
+    GrowthView
+);
+authed!(clinic_source, clinic_invitation_source, SourceBody, Value);
+
+async fn clinic_day(
+    State(s): State<AppState>,
+    headers: HeaderMap,
+    Path(id): Path<String>,
+    Query(q): Query<DayQuery>,
+) -> Reply<DayView> {
+    let core = s.core();
+    let a = account(&core, &headers)?;
+    let day = core.clinic_resolve_day(q.day.as_deref())?;
+    ok(core.clinic_day(&a, &id, &day)?)
+}
+
+async fn clinic_report(
+    State(s): State<AppState>,
+    headers: HeaderMap,
+    Path(id): Path<String>,
+    Query(q): Query<DayQuery>,
+) -> Reply<DailyReport> {
+    let core = s.core();
+    let a = account(&core, &headers)?;
+    let day = core.clinic_resolve_day(q.day.as_deref())?;
+    ok(core.clinic_report(&a, &id, &day)?)
+}
+
+async fn clinic_report_generate(
+    State(s): State<AppState>,
+    headers: HeaderMap,
+    Path(id): Path<String>,
+    Json(b): Json<DayBody>,
+) -> Reply<DailyReport> {
+    let core = s.core();
+    let a = account(&core, &headers)?;
+    let day = core.clinic_resolve_day(b.day.as_deref())?;
+    ok(core.clinic_report_generate(&a, &id, &day)?)
+}
+
+async fn clinic_report_sign(
+    State(s): State<AppState>,
+    headers: HeaderMap,
+    Path(id): Path<String>,
+    Json(b): Json<DayBody>,
+) -> Reply<DailyReport> {
+    let core = s.core();
+    let a = account(&core, &headers)?;
+    let day = core.clinic_resolve_day(b.day.as_deref())?;
+    ok(core.clinic_report_sign(&a, &id, &day)?)
+}
+
+async fn clinic_growth(
+    State(s): State<AppState>,
+    headers: HeaderMap,
+    Path(id): Path<String>,
+    Query(q): Query<MonthQuery>,
+) -> Reply<GrowthView> {
+    let core = s.core();
+    let a = account(&core, &headers)?;
+    let month = core.clinic_resolve_month(q.month.as_deref());
+    ok(core.clinic_growth(&a, &id, &month)?)
 }
