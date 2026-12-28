@@ -1,0 +1,101 @@
+<view class="page b" style="{{style}}">
+  <view wx:if="{{loading}}" class="empty">正在打开…</view>
+  <view wx:elif="{{error}}" class="card">
+    <view>{{error}}</view>
+    <button class="btn small" bindtap="load">重试</button>
+  </view>
+  <block wx:elif="{{view}}">
+    <view class="row hello">
+      <image class="mascot tiny" src="{{mascot}}" />
+      <view class="grow">
+        <view class="h3">{{view.person_name}}，想约什么时候？</view>
+        <view class="sub small">{{place}}</view>
+      </view>
+    </view>
+
+    <!-- Upcoming visits -->
+    <view wx:if="{{upcoming.length}}" class="h2">待就诊</view>
+    <view wx:for="{{upcoming}}" wx:key="id" class="card visit">
+      <view class="row sp">
+        <view class="grow">
+          <view class="visit-t">{{item.away}} · {{item.when}}</view>
+          <view class="sub small">{{item.kind}}{{item.who ? ' · ' + item.who : ''}} · {{item.resource}}</view>
+        </view>
+        <button wx:if="{{item.canCancel}}" class="btn small ghost" data-id="{{item.id}}" bindtap="cancel">取消</button>
+        <view wx:else class="sub small">就诊前 {{cancelHours}} 小时内请电话联系</view>
+      </view>
+    </view>
+
+    <!-- 1. Service -->
+    <view class="h2">选择项目</view>
+    <view wx:if="{{!view.services.length}}" class="card empty">这个科室暂时不开放在线预约，请联系医护为你安排。</view>
+    <view class="pills">
+      <view wx:for="{{view.services}}" wx:key="id" class="pill {{service === item.id ? 'on' : ''}}" data-id="{{item.id}}" bindtap="pickService">
+        <view class="pill-t">{{item.name}}</view>
+        <view class="pill-s">{{item.minutes}} 分钟</view>
+      </view>
+    </view>
+
+    <!-- 2. Doctor (optional) -->
+    <block wx:if="{{service}}">
+      <view class="h2">医生 <text class="more">可不选</text></view>
+      <scroll-view scroll-x class="docs" enhanced show-scrollbar="{{false}}">
+        <view class="docpick {{doctor === '' ? 'on' : ''}}" data-id="" bindtap="pickDoctor">
+          <view class="avatar">任</view>
+          <view class="small">都可以</view>
+        </view>
+        <view wx:for="{{view.care_team}}" wx:key="id" class="docpick {{doctor === item.id ? 'on' : ''}}" data-id="{{item.id}}" bindtap="pickDoctor">
+          <view class="avatar">{{item.name[0]}}</view>
+          <view class="small">{{item.name}}</view>
+          <view wx:if="{{item.id === view.primary_practitioner_id}}" class="chip tone-ok tag">责任医生</view>
+        </view>
+      </scroll-view>
+
+      <!-- 3. Day and time -->
+      <view class="h2">日期与时间</view>
+      <scroll-view scroll-x class="days" enhanced show-scrollbar="{{false}}">
+        <view wx:for="{{days}}" wx:key="day" class="day {{dayIndex === index ? 'on' : ''}} {{item.free ? '' : 'none'}}" data-i="{{index}}" bindtap="pickDay">
+          <view class="small">{{item.weekday}}</view>
+          <view class="day-n">{{item.date}}</view>
+          <view class="small">{{item.closed || (item.free ? item.free + ' 个' : '约满')}}</view>
+        </view>
+      </scroll-view>
+      <view wx:if="{{slotsLoading}}" class="empty">正在查找空闲时间…</view>
+      <view wx:elif="{{!parts.length}}" class="card empty">
+        <image class="mascot small" src="{{mascotCare}}" />
+        <view>{{dayNote}}</view>
+      </view>
+      <view wx:for="{{parts}}" wx:key="label" wx:for-item="part" class="card">
+        <view class="sub small">{{part.label}}</view>
+        <view class="times">
+          <view wx:for="{{part.slots}}" wx:key="*this" class="time {{time === item ? 'on' : ''}}" data-t="{{item}}" bindtap="pickTime">{{item}}</view>
+        </view>
+      </view>
+
+      <view wx:if="{{time}}" class="card confirm">
+        <view class="visit-t">{{confirmText}}</view>
+        <input class="note" placeholder="想告诉医生的（选填）" maxlength="200" value="{{note}}" bindinput="onNote" />
+        <button class="btn" disabled="{{busy}}" bindtap="book">确认预约</button>
+      </view>
+    </block>
+
+    <view class="sub small rules">至少提前 {{leadHours}} 小时预约，可约 {{view.rules.horizon_days}} 天以内，同时最多 {{view.rules.max_upcoming}} 个待就诊。就诊前 {{cancelHours}} 小时以上可以在线取消。</view>
+
+    <view wx:if="{{past.length}}" class="h2">最近就诊</view>
+    <view wx:for="{{past}}" wx:key="id" class="row past">
+      <view class="grow small">{{item.when}} · {{item.kind}}</view>
+      <view class="chip small">{{item.statusText}}</view>
+    </view>
+  </block>
+
+  <view wx:if="{{done}}" class="done-mask" bindtap="closeDone">
+    <view class="done card">
+      <image class="mascot" src="{{mascotWow}}" />
+      <view class="h3">约好啦！</view>
+      <view class="visit-t">{{done.when}}</view>
+      <view class="sub">{{done.kind}}{{done.who ? ' · ' + done.who : ''}}</view>
+      <view class="sub small">{{done.place}}</view>
+      <button class="btn" bindtap="closeDone">好的</button>
+    </view>
+  </view>
+</view>

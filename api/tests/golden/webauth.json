@@ -73,7 +73,7 @@
             "account": {
               "display_name": "",
               "id": "acc_0002",
-              "theme": "companion"
+              "theme": "peach"
             },
             "missing_fields": [
               "name",
@@ -88,7 +88,8 @@
                 "name": "",
                 "phone": "",
                 "relation": "self",
-                "sex": ""
+                "sex": "",
+                "theme": ""
               }
             ],
             "profile_complete": false,
@@ -99,7 +100,8 @@
               "name": "",
               "phone": "",
               "relation": "self",
-              "sex": ""
+              "sex": "",
+              "theme": ""
             }
           },
           "token": "000000000002f1e7b9b9000000000002f1e7b9ba"
@@ -152,7 +154,7 @@
             "account": {
               "display_name": "",
               "id": "acc_0011",
-              "theme": "companion"
+              "theme": "peach"
             },
             "missing_fields": [
               "name",
@@ -167,7 +169,8 @@
                 "name": "",
                 "phone": "",
                 "relation": "self",
-                "sex": ""
+                "sex": "",
+                "theme": ""
               }
             ],
             "profile_complete": false,
@@ -178,7 +181,8 @@
               "name": "",
               "phone": "",
               "relation": "self",
-              "sex": ""
+              "sex": "",
+              "theme": ""
             }
           },
           "token": "000000000002f1e7b9bd000000000002f1e7b9be"
@@ -230,7 +234,7 @@
               "account": {
                 "display_name": "",
                 "id": "acc_0002",
-                "theme": "companion"
+                "theme": "peach"
               },
               "missing_fields": [
                 "name",
@@ -245,7 +249,8 @@
                   "name": "",
                   "phone": "",
                   "relation": "self",
-                  "sex": ""
+                  "sex": "",
+                  "theme": ""
                 }
               ],
               "profile_complete": false,
@@ -256,7 +261,8 @@
                 "name": "",
                 "phone": "",
                 "relation": "self",
-                "sex": ""
+                "sex": "",
+                "theme": ""
               }
             },
             "token": "000000000002f1e7b9bf000000000002f1e7b9c0"
@@ -291,7 +297,7 @@
           "account": {
             "display_name": "",
             "id": "acc_0002",
-            "theme": "companion"
+            "theme": "peach"
           },
           "missing_fields": [
             "name",
@@ -306,7 +312,8 @@
               "name": "",
               "phone": "",
               "relation": "self",
-              "sex": ""
+              "sex": "",
+              "theme": ""
             }
           ],
           "profile_complete": false,
@@ -317,7 +324,8 @@
             "name": "",
             "phone": "",
             "relation": "self",
-            "sex": ""
+            "sex": "",
+            "theme": ""
           }
         }
       },
@@ -412,7 +420,8 @@
                 "name": "冠美口腔管理员",
                 "phone": "",
                 "relation": "self",
-                "sex": ""
+                "sex": "",
+                "theme": ""
               }
             ],
             "profile_complete": false,
@@ -432,7 +441,8 @@
               "name": "冠美口腔管理员",
               "phone": "",
               "relation": "self",
-              "sex": ""
+              "sex": "",
+              "theme": ""
             }
           },
           "token": "000000000002f1e7b9c4000000000002f1e7b9c5"

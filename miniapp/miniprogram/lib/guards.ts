@@ -57,7 +57,8 @@ export function check(value: unknown, shape: Shape, path = "$"): void {
 
 const I18N: Shape = { record: "string" }
 const ORG_KIND = { enum: ["hospital", "clinic", "school", "company"] } as const
-const THEME = { enum: ["companion", "atelier", "bloom", "almanac"] } as const
+const THEME = { enum: ["companion", "atelier", "bloom", "almanac", "peach", "sky", "honey", "dawn"] } as const
+const PERSON_THEME = { enum: ["", ...THEME.enum] } as const
 const CARE_LINE = { enum: ["dental", "general", "oncology_epro", "ivf", "tcm", "mental", "neuro"] } as const
 const RELATION = { enum: ["self", "child", "parent", "spouse", "other"] } as const
 const SEX = { enum: ["", "female", "male"] } as const
@@ -84,8 +85,8 @@ export const S = {
       },
     },
   },
-  person: { id: "string", relation: RELATION, name: "string", sex: SEX, birth_date: "string", phone: "string" },
-  brief: { id: "string", relation: RELATION, name: "string", sex: SEX, birth_date: "string", phone_masked: "string" },
+  person: { id: "string", relation: RELATION, name: "string", sex: SEX, birth_date: "string", phone: "string", theme: PERSON_THEME },
+  brief: { id: "string", relation: RELATION, name: "string", sex: SEX, birth_date: "string", phone_masked: "string", theme: PERSON_THEME },
   account: { id: "string", display_name: "string", theme: THEME },
   org: { id: "string", kind: ORG_KIND, name: "string", city: "string" },
   practitioner: { id: "string", name: "string", title: "string", specialty: "string", department: { nullable: "string" }, role: "string" },
@@ -207,8 +208,21 @@ export const EPRO_SHAPES = {
 const APPT_STATUS = { enum: ["booked", "arrived", "done", "no_show", "cancelled"] } as const
 const APPT: Shape = {
   id: "string", record_id: "string", patient_name: "string", record_no: "string", practitioner_id: { nullable: "string" },
-  practitioner_name: { nullable: "string" }, chair: "string", starts_at: "string", ends_at: "string", minutes: "number", kind: "string",
+  practitioner_name: { nullable: "string" }, resource_id: { nullable: "string" }, resource: "string", service_id: { nullable: "string" }, starts_at: "string", ends_at: "string", minutes: "number", kind: "string",
   status: APPT_STATUS, source: { enum: ["staff", "patient", "ai_gap", "recall"] }, note: "string",
+}
+const RESOURCE: Shape = { id: "string", kind: { enum: ["chair", "room", "device"] }, kind_label: "string", name: "string", sort: "number", active: "boolean" }
+const SERVICE: Shape = {
+  id: "string", name: "string", minutes: "number", resource_kind: { enum: ["chair", "room", "device", "none"] },
+  patient_bookable: "boolean", active: "boolean", sort: "number",
+}
+const HOURS: Shape = { weekday: "number", opens: "string", closes: "string" }
+const RULES: Shape = { slot_minutes: "number", lead_minutes: "number", horizon_days: "number", cancel_minutes: "number", max_upcoming: "number" }
+const DAY_COUNTS: Shape = { booked: "number", arrived: "number", done: "number", no_show: "number", cancelled: "number" }
+const MY_APPT: Shape = {
+  id: "string", record_id: "string", project_name: "string", place: "string", starts_at: "string", ends_at: "string", minutes: "number",
+  kind: "string", status: APPT_STATUS, source: { enum: ["staff", "patient", "ai_gap", "recall"] }, practitioner_name: { nullable: "string" },
+  resource: "string", can_cancel: "boolean",
 }
 const CLINIC_PATIENT: Shape = {
   record_id: "string", record_no: "string", name: "string", sex: SEX, age: { nullable: "number" }, phone_masked: "string",
@@ -249,11 +263,15 @@ export const CLINIC_SHAPES = {
   } as Shape,
   clinicConsents: { array: CONSENT } as Shape,
   clinicDay: {
-    project_id: "string", day: "string", today: "string", chairs: { array: "string" }, hours: { array: { array: "string" } },
+    project_id: "string", day: "string", today: "string", resources: { array: RESOURCE }, hours: { array: { array: "string" } },
+    closed: { nullable: "string" },
     appointments: { array: APPT }, care_team: { array: S.practitioner },
-    gaps: { array: { chair: "string", starts_at: "string", ends_at: "string", minutes: "number" } },
+    gaps: { array: { resource_id: "string", resource: "string", starts_at: "string", ends_at: "string", minutes: "number" } },
     suggestions: {
-      array: { record_id: "string", patient_name: "string", reason: "string", chair: "string", starts_at: "string", minutes: "number", kind: "string" },
+      array: {
+        record_id: "string", patient_name: "string", reason: "string", resource_id: "string", resource: "string", starts_at: "string",
+        minutes: "number", kind: "string",
+      },
     },
     counts: { booked: "number", arrived: "number", done: "number", no_show: "number", cancelled: "number" },
   } as Shape,
@@ -289,6 +307,26 @@ export const CLINIC_SHAPES = {
     queued: "number", skipped_unauthorized: "number", skipped_contacted: "number", preview: "string", delivery: "string",
   } as Shape,
   clinicGrowth: GROWTH,
+  schedule: {
+    project_id: "string", today: "string", resources: { array: RESOURCE }, hours: { array: HOURS },
+    closures: { array: { day: "string", reason: "string" } }, services: { array: SERVICE },
+    practitioners: { array: { practitioner_id: "string", name: "string", title: "string", follows_project: "boolean", hours: { array: HOURS } } },
+    resource_kinds: { array: LABELED }, rules: RULES,
+  } as Shape,
+  calendar: {
+    project_id: "string", month: "string", today: "string",
+    days: { array: { day: "string", weekday: "number", closed: { nullable: "string" }, capacity_minutes: "number", booked_minutes: "number", counts: DAY_COUNTS } },
+  } as Shape,
+  booking: {
+    record_id: "string", record_no: "string", person_name: "string", project: PROJECT, services: { array: SERVICE },
+    care_team: { array: S.practitioner }, primary_practitioner_id: { nullable: "string" }, upcoming: { array: MY_APPT }, past: { array: MY_APPT },
+    rules: RULES,
+  } as Shape,
+  slots: {
+    record_id: "string", service: SERVICE, practitioner_id: { nullable: "string" },
+    days: { array: { day: "string", weekday: "number", weekday_text: "string", closed: { nullable: "string" }, slots: { array: "string" } } },
+  } as Shape,
+  myAppt: MY_APPT,
 }
 
 const READING: Shape = { code: "string", name: "string", unit: "string", value: "number", at: "string", status: { enum: ["in_range", "low", "high", "unrated"] } }
@@ -315,7 +353,9 @@ export const SHAPES = {
   home: {
     person: S.person, persons: { array: S.brief }, theme: THEME, profile_complete: "boolean",
     status: { level: { enum: ["good", "watch", "unknown"] }, headline: "string", readings: { array: READING } },
-    care: { array: { record: S.record, action: { nullable: CARE_ACTION }, project: PROJECT, care_team: { array: S.practitioner } } },
+    care: {
+      array: { record: S.record, action: { nullable: CARE_ACTION }, next_appointment: { nullable: MY_APPT }, project: PROJECT, care_team: { array: S.practitioner } },
+    },
     pending: { array: REQUEST }, is_staff: "boolean",
   } as Shape,
   managed: {

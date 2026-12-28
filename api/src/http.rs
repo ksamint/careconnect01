@@ -5,6 +5,7 @@ use crate::core::{Core, sha256};
 use crate::epro::{self, *};
 use crate::error::{ApiError, ApiResult};
 use crate::model::*;
+use crate::schedule::*;
 use axum::extract::{Path, Query, State};
 use axum::http::HeaderMap;
 use axum::response::{IntoResponse, Response};
@@ -100,6 +101,7 @@ pub fn router(state: AppState) -> Router {
         .route("/me/requests", get(my_requests))
         .route("/home", get(home))
         .route("/persons/{id}/observations", post(add_observation))
+        .route("/persons/{id}/theme", put(set_person_theme))
         .route("/orgs/{id}/directory", get(directory))
         .route("/staff/projects", get(managed_projects))
         .route("/projects/{id}/invitations", post(create_invitation))
@@ -113,7 +115,29 @@ pub fn router(state: AppState) -> Router {
         .route("/requests/{id}/withdraw", post(withdraw))
         // 科室工作台 (department workspace) -----------------------------------
         .route("/clinic/projects/{id}/patients", get(clinic_patients))
-        .route("/clinic/projects/{id}/settings", put(clinic_settings))
+        .route("/clinic/projects/{id}/schedule", get(schedule_view))
+        .route("/clinic/projects/{id}/schedule/hours", put(schedule_hours))
+        .route(
+            "/clinic/projects/{id}/schedule/closures",
+            put(schedule_closures),
+        )
+        .route(
+            "/clinic/projects/{id}/resources",
+            post(schedule_add_resource),
+        )
+        .route("/clinic/resources/{id}", put(schedule_edit_resource))
+        .route("/clinic/projects/{id}/services", post(schedule_add_service))
+        .route("/clinic/services/{id}", put(schedule_edit_service))
+        .route(
+            "/clinic/projects/{id}/practitioners/{pid}/hours",
+            put(schedule_practitioner_hours),
+        )
+        .route("/clinic/projects/{id}/calendar", get(schedule_month))
+        // Patient self-booking ------------------------------------------------
+        .route("/booking/records/{id}", get(booking_view))
+        .route("/booking/records/{id}/slots", get(booking_slots))
+        .route("/booking/records/{id}/appointments", post(booking_create))
+        .route("/booking/appointments/{id}/cancel", post(booking_cancel))
         .route("/clinic/projects/{id}/day", get(clinic_day))
         .route("/clinic/projects/{id}/appointments", post(clinic_book))
         .route("/clinic/appointments/{id}/status", post(clinic_appt_status))
@@ -781,7 +805,95 @@ struct MonthQuery {
 }
 
 authed!(clinic_patients, clinic_patients, PatientList);
-authed!(clinic_settings, clinic_update_settings, SettingsBody, Value);
+authed!(schedule_view, schedule_view, ScheduleView);
+authed!(schedule_hours, schedule_set_hours, HoursBody, ScheduleView);
+authed!(
+    schedule_closures,
+    schedule_set_closures,
+    ClosuresBody,
+    ScheduleView
+);
+authed!(
+    schedule_add_resource,
+    schedule_add_resource,
+    ResourceBody,
+    ScheduleView
+);
+authed!(
+    schedule_edit_resource,
+    schedule_edit_resource,
+    ResourceEdit,
+    ScheduleView
+);
+authed!(
+    schedule_add_service,
+    schedule_add_service,
+    ServiceBody,
+    ScheduleView
+);
+authed!(
+    schedule_edit_service,
+    schedule_edit_service,
+    ServiceEdit,
+    ScheduleView
+);
+authed!(booking_view, booking_view, BookingView);
+authed!(booking_create, booking_create, BookBody, MyAppt);
+authed!(booking_cancel, booking_cancel, MyAppt);
+
+async fn schedule_practitioner_hours(
+    State(s): State<AppState>,
+    headers: HeaderMap,
+    Path((id, pid)): Path<(String, String)>,
+    Json(b): Json<HoursBody>,
+) -> Reply<ScheduleView> {
+    let core = s.core();
+    let a = account(&core, &headers)?;
+    ok(core.schedule_set_practitioner_hours(&a, &id, &pid, &b)?)
+}
+
+async fn schedule_month(
+    State(s): State<AppState>,
+    headers: HeaderMap,
+    Path(id): Path<String>,
+    Query(q): Query<MonthQuery>,
+) -> Reply<MonthView> {
+    let core = s.core();
+    let a = account(&core, &headers)?;
+    let month = core.clinic_resolve_month(q.month.as_deref());
+    ok(core.schedule_month(&a, &id, &month)?)
+}
+
+#[derive(Deserialize)]
+struct SlotsQuery {
+    service: String,
+    practitioner: Option<String>,
+    from: Option<String>,
+    days: Option<i64>,
+}
+
+async fn booking_slots(
+    State(s): State<AppState>,
+    headers: HeaderMap,
+    Path(id): Path<String>,
+    Query(q): Query<SlotsQuery>,
+) -> Reply<SlotsView> {
+    let core = s.core();
+    let a = account(&core, &headers)?;
+    let practitioner = q.practitioner.as_deref().filter(|p| !p.is_empty());
+    ok(core.booking_slots(&a, &id, &q.service, practitioner, q.from.as_deref(), q.days)?)
+}
+
+async fn set_person_theme(
+    State(s): State<AppState>,
+    headers: HeaderMap,
+    Path(id): Path<String>,
+    Json(b): Json<ThemeBody>,
+) -> Reply<PersonView> {
+    let core = s.core();
+    let a = account(&core, &headers)?;
+    ok(core.set_person_theme(&a, &id, &b.theme)?)
+}
 authed!(clinic_book, clinic_book, ApptBody, ApptView);
 authed!(
     clinic_appt_status,

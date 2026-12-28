@@ -33,7 +33,10 @@ export interface ApptView {
   record_no: string
   practitioner_id: string | null
   practitioner_name: string | null
-  chair: string
+  resource_id: string | null
+  /** The chair, room or device's current name. */
+  resource: string
+  service_id: string | null
   starts_at: string
   ends_at: string
   minutes: number
@@ -43,15 +46,17 @@ export interface ApptView {
   note: string
 }
 
-export interface Gap { chair: string; starts_at: string; ends_at: string; minutes: number }
-export interface GapSuggestion { record_id: string; patient_name: string; reason: string; chair: string; starts_at: string; minutes: number; kind: string }
+export interface Gap { resource_id: string; resource: string; starts_at: string; ends_at: string; minutes: number }
+export interface GapSuggestion { record_id: string; patient_name: string; reason: string; resource_id: string; resource: string; starts_at: string; minutes: number; kind: string }
 
 export interface DayView {
   project_id: string
   day: string
   today: string
-  chairs: string[]
+  resources: import("./booking.ts").ResourceView[]
+  /** That day's opening windows; empty when closed. */
   hours: string[][]
+  closed: string | null
   appointments: ApptView[]
   gaps: Gap[]
   suggestions: GapSuggestion[]

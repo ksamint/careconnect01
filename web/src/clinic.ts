@@ -12,6 +12,7 @@ import {
 import type { ApptView, ClinicPatient, ContentView, DailyReport, DayView, GrowthView, RecallBoard } from "../../miniapp/miniprogram/lib/clinic.ts"
 import type { ManagedProject, PractitionerView } from "../../miniapp/miniprogram/lib/types.ts"
 import { roleLabel } from "../../miniapp/miniprogram/lib/view.ts"
+import { schedulePanel } from "./schedule.ts"
 
 type ClinicRoute = Extract<Route, { page: "clinic" }>
 
@@ -53,6 +54,11 @@ export async function clinicPage(p: ManagedProject, route: ClinicRoute, reload: 
     case "appointments": {
       const [day, list] = await Promise.all([api.clinicDay(p.project.id, route.day), api.clinicPatients(p.project.id)])
       body = appointmentsPanel(p, day, list.patients, reload)
+      break
+    }
+    case "schedule": {
+      const [sched, month] = await Promise.all([api.schedule(p.project.id), api.calendar(p.project.id, route.month)])
+      body = schedulePanel(p, sched, month, reload)
       break
     }
     case "patients": body = patientsPanel((await api.clinicPatients(p.project.id)).patients); break
@@ -128,19 +134,25 @@ function apptBlock(a: ApptView, day: DayView, reload: () => void): HTMLElement {
   )
 }
 
-async function bookDialog(projectId: string, patients: ClinicPatient[], team: PractitionerView[], preset: { record_id?: string; chair: string; starts_at: string; minutes: number; kind?: string }, chairs: string[], source: "staff" | "ai_gap", reload: () => void): Promise<void> {
+async function bookDialog(projectId: string, patients: ClinicPatient[], team: PractitionerView[], preset: { record_id?: string; resource_id: string; starts_at: string; minutes?: number }, source: "staff" | "ai_gap", reload: () => void): Promise<void> {
+  // Resources and services come from the department's own schedule (日历与资源).
+  const sched = await api.schedule(projectId).catch(() => null)
+  if (!sched) return fail(new Error("读取科室资源失败"))
+  const resources = sched.resources.filter(x => x.active)
+  const services = sched.services.filter(x => x.active)
   const r = await dialog("新建预约", [
     { name: "record_id", label: "患者", value: preset.record_id ?? "", options: patients.map(x => ({ value: x.record_id, label: `${x.name} · ${x.record_no}` })) },
-    { name: "chair", label: "椅位 / 诊室", value: preset.chair, options: chairs.map(c => ({ value: c, label: c })) },
+    { name: "service_id", label: "服务项目", value: services[0]?.id ?? "", options: services.map(x => ({ value: x.id, label: `${x.name} · ${x.minutes} 分钟` })) },
+    { name: "resource_id", label: "椅位 / 诊室 / 设备", value: preset.resource_id || resources[0]?.id || "", options: resources.map(x => ({ value: x.id, label: `${x.name}（${x.kind_label}）` })) },
     { name: "starts_at", label: "开始时间", type: "datetime-local", value: preset.starts_at, required: true },
-    { name: "minutes", label: "时长（分钟）", type: "number", value: String(preset.minutes), required: true },
-    { name: "kind", label: "就诊项目", value: preset.kind ?? "复查", required: true },
+    { name: "minutes", label: "时长（分钟，留空按项目时长）", type: "number", value: preset.minutes ? String(preset.minutes) : "" },
     { name: "practitioner_id", label: "医生", value: "", options: [{ value: "", label: "未指定" }, ...team.map(d => ({ value: d.id, label: `${d.name} · ${d.title}` }))] },
   ], "预约")
   if (!r) return
   try {
     await api.book(projectId, {
-      record_id: r.record_id ?? "", chair: r.chair ?? "", starts_at: (r.starts_at ?? "").slice(0, 16), minutes: Number(r.minutes), kind: r.kind ?? "",
+      record_id: r.record_id ?? "", resource_id: r.resource_id ?? "", starts_at: (r.starts_at ?? "").slice(0, 16),
+      ...(r.service_id ? { service_id: r.service_id } : {}), ...(r.minutes ? { minutes: Number(r.minutes) } : {}),
       ...(r.practitioner_id ? { practitioner_id: r.practitioner_id } : {}), source,
     })
     toast("已预约", "good")
@@ -157,18 +169,18 @@ function appointmentsPanel(p: ManagedProject, day: DayView, patients: ClinicPati
   const ticks: string[] = []
   for (let m = Number(open.slice(0, 2)); m <= Number(close.slice(0, 2)); m++) ticks.push(`${String(m).padStart(2, "0")}:00`)
   const breaks = day.hours.slice(0, -1).map((x, i) => ({ from: x[1] ?? "12:00", to: day.hours[i + 1]?.[0] ?? "14:00" }))
-  const column = (chair: string) => h("div", { class: "ws-col" },
-    h("div", { class: "ws-col-h" }, chair),
+  const column = (res: DayView["resources"][number]) => h("div", { class: "ws-col" },
+    h("div", { class: "ws-col-h" }, res.name, res.name.includes(res.kind_label) ? null : h("span", { class: "muted small" }, ` ${res.kind_label}`)),
     h("div", { class: "ws-col-b" },
       breaks.map(br => {
         const b = place(day, `${day.day}T${br.from}`, Math.max(0, (Number(br.to.slice(0, 2)) * 60 + Number(br.to.slice(3))) - (Number(br.from.slice(0, 2)) * 60 + Number(br.from.slice(3)))))
         return h("div", { class: "ws-break", style: `top:${b.top * 100}%;height:${b.height * 100}%` }, "午休")
       }),
-      day.gaps.filter(g => g.chair === chair).map(g => {
+      day.gaps.filter(g => g.resource_id === res.id).map(g => {
         const b = place(day, g.starts_at, g.minutes)
-        return h("button", { class: "ws-gap", style: `top:${b.top * 100}%;height:${b.height * 100}%`, title: `空档 ${clock(g.starts_at)}–${clock(g.ends_at)}`, on: { click: () => void bookDialog(id, patients, day.care_team, { chair, starts_at: g.starts_at, minutes: Math.min(g.minutes, 60) }, day.chairs, "staff", reload) } }, `空档 ${clock(g.starts_at)}`)
+        return h("button", { class: "ws-gap", style: `top:${b.top * 100}%;height:${b.height * 100}%`, title: `空档 ${clock(g.starts_at)}–${clock(g.ends_at)}`, on: { click: () => void bookDialog(id, patients, day.care_team, { resource_id: res.id, starts_at: g.starts_at }, "staff", reload) } }, `空档 ${clock(g.starts_at)}`)
       }),
-      day.appointments.filter(a => a.chair === chair && a.status !== "cancelled").map(a => apptBlock(a, day, reload)),
+      day.appointments.filter(a => a.resource_id === res.id && a.status !== "cancelled").map(a => apptBlock(a, day, reload)),
     ),
   )
   const isToday = day.day === day.today
@@ -182,27 +194,29 @@ function appointmentsPanel(p: ManagedProject, day: DayView, patients: ClinicPati
       ),
       h("div", { class: "row" },
         h("span", { class: "muted small" }, `已预约 ${day.counts.booked} · 已到诊 ${day.counts.arrived} · 已完成 ${day.counts.done} · 爽约 ${day.counts.no_show}`),
-        h("button", { class: "btn small", on: { click: () => void bookDialog(id, patients, day.care_team, { chair: day.chairs[0] ?? "", starts_at: `${day.day}T${day.gaps[0] ? clock(day.gaps[0].starts_at) : "09:00"}`, minutes: 30 }, day.chairs, "staff", reload) } }, "新建预约"),
+        h("button", { class: "btn small", on: { click: () => void bookDialog(id, patients, day.care_team, { resource_id: day.gaps[0]?.resource_id ?? day.resources[0]?.id ?? "", starts_at: `${day.day}T${day.gaps[0] ? clock(day.gaps[0].starts_at) : "09:00"}` }, "staff", reload) } }, "新建预约"),
       ),
     ),
+    day.closed ? h("p", { class: "notice warn" }, `这天不开诊：${day.closed}。可以在「日历与资源」里修改。`) : null,
+    !day.closed && day.hours.length === 0 ? h("p", { class: "notice warn" }, "这天不在开诊时间内。可以在「日历与资源」里修改每周开诊时间。") : null,
     h("div", { class: "ws-sched-wrap" },
-      h("section", { class: "card ws-sched", style: `--cols:${day.chairs.length}` },
+      h("section", { class: "card ws-sched", style: `--cols:${day.resources.length}` },
         h("div", { class: "ws-ticks" }, h("div", { class: "ws-col-h" }), h("div", { class: "ws-col-b" }, ticks.map(t => {
           const b = place(day, `${day.day}T${t}`, 0)
           return h("span", { style: `top:${b.top * 100}%` }, t)
         }))),
-        day.chairs.map(column),
+        day.resources.map(column),
       ),
       h("aside", { class: "card ws-card ws-suggest" },
         h("h2", null, "AI 补位建议"),
         aiNote("从空档里挑出能放下 60 分钟的时段，配给回访已到期、且本人同意接收回访的患者。预约前请先和患者确认。"),
         day.suggestions.length === 0 ? h("p", { class: "muted" }, isToday || day.day > day.today ? "今天没有可补位的空档或到期患者。" : "过去的日期不做补位建议。") : null,
         h("ul", { class: "ws-list" }, day.suggestions.map(s => h("li", null,
-          h("div", null, h("strong", null, s.patient_name), h("span", { class: "muted small" }, ` · ${s.chair} ${clock(s.starts_at)} · ${s.kind}`)),
+          h("div", null, h("strong", null, s.patient_name), h("span", { class: "muted small" }, ` · ${s.resource} ${clock(s.starts_at)} · ${s.kind}`)),
           h("p", { class: "muted small" }, s.reason),
           h("button", { class: "btn small", on: { click: async () => {
             try {
-              await api.book(id, { record_id: s.record_id, chair: s.chair, starts_at: s.starts_at, minutes: s.minutes, kind: s.kind, source: "ai_gap" })
+              await api.book(id, { record_id: s.record_id, resource_id: s.resource_id, starts_at: s.starts_at, minutes: s.minutes, kind: s.kind, source: "ai_gap" })
               toast(`已为 ${s.patient_name} 预约 ${clock(s.starts_at)}`, "good")
               reload()
             } catch (e) { fail(e) }
@@ -280,12 +294,12 @@ export async function clinicRecordPage(recordId: string, reload: () => void): Pr
     h("section", { class: "card ws-card" },
       h("div", { class: "row between" },
         h("h2", null, "就诊记录"),
-        me ? h("button", { class: "btn small", on: { click: () => void bookDialog(pid, [x], r.care_team, { record_id: x.record_id, chair: "", starts_at: "", minutes: 30 }, [], "staff", reload) } }, "为患者预约") : null,
+        me ? h("button", { class: "btn small", on: { click: () => void bookDialog(pid, [x], r.care_team, { record_id: x.record_id, resource_id: "", starts_at: "" }, "staff", reload) } }, "为患者预约") : null,
       ),
       r.appointments.length === 0 ? h("p", { class: "muted" }, "还没有就诊记录") : h("table", { class: "table" },
-        h("thead", null, h("tr", null, ["时间", "项目", "椅位", "医生", "状态", "来源"].map(t => h("th", null, t)))),
+        h("thead", null, h("tr", null, ["时间", "项目", "椅位 / 诊室", "医生", "状态", "来源"].map(t => h("th", null, t)))),
         h("tbody", null, r.appointments.map(a => h("tr", null,
-          h("td", { class: "mono" }, a.starts_at.replace("T", " ")), h("td", null, a.kind), h("td", null, a.chair),
+          h("td", { class: "mono" }, a.starts_at.replace("T", " ")), h("td", null, a.kind), h("td", null, a.resource),
           h("td", null, a.practitioner_name ?? "—"), h("td", null, h("span", { class: `pill st-${a.status}` }, APPT_STATUS_TEXT[a.status])), h("td", { class: "muted" }, APPT_SOURCE_TEXT[a.source]),
         ))),
       ),

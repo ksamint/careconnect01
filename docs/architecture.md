@@ -222,12 +222,13 @@ A ticket lives two minutes. Only its secret's hash is stored. A ticket someone e
 
 ## 9. 科室工作台 (department workspace)
 
-The workspace is for an invited hospital department or clinic team, not for a whole hospital. Everything is scoped to one project (项目单元) and needs a project role other than `researcher`. Web route: `#/admin/clinic/<project>/<tab>`; API: `/api/v1/clinic/*`; schema version 4 (`clinic_*` tables).
+The workspace is for an invited hospital department or clinic team, not for a whole hospital. Everything is scoped to one project (项目单元) and needs a project role other than `researcher`. Web route: `#/admin/clinic/<project>/<tab>`; API: `/api/v1/clinic/*`; `clinic_*` tables (schema version 4; version 5 adds the `sched_*` tables in §10).
 
 | Tab | What it does | Who signs |
 |---|---|---|
 | 今日日报 | Today's bookings, arrivals, new records, recall due, free chair time, yesterday's no-shows, 7-day arrivals; each item links to the tab that handles it | A preview is computed live; any staff member saves a draft; an org or project admin signs it, after which it cannot change |
-| 预约 | Day view per chair or room, working hours and lunch break, free gaps, status moves (签到 / 完成 / 爽约 / 取消), double-booking refused | — |
+| 预约 | Day view with one column per active resource (chair, room or device), the day's opening hours or closure, free gaps, status moves (签到 / 完成 / 爽约 / 取消); a resource or a doctor can't be booked twice at once | — |
+| 日历与资源 | Month calendar with booked share per day, weekly opening hours, closures, resources, services and each doctor's hours (§10) | Only org and project admins change them; other staff can view |
 | AI 补位 | Gaps of 60 minutes or more paired with patients whose recall is overdue **and** who agreed to recall reminders; staff confirm each booking | — |
 | 患者档案 | Records with masked phone numbers, source channel, recall consent, last and next visit; one page per record with intake (labelled from the template), consents, recall plan and visit history | Consents are changed only by the patient (or the family member who manages the profile) |
 | 医生 IP · 内容 | Drafts of a video script, article or post in the doctor's name, rule-based compliance checks (advertising words, outcome promises and before/after, patient images, unfinished parts), channels and date, enquiries attributed to the post | Only the named doctor signs, and only when every check passes |
@@ -242,3 +243,41 @@ The workspace is for an invited hospital department or clinic team, not for a wh
 
 **Templates added with it.** 中医调理 (`tcm`), 心理咨询 (`psychology`), 神经内科随访 (`neurology`) and 精神科随访 (`psychiatry`), with departments 中医科, 心理科, 神经内科 and 精神心理科 under 朝阳医院本院 in the demo directory. The two mental-health templates carry a `notice` that the mini-program shows before sign-up: where to get urgent help (12356 心理援助热线, 120, the nearest emergency department), because online enrolment is not an emergency service.
 
+
+## 10. Generic scheduling: calendar, resources, services, appointments
+
+Scheduling works the same for every template. A dental clinic has chairs, a psychology department has counselling rooms, an IVF centre has rooms and an ultrasound; all are **resources** of one project. Code: `api/src/schedule.rs` (Rust); clients `miniapp/miniprogram/lib/booking.ts`, `web/src/schedule.ts` (TypeScript). Schema version 5.
+
+| Table | Holds |
+|---|---|
+| `sched_resources` | Chairs, rooms and devices per project (`chair` / `room` / `device`), with order and an active flag. Deactivating keeps existing appointments. |
+| `sched_hours` | Weekly opening hours per project: up to 4 windows per weekday, no overlaps. No row for a day means closed. |
+| `sched_closures` | Days off with a reason that patients see (holiday, maintenance). |
+| `sched_practitioner_hours` | A doctor's own hours in a project. No rows means the doctor follows the project's hours. |
+| `sched_services` | What can be booked: name, minutes (multiple of 5, 10–480), which kind of resource it uses (or none), and whether patients may book it themselves. |
+| `clinic_appointments` | Gains `resource_id` and `service_id`. The old free-text `chair` column is kept for history. |
+
+**Defaults per template.** The first read of a project creates its resources and services from the template: dental gets four chairs and six services (补牙 is staff-only); psychology three counselling rooms; TCM three consulting rooms; IVF two rooms and a B 超; neurology two rooms and an EEG; others two rooms. Version-4 projects keep their chairs and hours: the old `clinic_settings` row is converted once, and existing appointments are linked to resources and services by name.
+
+**Clashes.** Booking is refused with `slot_taken` when the resource is already used, and with `practitioner_busy` when the doctor has another appointment at that time, **in any project**.
+
+**Patient self-booking.** Only the owner of an active record can book (the account that owns the person, so a parent can book for a child). Rules: at least 2 hours ahead, at most 14 days ahead, at most 3 upcoming visits per record, only services marked patient-bookable, only on a 30-minute grid, within the project's and (if chosen) the doctor's hours, never on a closed day. When no doctor is chosen, the responsible doctor is assigned if free. Patients can cancel up to 2 hours before. Every booking and cancellation is audited (`appointment.book`, `appointment.cancel`).
+
+| Route | Who |
+|---|---|
+| `GET /clinic/projects/{id}/schedule`, `GET …/calendar?month=` | project staff |
+| `PUT …/schedule/hours`, `PUT …/schedule/closures`, `POST …/resources`, `PUT /clinic/resources/{id}`, `POST …/services`, `PUT /clinic/services/{id}`, `PUT …/practitioners/{pid}/hours` | org or project admin |
+| `GET /booking/records/{id}`, `GET …/slots?service=&practitioner=&from=&days=`, `POST …/appointments`, `POST /booking/appointments/{id}/cancel` | the record's owner |
+
+**Where people use it.** Admins: web 机构工作台 › 日历与资源 tab (`#/admin/clinic/<project>/schedule`). Patients: the mini-program 预约 page (from a care card on home) and the web page `#/book/<record>`. The next visit shows on home in both.
+
+**Not yet.** No reminders are sent before a visit; no waiting list; no recurring appointments (for example a weekly counselling series); public holidays are entered as closures by hand.
+
+## 11. Design B (掌心陪伴) in the mini-program
+
+The mini-program uses the warm, smiling design chosen on the review canvas. 小暖 (`lib/mascot.ts`) is an SVG mascot whose face follows the person's state: happy, calm, caring, worried, wow, sleepy; and accessories per family member (glasses, cap, sprout) or purpose (shield on privacy, heart on celebrations). The breathing animation stops when the phone asks for reduced motion.
+
+- **A theme per person.** `persons.theme` (empty = follow the account). Four warm themes (暖桃 `peach`, 童趣天蓝 `sky`, 大字蜂蜜 `honey` with larger type, 晨曦 `dawn`) plus the four earlier ones. New accounts start on 暖桃. Text contrast is tested: body text at least 7:1, secondary text and buttons at least 4.5:1.
+- **Home.** Family members in their own colours; 小暖 with the person's status; a mood check-in kept on the phone only (low moods offer 联系医护, the worst adds 120 / 急诊); readings; 接下来 (due symptom checks, then visits); care cards with the next visit and 预约.
+- **Pages added.** 预约 (`pages/booking`) and 隐私与授权 (`pages/privacy`): per department what the care team can and cannot see, the recall and research consents (research off by default).
+- **Symptom record.** 小暖 reacts to each 0–10 score; a 7 or more says the nurse will be alerted. Submitting ends with a small celebration.

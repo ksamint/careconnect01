@@ -7,7 +7,7 @@ import { themeStyle } from "../../lib/view"
 
 Page({
   data: {
-    style: themeStyle("companion"),
+    style: themeStyle("peach"),
     id: "",
     loading: true,
     error: "",

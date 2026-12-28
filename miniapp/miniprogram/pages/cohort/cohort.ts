@@ -10,7 +10,7 @@ Page({
   data: {
     loading: true,
     error: "",
-    style: themeStyle("companion"),
+    style: themeStyle("peach"),
     project: "",
     title: "",
     role: "",

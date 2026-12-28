@@ -3,3 +3,12 @@
 .score { width: 112rpx; height: 112rpx; line-height: 112rpx; text-align: center; border-radius: var(--rbtn); background: var(--card); border: 2rpx solid var(--line); font-size: calc(var(--fs) * 1.2); font-weight: 700; }
 .score.on { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
 .review { padding: 18rpx 0; border-bottom: 1rpx solid var(--line); }
+
+.react { margin: 20rpx 0 4rpx; gap: 14rpx; }
+.react-b { background: var(--card); border-radius: 30rpx 30rpx 30rpx 8rpx; padding: 14rpx 20rpx; font-size: calc(var(--fs) * 0.85); line-height: 1.5; }
+.celebrate { display: flex; flex-direction: column; align-items: center; gap: 12rpx; margin: 12rpx 0 20rpx; text-align: center; }
+.confetti-row { position: relative; height: 0; }
+.bit { position: absolute; top: 0; width: 14rpx; height: 22rpx; border-radius: 4rpx; animation: fall 1.6s ease-in forwards; opacity: 0; }
+.bit.b0 { background: var(--accent); } .bit.b1 { background: var(--honey); } .bit.b2 { background: var(--ok); } .bit.b3 { background: var(--body); }
+@keyframes fall { 0% { transform: translateY(-20rpx) rotate(0); opacity: 1; } 100% { transform: translateY(420rpx) rotate(320deg); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .bit { display: none; } }

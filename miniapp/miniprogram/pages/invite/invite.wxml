@@ -1,15 +1,19 @@
 <import src="form.wxml" />
-<view class="page" style="{{style}}">
+<view class="page b" style="{{style}}">
   <view wx:if="{{loading}}" class="empty">正在打开邀请…</view>
   <view wx:elif="{{error}}" class="card">
     <view>{{error}}</view>
     <button class="btn small" style="margin-top:20rpx" bindtap="goHome">回到首页</button>
   </view>
   <block wx:elif="{{preview}}">
-    <view class="card">
+    <!-- The invitation as a greeting card from the care team -->
+    <view class="gcard">
+      <view class="gcard-top">
+        <image class="mascot small" src="{{mascot}}" />
+        <view class="gcard-to">致 {{preview.invitee_name || '你'}}：</view>
+        <view class="gcard-msg">{{preview.inviter_name}}邀请你加入「{{preview.project.name}}」，以后复诊、随访和提醒都在这里。</view>
+      </view>
       <view class="sub">{{preview.project.org.name}}<text wx:if="{{preview.project.department}}"> · {{preview.project.department.name}}</text></view>
-      <view class="h1">{{preview.project.name}}</view>
-      <view class="sub">{{preview.inviter_name}} 邀请{{preview.invitee_name ? preview.invitee_name : '您'}}建立健康档案</view>
       <view wx:if="{{preview.practitioner}}" class="doc" style="margin-top:16rpx">
         <view class="avatar">{{preview.practitioner.name[0]}}</view>
         <view class="grow">

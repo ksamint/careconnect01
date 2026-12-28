@@ -1,6 +1,7 @@
 // Pure view-models for the pages. No `wx` here, so node:test can run it.
 
 import type { CareAction } from "./epro"
+import type { MyAppt } from "./booking"
 import type {
   CareLine, FieldDef, HealthLevel, HomeView, ManagedProject, PractitionerView, Reading, RequestView, Role, Theme,
 } from "./types"
@@ -19,24 +20,50 @@ export interface ThemeTokens {
   /** Base font size in rpx; the senior theme reads larger. */
   font: number
   label: string
+  /** 小暖's body colour and a matching pale tint. */
+  body: string
+  bodySoft: string
+  /** Who the theme suits, shown in the picker. */
+  hint: string
 }
 
-// Same palettes as the portal's persona themes (portal/src/styles.css).
+const OK = "#2F7A5F"
+const OK_SOFT = "#DDF2E8"
+const HONEY = "#F2C14E"
+const HONEY_SOFT = "#FFF3D1"
+
+// Design B (掌心陪伴) first: four warm themes, one per family member if they like. Then the
+// portal's persona themes (portal/src/styles.css), kept for people who already chose one.
 export const THEMES: Record<Theme, ThemeTokens> = {
-  companion: { bg: "#fff8ea", card: "#ffffff", ink: "#1f1b2e", sub: "#6c6479", line: "#ece3cf", accent: "#13865a", onAccent: "#ffffff", soft: "#e4f7ee", radius: 22, buttonRadius: 18, font: 30, label: "童趣" },
-  atelier: { bg: "#f6eee4", card: "#fffaf3", ink: "#2a0f1d", sub: "#7d6470", line: "#e4d6c6", accent: "#5a1e35", onAccent: "#f6eee4", soft: "#efe2d3", radius: 6, buttonRadius: 2, font: 30, label: "雅致" },
-  bloom: { bg: "#faf7f2", card: "#ffffff", ink: "#141414", sub: "#6e6a64", line: "#e9e3d9", accent: "#141414", onAccent: "#faf7f2", soft: "#efeaff", radius: 24, buttonRadius: 99, font: 30, label: "轻盈" },
-  almanac: { bg: "#f3e9d2", card: "#fbf5e6", ink: "#2b1d14", sub: "#6b5747", line: "#dccdb0", accent: "#b3261e", onAccent: "#fff8ec", soft: "#f0dcc7", radius: 10, buttonRadius: 10, font: 36, label: "长辈大字" },
+  peach: { bg: "#FFF6F0", card: "#FFFFFF", ink: "#2B2220", sub: "#6E5D57", line: "#F3DED4", accent: "#C2513B", onAccent: "#FFFFFF", soft: "#FFE3D9", radius: 26, buttonRadius: 99, font: 30, label: "暖桃", body: "#F7AE85", bodySoft: "#FFEDE2", hint: "温暖柔和，适合大多数人" },
+  sky: { bg: "#F2F8FF", card: "#FFFFFF", ink: "#1F2A36", sub: "#55667A", line: "#D9E8F7", accent: "#2F6FA8", onAccent: "#FFFFFF", soft: "#DCEBFA", radius: 26, buttonRadius: 99, font: 30, label: "童趣天蓝", body: "#8EC5F2", bodySoft: "#E6F2FD", hint: "清爽活泼，适合孩子" },
+  honey: { bg: "#FFF8EE", card: "#FFFFFF", ink: "#1F1612", sub: "#55443C", line: "#F0DCC0", accent: "#A33F28", onAccent: "#FFFFFF", soft: "#F8DCCD", radius: 26, buttonRadius: 99, font: 36, label: "大字蜂蜜", body: HONEY, bodySoft: "#FFF1CC", hint: "字更大、对比更强，适合长辈" },
+  dawn: { bg: "#FFF4F6", card: "#FFFFFF", ink: "#2B2220", sub: "#6E5D57", line: "#F5DCE2", accent: "#A8445E", onAccent: "#FFFFFF", soft: "#FADDE5", radius: 26, buttonRadius: 99, font: 30, label: "晨曦", body: "#F4A9B8", bodySoft: "#FDE8EC", hint: "柔和安静，适合长期随访" },
+  companion: { bg: "#fff8ea", card: "#ffffff", ink: "#1f1b2e", sub: "#6c6479", line: "#ece3cf", accent: "#13865a", onAccent: "#ffffff", soft: "#e4f7ee", radius: 22, buttonRadius: 18, font: 30, label: "童趣", body: "#8fd9b3", bodySoft: "#e4f7ee", hint: "门户主题" },
+  atelier: { bg: "#f6eee4", card: "#fffaf3", ink: "#2a0f1d", sub: "#7d6470", line: "#e4d6c6", accent: "#5a1e35", onAccent: "#f6eee4", soft: "#efe2d3", radius: 6, buttonRadius: 2, font: 30, label: "雅致", body: "#d9a7b4", bodySoft: "#efe2d3", hint: "门户主题" },
+  bloom: { bg: "#faf7f2", card: "#ffffff", ink: "#141414", sub: "#6e6a64", line: "#e9e3d9", accent: "#141414", onAccent: "#faf7f2", soft: "#efeaff", radius: 24, buttonRadius: 99, font: 30, label: "轻盈", body: "#c9b8ff", bodySoft: "#efeaff", hint: "门户主题" },
+  almanac: { bg: "#f3e9d2", card: "#fbf5e6", ink: "#2b1d14", sub: "#6b5747", line: "#dccdb0", accent: "#b3261e", onAccent: "#fff8ec", soft: "#f0dcc7", radius: 10, buttonRadius: 10, font: 36, label: "长辈大字", body: "#e8b16a", bodySoft: "#f0dcc7", hint: "门户主题" },
 }
 
-export const THEME_ORDER: Theme[] = ["companion", "atelier", "bloom", "almanac"]
+export const THEME_ORDER: Theme[] = ["peach", "sky", "honey", "dawn", "companion", "atelier", "bloom", "almanac"]
+/** The design B themes offered first in the picker. */
+export const WARM_THEMES: Theme[] = ["peach", "sky", "honey", "dawn"]
+
+export const tokens = (theme: Theme | ""): ThemeTokens => THEMES[theme as Theme] ?? THEMES.peach
+
+/** Colours for 小暖 in a theme (see lib/mascot.ts). */
+export function mascotColors(theme: Theme | ""): { body: string; accent: string; ok: string; honey: string } {
+  const t = tokens(theme)
+  return { body: t.body, accent: t.accent, ok: OK, honey: HONEY }
+}
 
 /** Inline style for a page root: WXSS reads these as CSS variables. */
-export function themeStyle(theme: Theme): string {
-  const t = THEMES[theme] ?? THEMES.companion
+export function themeStyle(theme: Theme | ""): string {
+  const t = tokens(theme)
   return [
     `--bg:${t.bg}`, `--card:${t.card}`, `--ink:${t.ink}`, `--sub:${t.sub}`, `--line:${t.line}`,
     `--accent:${t.accent}`, `--on-accent:${t.onAccent}`, `--soft:${t.soft}`,
+    `--body:${t.body}`, `--body-soft:${t.bodySoft}`, `--ok:${OK}`, `--ok-soft:${OK_SOFT}`, `--honey:${HONEY}`, `--honey-soft:${HONEY_SOFT}`,
     `--r:${t.radius * 2}rpx`, `--rbtn:${t.buttonRadius * 2}rpx`, `--fs:${t.font}rpx`,
   ].join(";")
 }
@@ -96,6 +123,31 @@ export interface CareCard {
   action: { label: string; path: string; tone: string; open: boolean } | null
   icon: string
   doctors: DoctorItem[]
+  /** The next booked visit, if any. */
+  next: VisitItem | null
+  bookPath: string
+}
+
+export interface VisitItem { id: string; when: string; away: string; kind: string; who: string; place: string }
+
+export interface TodoItem {
+  key: string
+  icon: string
+  title: string
+  sub: string
+  path: string
+  tone: "warn" | "bad" | "good" | "muted"
+}
+
+export interface PersonChip {
+  id: string
+  name: string
+  initial: string
+  relation: string
+  active: boolean
+  /** The member's own theme colours, so each family member looks like themselves. */
+  bg: string
+  fg: string
 }
 
 export interface HomeModel {
@@ -107,15 +159,67 @@ export interface HomeModel {
   readings: { code: string; name: string; value: string; text: string; tone: string }[]
   care: CareCard[]
   pending: { id: string; title: string; place: string; since: string }[]
-  persons: { id: string; name: string; active: boolean }[]
+  persons: PersonChip[]
   isStaff: boolean
   themeStyle: string
+  theme: Theme
+  relation: string
+  /** 小暖's face for the health status: happy, caring or calm. */
+  face: "happy" | "care" | "calm"
+  /** Today's to-do: due symptom checks first, then visits in the next days. */
+  todo: TodoItem[]
 }
+
+const WEEK = ["周一", "周二", "周三", "周四", "周五", "周六", "周日"]
+
+function visitWhen(startsAt: string): string {
+  const [d = "", t = ""] = startsAt.split("T")
+  const [y, m, day] = d.split("-").map(Number)
+  if (!y || !m || !day) return startsAt
+  const w = new Date(Date.UTC(y, m - 1, day)).getUTCDay()
+  return `${m}月${day}日 ${WEEK[(w + 6) % 7]} ${t.slice(0, 5)}`
+}
+
+function visitAway(startsAt: string, today: string): string {
+  if (!today) return ""
+  const n = Math.round((Date.parse(`${startsAt.slice(0, 10)}T00:00:00Z`) - Date.parse(`${today}T00:00:00Z`)) / 86_400_000)
+  if (Number.isNaN(n)) return ""
+  return n <= 0 ? "今天" : n === 1 ? "明天" : n === 2 ? "后天" : `${n} 天后`
+}
+
+export function visitItem(a: MyAppt, today: string): VisitItem {
+  return {
+    id: a.id, when: visitWhen(a.starts_at), away: visitAway(a.starts_at, today), kind: a.kind,
+    who: a.practitioner_name ?? "", place: a.place,
+  }
+}
+
+const FACE: Record<HealthLevel, "happy" | "care" | "calm"> = { good: "happy", watch: "care", unknown: "calm" }
 
 export const RELATION_LABEL: Record<string, string> = { self: "本人", child: "孩子", parent: "父母", spouse: "配偶", other: "其他" }
 
-export function homeModel(home: HomeView, hour: number): HomeModel {
+/** `today` is the local date ("YYYY-MM-DD"), for "明天" / "3 天后". */
+export function homeModel(home: HomeView, hour: number, today = ""): HomeModel {
   const lvl = LEVEL[home.status.level]
+  const todo: TodoItem[] = []
+  for (const c of home.care) {
+    if (c.action && (c.action.status === "due" || c.action.status === "overdue")) {
+      todo.push({
+        key: `a-${c.record.id}`, icon: "📝", title: c.action.label, sub: c.project.name, path: c.action.path,
+        tone: c.action.status === "overdue" ? "bad" : "warn",
+      })
+    }
+  }
+  for (const c of home.care) {
+    const a = c.next_appointment
+    if (!a) continue
+    const v = visitItem(a, today)
+    todo.push({
+      key: `v-${a.id}`, icon: "📅", title: `${v.away ? `${v.away} · ` : ""}${a.kind}`,
+      sub: [v.when, v.who, c.project.name].filter(Boolean).join(" · "),
+      path: `/pages/booking/booking?record=${c.record.id}`, tone: v.away === "今天" || v.away === "明天" ? "warn" : "muted",
+    })
+  }
   return {
     greeting: greeting(hour),
     name: home.person.name || "你好",
@@ -138,15 +242,26 @@ export function homeModel(home: HomeView, hour: number): HomeModel {
       action: c.action
         ? { label: c.action.label, path: c.action.path, tone: ACTION_TONE[c.action.status], open: c.action.status !== "waiting" }
         : null,
+      next: c.next_appointment ? visitItem(c.next_appointment, today) : null,
+      bookPath: `/pages/booking/booking?record=${c.record.id}`,
     })),
     pending: home.pending.map(r => ({
       id: r.id, title: r.project.name, place: r.project.org.name, since: r.created_at.slice(0, 10),
     })),
-    persons: home.persons.map(p => ({
-      id: p.id, name: p.name || RELATION_LABEL[p.relation] || "", active: p.id === home.person.id,
-    })),
+    persons: home.persons.map(p => {
+      const name = p.name || RELATION_LABEL[p.relation] || ""
+      const t = p.id === home.person.id ? tokens(home.theme) : tokens(p.theme || home.theme)
+      return {
+        id: p.id, name, initial: name.slice(0, 1) || "我", relation: RELATION_LABEL[p.relation] ?? "",
+        active: p.id === home.person.id, bg: t.body, fg: t.ink,
+      }
+    }),
     isStaff: home.is_staff,
     themeStyle: themeStyle(home.theme),
+    theme: home.theme,
+    relation: home.person.relation,
+    face: FACE[home.status.level],
+    todo,
   }
 }
 

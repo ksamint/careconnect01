@@ -69,7 +69,7 @@ DATA_DIR=./data AUTH_DEV=1 WEB_DIR=$PWD/web/dist ./api/target/release/careconnec
 node --experimental-strip-types web/scripts/demo.ts http://127.0.0.1:8790                      # invented patients
 ```
 
-See [docs/architecture.md §8](docs/architecture.md) for scan-to-sign-in and staff passwords.
+See [docs/architecture.md](docs/architecture.md): §8 for scan-to-sign-in and staff passwords, §9 for the department workspace, §10 for calendar, resources and patient booking, §11 for the mini-program's design B.
 
 ## Authentication (old H5)
 

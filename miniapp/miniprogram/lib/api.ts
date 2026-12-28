@@ -10,6 +10,8 @@ import type {
 import type {
   ActionType, Channel, Cohort, ContactView, Diary, Draft, Instrument, MissedView, ParticipantDetail, Responses, ReviseResult, SubmitResult, ActionView, VerifyResult,
 } from "./epro"
+import type { BookingView, MyAppt, SlotsView } from "./booking"
+import type { ConsentView } from "./clinic"
 
 const SESSION_KEY = "careconnect:session"
 
@@ -135,6 +137,12 @@ export const api = {
   home: (personId?: string) => request<HomeView>("GET", personId ? `/home?person_id=${q(personId)}` : "/home", "home"),
   updateProfile: (p: { name: string; sex: string; birth_date: string; phone: string }) => request<MeView>("PUT", "/me/profile", "me", p),
   setTheme: (theme: Theme) => request<AccountView>("PUT", "/me/theme", "account", { theme }),
+  /** A family member's own theme; "" follows the account's. */
+  setPersonTheme: (personId: string, theme: Theme | "") => request<PersonView>("PUT", `/persons/${q(personId)}/theme`, "person", { theme }),
+  /** The patient's own consents for one record (recall, research). */
+  consents: (record: string) => request<ConsentView[]>("GET", `/clinic/records/${q(record)}/consents`, "clinicConsents"),
+  setConsent: (record: string, kind: ConsentView["kind"], granted: boolean) =>
+    request<ConsentView[]>("PUT", `/clinic/records/${q(record)}/consents`, "clinicConsents", { kind, granted }),
   addPerson: (p: { relation: string; name: string; sex: string; birth_date: string }) => request<PersonView>("POST", "/me/persons", "person", p),
   myRequests: () => request<RequestView[]>("GET", "/me/requests", "requests"),
   addObservation: (personId: string, code: string, value: number) =>
@@ -240,4 +248,19 @@ export function qrcodeImage(inviteToken: string): Promise<string> {
 export function toast(e: unknown): void {
   const msg = e instanceof Error ? e.message : String(e)
   wx.showToast({ title: msg.slice(0, 40), icon: "none", duration: 2500 })
+}
+
+/** Patient self-booking (预约). */
+export const booking = {
+  view: (record: string) => request<BookingView>("GET", `/booking/records/${q(record)}`, "booking"),
+  slots: (record: string, service: string, opts: { practitioner?: string; from?: string; days?: number } = {}) => {
+    const p = [`service=${q(service)}`]
+    if (opts.practitioner) p.push(`practitioner=${q(opts.practitioner)}`)
+    if (opts.from) p.push(`from=${q(opts.from)}`)
+    if (opts.days) p.push(`days=${opts.days}`)
+    return request<SlotsView>("GET", `/booking/records/${q(record)}/slots?${p.join("&")}`, "slots")
+  },
+  book: (record: string, body: { service_id: string; starts_at: string; practitioner_id?: string; note?: string }) =>
+    request<MyAppt>("POST", `/booking/records/${q(record)}/appointments`, "myAppt", body),
+  cancel: (id: string) => request<MyAppt>("POST", `/booking/appointments/${q(id)}/cancel`, "myAppt"),
 }

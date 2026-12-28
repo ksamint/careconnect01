@@ -2,6 +2,7 @@
 // (miniapp/miniprogram/lib/guards.ts), the same shapes the mini-program uses.
 
 import { SHAPES, check } from "../../miniapp/miniprogram/lib/guards.ts"
+import type { BookingView, ClosureRow, HoursRow, MonthView, MyAppt, ScheduleView, SlotsView } from "../../miniapp/miniprogram/lib/booking.ts"
 import type { ShapeName } from "../../miniapp/miniprogram/lib/guards.ts"
 import type {
   AccountView, HomeView, InvitationCreated, LoginTicket, ManagedProject, MeView, RequestView, Session, Templates, Theme, TicketPoll,
@@ -122,7 +123,7 @@ export const api = {
   clinicRecord: (record: string) => request<ClinicRecord>("GET", `/clinic/records/${q(record)}`, "clinicRecord"),
   clinicDay: (project: string, day: string | null) =>
     request<DayView>("GET", `/clinic/projects/${q(project)}/day${day ? `?day=${q(day)}` : ""}`, "clinicDay"),
-  book: (project: string, body: { record_id: string; chair: string; starts_at: string; minutes: number; kind: string; practitioner_id?: string; source?: "staff" | "ai_gap" | "recall"; note?: string }) =>
+  book: (project: string, body: { record_id: string; resource_id: string; starts_at: string; service_id?: string; minutes?: number; kind?: string; practitioner_id?: string; source?: "staff" | "ai_gap" | "recall"; note?: string }) =>
     request<ApptView>("POST", `/clinic/projects/${q(project)}/appointments`, "clinicAppt", body),
   apptStatus: (id: string, status: ApptStatus) => request<ApptView>("POST", `/clinic/appointments/${q(id)}/status`, "clinicAppt", { status }),
   report: (project: string, day: string | null) =>
@@ -143,6 +144,30 @@ export const api = {
   setChannelStats: (project: string, body: { month: string; channel: string; impressions: number; inquiries: number }) =>
     request<GrowthView>("PUT", `/clinic/projects/${q(project)}/growth`, "clinicGrowth", body),
   tagInvitation: (id: string, channel: string) => request<unknown>("PUT", `/clinic/invitations/${q(id)}/source`, "ok", { channel }),
+  // 日历与资源 (generic scheduling)
+  schedule: (project: string) => request<ScheduleView>("GET", `/clinic/projects/${q(project)}/schedule`, "schedule"),
+  setHours: (project: string, hours: HoursRow[]) => request<ScheduleView>("PUT", `/clinic/projects/${q(project)}/schedule/hours`, "schedule", { hours }),
+  setClosures: (project: string, closures: ClosureRow[]) =>
+    request<ScheduleView>("PUT", `/clinic/projects/${q(project)}/schedule/closures`, "schedule", { closures }),
+  addResource: (project: string, kind: string, name: string) =>
+    request<ScheduleView>("POST", `/clinic/projects/${q(project)}/resources`, "schedule", { kind, name }),
+  editResource: (id: string, body: { name?: string; active?: boolean; sort?: number }) =>
+    request<ScheduleView>("PUT", `/clinic/resources/${q(id)}`, "schedule", body),
+  addService: (project: string, body: { name: string; minutes: number; resource_kind: string; patient_bookable: boolean }) =>
+    request<ScheduleView>("POST", `/clinic/projects/${q(project)}/services`, "schedule", body),
+  editService: (id: string, body: { name?: string; minutes?: number; resource_kind?: string; patient_bookable?: boolean; active?: boolean }) =>
+    request<ScheduleView>("PUT", `/clinic/services/${q(id)}`, "schedule", body),
+  setPractitionerHours: (project: string, practitioner: string, hours: HoursRow[]) =>
+    request<ScheduleView>("PUT", `/clinic/projects/${q(project)}/practitioners/${q(practitioner)}/hours`, "schedule", { hours }),
+  calendar: (project: string, month: string | null) =>
+    request<MonthView>("GET", `/clinic/projects/${q(project)}/calendar${month ? `?month=${q(month)}` : ""}`, "calendar"),
+  // Patient self-booking
+  booking: (record: string) => request<BookingView>("GET", `/booking/records/${q(record)}`, "booking"),
+  slots: (record: string, service: string, practitioner: string | null, days: number) =>
+    request<SlotsView>("GET", `/booking/records/${q(record)}/slots?service=${q(service)}${practitioner ? `&practitioner=${q(practitioner)}` : ""}&days=${days}`, "slots"),
+  bookSelf: (record: string, body: { service_id: string; starts_at: string; practitioner_id?: string; note?: string }) =>
+    request<MyAppt>("POST", `/booking/records/${q(record)}/appointments`, "myAppt", body),
+  cancelSelf: (id: string) => request<MyAppt>("POST", `/booking/appointments/${q(id)}/cancel`, "myAppt"),
   hide: (record: string, reason: string) => request<unknown>("POST", `/epro/records/${q(record)}/hide`, "hidden", { reason }),
   restore: (record: string, reason: string) => request<unknown>("POST", `/epro/records/${q(record)}/restore`, "hidden", { reason }),
 }

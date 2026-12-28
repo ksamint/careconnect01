@@ -3,7 +3,8 @@
 // template's intake, then submits the request for the org/project admin to confirm.
 
 import { api, ensureLogin, toast } from "../../lib/api"
-import { REQUEST_STATUS_TEXT, fieldRows, intakeError, inviteToken, profileError, roleLabel, themeStyle } from "../../lib/view"
+import { REQUEST_STATUS_TEXT, fieldRows, intakeError, inviteToken, profileError, roleLabel, themeStyle, mascotColors } from "../../lib/view"
+import { mascotUri } from "../../lib/mascot"
 import type { FieldDef, InvitationPreview, MeView } from "../../lib/types"
 
 type Rows = ReturnType<typeof fieldRows>
@@ -11,7 +12,8 @@ const today = () => new Date().toISOString().slice(0, 10)
 
 Page({
   data: {
-    style: themeStyle("companion"),
+    style: themeStyle("peach"),
+    mascot: mascotUri(mascotColors("peach"), "happy", "heart"),
     loading: true,
     error: "",
     token: "",
@@ -58,6 +60,7 @@ Page({
         loading: false,
         preview,
         style: themeStyle(me.account.theme),
+        mascot: mascotUri(mascotColors(me.account.theme), "happy", "heart"),
         doctorRole: preview.practitioner ? roleLabel(preview.practitioner.role) : "",
         persons,
         profile,

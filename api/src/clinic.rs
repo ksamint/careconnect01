@@ -26,11 +26,11 @@ use time::macros::format_description;
 use time::{Date, Duration, OffsetDateTime, PrimitiveDateTime, UtcOffset};
 
 /// The departments served so far are all in China; local times are Beijing time.
-const LOCAL: UtcOffset = match UtcOffset::from_hms(8, 0, 0) {
+pub(crate) const LOCAL: UtcOffset = match UtcOffset::from_hms(8, 0, 0) {
     Ok(o) => o,
     Err(_) => UtcOffset::UTC,
 };
-const SLOT_MIN: i64 = 30;
+pub(crate) const SLOT_MIN: i64 = 30;
 pub const GENERATOR: &str = "template";
 const DELIVERY_NOTE: &str =
     "发送通道尚未接入：消息已排队，接入企业微信或小程序服务通知后才会发出。";
@@ -221,7 +221,10 @@ pub struct ApptView {
     pub record_no: String,
     pub practitioner_id: Option<String>,
     pub practitioner_name: Option<String>,
-    pub chair: String,
+    pub resource_id: Option<String>,
+    /// The resource's current name (chair, room or device); the name at booking time if it is gone.
+    pub resource: String,
+    pub service_id: Option<String>,
     pub starts_at: String,
     pub ends_at: String,
     pub minutes: i64,
@@ -233,7 +236,8 @@ pub struct ApptView {
 
 #[derive(Debug, Clone, Serialize)]
 pub struct Gap {
-    pub chair: String,
+    pub resource_id: String,
+    pub resource: String,
     pub starts_at: String,
     pub ends_at: String,
     pub minutes: i64,
@@ -244,7 +248,8 @@ pub struct GapSuggestion {
     pub record_id: String,
     pub patient_name: String,
     pub reason: String,
-    pub chair: String,
+    pub resource_id: String,
+    pub resource: String,
     pub starts_at: String,
     pub minutes: i64,
     pub kind: String,
@@ -264,8 +269,11 @@ pub struct DayView {
     pub project_id: String,
     pub day: String,
     pub today: String,
-    pub chairs: Vec<String>,
+    pub resources: Vec<crate::schedule::ResourceView>,
+    /// Opening hours that day, e.g. [["09:00","12:00"],["14:00","17:00"]]; empty when closed.
     pub hours: Vec<Vec<String>>,
+    /// Why the department is closed that day, if it is.
+    pub closed: Option<String>,
     pub appointments: Vec<ApptView>,
     pub gaps: Vec<Gap>,
     pub suggestions: Vec<GapSuggestion>,
@@ -276,10 +284,12 @@ pub struct DayView {
 #[derive(Debug, Clone, Deserialize)]
 pub struct ApptBody {
     pub record_id: String,
-    pub chair: String,
+    pub resource_id: String,
     pub starts_at: String,
-    pub minutes: i64,
-    pub kind: String,
+    /// A service type sets the default length and the visit kind.
+    pub service_id: Option<String>,
+    pub minutes: Option<i64>,
+    pub kind: Option<String>,
     pub practitioner_id: Option<String>,
     pub source: Option<String>,
     #[serde(default)]
@@ -521,17 +531,6 @@ pub struct SourceBody {
     pub content_id: Option<String>,
 }
 
-#[derive(Debug, Clone, Deserialize)]
-pub struct SettingsBody {
-    pub chairs: Vec<String>,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-struct Settings {
-    chairs: Vec<String>,
-    hours: Vec<Vec<String>>,
-}
-
 // ---- time helpers -----------------------------------------------------------
 
 const DAY_FMT: &[time::format_description::FormatItem<'static>] =
@@ -543,16 +542,16 @@ pub fn parse_day(s: &str) -> ApiResult<Date> {
     Date::parse(s, DAY_FMT).map_err(|_| ApiError::bad("bad_day", "日期格式应为 YYYY-MM-DD"))
 }
 
-fn fmt_day(d: Date) -> String {
+pub(crate) fn fmt_day(d: Date) -> String {
     d.format(DAY_FMT).expect("day")
 }
 
-fn parse_local(s: &str) -> ApiResult<PrimitiveDateTime> {
+pub(crate) fn parse_local(s: &str) -> ApiResult<PrimitiveDateTime> {
     PrimitiveDateTime::parse(s, LOCAL_FMT)
         .map_err(|_| ApiError::bad("bad_time", "时间格式应为 YYYY-MM-DDTHH:MM"))
 }
 
-fn fmt_local(t: PrimitiveDateTime) -> String {
+pub(crate) fn fmt_local(t: PrimitiveDateTime) -> String {
     t.format(LOCAL_FMT).expect("local")
 }
 
@@ -563,16 +562,16 @@ fn stamp_day(s: &str) -> String {
         .unwrap_or_default()
 }
 
-fn minutes_of(t: &str) -> i64 {
+pub(crate) fn minutes_of(t: &str) -> i64 {
     let (h, m) = t.split_once(':').unwrap_or(("0", "0"));
     h.parse::<i64>().unwrap_or(0) * 60 + m.parse::<i64>().unwrap_or(0)
 }
 
-fn hhmm(min: i64) -> String {
+pub(crate) fn hhmm(min: i64) -> String {
     format!("{:02}:{:02}", min / 60, min % 60)
 }
 
-fn month_of_day(day: &str) -> &str {
+pub(crate) fn month_of_day(day: &str) -> &str {
     day.get(..7).unwrap_or("")
 }
 
@@ -685,8 +684,8 @@ type SavedReport = (
     Option<String>,
 );
 
-struct ApptRow {
-    view: ApptView,
+pub(crate) struct ApptRow {
+    pub(crate) view: ApptView,
 }
 
 struct RuleRow {
@@ -697,7 +696,7 @@ struct RuleRow {
 }
 
 impl Core {
-    fn local_today(&self) -> Date {
+    pub(crate) fn local_today(&self) -> Date {
         self.now().to_offset(LOCAL).date()
     }
 
@@ -717,7 +716,7 @@ impl Core {
     }
 
     /// Workspace staff: any project role except researcher (who sees de-identified data only).
-    fn clinic_staff(&self, account: &str, project_id: &str) -> ApiResult<String> {
+    pub(crate) fn clinic_staff(&self, account: &str, project_id: &str) -> ApiResult<String> {
         match self.project_role(account, project_id)? {
             Some(r) if r != "researcher" => Ok(r),
             _ => Err(ApiError::forbidden(
@@ -726,75 +725,11 @@ impl Core {
         }
     }
 
-    fn clinic_admin(&self, account: &str, project_id: &str) -> ApiResult<()> {
+    pub(crate) fn clinic_admin(&self, account: &str, project_id: &str) -> ApiResult<()> {
         match self.clinic_staff(account, project_id)?.as_str() {
             "org_admin" | "project_admin" => Ok(()),
             _ => Err(ApiError::forbidden("只有机构或科室管理员可以操作")),
         }
-    }
-
-    fn settings(&self, project_id: &str) -> ApiResult<Settings> {
-        let saved: Option<String> = self
-            .conn
-            .query_row(
-                "SELECT data FROM clinic_settings WHERE project_id = ?1",
-                [project_id],
-                |r| r.get(0),
-            )
-            .optional()?;
-        if let Some(s) = saved {
-            return Ok(serde_json::from_str(&s)?);
-        }
-        let template = self.project_view(project_id)?.template_code;
-        let (word, n) = match template.as_str() {
-            "dental" => ("椅位", 4),
-            "psychology" => ("咨询室", 3),
-            "tcm" => ("诊室", 3),
-            _ => ("诊室", 2),
-        };
-        Ok(Settings {
-            chairs: (1..=n).map(|i| format!("{word} {i}")).collect(),
-            hours: vec![
-                vec!["09:00".into(), "12:00".into()],
-                vec!["14:00".into(), "17:00".into()],
-            ],
-        })
-    }
-
-    pub fn clinic_update_settings(
-        &self,
-        account: &str,
-        project_id: &str,
-        b: &SettingsBody,
-    ) -> ApiResult<Value> {
-        self.clinic_admin(account, project_id)?;
-        let chairs: Vec<String> = b
-            .chairs
-            .iter()
-            .map(|c| c.trim().to_string())
-            .filter(|c| !c.is_empty())
-            .collect();
-        if chairs.is_empty() || chairs.len() > 20 || chairs.iter().any(|c| c.chars().count() > 20) {
-            return Err(ApiError::bad(
-                "bad_chairs",
-                "椅位或诊室需 1–20 个，名称不超过 20 字",
-            ));
-        }
-        let mut s = self.settings(project_id)?;
-        s.chairs = chairs;
-        self.conn.execute(
-            "INSERT INTO clinic_settings (project_id, data, updated_at) VALUES (?1,?2,?3)
-             ON CONFLICT(project_id) DO UPDATE SET data = excluded.data, updated_at = excluded.updated_at",
-            params![project_id, serde_json::to_string(&s)?, self.stamp()],
-        )?;
-        self.audit(
-            account,
-            "clinic.settings",
-            "project",
-            project_id,
-            &s.chairs.join(","),
-        )?;
-        Ok(json!({ "ok": true }))
     }
 
     fn records(&self, project_id: &str, record_id: Option<&str>) -> ApiResult<Vec<RecordRow>> {
@@ -840,19 +775,20 @@ impl Core {
             .optional()?)
     }
 
-    fn appointments_where(
+    pub(crate) fn appointments_where(
         &self,
         clause: &str,
         args: &[&dyn rusqlite::ToSql],
     ) -> ApiResult<Vec<ApptRow>> {
         let sql = format!(
-            "SELECT a.id, a.record_id, p.name, pr.record_no, a.practitioner_id, prac.name, a.chair, a.starts_at,
-                    a.minutes, a.kind, a.status, a.source, a.note
+            "SELECT a.id, a.record_id, p.name, pr.record_no, a.practitioner_id, prac.name, COALESCE(res.name, a.chair), a.starts_at,
+                    a.minutes, a.kind, a.status, a.source, a.note, a.resource_id, a.service_id
                FROM clinic_appointments a
                JOIN patient_records pr ON pr.id = a.record_id
                JOIN persons p ON p.id = pr.person_id
                LEFT JOIN practitioners prac ON prac.id = a.practitioner_id
-              WHERE {clause} ORDER BY a.starts_at, a.chair, a.id"
+               LEFT JOIN sched_resources res ON res.id = a.resource_id
+              WHERE {clause} ORDER BY a.starts_at, COALESCE(res.sort, 0), a.chair, a.id"
         );
         let mut st = self.conn.prepare(&sql)?;
         let rows = st
@@ -870,7 +806,9 @@ impl Core {
                         record_no: r.get(3)?,
                         practitioner_id: r.get(4)?,
                         practitioner_name: r.get(5)?,
-                        chair: r.get(6)?,
+                        resource: r.get(6)?,
+                        resource_id: r.get(13)?,
+                        service_id: r.get(14)?,
                         starts_at: starts,
                         ends_at: ends,
                         minutes,
@@ -935,7 +873,7 @@ impl Core {
         })
     }
 
-    fn record_project(&self, record_id: &str) -> ApiResult<String> {
+    pub(crate) fn record_project(&self, record_id: &str) -> ApiResult<String> {
         self.conn
             .query_row(
                 "SELECT project_id FROM patient_records WHERE id = ?1",
@@ -1034,7 +972,7 @@ impl Core {
         })
     }
 
-    fn record_owner_account(&self, record_id: &str) -> ApiResult<String> {
+    pub(crate) fn record_owner_account(&self, record_id: &str) -> ApiResult<String> {
         Ok(self.conn.query_row(
             "SELECT p.account_id FROM patient_records pr JOIN persons p ON p.id = pr.person_id WHERE pr.id = ?1",
             [record_id],
@@ -1093,7 +1031,14 @@ impl Core {
     }
 
     fn day_view(&self, project_id: &str, d: Date) -> ApiResult<DayView> {
-        let s = self.settings(project_id)?;
+        self.ensure_schedule(project_id)?;
+        let resources = self.resources(project_id, true)?;
+        let closed = self.closure(project_id, d)?;
+        let windows = if closed.is_some() {
+            Vec::new()
+        } else {
+            self.day_windows(project_id, d)?
+        };
         let day = fmt_day(d);
         let from = format!("{day}T00:00");
         let to = format!("{day}T23:59");
@@ -1125,7 +1070,7 @@ impl Core {
         } else {
             0
         };
-        let gaps = Self::gaps(&s, &appointments, &day, from_min);
+        let gaps = Self::gaps(&resources, &windows, &appointments, &day, from_min);
         let mut candidates: Vec<RecallDue> = self
             .recall_due(project_id, today)?
             .into_iter()
@@ -1151,7 +1096,8 @@ impl Core {
                     record_id: c.record_id.clone(),
                     patient_name: c.patient_name.clone(),
                     reason: format!("{}超期 {} 天 · 本人同意接收回访", kind, c.overdue_days),
-                    chair: g.chair.clone(),
+                    resource_id: g.resource_id.clone(),
+                    resource: g.resource.clone(),
                     starts_at: g.starts_at.clone(),
                     minutes: 60,
                     kind,
@@ -1162,8 +1108,12 @@ impl Core {
             project_id: project_id.into(),
             day,
             today: fmt_day(today),
-            chairs: s.chairs.clone(),
-            hours: s.hours.clone(),
+            resources,
+            hours: windows
+                .iter()
+                .map(|(a, b)| vec![hhmm(*a), hhmm(*b)])
+                .collect(),
+            closed,
             appointments,
             gaps,
             suggestions,
@@ -1172,39 +1122,50 @@ impl Core {
         })
     }
 
-    /// Free stretches of at least one slot in working hours, per chair, from `from_min` on.
-    fn gaps(s: &Settings, appts: &[ApptView], day: &str, from_min: i64) -> Vec<Gap> {
+    /// Free stretches of at least one slot in opening hours, per resource, from `from_min` on.
+    fn gaps(
+        resources: &[crate::schedule::ResourceView],
+        windows: &[(i64, i64)],
+        appts: &[ApptView],
+        day: &str,
+        from_min: i64,
+    ) -> Vec<Gap> {
         let mut out = Vec::new();
-        for chair in &s.chairs {
+        for res in resources {
             let mut busy: Vec<(i64, i64)> = appts
                 .iter()
-                .filter(|a| &a.chair == chair && a.status != "cancelled" && a.status != "no_show")
+                .filter(|a| {
+                    a.resource_id.as_deref() == Some(res.id.as_str())
+                        && a.status != "cancelled"
+                        && a.status != "no_show"
+                })
                 .map(|a| {
                     let start = minutes_of(a.starts_at.get(11..16).unwrap_or("00:00"));
                     (start, start + a.minutes)
                 })
                 .collect();
             busy.sort();
-            for h in &s.hours {
-                let (open, close) = (minutes_of(&h[0]).max(from_min), minutes_of(&h[1]));
+            for (h0, h1) in windows {
+                let (open, close) = ((*h0).max(from_min), *h1);
                 if close <= open {
                     continue;
                 }
                 let mut t = open;
                 for (b0, b1) in busy.iter().filter(|(b0, b1)| *b1 > open && *b0 < close) {
                     if *b0 - t >= SLOT_MIN {
-                        out.push((chair.clone(), t, *b0));
+                        out.push((res, t, *b0));
                     }
                     t = t.max(*b1);
                 }
                 if close - t >= SLOT_MIN {
-                    out.push((chair.clone(), t, close));
+                    out.push((res, t, close));
                 }
             }
         }
         out.into_iter()
-            .map(|(chair, a, b)| Gap {
-                chair,
+            .map(|(res, a, b)| Gap {
+                resource_id: res.id.clone(),
+                resource: res.name.clone(),
                 starts_at: format!("{day}T{}", hhmm(a)),
                 ends_at: format!("{day}T{}", hhmm(b)),
                 minutes: b - a,
@@ -1219,15 +1180,36 @@ impl Core {
         b: &ApptBody,
     ) -> ApiResult<ApptView> {
         self.clinic_staff(account, project_id)?;
-        let s = self.settings(project_id)?;
-        if !s.chairs.contains(&b.chair) {
-            return Err(ApiError::bad("bad_chair", "没有这个椅位或诊室"));
-        }
+        self.ensure_schedule(project_id)?;
+        let res = self
+            .resources(project_id, true)?
+            .into_iter()
+            .find(|r| r.id == b.resource_id)
+            .ok_or_else(|| ApiError::bad("bad_resource", "没有这个椅位、诊室或设备"))?;
+        let service = match &b.service_id {
+            Some(id) => Some(
+                self.services(project_id, false)?
+                    .into_iter()
+                    .find(|s| &s.id == id)
+                    .ok_or_else(|| ApiError::bad("bad_service", "本科室没有这个服务项目"))?,
+            ),
+            None => None,
+        };
         let start = parse_local(&b.starts_at)?;
-        if !(10..=480).contains(&b.minutes) {
+        let minutes = b
+            .minutes
+            .or(service.as_ref().map(|s| s.minutes))
+            .unwrap_or(0);
+        if !(10..=480).contains(&minutes) {
             return Err(ApiError::bad("bad_minutes", "时长须为 10–480 分钟"));
         }
-        let kind = b.kind.trim();
+        let kind = b
+            .kind
+            .as_deref()
+            .map(str::trim)
+            .filter(|k| !k.is_empty())
+            .or(service.as_ref().map(|s| s.name.as_str()))
+            .unwrap_or("");
         if kind.is_empty() || kind.chars().count() > 20 {
             return Err(ApiError::bad("bad_kind", "请填写就诊项目（不超过 20 字）"));
         }
@@ -1249,28 +1231,20 @@ impl Core {
                 "该医生不在本科室服务团队",
             ));
         }
-        let end = start + Duration::minutes(b.minutes);
-        let day = fmt_day(start.date());
-        let clash = self
-            .appointments_where(
-                "a.project_id = ?1 AND a.chair = ?2 AND a.starts_at BETWEEN ?3 AND ?4 AND a.status IN ('booked','arrived','done')",
-                &[&project_id, &b.chair, &format!("{day}T00:00"), &format!("{day}T23:59")],
-            )?
-            .into_iter()
-            .any(|a| {
-                let s0 = parse_local(&a.view.starts_at).ok();
-                s0.is_some_and(|s0| s0 < end && start < s0 + Duration::minutes(a.view.minutes))
-            });
-        if clash {
-            return Err(ApiError::conflict("slot_taken", "该时段已有预约"));
-        }
-        let id = self.new_id("apt");
-        let now = self.stamp();
-        self.conn.execute(
-            "INSERT INTO clinic_appointments (id, project_id, record_id, practitioner_id, chair, starts_at, minutes, kind, status, source, note, created_by, created_at, updated_at)
-             VALUES (?1,?2,?3,?4,?5,?6,?7,?8,'booked',?9,?10,?11,?12,?12)",
-            params![id, project_id, b.record_id, b.practitioner_id, b.chair, fmt_local(start), b.minutes, kind, source, b.note.trim(), account, now],
-        )?;
+        self.check_clash(&res.id, b.practitioner_id.as_deref(), start, minutes)?;
+        let id = self.insert_appointment(&crate::schedule::NewAppt {
+            project_id,
+            record_id: &b.record_id,
+            practitioner_id: b.practitioner_id.as_deref(),
+            resource: Some(&res),
+            service_id: service.as_ref().map(|s| s.id.as_str()),
+            start,
+            minutes,
+            kind,
+            source,
+            note: b.note.trim(),
+            account,
+        })?;
         self.audit(account, "appointment.book", "appointment", &id, source)?;
         Ok(self
             .appointments_where("a.id = ?1", &[&id])?
@@ -1595,14 +1569,20 @@ impl Core {
             .iter()
             .min_by(|a, b| a.starts_at.cmp(&b.starts_at))
         {
-            let chairs: std::collections::BTreeSet<&str> =
-                view.gaps.iter().map(|g| g.chair.as_str()).collect();
+            let names: std::collections::BTreeSet<&str> =
+                view.gaps.iter().map(|g| g.resource.as_str()).collect();
+            let word = view
+                .resources
+                .first()
+                .map(|r| r.kind_label.as_str())
+                .unwrap_or("诊室");
             let free: i64 = view.gaps.iter().map(|g| g.minutes).sum();
             items.push(ReportItem {
                 tone: "action".into(),
                 text: format!(
-                    "{} 个椅位还有 {} 段空档，共 {} 小时{}，最早 {}；{} 位到期且同意回访的患者可以补位。",
-                    chairs.len(),
+                    "{} 个{}还有 {} 段空档，共 {} 小时{}，最早 {}；{} 位到期且同意回访的患者可以补位。",
+                    names.len(),
+                    word,
                     view.gaps.len(),
                     free / 60,
                     if free % 60 >= 30 { " 30 分" } else { "" },

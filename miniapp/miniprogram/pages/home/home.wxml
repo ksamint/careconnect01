@@ -1,67 +1,132 @@
-<view class="page" style="{{style}}">
-  <view wx:if="{{loading}}" class="empty">正在打开…</view>
+<view class="page b" style="{{style}}">
+  <view wx:if="{{loading}}" class="empty">
+    <image class="mascot breathe" src="{{mascot}}" />
+    <view>小暖正在打开…</view>
+  </view>
   <view wx:elif="{{error}}" class="card">
     <view>{{error}}</view>
     <button class="btn small" bindtap="load">重试</button>
   </view>
   <block wx:elif="{{model}}">
-    <view class="row sp">
-      <view>
-        <view class="sub">{{model.greeting}}</view>
-        <view class="h1">{{model.name}}</view>
+    <!-- Family: each member in their own theme colour -->
+    <scroll-view wx:if="{{model.persons.length > 1}}" scroll-x class="family" enhanced show-scrollbar="{{false}}">
+      <view wx:for="{{model.persons}}" wx:key="id" class="member {{item.active ? 'on' : ''}}" data-id="{{item.id}}" bindtap="pickPerson">
+        <view class="member-av" style="background:{{item.bg}};color:{{item.fg}}">{{item.initial}}</view>
+        <view class="member-name">{{item.name}}</view>
       </view>
-      <view class="avatar" bindtap="openProfile">我</view>
+    </scroll-view>
+
+    <!-- Hero: 小暖 and the person's own health status -->
+    <view class="hero">
+      <view class="hero-top">
+        <view class="grow">
+          <view class="sub">{{model.greeting}}，</view>
+          <view class="h1">{{model.name}}</view>
+        </view>
+        <view class="me" bindtap="openProfile">我的</view>
+      </view>
+      <view class="row hero-row">
+        <image class="mascot breathe" src="{{mascot}}" aria-label="小暖" />
+        <view class="bubble grow">
+          <view class="chip tone-{{model.level.tone}}">{{model.level.label}}</view>
+          <view class="bubble-text">{{reply || model.headline}}</view>
+        </view>
+      </view>
     </view>
 
-    <view wx:if="{{model.persons.length > 1}}" class="row wrap" style="margin:12rpx 0">
-      <view wx:for="{{model.persons}}" wx:key="id" class="chip {{item.active ? 'tone-good' : ''}}" data-id="{{item.id}}" bindtap="pickPerson">{{item.name}}</view>
-    </view>
+    <view wx:if="{{model.needsProfile}}" class="banner" bindtap="openProfile">先完善个人资料，医院或机构才能为你建档 ›</view>
 
-    <view wx:if="{{model.needsProfile}}" class="banner" bindtap="openProfile">完善个人资料后，才能接受医院或机构的建档邀请 ›</view>
-
-    <!-- 1. Self-focused health status -->
+    <!-- Mood check-in -->
     <view class="card">
       <view class="row sp">
-        <view class="h2" style="margin:0">健康状态</view>
-        <view class="chip tone-{{model.level.tone}}">{{model.level.label}}</view>
+        <view class="h3">今天感觉怎么样？</view>
+        <view class="sub small">只保存在这台手机上</view>
       </view>
-      <view style="margin:12rpx 0 8rpx">{{model.headline}}</view>
-      <view class="row wrap">
-        <view wx:for="{{model.readings}}" wx:key="code" class="chip tone-{{item.tone}}">{{item.name}} {{item.value}} · {{item.text}}</view>
+      <view class="moods">
+        <view wx:for="{{moods}}" wx:key="key" class="mood {{mood === item.key ? 'on' : ''}}" data-key="{{item.key}}" bindtap="pickMood" aria-role="button" aria-label="{{item.label}}">
+          <view class="mood-e">{{item.emoji}}</view>
+          <view class="mood-l">{{item.label}}</view>
+        </view>
       </view>
-      <button class="btn small" style="margin-top:20rpx" bindtap="logVital">记一笔</button>
+      <view wx:if="{{reach}}" class="row reach">
+        <button class="btn grow" bindtap="contactTeam">联系医护</button>
+        <button wx:if="{{eproPath}}" class="btn ghost grow" bindtap="openEpro">记一下症状</button>
+      </view>
+      <view wx:if="{{mood === 'bad'}}" class="sub small" style="margin-top:12rpx">情况紧急请立即拨打 120 或前往最近的急诊。</view>
     </view>
 
-    <!-- 2. Care: each project the person is recorded in, with its service doctors -->
+    <!-- Health status -->
+    <view class="card">
+      <view class="row sp">
+        <view class="h3">健康状态</view>
+        <view class="link" bindtap="logVital">记一笔 ＋</view>
+      </view>
+      <view wx:if="{{!model.readings.length}}" class="sub">还没有记录。量一次血压、体重或睡眠，小暖帮你记着。</view>
+      <view class="readings">
+        <view wx:for="{{model.readings}}" wx:key="code" class="reading tone-{{item.tone}}">
+          <view class="reading-n">{{item.name}}</view>
+          <view class="reading-v">{{item.value}}</view>
+          <view class="reading-t">{{item.text}}</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- Today -->
+    <view wx:if="{{model.todo.length}}" class="h2">接下来</view>
+    <view wx:for="{{model.todo}}" wx:key="key" class="todo tone-{{item.tone}}" data-path="{{item.path}}" bindtap="openPath">
+      <view class="todo-i">{{item.icon}}</view>
+      <view class="grow">
+        <view class="todo-t">{{item.title}}</view>
+        <view class="sub small">{{item.sub}}</view>
+      </view>
+      <view class="sub">›</view>
+    </view>
+
+    <!-- Care teams -->
     <view class="h2">我的医护团队 <text class="more" bindtap="scanInvite">扫码加入 ›</text></view>
     <view wx:if="{{!model.care.length && !model.pending.length}}" class="card empty">
-      还没有建档。请扫描医院或机构的二维码，或打开医护分享给你的邀请卡。
+      <image class="mascot small" src="{{mascotCalm}}" />
+      <view>还没有建档。扫描科室的二维码，或打开医护分享给你的邀请卡，就能加入。</view>
     </view>
-    <view wx:for="{{model.care}}" wx:key="recordId" class="card" data-id="{{item.recordId}}" bindtap="openCare">
-      <view class="row sp">
+    <view wx:for="{{model.care}}" wx:key="recordId" class="card care">
+      <view class="row sp" data-id="{{item.recordId}}" bindtap="openCare">
+        <view class="care-icon">{{item.icon}}</view>
         <view class="grow">
-          <view style="font-weight:700">{{item.icon}} {{item.title}}</view>
-          <view class="sub">{{item.place}}</view>
+          <view class="care-t">{{item.title}}</view>
+          <view class="sub small">{{item.place}}</view>
         </view>
         <view class="chip">{{item.careLineLabel}}</view>
       </view>
-      <view wx:for="{{item.doctors}}" wx:for-item="d" wx:key="id" class="doc">
-        <view class="avatar">{{d.name[0]}}</view>
-        <view class="grow">
-          <view>{{d.name}} <text class="sub">{{d.title}} · {{d.role}}</text></view>
-          <view class="sub">{{d.specialty}}</view>
+      <view class="team" data-id="{{item.recordId}}" bindtap="openCare">
+        <view class="stack">
+          <view wx:for="{{item.doctors}}" wx:for-item="d" wx:key="id" wx:if="{{index < 4}}" class="avatar s {{d.primary ? 'primary' : ''}}">{{d.name[0]}}</view>
         </view>
-        <view wx:if="{{d.primary}}" class="chip tone-good">责任医生</view>
+        <view class="sub small grow">
+          <block wx:for="{{item.doctors}}" wx:for-item="d" wx:key="id"><text wx:if="{{d.primary}}">责任医生 {{d.name}} · </text></block>{{item.doctors.length}} 位医护
+        </view>
       </view>
-      <view class="sub" style="margin-top:8rpx">档案号 {{item.recordNo}}</view>
-      <view wx:if="{{item.action}}" class="banner tone-{{item.action.tone}}" style="margin-top:12rpx" data-path="{{item.action.path}}" data-open="{{item.action.open}}" catchtap="openAction">{{item.action.label}}{{item.action.open ? ' ›' : ''}}</view>
+      <view wx:if="{{item.next}}" class="next">📅 {{item.next.away}} {{item.next.when}} · {{item.next.kind}}{{item.next.who ? ' · ' + item.next.who : ''}}</view>
+      <view wx:if="{{item.action}}" class="banner tone-{{item.action.tone}}" data-path="{{item.action.path}}" data-open="{{item.action.open}}" catchtap="openAction">{{item.action.label}}{{item.action.open ? ' ›' : ''}}</view>
+      <view class="row actions">
+        <button class="btn small" data-path="{{item.bookPath}}" bindtap="openPath">预约</button>
+        <button class="btn small ghost" data-id="{{item.recordId}}" bindtap="openCare">档案与团队</button>
+      </view>
     </view>
 
     <view wx:for="{{model.pending}}" wx:key="id" class="card">
-      <view style="font-weight:700">{{item.title}}</view>
-      <view class="sub">{{item.place}} · {{item.since}} 提交 · 等待机构确认建档</view>
+      <view class="care-t">{{item.title}}</view>
+      <view class="sub small">{{item.place}} · {{item.since}} 提交 · 等待科室确认建档</view>
     </view>
 
-    <button wx:if="{{model.isStaff}}" class="btn ghost" style="margin-top:24rpx" bindtap="openStaff">医护工作台：邀请与审核</button>
+    <view class="card privacy" bindtap="openPrivacy">
+      <image class="mascot tiny" src="{{mascotShield}}" />
+      <view class="grow">
+        <view class="care-t">隐私与授权</view>
+        <view class="sub small">谁能看到你的健康信息，由你决定</view>
+      </view>
+      <view class="sub">›</view>
+    </view>
+
+    <button wx:if="{{model.isStaff}}" class="btn ghost" style="margin-top:12rpx" bindtap="openStaff">医护工作台：邀请与审核</button>
   </block>
 </view>

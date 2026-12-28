@@ -224,3 +224,27 @@ html.ws-mode {
   .ws-funnel li { grid-template-columns: 6em 1fr 5em; }
   .ws-funnel li > span:last-child { display: none; }
 }
+
+/* ---- design B touches, scheduling and booking ---- */
+.mascot { width: 88px; height: 88px; flex: none; }
+.next-visit { background: #FFF3D1; color: #7A5300; border-radius: 12px; padding: .45em .8em; font-weight: 600; }
+.cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin: .6em 0; }
+.cal-h { text-align: center; font-size: .8em; color: var(--sub); }
+.cal-day { display: flex; flex-direction: column; gap: 2px; min-height: 64px; padding: 4px 6px; border-radius: 6px; background: var(--card); border: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+.cal-day:hover { border-color: var(--accent); }
+.cal-day.blank { background: transparent; border: 0; }
+.cal-day.closed { background: repeating-linear-gradient(135deg, var(--soft) 0 6px, transparent 6px 12px); }
+.cal-day.today { box-shadow: inset 0 0 0 2px var(--accent); }
+.cal-n { font-weight: 700; }
+.cal-s { font-size: .72em; color: var(--sub); }
+.cal-bar { height: 5px; border-radius: 3px; background: var(--soft); overflow: hidden; }
+.cal-bar span { display: block; height: 100%; width: var(--load); background: var(--accent); }
+.hours { display: grid; gap: 6px; margin: .4em 0 .8em; }
+.hours-row { display: grid; grid-template-columns: 3em 1fr; align-items: center; gap: 8px; }
+.hours-row input { font: inherit; padding: .35em .5em; border: 1px solid var(--line); border-radius: 4px; background: var(--card); color: var(--ink); }
+.chip.big { padding: .45em 1em; }
+.book .slot-day { padding: .8em 1em; }
+.slot-part { display: grid; grid-template-columns: 3em 1fr; align-items: start; gap: 6px; margin-top: .5em; }
+.chip.slot { font-variant-numeric: tabular-nums; }
+td.actions { text-align: right; white-space: nowrap; }
+td.actions .chip + .chip { margin-left: 6px; }

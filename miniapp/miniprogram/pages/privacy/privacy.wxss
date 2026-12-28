@@ -1,0 +1,16 @@
+.hero-p { background: var(--ok-soft); border-radius: calc(var(--r) * 1.2); padding: 28rpx; margin-bottom: 20rpx; }
+.c { text-align: center; }
+.h3 { font-size: calc(var(--fs) * 1.05); font-weight: 800; }
+.small { font-size: calc(var(--fs) * 0.8); }
+.pr { align-items: flex-start; padding: 12rpx 0; }
+.pr-i { font-size: calc(var(--fs) * 1.2); width: 52rpx; }
+.pr-t { font-weight: 700; }
+.unit-i { width: 72rpx; height: 72rpx; border-radius: 22rpx; background: var(--body-soft); display: flex; align-items: center; justify-content: center; font-size: calc(var(--fs) * 1.2); flex: none; }
+.sees { display: flex; gap: 14rpx; margin: 20rpx 0 8rpx; }
+.see { flex: 1; border-radius: 22rpx; padding: 16rpx 18rpx; line-height: 1.5; }
+.see.ok { background: var(--ok-soft); color: #1f4f3e; }
+.see.no { background: var(--soft); color: var(--ink); }
+.see-h { font-weight: 800; margin-bottom: 4rpx; }
+.toggle-row { padding: 18rpx 0; border-top: 2rpx solid var(--line); }
+.team { margin-top: 8rpx; }
+.foot { margin: 24rpx 4rpx; line-height: 1.6; }

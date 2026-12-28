@@ -35,7 +35,7 @@ Page({
   data: {
     loading: true,
     error: "",
-    style: themeStyle("companion"),
+    style: themeStyle("peach"),
     record: "",
     head: null as null | { name: string; code: string; recordNo: string; demo: boolean; status: string; consent: string; completeness: string },
     cycles: [] as { no: number; date: string; rdi: string; visits: { key: string; label: string; status: string; tone: string; when: string; sub: string; alert: string; alertTone: string; subId: string; canEnter: boolean; canVerify: boolean; contacts: number }[] }[],

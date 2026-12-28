@@ -25,5 +25,6 @@ pub mod epro;
 pub mod error;
 pub mod http;
 pub mod model;
+pub mod schedule;
 pub mod seed;
 pub mod webauth;
