@@ -3,7 +3,7 @@
 use rusqlite::Connection;
 use std::path::Path;
 
-pub const SCHEMA_VERSION: i64 = 4;
+pub const SCHEMA_VERSION: i64 = 5;
 
 const SCHEMA: &str = r#"
 PRAGMA journal_mode = WAL;
@@ -352,6 +352,8 @@ fn migrate(conn: &Connection) -> rusqlite::Result<()> {
     conn.execute_batch(EPRO_SCHEMA)?;
     conn.execute_batch(WEB_AUTH_SCHEMA)?;
     conn.execute_batch(crate::clinic::SCHEMA)?;
+    conn.execute_batch(crate::schedule::SCHEMA)?;
+    crate::schedule::migrate(conn)?;
     conn.execute(
         "INSERT INTO meta(key, value) VALUES ('schema_version', ?1)
          ON CONFLICT(key) DO UPDATE SET value = excluded.value",

@@ -13,7 +13,17 @@ use time::format_description::well_known::Rfc3339;
 use time::{Date, Duration, OffsetDateTime};
 
 pub const SESSION_DAYS: i64 = 30;
-pub const THEMES: [&str; 4] = ["companion", "atelier", "bloom", "almanac"];
+/// Portal persona themes, then the mini-program's warm companion themes (design B).
+pub const THEMES: [&str; 8] = [
+    "companion",
+    "atelier",
+    "bloom",
+    "almanac",
+    "peach",
+    "sky",
+    "honey",
+    "dawn",
+];
 
 pub enum Clock {
     System,
@@ -218,10 +228,11 @@ impl Core {
             sex: r.get(3)?,
             birth_date: r.get(4)?,
             phone: r.get(5)?,
+            theme: r.get(6)?,
         })
     }
 
-    const PERSON_COLS: &'static str = "id, relation, name, sex, birth_date, phone";
+    const PERSON_COLS: &'static str = "id, relation, name, sex, birth_date, phone, theme";
 
     pub fn persons(&self, account: &str) -> ApiResult<Vec<PersonView>> {
         let mut st = self.conn.prepare(&format!(
@@ -273,6 +284,7 @@ impl Core {
             sex: p.sex.clone(),
             birth_date: p.birth_date.clone(),
             phone_masked: mask_phone(&p.phone),
+            theme: p.theme.clone(),
         }
     }
 
@@ -418,6 +430,24 @@ impl Core {
             params![account, theme],
         )?;
         self.account_view(account)
+    }
+
+    /// A family member's own theme (empty: follow the account's theme).
+    pub fn set_person_theme(
+        &self,
+        account: &str,
+        person_id: &str,
+        theme: &str,
+    ) -> ApiResult<PersonView> {
+        if !theme.is_empty() && !THEMES.contains(&theme) {
+            return Err(ApiError::bad("bad_theme", "未知主题"));
+        }
+        let person = self.own_person(account, Some(person_id))?;
+        self.conn.execute(
+            "UPDATE persons SET theme = ?2 WHERE id = ?1",
+            params![person.id, theme],
+        )?;
+        self.own_person(account, Some(person_id))
     }
 
     // ---- orgs, projects, care teams ---------------------------------------
@@ -1357,6 +1387,7 @@ impl Core {
                     None
                 };
                 Ok(CareEntry {
+                    next_appointment: self.next_appointment(&record.id)?,
                     action,
                     project,
                     care_team,
@@ -1382,7 +1413,11 @@ impl Core {
         Ok(HomeView {
             profile_complete: Self::missing_fields(&person).is_empty(),
             status: self.health_status(&person.id)?,
-            theme: self.account_view(account)?.theme,
+            theme: if person.theme.is_empty() {
+                self.account_view(account)?.theme
+            } else {
+                person.theme.clone()
+            },
             persons: persons.iter().map(Self::brief).collect(),
             person,
             care,

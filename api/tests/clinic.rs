@@ -112,7 +112,10 @@ async fn department_workspace() {
     assert_eq!(day["counts"]["booked"], 3);
     let first_gap = &day["gaps"][0];
     assert_eq!(
-        (first_gap["chair"].as_str(), first_gap["starts_at"].as_str()),
+        (
+            first_gap["resource"].as_str(),
+            first_gap["starts_at"].as_str()
+        ),
         (Some("椅位 1"), Some("2026-12-02T10:00"))
     );
     let sugg = day["suggestions"].as_array().unwrap();
@@ -127,7 +130,7 @@ async fn department_workspace() {
             &format!("/clinic/projects/{P}/appointments"),
             Some(&lin),
             Some(json!({
-                "record_id": s0["record_id"], "chair": s0["chair"], "starts_at": s0["starts_at"],
+                "record_id": s0["record_id"], "resource_id": s0["resource_id"], "starts_at": s0["starts_at"],
                 "minutes": s0["minutes"], "kind": s0["kind"], "practitioner_id": "pr_wu", "source": "ai_gap"
             })),
         )
@@ -141,7 +144,7 @@ async fn department_workspace() {
         "POST",
         &format!("/clinic/projects/{P}/appointments"),
         Some(&lin),
-        Some(json!({ "record_id": "rec_demo_p05", "chair": s0["chair"], "starts_at": s0["starts_at"], "minutes": 30, "kind": "咨询" })),
+        Some(json!({ "record_id": "rec_demo_p05", "resource_id": s0["resource_id"], "starts_at": s0["starts_at"], "minutes": 30, "kind": "咨询" })),
         409,
         "slot_taken",
     )
@@ -151,7 +154,7 @@ async fn department_workspace() {
         "POST",
         &format!("/clinic/projects/{P}/appointments"),
         Some(&lin),
-        Some(json!({ "record_id": "rec_nope", "chair": "椅位 4", "starts_at": "2026-12-02T16:00", "minutes": 30, "kind": "咨询" })),
+        Some(json!({ "record_id": "rec_nope", "resource_id": day["resources"][3]["id"], "starts_at": "2026-12-02T16:00", "minutes": 30, "kind": "咨询" })),
         404,
         "not_found",
     )
@@ -161,9 +164,9 @@ async fn department_workspace() {
         "POST",
         &format!("/clinic/projects/{P}/appointments"),
         Some(&lin),
-        Some(json!({ "record_id": "rec_demo_p05", "chair": "椅位 9", "starts_at": "2026-12-02T16:00", "minutes": 30, "kind": "咨询" })),
+        Some(json!({ "record_id": "rec_demo_p05", "resource_id": "res_nope", "starts_at": "2026-12-02T16:00", "minutes": 30, "kind": "咨询" })),
         400,
-        "bad_chair",
+        "bad_resource",
     )
     .await;
     let id = booked["id"].as_str().unwrap().to_string();
@@ -591,35 +594,17 @@ async fn department_workspace() {
     )
     .await;
 
-    // ---- chairs ----
-    c.err(
-        "doctor cannot change chairs",
-        "PUT",
-        &format!("/clinic/projects/{P}/settings"),
-        Some(&lin),
-        Some(json!({ "chairs": ["椅位 1"] })),
-        403,
-        "forbidden",
-    )
-    .await;
-    c.ok(
-        "admin adds a chair",
-        "PUT",
-        &format!("/clinic/projects/{P}/settings"),
-        Some(&admin),
-        Some(json!({ "chairs": ["椅位 1", "椅位 2", "椅位 3", "椅位 4", "椅位 5"] })),
-    )
-    .await;
-    let tomorrow = c
-        .ok(
-            "tomorrow with five chairs",
-            "GET",
-            &format!("/clinic/projects/{P}/day?day=2026-12-03"),
-            Some(&admin),
-            None,
-        )
-        .await;
-    assert_eq!(tomorrow["chairs"].as_array().unwrap().len(), 5);
+    // ---- appointments made before v5 are linked to their chair and service ----
+    assert!(day["appointments"].as_array().unwrap().iter().all(|a| {
+        a["resource_id"]
+            .as_str()
+            .is_some_and(|r| r.starts_with("res_"))
+    }));
+    assert_eq!(day["resources"].as_array().unwrap().len(), 4);
+    assert_eq!(
+        day["hours"],
+        json!([["09:00", "12:00"], ["14:00", "17:00"]])
+    );
 
     golden(
         &c,

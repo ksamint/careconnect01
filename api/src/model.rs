@@ -20,6 +20,8 @@ pub struct PersonView {
     pub sex: String,
     pub birth_date: String,
     pub phone: String,
+    /// This person's own theme; empty means the account's theme.
+    pub theme: String,
 }
 
 /// What staff see of a person: no full phone number.
@@ -31,6 +33,7 @@ pub struct PersonBrief {
     pub sex: String,
     pub birth_date: String,
     pub phone_masked: String,
+    pub theme: String,
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -204,6 +207,8 @@ pub struct CareEntry {
     pub record: RecordView,
     /// What to do next in this project, e.g. the symptom check due today (oncology ePRO).
     pub action: Option<crate::epro::CareAction>,
+    /// The next booked visit in this project, if any.
+    pub next_appointment: Option<crate::schedule::MyAppt>,
     pub project: ProjectView,
     pub care_team: Vec<PractitionerView>,
 }
@@ -212,6 +217,7 @@ pub struct CareEntry {
 pub struct HomeView {
     pub person: PersonView,
     pub persons: Vec<PersonBrief>,
+    /// The theme to show: the person's own, else the account's.
     pub theme: String,
     pub profile_complete: bool,
     pub status: HealthStatus,

@@ -325,7 +325,8 @@
                 "name": "许宁",
                 "phone": "",
                 "relation": "self",
-                "sex": ""
+                "sex": "",
+                "theme": ""
               }
             ],
             "profile_complete": false,
@@ -345,7 +346,8 @@
               "name": "许宁",
               "phone": "",
               "relation": "self",
-              "sex": ""
+              "sex": "",
+              "theme": ""
             }
           },
           "token": "000000000002f1e7b9b1000000000002f1e7b9b2"
@@ -381,7 +383,8 @@
                 "name": "常营院区管理员",
                 "phone": "",
                 "relation": "self",
-                "sex": ""
+                "sex": "",
+                "theme": ""
               }
             ],
             "profile_complete": false,
@@ -401,7 +404,8 @@
               "name": "常营院区管理员",
               "phone": "",
               "relation": "self",
-              "sex": ""
+              "sex": "",
+              "theme": ""
             }
           },
           "token": "000000000002f1e7b9b3000000000002f1e7b9b4"
@@ -437,7 +441,8 @@
                 "name": "C-194 研究统计员",
                 "phone": "",
                 "relation": "self",
-                "sex": ""
+                "sex": "",
+                "theme": ""
               }
             ],
             "profile_complete": false,
@@ -457,7 +462,8 @@
               "name": "C-194 研究统计员",
               "phone": "",
               "relation": "self",
-              "sex": ""
+              "sex": "",
+              "theme": ""
             }
           },
           "token": "000000000002f1e7b9b5000000000002f1e7b9b6"
@@ -642,7 +648,8 @@
                 "name": "",
                 "phone": "",
                 "relation": "self",
-                "sex": ""
+                "sex": "",
+                "theme": ""
               }
             ],
             "profile_complete": false,
@@ -653,7 +660,8 @@
               "name": "",
               "phone": "",
               "relation": "self",
-              "sex": ""
+              "sex": "",
+              "theme": ""
             }
           },
           "token": "000000000002f1e7b9bb000000000002f1e7b9bc"
@@ -686,7 +694,8 @@
               "name": "陈梅",
               "phone": "13900001111",
               "relation": "self",
-              "sex": "female"
+              "sex": "female",
+              "theme": ""
             }
           ],
           "profile_complete": true,
@@ -697,7 +706,8 @@
             "name": "陈梅",
             "phone": "13900001111",
             "relation": "self",
-            "sex": "female"
+            "sex": "female",
+            "theme": ""
           }
         }
       },
@@ -770,7 +780,8 @@
             "name": "陈梅",
             "phone_masked": "139****1111",
             "relation": "self",
-            "sex": "female"
+            "sex": "female",
+            "theme": ""
           },
           "project": {
             "care_line": "oncology_epro",
@@ -820,7 +831,8 @@
             "name": "陈梅",
             "phone_masked": "139****1111",
             "relation": "self",
-            "sex": "female"
+            "sex": "female",
+            "theme": ""
           },
           "project": {
             "care_line": "oncology_epro",
@@ -887,6 +899,7 @@
                   "title": "主任医师"
                 }
               ],
+              "next_appointment": null,
               "project": {
                 "care_line": "oncology_epro",
                 "department": {
@@ -924,7 +937,8 @@
             "name": "陈梅",
             "phone": "13900001111",
             "relation": "self",
-            "sex": "female"
+            "sex": "female",
+            "theme": ""
           },
           "persons": [
             {
@@ -933,7 +947,8 @@
               "name": "陈梅",
               "phone_masked": "139****1111",
               "relation": "self",
-              "sex": "female"
+              "sex": "female",
+              "theme": ""
             }
           ],
           "profile_complete": true,
@@ -1192,6 +1207,7 @@
                   "title": "主任医师"
                 }
               ],
+              "next_appointment": null,
               "project": {
                 "care_line": "oncology_epro",
                 "department": {
@@ -1229,7 +1245,8 @@
             "name": "陈梅",
             "phone": "13900001111",
             "relation": "self",
-            "sex": "female"
+            "sex": "female",
+            "theme": ""
           },
           "persons": [
             {
@@ -1238,7 +1255,8 @@
               "name": "陈梅",
               "phone_masked": "139****1111",
               "relation": "self",
-              "sex": "female"
+              "sex": "female",
+              "theme": ""
             }
           ],
           "profile_complete": true,
@@ -1345,7 +1363,7 @@
             }
           },
           "key": "rec_0014:1:T1",
-          "updated_at": "2026-12-01T09:01:10Z"
+          "updated_at": "2026-12-01T09:01:12Z"
         }
       },
       "status": 200
@@ -1364,7 +1382,7 @@
             }
           },
           "key": "rec_0014:1:T1",
-          "updated_at": "2026-12-01T09:01:10Z"
+          "updated_at": "2026-12-01T09:01:12Z"
         }
       },
       "status": 200
@@ -1751,7 +1769,7 @@
       "response": {
         "data": {
           "channel": "card",
-          "expires_at": "2026-12-08T09:01:31Z",
+          "expires_at": "2026-12-08T09:01:33Z",
           "id": "inv_0018",
           "max_uses": 1,
           "share": {
@@ -1774,7 +1792,7 @@
       "path": "/auth/dev",
       "response": {
         "data": {
-          "expires_at": "2026-12-31T09:01:35Z",
+          "expires_at": "2026-12-31T09:01:37Z",
           "me": {
             "account": {
               "display_name": "",
@@ -1794,7 +1812,8 @@
                 "name": "",
                 "phone": "",
                 "relation": "self",
-                "sex": ""
+                "sex": "",
+                "theme": ""
               }
             ],
             "profile_complete": false,
@@ -1805,7 +1824,8 @@
               "name": "",
               "phone": "",
               "relation": "self",
-              "sex": ""
+              "sex": "",
+              "theme": ""
             }
           },
           "token": "000000000002f1e7b9c5000000000002f1e7b9c6"
@@ -1838,7 +1858,8 @@
               "name": "王芳",
               "phone": "13900002222",
               "relation": "self",
-              "sex": "female"
+              "sex": "female",
+              "theme": ""
             }
           ],
           "profile_complete": true,
@@ -1849,7 +1870,8 @@
             "name": "王芳",
             "phone": "13900002222",
             "relation": "self",
-            "sex": "female"
+            "sex": "female",
+            "theme": ""
           }
         }
       },
@@ -1869,7 +1891,7 @@
       "response": {
         "data": {
           "channel": "card",
-          "created_at": "2026-12-01T09:01:41Z",
+          "created_at": "2026-12-01T09:01:43Z",
           "decided_at": null,
           "id": "req_0023",
           "intake": {
@@ -1885,7 +1907,8 @@
             "name": "王芳",
             "phone_masked": "139****2222",
             "relation": "self",
-            "sex": "female"
+            "sex": "female",
+            "theme": ""
           },
           "project": {
             "care_line": "oncology_epro",
@@ -1919,8 +1942,8 @@
       "response": {
         "data": {
           "channel": "card",
-          "created_at": "2026-12-01T09:01:41Z",
-          "decided_at": "2026-12-01T09:01:44Z",
+          "created_at": "2026-12-01T09:01:43Z",
+          "decided_at": "2026-12-01T09:01:46Z",
           "id": "req_0023",
           "intake": {
             "consent": "true",
@@ -1935,7 +1958,8 @@
             "name": "王芳",
             "phone_masked": "139****2222",
             "relation": "self",
-            "sex": "female"
+            "sex": "female",
+            "theme": ""
           },
           "project": {
             "care_line": "oncology_epro",
@@ -1956,7 +1980,7 @@
             "template_name": "肿瘤随访 ePRO"
           },
           "record": {
-            "created_at": "2026-12-01T09:01:44Z",
+            "created_at": "2026-12-01T09:01:46Z",
             "id": "rec_0024",
             "person_id": "per_0020",
             "primary_practitioner_id": "pr_xu",
@@ -2650,7 +2674,7 @@
       "path": "/epro/submissions/sub_0015/actions",
       "response": {
         "data": {
-          "at": "2026-12-01T09:02:29Z",
+          "at": "2026-12-01T09:02:31Z",
           "by": "许宁",
           "follow_up": true,
           "id": "act_0028",
@@ -2672,7 +2696,7 @@
       "path": "/epro/records/rec_0014/contacts",
       "response": {
         "data": {
-          "at": "2026-12-01T09:02:32Z",
+          "at": "2026-12-01T09:02:34Z",
           "by": "许宁",
           "channel": "push_am",
           "cycle_no": 1,
@@ -2728,7 +2752,7 @@
       "path": "/epro/records/rec_0014/missed",
       "response": {
         "data": {
-          "at": "2026-12-01T09:02:37Z",
+          "at": "2026-12-01T09:02:39Z",
           "by": "许宁",
           "cycle_no": 1,
           "id": "mis_0030",
@@ -2801,7 +2825,7 @@
           "consent_version": "",
           "contacts": [
             {
-              "at": "2026-12-01T09:02:32Z",
+              "at": "2026-12-01T09:02:34Z",
               "by": "许宁",
               "channel": "push_am",
               "cycle_no": 1,
@@ -2976,7 +3000,7 @@
           },
           "missed": [
             {
-              "at": "2026-12-01T09:02:37Z",
+              "at": "2026-12-01T09:02:39Z",
               "by": "许宁",
               "cycle_no": 1,
               "id": "mis_0030",
@@ -2996,7 +3020,7 @@
               "day_offset": 0,
               "display_mean": 2.2,
               "duration_sec": null,
-              "entered_at": "2026-12-01T09:01:28Z",
+              "entered_at": "2026-12-01T09:01:30Z",
               "entered_by": "许宁",
               "filler": "self",
               "id": "sub_0016",
@@ -3050,7 +3074,7 @@
               "revised": true,
               "revisions": [
                 {
-                  "edited_at": "2026-12-01T09:02:25Z",
+                  "edited_at": "2026-12-01T09:02:27Z",
                   "edited_by": "许宁",
                   "id": "rev_0027",
                   "reason": "抄录错误",
@@ -3085,7 +3109,7 @@
             {
               "actions": [
                 {
-                  "at": "2026-12-01T09:02:29Z",
+                  "at": "2026-12-01T09:02:31Z",
                   "by": "许宁",
                   "follow_up": true,
                   "id": "act_0028",
@@ -3101,7 +3125,7 @@
               "day_offset": 3,
               "display_mean": 0.8,
               "duration_sec": 212,
-              "entered_at": "2026-12-01T09:01:19Z",
+              "entered_at": "2026-12-01T09:01:21Z",
               "entered_by": "陈梅",
               "filler": "self",
               "id": "sub_0015",
@@ -3155,7 +3179,7 @@
               "revised": true,
               "revisions": [
                 {
-                  "edited_at": "2026-12-01T09:02:15Z",
+                  "edited_at": "2026-12-01T09:02:17Z",
                   "edited_by": "许宁",
                   "id": "rev_0026",
                   "reason": "患者电话确认疼痛为 6 分",
@@ -3223,7 +3247,7 @@
           "consent_version": "",
           "contacts": [
             {
-              "at": "2026-12-01T09:02:32Z",
+              "at": "2026-12-01T09:02:34Z",
               "by": "许宁",
               "channel": "push_am",
               "cycle_no": 1,
@@ -3398,7 +3422,7 @@
           },
           "missed": [
             {
-              "at": "2026-12-01T09:02:37Z",
+              "at": "2026-12-01T09:02:39Z",
               "by": "许宁",
               "cycle_no": 1,
               "id": "mis_0030",
@@ -3418,7 +3442,7 @@
               "day_offset": 0,
               "display_mean": 2.2,
               "duration_sec": null,
-              "entered_at": "2026-12-01T09:01:28Z",
+              "entered_at": "2026-12-01T09:01:30Z",
               "entered_by": "许宁",
               "filler": "self",
               "id": "sub_0016",
@@ -3472,7 +3496,7 @@
               "revised": true,
               "revisions": [
                 {
-                  "edited_at": "2026-12-01T09:02:25Z",
+                  "edited_at": "2026-12-01T09:02:27Z",
                   "edited_by": "许宁",
                   "id": "rev_0027",
                   "reason": "抄录错误",
@@ -3507,7 +3531,7 @@
             {
               "actions": [
                 {
-                  "at": "2026-12-01T09:02:29Z",
+                  "at": "2026-12-01T09:02:31Z",
                   "by": "许宁",
                   "follow_up": true,
                   "id": "act_0028",
@@ -3523,7 +3547,7 @@
               "day_offset": 3,
               "display_mean": 0.8,
               "duration_sec": 212,
-              "entered_at": "2026-12-01T09:01:19Z",
+              "entered_at": "2026-12-01T09:01:21Z",
               "entered_by": "陈梅",
               "filler": "self",
               "id": "sub_0015",
@@ -3577,7 +3601,7 @@
               "revised": true,
               "revisions": [
                 {
-                  "edited_at": "2026-12-01T09:02:15Z",
+                  "edited_at": "2026-12-01T09:02:17Z",
                   "edited_by": "许宁",
                   "id": "rev_0026",
                   "reason": "患者电话确认疼痛为 6 分",
@@ -3627,7 +3651,7 @@
       "path": "/epro/submissions/sub_0016/actions",
       "response": {
         "data": {
-          "at": "2026-12-01T09:02:46Z",
+          "at": "2026-12-01T09:02:48Z",
           "by": "许宁",
           "follow_up": false,
           "id": "act_0031",
@@ -3722,6 +3746,7 @@
                   "title": "主任医师"
                 }
               ],
+              "next_appointment": null,
               "project": {
                 "care_line": "oncology_epro",
                 "department": {
@@ -3759,7 +3784,8 @@
             "name": "陈梅",
             "phone": "13900001111",
             "relation": "self",
-            "sex": "female"
+            "sex": "female",
+            "theme": ""
           },
           "persons": [
             {
@@ -3768,7 +3794,8 @@
               "name": "陈梅",
               "phone_masked": "139****1111",
               "relation": "self",
-              "sex": "female"
+              "sex": "female",
+              "theme": ""
             }
           ],
           "profile_complete": true,
@@ -3898,7 +3925,7 @@
           "hidden": [
             {
               "code": "DEMO-001",
-              "hidden_at": "2026-12-01T09:02:55Z",
+              "hidden_at": "2026-12-01T09:02:58Z",
               "hidden_reason": "重复建档，待核实",
               "record_id": "rec_0014"
             }
@@ -3976,7 +4003,7 @@
             "revised",
             "verified"
           ],
-          "generated_at": "2026-12-01T09:03:05Z",
+          "generated_at": "2026-12-01T09:03:08Z",
           "project_id": "prj_cyy_epro",
           "rows": [],
           "study_code": "C-194"
@@ -4133,7 +4160,7 @@
             "alert_rule_version": "alert-rule-v1 (any symptom ≥7 high; ≥4 medium)",
             "checklist": {
               "license": {
-                "at": "2026-12-01T09:03:19Z",
+                "at": "2026-12-01T09:03:22Z",
                 "by": "acc_admin_cyy"
               }
             },
@@ -4193,11 +4220,11 @@
             "alert_rule_version": "alert-rule-v1 (any symptom ≥7 high; ≥4 medium)",
             "checklist": {
               "itemText": {
-                "at": "2026-12-01T09:03:23Z",
+                "at": "2026-12-01T09:03:26Z",
                 "by": "acc_admin_cyy"
               },
               "license": {
-                "at": "2026-12-01T09:03:19Z",
+                "at": "2026-12-01T09:03:22Z",
                 "by": "acc_admin_cyy"
               }
             },
@@ -4256,15 +4283,15 @@
             "alert_rule_version": "alert-rule-v1 (any symptom ≥7 high; ≥4 medium)",
             "checklist": {
               "ethics": {
-                "at": "2026-12-01T09:03:27Z",
+                "at": "2026-12-01T09:03:30Z",
                 "by": "acc_admin_cyy"
               },
               "itemText": {
-                "at": "2026-12-01T09:03:23Z",
+                "at": "2026-12-01T09:03:26Z",
                 "by": "acc_admin_cyy"
               },
               "license": {
-                "at": "2026-12-01T09:03:19Z",
+                "at": "2026-12-01T09:03:22Z",
                 "by": "acc_admin_cyy"
               }
             },
@@ -4322,19 +4349,19 @@
             "alert_rule_version": "alert-rule-v1 (any symptom ≥7 high; ≥4 medium)",
             "checklist": {
               "ethics": {
-                "at": "2026-12-01T09:03:27Z",
+                "at": "2026-12-01T09:03:30Z",
                 "by": "acc_admin_cyy"
               },
               "itemText": {
-                "at": "2026-12-01T09:03:23Z",
+                "at": "2026-12-01T09:03:26Z",
                 "by": "acc_admin_cyy"
               },
               "license": {
-                "at": "2026-12-01T09:03:19Z",
+                "at": "2026-12-01T09:03:22Z",
                 "by": "acc_admin_cyy"
               },
               "protocolV11": {
-                "at": "2026-12-01T09:03:31Z",
+                "at": "2026-12-01T09:03:34Z",
                 "by": "acc_admin_cyy"
               }
             },
@@ -4391,23 +4418,23 @@
             "alert_rule_version": "alert-rule-v1 (any symptom ≥7 high; ≥4 medium)",
             "checklist": {
               "consentForm": {
-                "at": "2026-12-01T09:03:35Z",
+                "at": "2026-12-01T09:03:38Z",
                 "by": "acc_admin_cyy"
               },
               "ethics": {
-                "at": "2026-12-01T09:03:27Z",
+                "at": "2026-12-01T09:03:30Z",
                 "by": "acc_admin_cyy"
               },
               "itemText": {
-                "at": "2026-12-01T09:03:23Z",
+                "at": "2026-12-01T09:03:26Z",
                 "by": "acc_admin_cyy"
               },
               "license": {
-                "at": "2026-12-01T09:03:19Z",
+                "at": "2026-12-01T09:03:22Z",
                 "by": "acc_admin_cyy"
               },
               "protocolV11": {
-                "at": "2026-12-01T09:03:31Z",
+                "at": "2026-12-01T09:03:34Z",
                 "by": "acc_admin_cyy"
               }
             },
@@ -4463,27 +4490,27 @@
             "alert_rule_version": "alert-rule-v1 (any symptom ≥7 high; ≥4 medium)",
             "checklist": {
               "alertSop": {
-                "at": "2026-12-01T09:03:39Z",
+                "at": "2026-12-01T09:03:42Z",
                 "by": "acc_admin_cyy"
               },
               "consentForm": {
-                "at": "2026-12-01T09:03:35Z",
+                "at": "2026-12-01T09:03:38Z",
                 "by": "acc_admin_cyy"
               },
               "ethics": {
-                "at": "2026-12-01T09:03:27Z",
+                "at": "2026-12-01T09:03:30Z",
                 "by": "acc_admin_cyy"
               },
               "itemText": {
-                "at": "2026-12-01T09:03:23Z",
+                "at": "2026-12-01T09:03:26Z",
                 "by": "acc_admin_cyy"
               },
               "license": {
-                "at": "2026-12-01T09:03:19Z",
+                "at": "2026-12-01T09:03:22Z",
                 "by": "acc_admin_cyy"
               },
               "protocolV11": {
-                "at": "2026-12-01T09:03:31Z",
+                "at": "2026-12-01T09:03:34Z",
                 "by": "acc_admin_cyy"
               }
             },
@@ -4538,31 +4565,31 @@
             "alert_rule_version": "alert-rule-v1 (any symptom ≥7 high; ≥4 medium)",
             "checklist": {
               "alertSop": {
-                "at": "2026-12-01T09:03:39Z",
+                "at": "2026-12-01T09:03:42Z",
                 "by": "acc_admin_cyy"
               },
               "consentForm": {
-                "at": "2026-12-01T09:03:35Z",
+                "at": "2026-12-01T09:03:38Z",
                 "by": "acc_admin_cyy"
               },
               "ethics": {
-                "at": "2026-12-01T09:03:27Z",
+                "at": "2026-12-01T09:03:30Z",
                 "by": "acc_admin_cyy"
               },
               "itemText": {
-                "at": "2026-12-01T09:03:23Z",
+                "at": "2026-12-01T09:03:26Z",
                 "by": "acc_admin_cyy"
               },
               "license": {
-                "at": "2026-12-01T09:03:19Z",
+                "at": "2026-12-01T09:03:22Z",
                 "by": "acc_admin_cyy"
               },
               "notDiagnostic": {
-                "at": "2026-12-01T09:03:43Z",
+                "at": "2026-12-01T09:03:46Z",
                 "by": "acc_admin_cyy"
               },
               "protocolV11": {
-                "at": "2026-12-01T09:03:31Z",
+                "at": "2026-12-01T09:03:34Z",
                 "by": "acc_admin_cyy"
               }
             },
@@ -4616,35 +4643,35 @@
             "alert_rule_version": "alert-rule-v1 (any symptom ≥7 high; ≥4 medium)",
             "checklist": {
               "alertSop": {
-                "at": "2026-12-01T09:03:39Z",
+                "at": "2026-12-01T09:03:42Z",
                 "by": "acc_admin_cyy"
               },
               "consentForm": {
-                "at": "2026-12-01T09:03:35Z",
+                "at": "2026-12-01T09:03:38Z",
                 "by": "acc_admin_cyy"
               },
               "ethics": {
-                "at": "2026-12-01T09:03:27Z",
+                "at": "2026-12-01T09:03:30Z",
                 "by": "acc_admin_cyy"
               },
               "itemText": {
-                "at": "2026-12-01T09:03:23Z",
+                "at": "2026-12-01T09:03:26Z",
                 "by": "acc_admin_cyy"
               },
               "license": {
-                "at": "2026-12-01T09:03:19Z",
+                "at": "2026-12-01T09:03:22Z",
                 "by": "acc_admin_cyy"
               },
               "linkSecurity": {
-                "at": "2026-12-01T09:03:47Z",
+                "at": "2026-12-01T09:03:50Z",
                 "by": "acc_admin_cyy"
               },
               "notDiagnostic": {
-                "at": "2026-12-01T09:03:43Z",
+                "at": "2026-12-01T09:03:46Z",
                 "by": "acc_admin_cyy"
               },
               "protocolV11": {
-                "at": "2026-12-01T09:03:31Z",
+                "at": "2026-12-01T09:03:34Z",
                 "by": "acc_admin_cyy"
               }
             },
@@ -4697,39 +4724,39 @@
             "alert_rule_version": "alert-rule-v1 (any symptom ≥7 high; ≥4 medium)",
             "checklist": {
               "alertSop": {
-                "at": "2026-12-01T09:03:39Z",
+                "at": "2026-12-01T09:03:42Z",
                 "by": "acc_admin_cyy"
               },
               "consentForm": {
-                "at": "2026-12-01T09:03:35Z",
+                "at": "2026-12-01T09:03:38Z",
                 "by": "acc_admin_cyy"
               },
               "ethics": {
-                "at": "2026-12-01T09:03:27Z",
+                "at": "2026-12-01T09:03:30Z",
                 "by": "acc_admin_cyy"
               },
               "itemText": {
-                "at": "2026-12-01T09:03:23Z",
+                "at": "2026-12-01T09:03:26Z",
                 "by": "acc_admin_cyy"
               },
               "license": {
-                "at": "2026-12-01T09:03:19Z",
+                "at": "2026-12-01T09:03:22Z",
                 "by": "acc_admin_cyy"
               },
               "linkSecurity": {
-                "at": "2026-12-01T09:03:47Z",
+                "at": "2026-12-01T09:03:50Z",
                 "by": "acc_admin_cyy"
               },
               "notDiagnostic": {
-                "at": "2026-12-01T09:03:43Z",
+                "at": "2026-12-01T09:03:46Z",
                 "by": "acc_admin_cyy"
               },
               "protocolV11": {
-                "at": "2026-12-01T09:03:31Z",
+                "at": "2026-12-01T09:03:34Z",
                 "by": "acc_admin_cyy"
               },
               "serverSecurity": {
-                "at": "2026-12-01T09:03:51Z",
+                "at": "2026-12-01T09:03:54Z",
                 "by": "acc_admin_cyy"
               }
             },
@@ -4781,43 +4808,43 @@
             "alert_rule_version": "alert-rule-v1 (any symptom ≥7 high; ≥4 medium)",
             "checklist": {
               "alertSop": {
-                "at": "2026-12-01T09:03:39Z",
+                "at": "2026-12-01T09:03:42Z",
                 "by": "acc_admin_cyy"
               },
               "consentForm": {
-                "at": "2026-12-01T09:03:35Z",
+                "at": "2026-12-01T09:03:38Z",
                 "by": "acc_admin_cyy"
               },
               "ethics": {
-                "at": "2026-12-01T09:03:27Z",
+                "at": "2026-12-01T09:03:30Z",
                 "by": "acc_admin_cyy"
               },
               "itemText": {
-                "at": "2026-12-01T09:03:23Z",
+                "at": "2026-12-01T09:03:26Z",
                 "by": "acc_admin_cyy"
               },
               "license": {
-                "at": "2026-12-01T09:03:19Z",
+                "at": "2026-12-01T09:03:22Z",
                 "by": "acc_admin_cyy"
               },
               "linkSecurity": {
-                "at": "2026-12-01T09:03:47Z",
+                "at": "2026-12-01T09:03:50Z",
                 "by": "acc_admin_cyy"
               },
               "notDiagnostic": {
-                "at": "2026-12-01T09:03:43Z",
+                "at": "2026-12-01T09:03:46Z",
                 "by": "acc_admin_cyy"
               },
               "protocolV11": {
-                "at": "2026-12-01T09:03:31Z",
+                "at": "2026-12-01T09:03:34Z",
                 "by": "acc_admin_cyy"
               },
               "serverSecurity": {
-                "at": "2026-12-01T09:03:51Z",
+                "at": "2026-12-01T09:03:54Z",
                 "by": "acc_admin_cyy"
               },
               "withdrawalRule": {
-                "at": "2026-12-01T09:03:55Z",
+                "at": "2026-12-01T09:03:58Z",
                 "by": "acc_admin_cyy"
               }
             },
@@ -4868,47 +4895,47 @@
             "alert_rule_version": "alert-rule-v1 (any symptom ≥7 high; ≥4 medium)",
             "checklist": {
               "alertSop": {
-                "at": "2026-12-01T09:03:39Z",
+                "at": "2026-12-01T09:03:42Z",
                 "by": "acc_admin_cyy"
               },
               "consentForm": {
-                "at": "2026-12-01T09:03:35Z",
+                "at": "2026-12-01T09:03:38Z",
                 "by": "acc_admin_cyy"
               },
               "ethics": {
-                "at": "2026-12-01T09:03:27Z",
+                "at": "2026-12-01T09:03:30Z",
                 "by": "acc_admin_cyy"
               },
               "itemText": {
-                "at": "2026-12-01T09:03:23Z",
+                "at": "2026-12-01T09:03:26Z",
                 "by": "acc_admin_cyy"
               },
               "license": {
-                "at": "2026-12-01T09:03:19Z",
+                "at": "2026-12-01T09:03:22Z",
                 "by": "acc_admin_cyy"
               },
               "linkSecurity": {
-                "at": "2026-12-01T09:03:47Z",
+                "at": "2026-12-01T09:03:50Z",
                 "by": "acc_admin_cyy"
               },
               "notDiagnostic": {
-                "at": "2026-12-01T09:03:43Z",
+                "at": "2026-12-01T09:03:46Z",
                 "by": "acc_admin_cyy"
               },
               "piSignoff": {
-                "at": "2026-12-01T09:03:59Z",
+                "at": "2026-12-01T09:04:02Z",
                 "by": "acc_admin_cyy"
               },
               "protocolV11": {
-                "at": "2026-12-01T09:03:31Z",
+                "at": "2026-12-01T09:03:34Z",
                 "by": "acc_admin_cyy"
               },
               "serverSecurity": {
-                "at": "2026-12-01T09:03:51Z",
+                "at": "2026-12-01T09:03:54Z",
                 "by": "acc_admin_cyy"
               },
               "withdrawalRule": {
-                "at": "2026-12-01T09:03:55Z",
+                "at": "2026-12-01T09:03:58Z",
                 "by": "acc_admin_cyy"
               }
             },
@@ -4954,47 +4981,47 @@
             "alert_rule_version": "alert-rule-v1 (any symptom ≥7 high; ≥4 medium)",
             "checklist": {
               "alertSop": {
-                "at": "2026-12-01T09:03:39Z",
+                "at": "2026-12-01T09:03:42Z",
                 "by": "acc_admin_cyy"
               },
               "consentForm": {
-                "at": "2026-12-01T09:03:35Z",
+                "at": "2026-12-01T09:03:38Z",
                 "by": "acc_admin_cyy"
               },
               "ethics": {
-                "at": "2026-12-01T09:03:27Z",
+                "at": "2026-12-01T09:03:30Z",
                 "by": "acc_admin_cyy"
               },
               "itemText": {
-                "at": "2026-12-01T09:03:23Z",
+                "at": "2026-12-01T09:03:26Z",
                 "by": "acc_admin_cyy"
               },
               "license": {
-                "at": "2026-12-01T09:03:19Z",
+                "at": "2026-12-01T09:03:22Z",
                 "by": "acc_admin_cyy"
               },
               "linkSecurity": {
-                "at": "2026-12-01T09:03:47Z",
+                "at": "2026-12-01T09:03:50Z",
                 "by": "acc_admin_cyy"
               },
               "notDiagnostic": {
-                "at": "2026-12-01T09:03:43Z",
+                "at": "2026-12-01T09:03:46Z",
                 "by": "acc_admin_cyy"
               },
               "piSignoff": {
-                "at": "2026-12-01T09:03:59Z",
+                "at": "2026-12-01T09:04:02Z",
                 "by": "acc_admin_cyy"
               },
               "protocolV11": {
-                "at": "2026-12-01T09:03:31Z",
+                "at": "2026-12-01T09:03:34Z",
                 "by": "acc_admin_cyy"
               },
               "serverSecurity": {
-                "at": "2026-12-01T09:03:51Z",
+                "at": "2026-12-01T09:03:54Z",
                 "by": "acc_admin_cyy"
               },
               "withdrawalRule": {
-                "at": "2026-12-01T09:03:55Z",
+                "at": "2026-12-01T09:03:58Z",
                 "by": "acc_admin_cyy"
               }
             },
@@ -5043,47 +5070,47 @@
             "alert_rule_version": "alert-rule-v1 (any symptom ≥7 high; ≥4 medium)",
             "checklist": {
               "alertSop": {
-                "at": "2026-12-01T09:03:39Z",
+                "at": "2026-12-01T09:03:42Z",
                 "by": "acc_admin_cyy"
               },
               "consentForm": {
-                "at": "2026-12-01T09:03:35Z",
+                "at": "2026-12-01T09:03:38Z",
                 "by": "acc_admin_cyy"
               },
               "ethics": {
-                "at": "2026-12-01T09:03:27Z",
+                "at": "2026-12-01T09:03:30Z",
                 "by": "acc_admin_cyy"
               },
               "itemText": {
-                "at": "2026-12-01T09:03:23Z",
+                "at": "2026-12-01T09:03:26Z",
                 "by": "acc_admin_cyy"
               },
               "license": {
-                "at": "2026-12-01T09:03:19Z",
+                "at": "2026-12-01T09:03:22Z",
                 "by": "acc_admin_cyy"
               },
               "linkSecurity": {
-                "at": "2026-12-01T09:03:47Z",
+                "at": "2026-12-01T09:03:50Z",
                 "by": "acc_admin_cyy"
               },
               "notDiagnostic": {
-                "at": "2026-12-01T09:03:43Z",
+                "at": "2026-12-01T09:03:46Z",
                 "by": "acc_admin_cyy"
               },
               "piSignoff": {
-                "at": "2026-12-01T09:03:59Z",
+                "at": "2026-12-01T09:04:02Z",
                 "by": "acc_admin_cyy"
               },
               "protocolV11": {
-                "at": "2026-12-01T09:03:31Z",
+                "at": "2026-12-01T09:03:34Z",
                 "by": "acc_admin_cyy"
               },
               "serverSecurity": {
-                "at": "2026-12-01T09:03:51Z",
+                "at": "2026-12-01T09:03:54Z",
                 "by": "acc_admin_cyy"
               },
               "withdrawalRule": {
-                "at": "2026-12-01T09:03:55Z",
+                "at": "2026-12-01T09:03:58Z",
                 "by": "acc_admin_cyy"
               }
             },
@@ -5093,7 +5120,7 @@
             "instrument_language": "zh-CN",
             "instrument_licensed": true,
             "instrument_version": "MDASI-C licensed v1",
-            "real_enrollment_changed_at": "2026-12-01T09:04:05Z",
+            "real_enrollment_changed_at": "2026-12-01T09:04:08Z",
             "real_enrollment_changed_by": "acc_admin_cyy",
             "real_enrollment_enabled": true,
             "study_code": "C-194"
@@ -5115,7 +5142,7 @@
       "response": {
         "data": {
           "channel": "card",
-          "expires_at": "2026-12-08T09:04:09Z",
+          "expires_at": "2026-12-08T09:04:12Z",
           "id": "inv_0034",
           "max_uses": 1,
           "share": {
@@ -5138,7 +5165,7 @@
       "path": "/auth/dev",
       "response": {
         "data": {
-          "expires_at": "2026-12-31T09:04:13Z",
+          "expires_at": "2026-12-31T09:04:16Z",
           "me": {
             "account": {
               "display_name": "",
@@ -5158,7 +5185,8 @@
                 "name": "",
                 "phone": "",
                 "relation": "self",
-                "sex": ""
+                "sex": "",
+                "theme": ""
               }
             ],
             "profile_complete": false,
@@ -5169,7 +5197,8 @@
               "name": "",
               "phone": "",
               "relation": "self",
-              "sex": ""
+              "sex": "",
+              "theme": ""
             }
           },
           "token": "000000000002f1e7b9d5000000000002f1e7b9d6"
@@ -5202,7 +5231,8 @@
               "name": "李娟",
               "phone": "13900003333",
               "relation": "self",
-              "sex": "female"
+              "sex": "female",
+              "theme": ""
             }
           ],
           "profile_complete": true,
@@ -5213,7 +5243,8 @@
             "name": "李娟",
             "phone": "13900003333",
             "relation": "self",
-            "sex": "female"
+            "sex": "female",
+            "theme": ""
           }
         }
       },
@@ -5233,7 +5264,7 @@
       "response": {
         "data": {
           "channel": "card",
-          "created_at": "2026-12-01T09:04:19Z",
+          "created_at": "2026-12-01T09:04:22Z",
           "decided_at": null,
           "id": "req_0039",
           "intake": {
@@ -5249,7 +5280,8 @@
             "name": "李娟",
             "phone_masked": "139****3333",
             "relation": "self",
-            "sex": "female"
+            "sex": "female",
+            "theme": ""
           },
           "project": {
             "care_line": "oncology_epro",
@@ -5283,8 +5315,8 @@
       "response": {
         "data": {
           "channel": "card",
-          "created_at": "2026-12-01T09:04:19Z",
-          "decided_at": "2026-12-01T09:04:22Z",
+          "created_at": "2026-12-01T09:04:22Z",
+          "decided_at": "2026-12-01T09:04:25Z",
           "id": "req_0039",
           "intake": {
             "consent": "true",
@@ -5299,7 +5331,8 @@
             "name": "李娟",
             "phone_masked": "139****3333",
             "relation": "self",
-            "sex": "female"
+            "sex": "female",
+            "theme": ""
           },
           "project": {
             "care_line": "oncology_epro",
@@ -5320,7 +5353,7 @@
             "template_name": "肿瘤随访 ePRO"
           },
           "record": {
-            "created_at": "2026-12-01T09:04:22Z",
+            "created_at": "2026-12-01T09:04:25Z",
             "id": "rec_0040",
             "person_id": "per_0036",
             "primary_practitioner_id": "pr_xu",
@@ -5405,7 +5438,7 @@
           "consent_version": "",
           "contacts": [
             {
-              "at": "2026-12-01T09:02:32Z",
+              "at": "2026-12-01T09:02:34Z",
               "by": "许宁",
               "channel": "push_am",
               "cycle_no": 1,
@@ -5580,7 +5613,7 @@
           },
           "missed": [
             {
-              "at": "2026-12-01T09:02:37Z",
+              "at": "2026-12-01T09:02:39Z",
               "by": "许宁",
               "cycle_no": 1,
               "id": "mis_0030",
@@ -5593,7 +5626,7 @@
             {
               "actions": [
                 {
-                  "at": "2026-12-01T09:02:46Z",
+                  "at": "2026-12-01T09:02:48Z",
                   "by": "许宁",
                   "follow_up": false,
                   "id": "act_0031",
@@ -5609,7 +5642,7 @@
               "day_offset": 0,
               "display_mean": 2.2,
               "duration_sec": null,
-              "entered_at": "2026-12-01T09:01:28Z",
+              "entered_at": "2026-12-01T09:01:30Z",
               "entered_by": "许宁",
               "filler": "self",
               "id": "sub_0016",
@@ -5663,7 +5696,7 @@
               "revised": true,
               "revisions": [
                 {
-                  "edited_at": "2026-12-01T09:02:25Z",
+                  "edited_at": "2026-12-01T09:02:27Z",
                   "edited_by": "许宁",
                   "id": "rev_0027",
                   "reason": "抄录错误",
@@ -5698,7 +5731,7 @@
             {
               "actions": [
                 {
-                  "at": "2026-12-01T09:02:29Z",
+                  "at": "2026-12-01T09:02:31Z",
                   "by": "许宁",
                   "follow_up": true,
                   "id": "act_0028",
@@ -5714,7 +5747,7 @@
               "day_offset": 3,
               "display_mean": 0.8,
               "duration_sec": 212,
-              "entered_at": "2026-12-01T09:01:19Z",
+              "entered_at": "2026-12-01T09:01:21Z",
               "entered_by": "陈梅",
               "filler": "self",
               "id": "sub_0015",
@@ -5768,7 +5801,7 @@
               "revised": true,
               "revisions": [
                 {
-                  "edited_at": "2026-12-01T09:02:15Z",
+                  "edited_at": "2026-12-01T09:02:17Z",
                   "edited_by": "许宁",
                   "id": "rev_0026",
                   "reason": "患者电话确认疼痛为 6 分",
@@ -5803,7 +5836,7 @@
           ],
           "sus_score": "",
           "withdraw_reason": "患者本人要求退出",
-          "withdrawn_at": "2026-12-01T09:04:30Z"
+          "withdrawn_at": "2026-12-01T09:04:33Z"
         }
       },
       "status": 200
@@ -5874,6 +5907,7 @@
                   "title": "主任医师"
                 }
               ],
+              "next_appointment": null,
               "project": {
                 "care_line": "oncology_epro",
                 "department": {
@@ -5911,7 +5945,8 @@
             "name": "陈梅",
             "phone": "13900001111",
             "relation": "self",
-            "sex": "female"
+            "sex": "female",
+            "theme": ""
           },
           "persons": [
             {
@@ -5920,7 +5955,8 @@
               "name": "陈梅",
               "phone_masked": "139****1111",
               "relation": "self",
-              "sex": "female"
+              "sex": "female",
+              "theme": ""
             }
           ],
           "profile_complete": true,
@@ -5980,7 +6016,7 @@
             "revised",
             "verified"
           ],
-          "generated_at": "2026-12-01T09:04:37Z",
+          "generated_at": "2026-12-01T09:04:41Z",
           "project_id": "prj_cyy_epro",
           "rows": [
             [

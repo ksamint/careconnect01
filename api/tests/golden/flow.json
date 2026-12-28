@@ -15,7 +15,7 @@
             "wechat": false
           },
           "ok": true,
-          "schema_version": "4",
+          "schema_version": "5",
           "templates_version": "0.1.0"
         }
       },
@@ -1087,7 +1087,8 @@
                 "name": "林知远",
                 "phone": "",
                 "relation": "self",
-                "sex": ""
+                "sex": "",
+                "theme": ""
               }
             ],
             "profile_complete": false,
@@ -1107,7 +1108,8 @@
               "name": "林知远",
               "phone": "",
               "relation": "self",
-              "sex": ""
+              "sex": "",
+              "theme": ""
             }
           },
           "token": "000000000002f1e7b9b1000000000002f1e7b9b2"
@@ -1410,7 +1412,8 @@
                 "name": "",
                 "phone": "",
                 "relation": "self",
-                "sex": ""
+                "sex": "",
+                "theme": ""
               }
             ],
             "profile_complete": false,
@@ -1421,7 +1424,8 @@
               "name": "",
               "phone": "",
               "relation": "self",
-              "sex": ""
+              "sex": "",
+              "theme": ""
             }
           },
           "token": "000000000002f1e7b9b7000000000002f1e7b9b8"
@@ -1454,7 +1458,8 @@
               "name": "",
               "phone": "",
               "relation": "self",
-              "sex": ""
+              "sex": "",
+              "theme": ""
             }
           ],
           "profile_complete": false,
@@ -1465,7 +1470,8 @@
             "name": "",
             "phone": "",
             "relation": "self",
-            "sex": ""
+            "sex": "",
+            "theme": ""
           }
         }
       },
@@ -1487,7 +1493,8 @@
             "name": "",
             "phone": "",
             "relation": "self",
-            "sex": ""
+            "sex": "",
+            "theme": ""
           },
           "persons": [
             {
@@ -1496,7 +1503,8 @@
               "name": "",
               "phone_masked": "",
               "relation": "self",
-              "sex": ""
+              "sex": "",
+              "theme": ""
             }
           ],
           "profile_complete": false,
@@ -1570,7 +1578,8 @@
               "name": "王丽",
               "phone": "13812345678",
               "relation": "self",
-              "sex": "female"
+              "sex": "female",
+              "theme": ""
             }
           ],
           "profile_complete": true,
@@ -1581,7 +1590,8 @@
             "name": "王丽",
             "phone": "13812345678",
             "relation": "self",
-            "sex": "female"
+            "sex": "female",
+            "theme": ""
           }
         }
       },
@@ -1647,7 +1657,8 @@
             "name": "王丽",
             "phone_masked": "138****5678",
             "relation": "self",
-            "sex": "female"
+            "sex": "female",
+            "theme": ""
           },
           "project": {
             "care_line": "dental",
@@ -1702,7 +1713,8 @@
                 "name": "",
                 "phone": "",
                 "relation": "self",
-                "sex": ""
+                "sex": "",
+                "theme": ""
               }
             ],
             "profile_complete": false,
@@ -1713,7 +1725,8 @@
               "name": "",
               "phone": "",
               "relation": "self",
-              "sex": ""
+              "sex": "",
+              "theme": ""
             }
           },
           "token": "000000000002f1e7b9bc000000000002f1e7b9bd"
@@ -1765,7 +1778,8 @@
                 "name": "王丽",
                 "phone_masked": "138****5678",
                 "relation": "self",
-                "sex": "female"
+                "sex": "female",
+                "theme": ""
               },
               "project": {
                 "care_line": "dental",
@@ -1795,7 +1809,8 @@
             "name": "王丽",
             "phone": "13812345678",
             "relation": "self",
-            "sex": "female"
+            "sex": "female",
+            "theme": ""
           },
           "persons": [
             {
@@ -1804,7 +1819,8 @@
               "name": "王丽",
               "phone_masked": "138****5678",
               "relation": "self",
-              "sex": "female"
+              "sex": "female",
+              "theme": ""
             }
           ],
           "profile_complete": true,
@@ -1869,7 +1885,8 @@
                 "name": "口腔项目管理员",
                 "phone": "",
                 "relation": "self",
-                "sex": ""
+                "sex": "",
+                "theme": ""
               }
             ],
             "profile_complete": false,
@@ -1889,7 +1906,8 @@
               "name": "口腔项目管理员",
               "phone": "",
               "relation": "self",
-              "sex": ""
+              "sex": "",
+              "theme": ""
             }
           },
           "token": "000000000002f1e7b9be000000000002f1e7b9bf"
@@ -1921,7 +1939,8 @@
               "name": "王丽",
               "phone_masked": "138****5678",
               "relation": "self",
-              "sex": "female"
+              "sex": "female",
+              "theme": ""
             },
             "project": {
               "care_line": "dental",
@@ -1971,7 +1990,8 @@
             "name": "王丽",
             "phone_masked": "138****5678",
             "relation": "self",
-            "sex": "female"
+            "sex": "female",
+            "theme": ""
           },
           "project": {
             "care_line": "dental",
@@ -2134,6 +2154,7 @@
                   "title": "主管技师"
                 }
               ],
+              "next_appointment": null,
               "project": {
                 "care_line": "dental",
                 "department": {
@@ -2171,7 +2192,8 @@
             "name": "王丽",
             "phone": "13812345678",
             "relation": "self",
-            "sex": "female"
+            "sex": "female",
+            "theme": ""
           },
           "persons": [
             {
@@ -2180,7 +2202,8 @@
               "name": "王丽",
               "phone_masked": "138****5678",
               "relation": "self",
-              "sex": "female"
+              "sex": "female",
+              "theme": ""
             }
           ],
           "profile_complete": true,
@@ -2237,7 +2260,7 @@
       "path": "/auth/dev",
       "response": {
         "data": {
-          "expires_at": "2026-12-31T09:01:20Z",
+          "expires_at": "2026-12-31T09:01:21Z",
           "me": {
             "account": {
               "display_name": "冠美口腔管理员",
@@ -2256,7 +2279,8 @@
                 "name": "冠美口腔管理员",
                 "phone": "",
                 "relation": "self",
-                "sex": ""
+                "sex": "",
+                "theme": ""
               }
             ],
             "profile_complete": false,
@@ -2276,7 +2300,8 @@
               "name": "冠美口腔管理员",
               "phone": "",
               "relation": "self",
-              "sex": ""
+              "sex": "",
+              "theme": ""
             }
           },
           "token": "000000000002f1e7b9c3000000000002f1e7b9c4"
@@ -2383,7 +2408,7 @@
       "response": {
         "data": {
           "channel": "qr",
-          "expires_at": "2027-03-01T09:01:23Z",
+          "expires_at": "2027-03-01T09:01:24Z",
           "id": "inv_0022",
           "max_uses": null,
           "share": {
@@ -2414,7 +2439,8 @@
           "name": "王小雨",
           "phone": "",
           "relation": "child",
-          "sex": "female"
+          "sex": "female",
+          "theme": ""
         }
       },
       "status": 200
@@ -2596,7 +2622,7 @@
       "response": {
         "data": {
           "channel": "qr",
-          "created_at": "2026-12-01T09:01:33Z",
+          "created_at": "2026-12-01T09:01:34Z",
           "decided_at": null,
           "id": "req_0024",
           "intake": {
@@ -2611,7 +2637,8 @@
             "name": "王小雨",
             "phone_masked": "",
             "relation": "child",
-            "sex": "female"
+            "sex": "female",
+            "theme": ""
           },
           "project": {
             "care_line": "dental",
@@ -2662,8 +2689,8 @@
       "response": {
         "data": {
           "channel": "qr",
-          "created_at": "2026-12-01T09:01:33Z",
-          "decided_at": "2026-12-01T09:01:37Z",
+          "created_at": "2026-12-01T09:01:34Z",
+          "decided_at": "2026-12-01T09:01:38Z",
           "id": "req_0024",
           "intake": {
             "chief_concern": "child",
@@ -2677,7 +2704,8 @@
             "name": "王小雨",
             "phone_masked": "",
             "relation": "child",
-            "sex": "female"
+            "sex": "female",
+            "theme": ""
           },
           "project": {
             "care_line": "dental",
@@ -2717,7 +2745,7 @@
       "response": {
         "data": {
           "channel": "qr",
-          "created_at": "2026-12-01T09:01:41Z",
+          "created_at": "2026-12-01T09:01:42Z",
           "decided_at": null,
           "id": "req_0025",
           "intake": {
@@ -2732,7 +2760,8 @@
             "name": "王小雨",
             "phone_masked": "",
             "relation": "child",
-            "sex": "female"
+            "sex": "female",
+            "theme": ""
           },
           "project": {
             "care_line": "dental",
@@ -2767,7 +2796,7 @@
       "path": "/auth/dev",
       "response": {
         "data": {
-          "expires_at": "2026-12-31T09:01:43Z",
+          "expires_at": "2026-12-31T09:01:44Z",
           "me": {
             "account": {
               "display_name": "本院管理员",
@@ -2786,7 +2815,8 @@
                 "name": "本院管理员",
                 "phone": "",
                 "relation": "self",
-                "sex": ""
+                "sex": "",
+                "theme": ""
               }
             ],
             "profile_complete": false,
@@ -2806,7 +2836,8 @@
               "name": "本院管理员",
               "phone": "",
               "relation": "self",
-              "sex": ""
+              "sex": "",
+              "theme": ""
             }
           },
           "token": "000000000002f1e7b9ca000000000002f1e7b9cb"
@@ -2852,8 +2883,8 @@
       "response": {
         "data": {
           "channel": "qr",
-          "created_at": "2026-12-01T09:01:41Z",
-          "decided_at": "2026-12-01T09:01:47Z",
+          "created_at": "2026-12-01T09:01:42Z",
+          "decided_at": "2026-12-01T09:01:48Z",
           "id": "req_0025",
           "intake": {
             "chief_concern": "child",
@@ -2867,7 +2898,8 @@
             "name": "王小雨",
             "phone_masked": "",
             "relation": "child",
-            "sex": "female"
+            "sex": "female",
+            "theme": ""
           },
           "project": {
             "care_line": "dental",
@@ -2888,7 +2920,7 @@
             "template_name": "口腔健康管理"
           },
           "record": {
-            "created_at": "2026-12-01T09:01:47Z",
+            "created_at": "2026-12-01T09:01:48Z",
             "id": "rec_0028",
             "person_id": "per_0023",
             "primary_practitioner_id": "pr_gao",
@@ -2921,6 +2953,7 @@
                   "title": "医师"
                 }
               ],
+              "next_appointment": null,
               "project": {
                 "care_line": "dental",
                 "department": {
@@ -2940,7 +2973,7 @@
                 "template_name": "口腔健康管理"
               },
               "record": {
-                "created_at": "2026-12-01T09:01:47Z",
+                "created_at": "2026-12-01T09:01:48Z",
                 "id": "rec_0028",
                 "person_id": "per_0023",
                 "primary_practitioner_id": "pr_gao",
@@ -2958,7 +2991,8 @@
             "name": "王小雨",
             "phone": "",
             "relation": "child",
-            "sex": "female"
+            "sex": "female",
+            "theme": ""
           },
           "persons": [
             {
@@ -2967,7 +3001,8 @@
               "name": "王丽",
               "phone_masked": "138****5678",
               "relation": "self",
-              "sex": "female"
+              "sex": "female",
+              "theme": ""
             },
             {
               "birth_date": "2017-09-01",
@@ -2975,7 +3010,8 @@
               "name": "王小雨",
               "phone_masked": "",
               "relation": "child",
-              "sex": "female"
+              "sex": "female",
+              "theme": ""
             }
           ],
           "profile_complete": true,
@@ -2998,8 +3034,8 @@
         "data": [
           {
             "channel": "qr",
-            "created_at": "2026-12-01T09:01:41Z",
-            "decided_at": "2026-12-01T09:01:47Z",
+            "created_at": "2026-12-01T09:01:42Z",
+            "decided_at": "2026-12-01T09:01:48Z",
             "id": "req_0025",
             "intake": {
               "chief_concern": "child",
@@ -3013,7 +3049,8 @@
               "name": "王小雨",
               "phone_masked": "",
               "relation": "child",
-              "sex": "female"
+              "sex": "female",
+              "theme": ""
             },
             "project": {
               "care_line": "dental",
@@ -3034,7 +3071,7 @@
               "template_name": "口腔健康管理"
             },
             "record": {
-              "created_at": "2026-12-01T09:01:47Z",
+              "created_at": "2026-12-01T09:01:48Z",
               "id": "rec_0028",
               "person_id": "per_0023",
               "primary_practitioner_id": "pr_gao",
@@ -3046,8 +3083,8 @@
           },
           {
             "channel": "qr",
-            "created_at": "2026-12-01T09:01:33Z",
-            "decided_at": "2026-12-01T09:01:37Z",
+            "created_at": "2026-12-01T09:01:34Z",
+            "decided_at": "2026-12-01T09:01:38Z",
             "id": "req_0024",
             "intake": {
               "chief_concern": "child",
@@ -3061,7 +3098,8 @@
               "name": "王小雨",
               "phone_masked": "",
               "relation": "child",
-              "sex": "female"
+              "sex": "female",
+              "theme": ""
             },
             "project": {
               "care_line": "dental",
@@ -3101,7 +3139,8 @@
               "name": "王丽",
               "phone_masked": "138****5678",
               "relation": "self",
-              "sex": "female"
+              "sex": "female",
+              "theme": ""
             },
             "project": {
               "care_line": "dental",
@@ -3306,7 +3345,7 @@
       "path": "/auth/dev",
       "response": {
         "data": {
-          "expires_at": "2026-12-31T09:01:52Z",
+          "expires_at": "2026-12-31T09:01:54Z",
           "me": {
             "account": {
               "display_name": "何蔚",
@@ -3325,7 +3364,8 @@
                 "name": "何蔚",
                 "phone": "",
                 "relation": "self",
-                "sex": ""
+                "sex": "",
+                "theme": ""
               }
             ],
             "profile_complete": false,
@@ -3345,7 +3385,8 @@
               "name": "何蔚",
               "phone": "",
               "relation": "self",
-              "sex": ""
+              "sex": "",
+              "theme": ""
             }
           },
           "token": "000000000002f1e7b9cd000000000002f1e7b9ce"
@@ -3364,7 +3405,7 @@
       "response": {
         "data": {
           "channel": "card",
-          "expires_at": "2026-12-08T09:01:54Z",
+          "expires_at": "2026-12-08T09:01:56Z",
           "id": "inv_0032",
           "max_uses": 1,
           "share": {
@@ -3387,7 +3428,7 @@
       "path": "/auth/dev",
       "response": {
         "data": {
-          "expires_at": "2026-12-31T09:01:58Z",
+          "expires_at": "2026-12-31T09:02:00Z",
           "me": {
             "account": {
               "display_name": "",
@@ -3407,7 +3448,8 @@
                 "name": "",
                 "phone": "",
                 "relation": "self",
-                "sex": ""
+                "sex": "",
+                "theme": ""
               }
             ],
             "profile_complete": false,
@@ -3418,7 +3460,8 @@
               "name": "",
               "phone": "",
               "relation": "self",
-              "sex": ""
+              "sex": "",
+              "theme": ""
             }
           },
           "token": "000000000002f1e7b9d3000000000002f1e7b9d4"
@@ -3451,7 +3494,8 @@
               "name": "赵晴",
               "phone": "13600001234",
               "relation": "self",
-              "sex": "female"
+              "sex": "female",
+              "theme": ""
             }
           ],
           "profile_complete": true,
@@ -3462,7 +3506,8 @@
             "name": "赵晴",
             "phone": "13600001234",
             "relation": "self",
-            "sex": "female"
+            "sex": "female",
+            "theme": ""
           }
         }
       },
@@ -3792,7 +3837,7 @@
       "response": {
         "data": {
           "channel": "card",
-          "created_at": "2026-12-01T09:02:08Z",
+          "created_at": "2026-12-01T09:02:10Z",
           "decided_at": null,
           "id": "req_0037",
           "intake": {
@@ -3812,7 +3857,8 @@
             "name": "赵晴",
             "phone_masked": "136****1234",
             "relation": "self",
-            "sex": "female"
+            "sex": "female",
+            "theme": ""
           },
           "project": {
             "care_line": "ivf",
@@ -3847,7 +3893,7 @@
       "path": "/auth/dev",
       "response": {
         "data": {
-          "expires_at": "2026-12-31T09:02:10Z",
+          "expires_at": "2026-12-31T09:02:12Z",
           "me": {
             "account": {
               "display_name": "本院管理员",
@@ -3866,7 +3912,8 @@
                 "name": "本院管理员",
                 "phone": "",
                 "relation": "self",
-                "sex": ""
+                "sex": "",
+                "theme": ""
               }
             ],
             "profile_complete": false,
@@ -3886,7 +3933,8 @@
               "name": "本院管理员",
               "phone": "",
               "relation": "self",
-              "sex": ""
+              "sex": "",
+              "theme": ""
             }
           },
           "token": "000000000002f1e7b9d6000000000002f1e7b9d7"
@@ -3902,8 +3950,8 @@
       "response": {
         "data": {
           "channel": "card",
-          "created_at": "2026-12-01T09:02:08Z",
-          "decided_at": "2026-12-01T09:02:12Z",
+          "created_at": "2026-12-01T09:02:10Z",
+          "decided_at": "2026-12-01T09:02:14Z",
           "id": "req_0037",
           "intake": {
             "consent": "true",
@@ -3922,7 +3970,8 @@
             "name": "赵晴",
             "phone_masked": "136****1234",
             "relation": "self",
-            "sex": "female"
+            "sex": "female",
+            "theme": ""
           },
           "project": {
             "care_line": "ivf",
@@ -3943,7 +3992,7 @@
             "template_name": "辅助生殖（试管婴儿）"
           },
           "record": {
-            "created_at": "2026-12-01T09:02:12Z",
+            "created_at": "2026-12-01T09:02:14Z",
             "id": "rec_0040",
             "person_id": "per_0034",
             "primary_practitioner_id": "pr_he",
@@ -3992,6 +4041,7 @@
                   "title": "胚胎师"
                 }
               ],
+              "next_appointment": null,
               "project": {
                 "care_line": "ivf",
                 "department": {
@@ -4011,7 +4061,7 @@
                 "template_name": "辅助生殖（试管婴儿）"
               },
               "record": {
-                "created_at": "2026-12-01T09:02:12Z",
+                "created_at": "2026-12-01T09:02:14Z",
                 "id": "rec_0040",
                 "person_id": "per_0034",
                 "primary_practitioner_id": "pr_he",
@@ -4029,7 +4079,8 @@
             "name": "赵晴",
             "phone": "13600001234",
             "relation": "self",
-            "sex": "female"
+            "sex": "female",
+            "theme": ""
           },
           "persons": [
             {
@@ -4038,7 +4089,8 @@
               "name": "赵晴",
               "phone_masked": "136****1234",
               "relation": "self",
-              "sex": "female"
+              "sex": "female",
+              "theme": ""
             }
           ],
           "profile_complete": true,
