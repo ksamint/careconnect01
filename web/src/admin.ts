@@ -41,6 +41,7 @@ export function adminPage(me: MeView, projects: ManagedProject[]): HTMLElement {
             ? h("a", { class: "btn small", href: `#/admin/projects/${p.project.id}/queue` }, v.pending ? `建档审核（${v.pending}）` : "建档审核")
             : null,
           v.canInvite ? h("a", { class: "btn small ghost", href: `#/admin/projects/${p.project.id}/invite` }, "邀请") : null,
+          p.my_role !== "researcher" ? h("a", { class: "btn small", href: `#/admin/clinic/${p.project.id}/today` }, "科室工作台") : null,
           h("a", { class: "btn small ghost", href: `#/admin/projects/${p.project.id}/team` }, "医护团队"),
           v.isEpro ? h("a", { class: "btn small ghost", href: `#/admin/epro/${p.project.id}/cohort` }, "随访名单") : null,
           v.isEpro ? h("a", { class: "btn small ghost", href: `#/admin/epro/${p.project.id}/settings` }, "研究设置") : null,
@@ -132,6 +133,11 @@ async function queuePanel(p: ManagedProject, reload: () => void): Promise<HTMLEl
   )
 }
 
+const SOURCES: [string, string][] = [
+  ["", "医生邀请卡（默认）"], ["referral", "老客转介"], ["wechat_channels", "视频号"], ["xiaohongshu", "小红书"],
+  ["dianping", "大众点评"], ["douyin", "抖音"], ["official", "公众号"],
+]
+
 function invitePanel(p: ManagedProject): HTMLElement {
   const out = h("div", { class: "invite-out" })
   const card = h("form", { class: "card stack" },
@@ -140,6 +146,8 @@ function invitePanel(p: ManagedProject): HTMLElement {
     h("label", { class: "field" }, h("span", null, "对方称呼"), h("input", { name: "name", maxlength: 40, required: true })),
     h("label", { class: "field" }, h("span", null, "邀请医生"),
       h("select", { name: "doctor" }, h("option", { value: "" }, "我自己"), p.care_team.map(d => h("option", { value: d.id }, `${d.name} · ${d.title}`)))),
+    h("label", { class: "field" }, h("span", null, "对方从哪里来（用于增长统计）"),
+      h("select", { name: "source" }, SOURCES.map(([v, l]) => h("option", { value: v }, l)))),
     h("button", { class: "btn", type: "submit" }, "生成邀请卡"),
   )
   card.addEventListener("submit", async e => {
@@ -147,6 +155,8 @@ function invitePanel(p: ManagedProject): HTMLElement {
     const f = new FormData(card)
     try {
       const inv = await api.invite(p.project.id, { channel: "card", invitee_name: String(f.get("name")), ...(f.get("doctor") ? { practitioner_id: String(f.get("doctor")) } : {}) })
+      const source = String(f.get("source") ?? "")
+      if (source) await api.tagInvitation(inv.id, source).catch(fail)
       out.replaceChildren(h("div", { class: "card" },
         h("h3", null, inv.share.title), h("p", { class: "muted" }, inv.share.subtitle),
         h("p", { class: "small" }, "小程序页面：", h("code", null, inv.share.path)),

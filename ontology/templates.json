@@ -125,6 +125,98 @@
         { "key": "employee_no", "label": { "zh": "工号", "en": "Employee number" }, "kind": "text", "required": true },
         { "key": "work_unit", "label": { "zh": "所在部门", "en": "Team" }, "kind": "text", "required": false }
       ]
+    },
+    {
+      "code": "tcm",
+      "names": { "zh": "中医调理", "en": "Traditional Chinese medicine care" },
+      "care_line": "tcm",
+      "org_kinds": ["hospital", "clinic"],
+      "department_hint": { "zh": "中医科", "en": "TCM department" },
+      "staff_roles": ["doctor", "nurse", "pharmacist", "coordinator"],
+      "intake": [
+        { "key": "concern", "label": { "zh": "主要想调理", "en": "Main concern" }, "kind": "select", "required": true, "options": [
+          { "value": "sleep", "label": { "zh": "睡眠", "en": "Sleep" } },
+          { "value": "digestion", "label": { "zh": "脾胃 / 消化", "en": "Digestion" } },
+          { "value": "pain", "label": { "zh": "颈肩腰腿痛", "en": "Neck, back or joint pain" } },
+          { "value": "gyn", "label": { "zh": "月经 / 妇科调理", "en": "Menstrual care" } },
+          { "value": "fatigue", "label": { "zh": "乏力 / 亚健康", "en": "Fatigue" } },
+          { "value": "other", "label": { "zh": "其他", "en": "Other" } }
+        ] },
+        { "key": "current_meds", "label": { "zh": "正在服用的药物或中药", "en": "Current medicines or herbs" }, "kind": "text", "required": false },
+        { "key": "allergies", "label": { "zh": "过敏史", "en": "Allergies" }, "kind": "text", "required": false }
+      ]
+    },
+    {
+      "code": "psychology",
+      "names": { "zh": "心理咨询", "en": "Counselling" },
+      "care_line": "mental",
+      "org_kinds": ["hospital", "clinic", "school", "company"],
+      "department_hint": { "zh": "心理科 / 心理咨询中心", "en": "Psychology or counselling centre" },
+      "staff_roles": ["counsellor", "doctor", "coordinator"],
+      "notice": { "zh": "如果你现在有伤害自己或他人的想法，请立即拨打 12356 心理援助热线、120，或直接去最近医院的急诊。线上建档不能代替急诊。", "en": "If you are thinking of harming yourself or others, call the 12356 mental health line or 120 now, or go to the nearest emergency department. Online enrolment is not an emergency service." },
+      "intake": [
+        { "key": "concern", "label": { "zh": "想聊的方向", "en": "What you would like to talk about" }, "kind": "select", "required": true, "options": [
+          { "value": "mood", "label": { "zh": "情绪低落", "en": "Low mood" } },
+          { "value": "anxiety", "label": { "zh": "焦虑紧张", "en": "Anxiety" } },
+          { "value": "sleep", "label": { "zh": "睡眠", "en": "Sleep" } },
+          { "value": "stress", "label": { "zh": "学习 / 工作压力", "en": "Study or work stress" } },
+          { "value": "relationships", "label": { "zh": "人际与家庭", "en": "Relationships and family" } },
+          { "value": "other", "label": { "zh": "其他", "en": "Other" } }
+        ] },
+        { "key": "prior_help", "label": { "zh": "之前是否寻求过帮助", "en": "Earlier help" }, "kind": "select", "required": true, "options": [
+          { "value": "none", "label": { "zh": "没有", "en": "None" } },
+          { "value": "counselling", "label": { "zh": "做过心理咨询", "en": "Counselling" } },
+          { "value": "treatment", "label": { "zh": "正在或曾在医院治疗", "en": "Hospital treatment" } }
+        ] },
+        { "key": "consent", "label": { "zh": "同意心理咨询团队为预约和随访保存以上信息；咨询内容按保密原则处理", "en": "I agree that the team keeps this for appointments and follow-up; sessions are confidential" }, "kind": "bool", "required": true }
+      ]
+    },
+    {
+      "code": "neurology",
+      "names": { "zh": "神经内科随访", "en": "Neurology follow-up" },
+      "care_line": "neuro",
+      "org_kinds": ["hospital"],
+      "department_hint": { "zh": "神经内科", "en": "Neurology" },
+      "staff_roles": ["doctor", "nurse", "coordinator"],
+      "intake": [
+        { "key": "concern", "label": { "zh": "就诊原因", "en": "Reason for care" }, "kind": "select", "required": true, "options": [
+          { "value": "headache", "label": { "zh": "头痛", "en": "Headache" } },
+          { "value": "dizziness", "label": { "zh": "头晕 / 眩晕", "en": "Dizziness" } },
+          { "value": "stroke", "label": { "zh": "脑卒中后随访", "en": "After a stroke" } },
+          { "value": "epilepsy", "label": { "zh": "癫痫", "en": "Epilepsy" } },
+          { "value": "parkinson", "label": { "zh": "帕金森病", "en": "Parkinson's disease" } },
+          { "value": "memory", "label": { "zh": "记忆减退", "en": "Memory problems" } },
+          { "value": "other", "label": { "zh": "其他", "en": "Other" } }
+        ] },
+        { "key": "current_meds", "label": { "zh": "正在服用的药物", "en": "Current medicines" }, "kind": "text", "required": false },
+        { "key": "caregiver_name", "label": { "zh": "照护家属姓名", "en": "Family carer's name" }, "kind": "text", "required": false },
+        { "key": "allergies", "label": { "zh": "过敏史", "en": "Allergies" }, "kind": "text", "required": false }
+      ]
+    },
+    {
+      "code": "psychiatry",
+      "names": { "zh": "精神科随访", "en": "Psychiatry follow-up" },
+      "care_line": "mental",
+      "org_kinds": ["hospital"],
+      "department_hint": { "zh": "精神科 / 精神心理科", "en": "Psychiatry" },
+      "staff_roles": ["doctor", "nurse", "counsellor", "coordinator"],
+      "notice": { "zh": "如果你现在有伤害自己或他人的想法，请立即拨打 12356 心理援助热线、120，或直接去最近医院的急诊。线上建档不能代替急诊。", "en": "If you are thinking of harming yourself or others, call the 12356 mental health line or 120 now, or go to the nearest emergency department. Online enrolment is not an emergency service." },
+      "intake": [
+        { "key": "concern", "label": { "zh": "就诊原因", "en": "Reason for care" }, "kind": "select", "required": true, "options": [
+          { "value": "depression", "label": { "zh": "情绪低落 / 抑郁", "en": "Low mood or depression" } },
+          { "value": "anxiety", "label": { "zh": "焦虑", "en": "Anxiety" } },
+          { "value": "sleep", "label": { "zh": "失眠", "en": "Insomnia" } },
+          { "value": "bipolar", "label": { "zh": "情绪起伏大", "en": "Mood swings" } },
+          { "value": "other", "label": { "zh": "其他", "en": "Other" } }
+        ] },
+        { "key": "treatment", "label": { "zh": "目前用药情况", "en": "Current medicines" }, "kind": "select", "required": true, "options": [
+          { "value": "none", "label": { "zh": "未用药", "en": "None" } },
+          { "value": "taking", "label": { "zh": "正在服药", "en": "Taking medicines" } },
+          { "value": "stopped", "label": { "zh": "曾经服药，已停", "en": "Stopped" } }
+        ] },
+        { "key": "guardian_name", "label": { "zh": "监护人或紧急联系人", "en": "Guardian or emergency contact" }, "kind": "text", "required": false },
+        { "key": "consent", "label": { "zh": "同意精神科团队为随访保存以上信息，仅本科室医护可见", "en": "I agree that the psychiatry team keeps this for follow-up; only this department's staff can see it" }, "kind": "bool", "required": true }
+      ]
     }
   ]
 }

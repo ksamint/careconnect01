@@ -7,6 +7,9 @@ import type {
   AccountView, HomeView, InvitationCreated, LoginTicket, ManagedProject, MeView, RequestView, Session, Templates, Theme, TicketPoll,
 } from "../../miniapp/miniprogram/lib/types.ts"
 import type { Cohort, ConfigView, Instrument, ParticipantDetail } from "../../miniapp/miniprogram/lib/epro.ts"
+import type {
+  ApptStatus, ApptView, ClinicRecord, ContentBoard, ContentView, DailyReport, DayView, GrowthView, PatientList, RecallBoard, RecallSendResult,
+} from "../../miniapp/miniprogram/lib/clinic.ts"
 
 const KEY = "careconnect:web-session"
 
@@ -114,6 +117,32 @@ export const api = {
   realEnrollment: (project: string, enabled: boolean, pin: string) =>
     request<ConfigView>("POST", `/epro/projects/${q(project)}/real-enrollment`, "config", { enabled, signature_pin: pin }),
   setPin: (current: string, next: string) => request<unknown>("PUT", "/epro/me/pin", "ok", { current_pin: current, new_pin: next }),
+  // 科室工作台
+  clinicPatients: (project: string) => request<PatientList>("GET", `/clinic/projects/${q(project)}/patients`, "clinicPatients"),
+  clinicRecord: (record: string) => request<ClinicRecord>("GET", `/clinic/records/${q(record)}`, "clinicRecord"),
+  clinicDay: (project: string, day: string | null) =>
+    request<DayView>("GET", `/clinic/projects/${q(project)}/day${day ? `?day=${q(day)}` : ""}`, "clinicDay"),
+  book: (project: string, body: { record_id: string; chair: string; starts_at: string; minutes: number; kind: string; practitioner_id?: string; source?: "staff" | "ai_gap" | "recall"; note?: string }) =>
+    request<ApptView>("POST", `/clinic/projects/${q(project)}/appointments`, "clinicAppt", body),
+  apptStatus: (id: string, status: ApptStatus) => request<ApptView>("POST", `/clinic/appointments/${q(id)}/status`, "clinicAppt", { status }),
+  report: (project: string, day: string | null) =>
+    request<DailyReport>("GET", `/clinic/projects/${q(project)}/report${day ? `?day=${q(day)}` : ""}`, "clinicReport"),
+  generateReport: (project: string, day: string) => request<DailyReport>("POST", `/clinic/projects/${q(project)}/report/generate`, "clinicReport", { day }),
+  signReport: (project: string, day: string) => request<DailyReport>("POST", `/clinic/projects/${q(project)}/report/sign`, "clinicReport", { day }),
+  content: (project: string) => request<ContentBoard>("GET", `/clinic/projects/${q(project)}/content`, "clinicContentBoard"),
+  draftContent: (project: string, body: { practitioner_id: string; format: string; topic: string }) =>
+    request<ContentView>("POST", `/clinic/projects/${q(project)}/content`, "clinicContent", body),
+  editContent: (id: string, body: { topic?: string; body?: string; channels?: string[]; scheduled_for?: string }) =>
+    request<ContentView>("PUT", `/clinic/content/${q(id)}`, "clinicContent", body),
+  signContent: (id: string) => request<ContentView>("POST", `/clinic/content/${q(id)}/sign`, "clinicContent"),
+  recall: (project: string) => request<RecallBoard>("GET", `/clinic/projects/${q(project)}/recall`, "clinicRecall"),
+  sendRecall: (project: string, rule: string, channel: string) =>
+    request<RecallSendResult>("POST", `/clinic/projects/${q(project)}/recall/send`, "clinicRecallSend", { rule_id: rule, channel }),
+  growth: (project: string, month: string | null) =>
+    request<GrowthView>("GET", `/clinic/projects/${q(project)}/growth${month ? `?month=${q(month)}` : ""}`, "clinicGrowth"),
+  setChannelStats: (project: string, body: { month: string; channel: string; impressions: number; inquiries: number }) =>
+    request<GrowthView>("PUT", `/clinic/projects/${q(project)}/growth`, "clinicGrowth", body),
+  tagInvitation: (id: string, channel: string) => request<unknown>("PUT", `/clinic/invitations/${q(id)}/source`, "ok", { channel }),
   hide: (record: string, reason: string) => request<unknown>("POST", `/epro/records/${q(record)}/hide`, "hidden", { reason }),
   restore: (record: string, reason: string) => request<unknown>("POST", `/epro/records/${q(record)}/restore`, "hidden", { reason }),
 }

@@ -10,7 +10,16 @@ export type Route =
   | { page: "project"; id: string; tab: "queue" | "invite" | "team" }
   | { page: "epro"; id: string; tab: "cohort" | "settings" }
   | { page: "participant"; id: string }
+  | { page: "clinic"; id: string; tab: ClinicTab; day: string | null; month: string | null }
+  | { page: "clinicRecord"; id: string }
   | { page: "account" }
+
+export const CLINIC_TABS = ["today", "appointments", "patients", "content", "recall", "growth"] as const
+export type ClinicTab = (typeof CLINIC_TABS)[number]
+export const CLINIC_TAB_TEXT: Record<ClinicTab, string> = {
+  today: "今日日报", appointments: "预约", patients: "患者档案", content: "医生 IP · 内容", recall: "私域复购", growth: "增长管理",
+}
+const MONTH = /^\d{4}-(0[1-9]|1[0-2])$/
 
 const ID = /^[A-Za-z0-9_-]{1,64}$/
 
@@ -32,6 +41,13 @@ export function parseRoute(hash: string): Route {
       }
       if (parts[1] === "epro" && id) return { page: "epro", id, tab: parts[3] === "settings" ? "settings" : "cohort" }
       if (parts[1] === "records" && id) return { page: "participant", id }
+      if (parts[1] === "clinic" && id) {
+        const tab = (CLINIC_TABS as readonly string[]).includes(parts[3] ?? "") ? (parts[3] as ClinicTab) : "today"
+        const day = params.get("day")
+        const month = params.get("month")
+        return { page: "clinic", id, tab, day: day && validDay(day) ? day : null, month: month && MONTH.test(month) ? month : null }
+      }
+      if (parts[1] === "patients" && id) return { page: "clinicRecord", id }
       return { page: "admin" }
     default: {
       const person = params.get("person")
@@ -48,13 +64,21 @@ export function routeHash(r: Route): string {
     case "project": return `#/admin/projects/${r.id}/${r.tab}`
     case "epro": return `#/admin/epro/${r.id}/${r.tab}`
     case "participant": return `#/admin/records/${r.id}`
+    case "clinic": {
+      const q = new URLSearchParams()
+      if (r.day) q.set("day", r.day)
+      if (r.month) q.set("month", r.month)
+      const qs = q.toString()
+      return `#/admin/clinic/${r.id}/${r.tab}${qs ? `?${qs}` : ""}`
+    }
+    case "clinicRecord": return `#/admin/patients/${r.id}`
     case "account": return "#/account"
   }
 }
 
 /** Pages that need a signed-in account with at least one org or project role. */
 export function needsStaff(r: Route): boolean {
-  return r.page === "admin" || r.page === "project" || r.page === "epro" || r.page === "participant"
+  return r.page === "admin" || r.page === "project" || r.page === "epro" || r.page === "participant" || r.page === "clinic" || r.page === "clinicRecord"
 }
 
 /** Where to go right after signing in. Staff signing in on the staff tab land in the console. */

@@ -832,6 +832,7 @@ impl Core {
             invitee_name: inv.invitee_name.clone(),
             profile_fields: catalog::templates().profile_fields.clone(),
             intake: tpl.intake.clone(),
+            notice: tpl.notice.get("zh").cloned().unwrap_or_default(),
             project,
             mine,
         })

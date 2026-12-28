@@ -41,8 +41,8 @@ export function themeStyle(theme: Theme): string {
   ].join(";")
 }
 
-export const CARE_LINE_LABEL: Record<CareLine, string> = { dental: "口腔", general: "全身健康", oncology_epro: "肿瘤随访", ivf: "辅助生殖" }
-export const CARE_LINE_ICON: Record<CareLine, string> = { dental: "🦷", general: "❤️", oncology_epro: "🛡️", ivf: "🌱" }
+export const CARE_LINE_LABEL: Record<CareLine, string> = { dental: "口腔", general: "全身健康", oncology_epro: "肿瘤随访", ivf: "辅助生殖", tcm: "中医", mental: "心理健康", neuro: "神经" }
+export const CARE_LINE_ICON: Record<CareLine, string> = { dental: "🦷", general: "❤️", oncology_epro: "🛡️", ivf: "🌱", tcm: "🌿", mental: "🫶", neuro: "🧠" }
 
 const ROLE_LABEL: Record<string, string> = {
   doctor: "医生", hygienist: "口腔卫生士", nurse: "护士", coordinator: "协调员",

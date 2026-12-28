@@ -8,8 +8,8 @@ Oncology clinical trial ePRO platform (Study C-194) — WeChat-ready H5 built on
 |------|-------------|
 | `api/` | Rust API: orgs, departments, project templates, invitations (QR / card), 建档, self-first home — see [docs/architecture.md](docs/architecture.md) |
 | `miniapp/` | WeChat mini-program, native WXML + strict TypeScript |
-| `web/` | Web portal (strict TypeScript): patients sign in by scanning with the mini-program, staff also by password; self-first home and admin console |
-| `ontology/templates.json` | Project templates (dental, general, oncology ePRO, IVF, school, workplace) shared by Rust and TS |
+| `web/` | Web portal (strict TypeScript): patients sign in by scanning with the mini-program, staff also by password; self-first home, admin console and the 科室工作台 department workspace (daily report, appointments, records, doctor content, recall, growth) |
+| `ontology/templates.json` | Project templates (dental, general, oncology ePRO, IVF, school, workplace, 中医, 心理, 神经内科, 精神) shared by Rust and TS |
 | `ontology/instruments/mdasi_c.json` | Oncology symptom instrument (19 items, T0/T1/T2, alert rule) shared by Rust and TS |
 | `portal/` | CareConnect health portal (TypeScript), persona themes and care lines |
 | `h5/` | React + Vite H5 application (oncology ePRO, study C-194); its symptom page is rewritten in `miniapp/` on the Rust API |

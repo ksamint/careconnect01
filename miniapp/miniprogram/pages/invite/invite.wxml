@@ -49,6 +49,8 @@
         <template is="fields" data="{{rows: profileRows, group: 'profile'}}" />
       </view>
 
+      <view wx:if="{{preview.notice}}" class="card notice-urgent">{{preview.notice}}</view>
+
       <view wx:if="{{intakeRows.length}}" class="card">
         <view class="h2" style="margin:0">{{preview.project.template_name}} · 建档信息</view>
         <template is="fields" data="{{rows: intakeRows, group: 'intake'}}" />

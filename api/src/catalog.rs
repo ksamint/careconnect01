@@ -37,6 +37,9 @@ pub struct Template {
     pub department_hint: I18n,
     pub staff_roles: Vec<String>,
     pub intake: Vec<FieldDef>,
+    /// Shown before sign-up, e.g. where to get urgent help (mental health templates).
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub notice: I18n,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -123,7 +126,16 @@ mod tests {
                 assert!(kinds.contains(&k.as_str()), "{} kind {k}", tpl.code);
             }
             assert!(
-                ["dental", "general", "oncology_epro", "ivf"].contains(&tpl.care_line.as_str())
+                [
+                    "dental",
+                    "general",
+                    "oncology_epro",
+                    "ivf",
+                    "tcm",
+                    "mental",
+                    "neuro"
+                ]
+                .contains(&tpl.care_line.as_str())
             );
         }
         assert!(
@@ -132,6 +144,14 @@ mod tests {
                 .org_kinds
                 .contains(&"hospital".to_string())
         );
+        for code in ["psychology", "psychiatry"] {
+            let n = &template(code).unwrap().notice;
+            assert!(
+                n.get("zh").is_some_and(|t| t.contains("12356")),
+                "{code} notice"
+            );
+        }
+        assert!(template("tcm").unwrap().notice.is_empty());
         let bp = vital("bp_sys").unwrap();
         assert_eq!((bp.low, bp.high), (Some(90.0), Some(139.0)));
         assert!(vital("weight").unwrap().low.is_none());

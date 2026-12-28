@@ -6,7 +6,7 @@ use std::process::ExitCode;
 
 const USAGE: &str = "usage:
   careconnect-api serve                      start the HTTP server (PORT, DATA_DIR)
-  careconnect-api seed-demo                  load the invented demo directory
+  careconnect-api seed-demo                  load the invented demo directory and workspace data
   careconnect-api grant <account> <org|project> <scope_id> <org_admin|project_admin|staff|researcher>
   careconnect-api backup <file>              consistent copy of the database
   careconnect-api set-password <account> <username>
@@ -88,7 +88,9 @@ async fn main() -> ExitCode {
             ExitCode::SUCCESS
         }
         ["seed-demo"] => {
-            seed::seed_demo(&open_core()).expect("seed");
+            let core = open_core();
+            seed::seed_demo(&core).expect("seed");
+            seed::seed_clinic_demo(&core).expect("seed workspace demo");
             println!("demo directory loaded");
             ExitCode::SUCCESS
         }

@@ -4,7 +4,7 @@ import { landing, needsStaff, parseRoute, qrPath, routeHash, secondsLeft, ticket
 import type { MeView } from "../../miniapp/miniprogram/lib/types.ts"
 
 test("routes round-trip and reject odd ids", () => {
-  for (const hash of ["#/login/user", "#/login/staff", "#/home", "#/home?person=per_1", "#/admin", "#/admin/projects/prj_gm_dental/invite", "#/admin/epro/prj_cyy_epro/settings", "#/admin/records/rec_0001", "#/account"]) {
+  for (const hash of ["#/login/user", "#/login/staff", "#/home", "#/home?person=per_1", "#/admin", "#/admin/projects/prj_gm_dental/invite", "#/admin/epro/prj_cyy_epro/settings", "#/admin/records/rec_0001", "#/admin/clinic/prj_gm_dental/today", "#/admin/clinic/prj_gm_dental/appointments?day=2026-12-02", "#/admin/clinic/prj_gm_dental/growth?month=2026-11", "#/admin/patients/rec_demo_p01", "#/account"]) {
     assert.equal(routeHash(parseRoute(hash)), hash, hash)
   }
   assert.deepEqual(parseRoute(""), { page: "home", person: null })
@@ -12,6 +12,8 @@ test("routes round-trip and reject odd ids", () => {
   assert.deepEqual(parseRoute("#/home?person=<script>"), { page: "home", person: null })
   assert.ok(needsStaff(parseRoute("#/admin/epro/prj_cyy_epro/cohort")))
   assert.ok(!needsStaff(parseRoute("#/home")))
+  assert.ok(needsStaff(parseRoute("#/admin/patients/rec_demo_p01")))
+  assert.deepEqual(parseRoute("#/admin/clinic/prj_gm_dental/nope?day=2026-02-30&month=2026-13"), { page: "clinic", id: "prj_gm_dental", tab: "today", day: null, month: null })
 })
 
 const me = (roles: number): MeView => ({

@@ -58,7 +58,7 @@ export function check(value: unknown, shape: Shape, path = "$"): void {
 const I18N: Shape = { record: "string" }
 const ORG_KIND = { enum: ["hospital", "clinic", "school", "company"] } as const
 const THEME = { enum: ["companion", "atelier", "bloom", "almanac"] } as const
-const CARE_LINE = { enum: ["dental", "general", "oncology_epro", "ivf"] } as const
+const CARE_LINE = { enum: ["dental", "general", "oncology_epro", "ivf", "tcm", "mental", "neuro"] } as const
 const RELATION = { enum: ["self", "child", "parent", "spouse", "other"] } as const
 const SEX = { enum: ["", "female", "male"] } as const
 const CHANNEL = { enum: ["qr", "card"] } as const
@@ -80,7 +80,7 @@ export const S = {
     templates: {
       array: {
         code: "string", names: I18N, care_line: CARE_LINE, org_kinds: { array: ORG_KIND },
-        department_hint: I18N, staff_roles: { array: "string" }, intake: { array: FIELD },
+        department_hint: I18N, staff_roles: { array: "string" }, intake: { array: FIELD }, notice: { optional: I18N },
       },
     },
   },
@@ -203,6 +203,94 @@ export const EPRO_SHAPES = {
   export: { project_id: "string", study_code: "string", generated_at: "string", columns: { array: "string" }, rows: { array: { array: "any" } } } as Shape,
 }
 
+// ---- 科室工作台 (department workspace) -----------------------------------------
+const APPT_STATUS = { enum: ["booked", "arrived", "done", "no_show", "cancelled"] } as const
+const APPT: Shape = {
+  id: "string", record_id: "string", patient_name: "string", record_no: "string", practitioner_id: { nullable: "string" },
+  practitioner_name: { nullable: "string" }, chair: "string", starts_at: "string", ends_at: "string", minutes: "number", kind: "string",
+  status: APPT_STATUS, source: { enum: ["staff", "patient", "ai_gap", "recall"] }, note: "string",
+}
+const CLINIC_PATIENT: Shape = {
+  record_id: "string", record_no: "string", name: "string", sex: SEX, age: { nullable: "number" }, phone_masked: "string",
+  primary_practitioner: { nullable: "string" }, channel: "string", channel_label: "string", recall_consent: "boolean",
+  last_visit: { nullable: "string" }, next_visit: { nullable: "string" }, created_at: "string",
+}
+const LABELED: Shape = { value: "string", label: "string" }
+const CONSENT: Shape = { kind: { enum: ["recall", "research"] }, label: "string", granted: "boolean", at: { nullable: "string" } }
+const CHECK: Shape = { key: "string", label: "string", passed: "boolean", hits: { array: "string" } }
+const CONTENT: Shape = {
+  id: "string", practitioner_id: "string", practitioner_name: "string", format: { enum: ["video_script", "article", "post"] },
+  format_label: "string", topic: "string", body: "string", generator: "string", status: { enum: ["draft", "signed", "withdrawn"] },
+  checks: { array: CHECK }, channels: { array: "string" }, scheduled_for: "string", created_at: "string", updated_at: "string",
+  signed_at: { nullable: "string" }, inquiries: "number", can_sign: "boolean",
+}
+const GROWTH: Shape = {
+  project_id: "string", month: "string", can_edit: "boolean",
+  funnel: { impressions: "number", inquiries: "number", bookings: "number", arrivals: "number", repeat: "number" },
+  channels: {
+    array: {
+      channel: "string", label: "string", impressions: "number", inquiries: "number", inquiries_counted: "boolean",
+      bookings: "number", arrivals: "number", repeat: "number",
+    },
+  },
+}
+
+export const CLINIC_SHAPES = {
+  clinicPatients: { project: PROJECT, patients: { array: CLINIC_PATIENT } } as Shape,
+  clinicRecord: {
+    patient: CLINIC_PATIENT, project: PROJECT, intake: { array: { key: "string", label: "string", value: "string" } },
+    consents: { array: CONSENT }, appointments: { array: APPT }, care_team: { array: S.practitioner },
+    recall: {
+      array: {
+        rule_id: "string", name: "string", kind: "string", interval_days: "number", last_at: { nullable: "string" },
+        due_at: { nullable: "string" }, due: "boolean", contacted_at: { nullable: "string" },
+      },
+    },
+  } as Shape,
+  clinicConsents: { array: CONSENT } as Shape,
+  clinicDay: {
+    project_id: "string", day: "string", today: "string", chairs: { array: "string" }, hours: { array: { array: "string" } },
+    appointments: { array: APPT }, care_team: { array: S.practitioner },
+    gaps: { array: { chair: "string", starts_at: "string", ends_at: "string", minutes: "number" } },
+    suggestions: {
+      array: { record_id: "string", patient_name: "string", reason: "string", chair: "string", starts_at: "string", minutes: "number", kind: "string" },
+    },
+    counts: { booked: "number", arrived: "number", done: "number", no_show: "number", cancelled: "number" },
+  } as Shape,
+  clinicAppt: APPT,
+  clinicReport: {
+    id: { nullable: "string" }, project_id: "string", day: "string", status: { enum: ["preview", "draft", "signed"] }, generator: "string",
+    stats: { booked: "number", arrived: "number", new_records: "number", recall_due: "number", gap_slots: "number" },
+    items: { array: { tone: { enum: ["info", "action", "alert"] }, text: "string", link: "string" } },
+    week: { array: { day: "string", arrived: "number" } },
+    generated_at: { nullable: "string" }, signed_by: { nullable: "string" }, signed_at: { nullable: "string" }, can_sign: "boolean",
+  } as Shape,
+  clinicContentBoard: {
+    project_id: "string", practitioners: { array: S.practitioner }, formats: { array: LABELED }, channels: { array: LABELED },
+    items: { array: CONTENT },
+  } as Shape,
+  clinicContent: CONTENT,
+  clinicRecall: {
+    project_id: "string", channels: { array: LABELED }, delivery: "string",
+    rules: {
+      array: {
+        id: "string", name: "string", kind: "string", interval_days: "number", due: "number", authorized: "number",
+        contacted: "number", booked: "number",
+      },
+    },
+    due: {
+      array: {
+        record_id: "string", patient_name: "string", record_no: "string", rule_id: "string", rule_name: "string", last_at: "string",
+        due_at: "string", overdue_days: "number", authorized: "boolean", contacted_at: { nullable: "string" },
+      },
+    },
+  } as Shape,
+  clinicRecallSend: {
+    queued: "number", skipped_unauthorized: "number", skipped_contacted: "number", preview: "string", delivery: "string",
+  } as Shape,
+  clinicGrowth: GROWTH,
+}
+
 const READING: Shape = { code: "string", name: "string", unit: "string", value: "number", at: "string", status: { enum: ["in_range", "low", "high", "unrated"] } }
 
 export const SHAPES = {
@@ -221,7 +309,7 @@ export const SHAPES = {
   } as Shape,
   preview: {
     channel: CHANNEL, valid: "boolean", reason: { nullable: "string" }, project: PROJECT, inviter_name: "string",
-    practitioner: { nullable: S.practitioner }, invitee_name: "string", profile_fields: { array: FIELD }, intake: { array: FIELD },
+    practitioner: { nullable: S.practitioner }, invitee_name: "string", profile_fields: { array: FIELD }, intake: { array: FIELD }, notice: "string",
     mine: { nullable: { array: { person_id: "string", person_name: "string", request: { nullable: REQUEST }, record: { nullable: S.record } } } },
   } as Shape,
   home: {
@@ -248,6 +336,7 @@ export const SHAPES = {
   health: "any" as Shape,
   error: { error: { code: "string", message: "string" } } as Shape,
   ...EPRO_SHAPES,
+  ...CLINIC_SHAPES,
 }
 
 export type ShapeName = keyof typeof SHAPES

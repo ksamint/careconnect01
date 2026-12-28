@@ -18,7 +18,7 @@ async fn onboarding_flow() {
     let health = c.ok("health", "GET", "/health", None, None).await;
     assert_eq!(health["auth"]["dev"], true);
     let tpl = c.ok("templates", "GET", "/templates", None, None).await;
-    assert_eq!(tpl["templates"].as_array().unwrap().len(), 6);
+    assert_eq!(tpl["templates"].as_array().unwrap().len(), 10);
 
     // A doctor on the dental project opens the mini-program and shares a card.
     let doctor = c.login("doctor_lin").await;

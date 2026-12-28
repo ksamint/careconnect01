@@ -166,6 +166,8 @@ pub struct InvitationPreview {
     pub invitee_name: String,
     pub profile_fields: Vec<FieldDef>,
     pub intake: Vec<FieldDef>,
+    /// The template's notice in Chinese, or empty.
+    pub notice: String,
     /// Present when the caller is signed in: their request or record in this project.
     pub mine: Option<Vec<MineEntry>>,
 }

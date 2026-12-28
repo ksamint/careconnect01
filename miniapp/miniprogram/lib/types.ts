@@ -6,7 +6,7 @@ import type { CareAction } from "./epro"
 export type I18n = Record<string, string>
 export type OrgKind = "hospital" | "clinic" | "school" | "company"
 export type Theme = "companion" | "atelier" | "bloom" | "almanac"
-export type CareLine = "dental" | "general" | "oncology_epro" | "ivf"
+export type CareLine = "dental" | "general" | "oncology_epro" | "ivf" | "tcm" | "mental" | "neuro"
 export type Relation = "self" | "child" | "parent" | "spouse" | "other"
 export type Role = "org_admin" | "project_admin" | "staff" | "researcher"
 export type RequestStatus = "pending" | "approved" | "rejected" | "withdrawn"
@@ -30,6 +30,7 @@ export interface Template {
   department_hint: I18n
   staff_roles: string[]
   intake: FieldDef[]
+  notice?: I18n
 }
 
 export interface Templates {
@@ -119,6 +120,7 @@ export interface InvitationPreview {
   invitee_name: string
   profile_fields: FieldDef[]
   intake: FieldDef[]
+  notice: string
   mine: MineEntry[] | null
 }
 
